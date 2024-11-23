@@ -2,7 +2,9 @@ require 'sinatra'
 require 'sinatra/json'
 require 'sequel'
 require 'sinatra/custom_logger'
+require 'uuid'
 require_relative './config/configuration'
+require_relative './config/middleware'
 require_relative './lib/version'
 Dir[File.join(__dir__, 'dominio', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
@@ -28,6 +30,7 @@ configure do
   set :proveedor_de_fecha_base, proveedor_base
   set :proveedor_de_fecha, proveedor_base
   set :generos, ['Acción', 'Ciencia ficción', 'Drama', 'Romance']
+  use LogMiddleware
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -113,6 +116,7 @@ options '*' do
 end
 
 get '/version' do
+  logger.debug("version requested #{Thread.current[:cid]}")
   json({ version: Version.current, equipo: 'atuel' })
 end
 
