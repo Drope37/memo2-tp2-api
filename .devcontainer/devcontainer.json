@@ -10,7 +10,8 @@
 		"vscode": {
 		  "extensions": [
 			"Shopify.ruby-extensions-pack",
-			"connorshea.vscode-ruby-test-adapter"
+			"connorshea.vscode-ruby-test-adapter",
+			"CucumberOpen.cucumber-official"
 		  ]
 		}
 	}
