@@ -1,0 +1,138 @@
+{
+    "openapi": "3.0.0",
+    "servers": [
+        {
+            "url": "http://0.0.0.0:3000",
+            "description": ""
+        },
+        {
+            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-test",
+            "description": ""
+        },
+        {
+            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-prod",
+            "description": ""
+        }
+    ],
+    "info": {
+        "description": "Swagger para la OpenAPI del servidor REST",
+        "version": "0.0.8",
+        "title": "Servidor REST",
+        "termsOfService": "",
+        "contact": {
+            "email": ""
+        }
+    },
+    "tags": [
+        {
+            "name": "usuarios",
+            "description": "Operaciones sobre las usuarios"
+        }
+    ],
+    "paths": {
+        "/usuarios": {
+            "post": {
+                "summary": "Crear nuevo usuario",
+                "description": "Crear nuevo usuario",
+                "parameters": [],
+                "operationId": "Crear usuario",
+                "responses": {
+                    "201": {
+                        "description": "Creación exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response201CrearUsuario"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "usuarios"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestCrearUsuario"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            },
+            "get": {
+                "summary": "Obtener todos los usuarios",
+                "description": "Obtener todos los usuarios",
+                "parameters": [],
+                "operationId": "Obtener todos los usuarios",
+                "responses": {
+                    "200": {
+                        "description": "Todos traídos exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200TodosUsuarios"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "usuarios"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "RequestCrearUsuario": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "example": "juan.perez@mail.com"
+                    }
+                },
+                "required": [
+                    "email"
+                ]
+            },
+            "Response201CrearUsuario": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": 1
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "juan.perez@mail.com"
+                    }
+                }
+            },
+            "Response200TodosUsuarios": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer",
+                            "example": 1
+                        },
+                        "email": {
+                            "type": "string",
+                            "example": "juan.perez@mail.com"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBodies": {},
+        "securitySchemes": {},
+        "links": {},
+        "callbacks": {}
+    },
+    "security": []
+}
