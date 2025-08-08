@@ -21,3 +21,17 @@ Entonces(/^tengo un listado vacio$/) do
   parsed_response = JSON.parse(@response.body)
   expect(parsed_response)
 end
+
+Dado('que existe un usuario con email {string}') do |email|
+  request_body = { email: }.to_json
+  Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
+end
+
+Cuando('realizo la consulta de usuarios') do
+  @response = Faraday.get('/usuarios')
+end
+
+Entonces('el usuario con email {string} está en la lista') do |email|
+  parsed_response = JSON.parse(@response.body)
+  expect(parsed_response).to include(a_hash_including('email' => email))
+end
