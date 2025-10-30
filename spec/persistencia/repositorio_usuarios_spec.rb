@@ -2,7 +2,7 @@ require 'integration_helper'
 require_relative '../../dominio/usuario'
 require_relative '../../persistencia/repositorio_usuarios'
 
-describe RepositorioUsuarios do
+describe RepositorioUsuarios, integration: true do
   it 'deberia guardar y asignar id si el usuario es nuevo' do
     juan = Usuario.new('juan@test.com')
     described_class.new.save(juan)
