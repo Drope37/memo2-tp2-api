@@ -59,6 +59,7 @@ post '/reset' do
 end
 
 get '/usuarios' do
+  logger.debug("GET /usuarios: #{@params}")
   usuarios = sistema.usuarios
   respuesta = []
   usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
