@@ -1,4 +1,4 @@
-image: ruby:3.3.1
+image: registry.gitlab.com/fiuba-memo2/ejemplos/restapi/restapi-dev:3.3.1
 
 services:
   - postgres:9.5
