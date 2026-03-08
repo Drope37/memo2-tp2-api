@@ -1,0 +1,15 @@
+@urlBase=http://localhost:3000
+###
+
+# crear usuario
+POST {{urlBase}}/usuarios
+content-type: application/json
+
+{
+  "email": "juan.perez@mail.com"
+}
+
+###
+
+# listar usuarios
+GET {{urlBase}}/usuarios
