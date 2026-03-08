@@ -1,4 +1,4 @@
-image: ruby:3.3.1
+image: registry.gitlab.com/fiuba-memo2/ejemplos/restapi/restapi-dev:3.3.1
 
 services:
   - postgres:9.5
@@ -23,7 +23,7 @@ build_job:
   stage: build
   script:
     - gem install bundler --no-document
-    - bundle install --without staging production
+    - bundle config set without 'staging production'
     - APP_MODE=test bundle exec rake ci
     - bundle exec rake version > VERSION.txt
   artifacts:
