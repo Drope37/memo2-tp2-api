@@ -11,7 +11,8 @@
 		  "extensions": [
 			"Shopify.ruby-extensions-pack",
 			"connorshea.vscode-ruby-test-adapter",
-			"CucumberOpen.cucumber-official"
+			"CucumberOpen.cucumber-official",
+      "humao.rest-client"
 		  ]
 		}
 	}
