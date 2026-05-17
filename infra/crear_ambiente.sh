@@ -15,26 +15,27 @@ function crear_ambiente() {
   NAMESPACE="$1-$2"
   echo "$NAMESPACE"
   
+  echo "Creando namespace"
   kubectl create namespace $NAMESPACE
 
   sleep 3
-  
+  echo "Creando creando configmap"
   kubectl apply -n $NAMESPACE -f $AMBIENTE.configmap.yaml
 
   sleep 3
-
+  echo "Creando creando servicio"
   kubectl apply -n $NAMESPACE -f service.yaml
 
   sleep 3
-
+  echo "Creando creando deployment"
   kubectl apply -n $NAMESPACE -f deployment.yaml
 
   sleep 3
-
+  echo "Creando creando ingress"
   kubectl apply -n $NAMESPACE -f $AMBIENTE.ingress.yaml
 
 }
 
 # TODO: validar parametros
-
+echo "Creando ambiente [$AMBIENTE] para [$EQUIPO]"
 crear_ambiente $EQUIPO $AMBIENTE
