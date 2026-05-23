@@ -5,7 +5,6 @@ WORKDIR /app
 RUN useradd -m appuser
 COPY Gemfile /app
 COPY Gemfile.lock /app
-RUN gem install bundler
 RUN bundler install
 COPY . /app
 LABEL GIT_COMMIT=$GIT_COMMIT
