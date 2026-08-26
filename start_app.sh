@@ -1,4 +1,4 @@
 #!/bin/sh
 set -e
-bundle exec rake db:migrate
-bundle exec ruby app.rb -p $PORT -o 0.0.0.0
+APP_MODE=development bundle exec rake db:migrate
+APP_MODE=development bundle exec ruby app.rb -p $PORT -o 0.0.0.0

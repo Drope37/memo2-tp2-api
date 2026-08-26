@@ -2,7 +2,7 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/ruby
 {
 	"name": "Rest API",
-    "dockerComposeFile": "../docker-compose.yml",
+    "dockerComposeFile": "../compose.yml",
     "service": "web",
     "workspaceFolder": "/app",
 	"postCreateCommand": "bundle install",

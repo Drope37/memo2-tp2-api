@@ -25,7 +25,7 @@ Inicialmente hay que instalar las dependencias:
 
 Luego para ejecutar test (cucumber + rspec) y linter (rubocop):
 
-    bundle exec rake    
+    bundle exec rake
 
 Finalmente para ejecutar la aplicación (ejecución de migrations y web):    
 
