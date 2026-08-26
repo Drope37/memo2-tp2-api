@@ -22,8 +22,8 @@ stages:
 build_job:
   stage: build
   script:
-    - gem install bundler --no-document
     - bundle config set without 'staging production'
+    - bundle install
     - APP_MODE=test bundle exec rake ci
     - bundle exec rake version > VERSION.txt
   artifacts:
