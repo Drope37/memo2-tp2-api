@@ -31,7 +31,6 @@ desc 'Run RuboCop'
 RuboCop::RakeTask.new(:rubocop_report) do |task|
   task.formatters = %w[simple html]
   task.options = ['-o', 'reports/rubocop.html']
-  task.requires << 'rubocop-rspec'
   task.fail_on_error = false
 end
 
@@ -41,7 +40,8 @@ Cucumber::Rake::Task.new(:cucumber) do |task|
 end
 
 Cucumber::Rake::Task.new(:acceptance_report) do |task|
-  task.cucumber_opts = ['features', '--publish-quiet', '--tags \'not @wip and not @local\'', '--format pretty',
+  task.cucumber_opts = ['features', '--publish-quiet',
+                        '--tags \'not @wip and not @local\'', '--format pretty',
                         '--format html -o reports/cucumber.html']
 end
 

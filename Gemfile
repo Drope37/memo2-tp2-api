@@ -1,6 +1,8 @@
 source 'https://rubygems.org'
 
 gem 'pg'
+gem 'puma'
+gem 'rackup'
 gem 'rake'
 gem 'semantic_logger'
 gem 'sequel'
@@ -17,7 +19,7 @@ group :development, :test do
   gem 'rspec'
   gem 'rspec-core'
   gem 'rspec_junit_formatter'
-  gem 'rubocop', '1.50.2', require: false
-  gem 'rubocop-rspec', '2.22.0', require: false
+  gem 'rubocop', '1.74.0', require: false
+  gem 'rubocop-rspec', '3.5.0', require: false
   gem 'simplecov'
 end

@@ -1,6 +1,6 @@
 services:
   web:
-    image: registry.gitlab.com/fiuba-memo2/ejemplos/restapi/restapi-dev:3.3.1
+    image: registry.gitlab.com/fiuba-memo2/ejemplos/restapi/restapi-dev:3.3.6
     command: "/bin/bash"
     stdin_open: true
     tty: true

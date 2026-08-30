@@ -1,17 +1,14 @@
-require: rubocop-rspec
-
 AllCops:
-  NewCops: disable
   SuggestExtensions: false
+  NewCops: disable
   Exclude:
-    - 'bin/**/*'
-# Avoid methods longer than 30 lines of code
+    - spec/*.rb
 Metrics/MethodLength:
   Max: 30
 Metrics/BlockLength:
   AllowedMethods: ['controllers', 'describe', 'context']
 Layout/LineLength:
-  Max: 200
+  Max: 100
   AllowedPatterns: ['(When|Given|Then)', '(get|post|put)']
 Naming/PredicateName:
   Enabled: false
@@ -19,21 +16,9 @@ Style/FrozenStringLiteralComment:
   EnforcedStyle: never
 Style/Documentation:
   Exclude: ['**/*']
-RSpec/AnyInstance:
+Layout/EndOfLine:
   Enabled: false
-RSpec/ExampleWording:
+Style/HashSyntax:
+  EnforcedStyle: no_mixed_keys
+Layout/SpaceInsideHashLiteralBraces:
   Enabled: false
-RSpec/DescribeClass:
-  Enabled: false
-RSpec/HookArgument:
-  EnforcedStyle: each
-RSpec/MessageSpies:
-  EnforcedStyle: receive
-RSpec/MultipleExpectations:
-  Max: 3
-Style/NumericPredicate:
-  Enabled: false  
-Style/GuardClause:
-  Enabled: false
-
-   
