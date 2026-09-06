@@ -54,6 +54,17 @@ get '/version' do
   json({ version: Version.current })
 end
 
+get '/openapi.json' do
+  status 200
+  send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
+end
+
+get '/swagger' do
+  content_type 'text/html'
+  status 200
+  servir_swagger
+end
+
 post '/reset' do
   status 200
 end
@@ -72,15 +83,4 @@ post '/usuarios' do
   usuario = sistema.crear_usuario(@params[:email])
   status 201
   { id: usuario.id, email: usuario.email }.to_json
-end
-
-get '/openapi.json' do
-  status 200
-  send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
-end
-
-get '/swagger' do
-  content_type 'text/html'
-  status 200
-  servir_swagger
 end

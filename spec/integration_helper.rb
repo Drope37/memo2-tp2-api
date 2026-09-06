@@ -2,6 +2,7 @@
 require 'spec_helper'
 require_relative '../config/configuration'
 
+ENV['APP_MODE'] = 'test'
 RSpec.configure do |config|
   config.before :suite do
     DB = Configuration.db
