@@ -18,6 +18,9 @@ function crear_ambiente() {
   echo "Creando namespace"
   kubectl create namespace $NAMESPACE
 
+  echo "creando registry credentials"
+  kubectl create secret -n $NAMESPACE docker-registry registrycredentials --docker-server=registry.gitlab.com --docker-username=$REGISTRY_USER --docker-password=$REGISTRY_PASS
+
   sleep 3
   echo "Creando creando configmap"
   kubectl apply -n $NAMESPACE -f $AMBIENTE.configmap.yaml
