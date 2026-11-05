@@ -9,7 +9,11 @@ class Configuration
     unless log_url.nil? || log_url.empty?
       SemanticLogger.add_appender(
         appender: :http,
-        url: log_url
+        url: log_url,
+        header: {
+          'Authorization' => "Bearer #{ENV['LOG_TOKEN']}",
+          'Content-Type' => 'application/x-ndjson'
+        }
       )
     end
     SemanticLogger['restapi']
