@@ -21,4 +21,6 @@ end
 
 After do |_scenario|
   Faraday.post('/reset')
+  RepositorioContenidos.new.delete_all
+  Sinatra::Application.set :proveedor_de_fecha, ProveedorDeFechaReal.new
 end

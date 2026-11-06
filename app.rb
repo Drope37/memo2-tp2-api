@@ -19,6 +19,7 @@ configure do
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :sistema, Sistema.new(RepositorioUsuarios.new)
+  set :proveedor_de_fecha, ProveedorDeFechaReal.new
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -39,6 +40,23 @@ end
 
 def sistema
   settings.sistema
+end
+
+def fiu_flix
+  FiuFlix.new(repositorio_contenidos: RepositorioContenidos.new,
+              proveedor_de_fecha: settings.proveedor_de_fecha)
+end
+
+def pelicula_a_json(pelicula)
+  {
+    id: pelicula.id,
+    imdb_id: pelicula.imdb_id,
+    titulo: pelicula.titulo,
+    generos: pelicula.generos,
+    anio: pelicula.anio,
+    directores: pelicula.directores,
+    fecha_alta: pelicula.fecha_alta.iso8601
+  }
 end
 
 options '*' do
@@ -83,4 +101,14 @@ post '/usuarios' do
   usuario = sistema.crear_usuario(@params[:email])
   status 201
   { id: usuario.id, email: usuario.email }.to_json
+end
+
+post '/peliculas' do
+  logger.debug("POST /peliculas: #{@params}")
+  pelicula_data = PeliculaData.new(imdb_id: @params[:imdb_id], titulo: @params[:titulo],
+                                   generos: @params[:generos], anio: @params[:anio],
+                                   directores: @params[:directores])
+  pelicula = fiu_flix.cargar_pelicula(pelicula_data)
+  status 201
+  json(pelicula_a_json(pelicula))
 end

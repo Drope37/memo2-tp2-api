@@ -9,7 +9,7 @@ Característica: Alta de Película
     Y que hoy es "2026-11-05"
 
   Regla: Fecha de alta
-    @wip
+
     Escenario: AP1 - Cargar una película válida
       Cuando cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Wachowski"
       Entonces la película "Matrix" debería quedar registrada con fecha de alta "2026-11-05"
