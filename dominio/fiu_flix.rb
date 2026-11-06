@@ -1,3 +1,4 @@
+require_relative 'pelicula_data'
 require_relative 'pelicula'
 
 class FiuFlix
@@ -5,8 +6,8 @@ class FiuFlix
     @repositorio_contenidos = repositorio_contenidos
   end
 
-  def cargar_pelicula(imdb_id:, titulo:, generos:, anio:, directores:)
-    pelicula = Pelicula.new(imdb_id:, titulo:, generos:, anio:, directores:)
+  def cargar_pelicula(pelicula_data)
+    pelicula = Pelicula.new(pelicula_data: pelicula_data)
     @repositorio_contenidos.save(pelicula)
     pelicula
   end

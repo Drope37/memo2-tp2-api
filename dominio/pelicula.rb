@@ -1,11 +1,7 @@
 class Pelicula
-  attr_reader :imdb_id, :titulo, :generos, :anio, :directores
+  attr_reader :imdb_id, :titulo, :generos, :anio, :directores, :fecha_alta
 
-  def initialize(imdb_id:, titulo:, generos:, anio:, directores:)
-    @imdb_id = imdb_id
-    @titulo = titulo
-    @generos = generos
-    @anio = anio
-    @directores = directores
+  def initialize(pelicula_data:)
+    @pelicula_data = pelicula_data
   end
 end
