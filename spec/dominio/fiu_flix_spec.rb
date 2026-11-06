@@ -1,9 +1,13 @@
 require 'spec_helper'
+require 'date'
 require_relative '../../dominio/fiu_flix'
 
 describe FiuFlix do
   let(:repositorio_contenidos) { instance_double('RepositorioContenidos', save: nil) }
-  let(:fiu_flix) { described_class.new(repositorio_contenidos:) }
+  let(:proveedor_de_fecha) do
+    instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
+  end
+  let(:fiu_flix) { described_class.new(repositorio_contenidos:, proveedor_de_fecha:) }
   let(:data_de_matrix) do
     PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
                      anio: 1999, directores: ['Wachowski'])
@@ -12,5 +16,10 @@ describe FiuFlix do
   it 'guarda la película cargada en el repositorio de contenidos' do
     pelicula = fiu_flix.cargar_pelicula(data_de_matrix)
     expect(repositorio_contenidos).to have_received(:save).with(pelicula)
+  end
+
+  it 'registra como fecha de alta la fecha actual' do
+    pelicula = fiu_flix.cargar_pelicula(data_de_matrix)
+    expect(pelicula.fecha_alta).to eq Date.new(2026, 11, 5)
   end
 end
