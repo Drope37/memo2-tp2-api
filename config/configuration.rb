@@ -28,6 +28,6 @@ class Configuration
       database_url = ENV['DEV_DB_URL'] || 'postgres://postgres:example@localhost:5434/postgres'
     end
     Sequel::Model.raise_on_save_failure = true
-    Sequel.connect(database_url)
+    Sequel.connect(database_url).tap { |db| db.extension :pg_array }
   end
 end
