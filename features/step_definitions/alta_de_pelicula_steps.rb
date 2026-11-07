@@ -170,7 +170,7 @@ Cuando('cargo las películas {string} y {string} a la vez') do |titulo1, titulo2
   post '/peliculas', peliculas.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
 
-Entonces('las peliculas {string} y {string} deberían quedar registradas') do |titulo1, titulo2|
+Entonces('las peliculas {string} y {string} deberían quedar registradas a la vez') do |titulo1, titulo2|
   expect(last_response.status).to eq 201
 
   respuesta = JSON.parse(last_response.body)

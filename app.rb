@@ -61,6 +61,16 @@ def pelicula_a_json(pelicula)
   }
 end
 
+def pelicula_data_desde(params)
+  PeliculaData.new(
+    imdb_id: params[:imdb_id],
+    titulo: params[:titulo],
+    generos: params[:generos],
+    anio: params[:anio],
+    directores: params[:directores]
+  )
+end
+
 options '*' do
   habilitar_cors(response)
   200
@@ -107,12 +117,18 @@ end
 
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
-  pelicula_data = PeliculaData.new(imdb_id: @params[:imdb_id], titulo: @params[:titulo],
-                                   generos: @params[:generos], anio: @params[:anio],
-                                   directores: @params[:directores])
-  pelicula = fiu_flix.cargar_pelicula(pelicula_data)
-  status 201
-  json(pelicula_a_json(pelicula))
+
+  if @params.is_a?(Array)
+    datos_de_peliculas = @params.map { |params| pelicula_data_desde(params) }
+    peliculas = fiu_flix.cargar_peliculas(datos_de_peliculas)
+    status 201
+    json(peliculas.map { |pelicula| pelicula_a_json(pelicula) })
+  else
+    pelicula_data = pelicula_data_desde(@params)
+    pelicula = fiu_flix.cargar_pelicula(pelicula_data)
+    status 201
+    json(pelicula_a_json(pelicula))
+  end
 rescue DatosFaltantesPeliculaError, PeliculaYaRegistradaError, GeneroNoConfiguradoError => e
   status 400
   json({ error: e.message })

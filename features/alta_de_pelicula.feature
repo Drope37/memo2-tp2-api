@@ -75,7 +75,6 @@ Característica: Alta de Película
 
   Regla: Carga en lote
 
-    @wip
     Escenario: AP14 - Cargar varias películas a la vez
       Cuando cargo las películas "Matrix" y "Titanic" a la vez
-      Entonces las películas "Matrix" y "Titanic" deberían quedar registradas
+      Entonces las películas "Matrix" y "Titanic" deberían quedar registradas a la vez
