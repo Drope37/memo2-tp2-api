@@ -59,6 +59,17 @@ Cuando('cargo una película sin título') do
   post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
 
+Cuando('cargo una película sin género') do
+  pelicula = {
+    imdb_id: 'tt0133093',
+    titulo: 'Matrix',
+    anio: 1999,
+    directores: ['Wachowski']
+  }
+
+  post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
 Entonces('debería recibir un mensaje de error de alta de película') do
   expect(last_response.status).to eq 400
   error = JSON.parse(last_response.body)

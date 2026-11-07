@@ -28,7 +28,7 @@ Característica: Alta de Película
     Escenario: AP4 - Cargar una película sin título
       Cuando cargo una película sin título
       Entonces debería recibir un mensaje de error de alta de película
-    @wip
+
     Escenario: AP5 - Cargar una película sin género
       Cuando cargo una película sin género
       Entonces debería recibir un mensaje de error de alta de película
