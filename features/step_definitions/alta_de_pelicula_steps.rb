@@ -146,3 +146,16 @@ Entonces('deberian quedar registradas dos películas con el título {string}') d
   expect(peliculas_con_titulo.size).to eq 2
   expect(peliculas_con_titulo.map(&:titulo)).to all(eq(titulo))
 end
+
+Cuando('cargo una película con género: {string}') do |genero|
+  cargar_pelicula(genero:)
+end
+
+Entonces('debería recibir un mensaje de error de genero no configurado en el sistema') do
+  expect(last_response.status).to eq 400
+  error = JSON.parse(last_response.body)
+  expect(error['error']).to eq 'Uno o más géneros no están configurados en el sistema'
+
+  peliculas = RepositorioContenidos.new.all
+  expect(peliculas).to be_empty
+end

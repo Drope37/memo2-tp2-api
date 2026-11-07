@@ -71,7 +71,7 @@ Característica: Alta de Película
     @wip
     Escenario: AP13 - Cargar una película con un género no configurado
       Cuando cargo una película con género: "Comedia"
-      Entonces debería recibir un mensaje de error de alta de película
+      Entonces debería recibir un mensaje de error de genero no configurado en el sistema
 
   Regla: Carga en lote
 
