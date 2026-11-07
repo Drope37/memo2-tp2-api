@@ -159,3 +159,25 @@ Entonces('debería recibir un mensaje de error de genero no configurado en el si
   peliculas = RepositorioContenidos.new.all
   expect(peliculas).to be_empty
 end
+
+Cuando('cargo las películas {string} y {string} a la vez') do |titulo1, titulo2|
+  peliculas = [
+    { imdb_id: 'tt0133093', titulo: titulo1, generos: ['Acción'], anio: 1999,
+      directores: ['Wachowski'] },
+    { imdb_id: 'tt0133094', titulo: titulo2, generos: ['Ciencia ficción'], anio: 2000,
+      directores: ['Nolan'] }
+  ]
+  post '/peliculas', peliculas.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('las peliculas {string} y {string} deberían quedar registradas') do |titulo1, titulo2|
+  expect(last_response.status).to eq 201
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.size).to eq 2
+  expect(respuesta.map { |pelicula| pelicula['titulo'] }).to contain_exactly(titulo1, titulo2)
+
+  peliculas_en_repositorio = RepositorioContenidos.new.all
+  titulos_en_repositorio = peliculas_en_repositorio.map(&:titulo)
+  expect(titulos_en_repositorio).to contain_exactly(titulo1, titulo2)
+end
