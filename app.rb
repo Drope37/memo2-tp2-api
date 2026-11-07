@@ -20,6 +20,7 @@ configure do
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :sistema, Sistema.new(RepositorioUsuarios.new)
   set :proveedor_de_fecha, ProveedorDeFechaReal.new
+  set :generos, ['Acción', 'Ciencia ficción', 'Drama']
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -44,7 +45,8 @@ end
 
 def fiu_flix
   FiuFlix.new(repositorio_contenidos: RepositorioContenidos.new,
-              proveedor_de_fecha: settings.proveedor_de_fecha)
+              proveedor_de_fecha: settings.proveedor_de_fecha,
+              generos: settings.generos)
 end
 
 def pelicula_a_json(pelicula)
@@ -111,7 +113,7 @@ post '/peliculas' do
   pelicula = fiu_flix.cargar_pelicula(pelicula_data)
   status 201
   json(pelicula_a_json(pelicula))
-rescue DatosFaltantesPeliculaError, PeliculaYaRegistradaError => e
+rescue DatosFaltantesPeliculaError, PeliculaYaRegistradaError, GeneroNoConfiguradoError => e
   status 400
   json({ error: e.message })
 end

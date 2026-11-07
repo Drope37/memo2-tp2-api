@@ -13,3 +13,11 @@ class PeliculaYaRegistradaError < StandardError
     super
   end
 end
+
+class GeneroNoConfiguradoError < StandardError
+  DEFAULT_MESSAGE = 'Uno o más géneros no están configurados en el sistema'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

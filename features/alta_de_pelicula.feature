@@ -68,7 +68,7 @@ Característica: Alta de Película
       Entonces deberian quedar registradas dos películas con el título "Psicosis"
 
   Regla: Géneros predefinidos
-    @wip
+
     Escenario: AP13 - Cargar una película con un género no configurado
       Cuando cargo una película con género: "Comedia"
       Entonces debería recibir un mensaje de error de genero no configurado en el sistema
