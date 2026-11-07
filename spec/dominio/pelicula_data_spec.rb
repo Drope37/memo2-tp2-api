@@ -2,9 +2,27 @@ require 'spec_helper'
 require_relative '../../dominio/pelicula_data'
 
 describe PeliculaData do
+  let(:pelicula_data) do
+    PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'], anio: 1999,
+                     directores: ['Wachowski'])
+  end
+  it 'inicializa correctamente los atributos de la película' do
+    expect(pelicula_data.imdb_id).to eq 'tt0133093'
+    expect(pelicula_data.titulo).to eq 'Matrix'
+    expect(pelicula_data.generos).to eq ['Acción']
+    expect(pelicula_data.anio).to eq 1999
+    expect(pelicula_data.directores).to eq ['Wachowski']
+  end
   it 'lanza una excepción si no recibe imdb_id' do
     expect do
       PeliculaData.new(imdb_id: nil, titulo: 'Matrix', generos: ['Acción'], anio: 1999,
+                       directores: ['Wachowski'])
+    end.to raise_error(DatosFaltantesPeliculaError)
+  end
+
+  it 'lanza una excepción si no recibe título' do
+    expect do
+      PeliculaData.new(imdb_id: 'tt0133093', titulo: nil, generos: ['Acción'], anio: 1999,
                        directores: ['Wachowski'])
     end.to raise_error(DatosFaltantesPeliculaError)
   end

@@ -24,7 +24,7 @@ Característica: Alta de Película
     Escenario: AP3 - Cargar una película sin imdb id
       Cuando cargo una película sin imdb id
       Entonces debería recibir un mensaje de error de alta de película
-    @wip
+
     Escenario: AP4 - Cargar una película sin título
       Cuando cargo una película sin título
       Entonces debería recibir un mensaje de error de alta de película
