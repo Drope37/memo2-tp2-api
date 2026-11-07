@@ -99,3 +99,7 @@ Entonces('debería recibir un mensaje de error de alta de película') do
   expect(error['error']).to eq mensaje_error_esperado
   expect(RepositorioContenidos.new.all).to be_empty
 end
+
+Cuando('cargo una película con título: {string}') do |titulo|
+  cargar_pelicula(titulo:)
+end

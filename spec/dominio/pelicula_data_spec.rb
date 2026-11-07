@@ -47,4 +47,11 @@ describe PeliculaData do
                        directores: nil)
     end.to raise_error(DatosFaltantesPeliculaError)
   end
+
+  it 'lanza una excepción si el titulo esta vacio' do
+    expect do
+      PeliculaData.new(imdb_id: 'tt0133093', titulo: '', generos: ['Acción'], anio: 1999,
+                       directores: ['Wachowski'])
+    end.to raise_error(DatosFaltantesPeliculaError)
+  end
 end

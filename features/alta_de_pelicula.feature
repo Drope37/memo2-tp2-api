@@ -40,7 +40,7 @@ Característica: Alta de Película
     Escenario: AP7 - Cargar una película sin director
       Cuando cargo una película sin director
       Entonces debería recibir un mensaje de error de alta de película
-    @wip
+
     Escenario: AP8 - Cargar una película con título vacío
       Cuando cargo una película con título: ""
       Entonces debería recibir un mensaje de error de alta de película
