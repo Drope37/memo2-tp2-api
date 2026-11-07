@@ -111,7 +111,7 @@ post '/peliculas' do
   pelicula = fiu_flix.cargar_pelicula(pelicula_data)
   status 201
   json(pelicula_a_json(pelicula))
-rescue DatosFaltantesPeliculaError => e
+rescue DatosFaltantesPeliculaError, PeliculaYaRegistradaError => e
   status 400
   json({ error: e.message })
 end

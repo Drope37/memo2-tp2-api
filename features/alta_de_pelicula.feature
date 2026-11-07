@@ -56,7 +56,7 @@ Característica: Alta de Película
       Entonces la película debería quedar registrada con los géneros "Acción" y "Ciencia ficción" y los directores "Lana Wachowski" y "Lilly Wachowski"
 
   Regla: Películas duplicadas
-    @wip
+    
     Escenario: AP11 - Cargar la misma película dos veces
       Dado cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Wachowski"
       Cuando cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Wachowski"

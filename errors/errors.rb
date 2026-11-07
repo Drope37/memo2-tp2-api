@@ -5,3 +5,11 @@ class DatosFaltantesPeliculaError < StandardError
     super
   end
 end
+
+class PeliculaYaRegistradaError < StandardError
+  DEFAULT_MESSAGE = 'La película ya se encuentra registrada'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

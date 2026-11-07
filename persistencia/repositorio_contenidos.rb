@@ -4,6 +4,16 @@ class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Pelicula'
 
+  def existe_pelicula?(pelicula_data)
+    dataset.where(
+      imdb_id: pelicula_data.imdb_id,
+      titulo: pelicula_data.titulo,
+      generos: Sequel.pg_array(pelicula_data.generos, :text),
+      anio: pelicula_data.anio,
+      directores: Sequel.pg_array(pelicula_data.directores, :text)
+    ).count.positive?
+  end
+
   protected
 
   def load_object(fila)

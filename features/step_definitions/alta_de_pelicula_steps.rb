@@ -132,4 +132,8 @@ Entonces('debería recibir un mensaje de error de película duplicada') do
   expect(last_response.status).to eq 400
   error = JSON.parse(last_response.body)
   expect(error['error']).to eq 'La película ya se encuentra registrada'
+
+  peliculas = RepositorioContenidos.new.all
+  expect(peliculas.size).to eq 1
+  expect(peliculas.map(&:imdb_id).count('tt0133093')).to eq 1
 end

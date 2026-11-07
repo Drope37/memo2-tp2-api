@@ -26,4 +26,26 @@ describe 'RepositorioContenidos', :integration do
       .to eq ['tt0133093', 'Matrix', ['Acción', 'Ciencia ficción'], 1999,
               ['Lana Wachowski', 'Lilly Wachowski'], Date.new(2026, 11, 5)]
   end
+
+  describe 'existe_pelicula?' do
+    it 'devuelve true si la película ya existe en el repositorio' do
+      repositorio.save(matrix)
+      expect(repositorio.existe_pelicula?(matrix.pelicula_data)).to be true
+    end
+
+    it 'devuelve false si la película no existe en el repositorio' do
+      pelicula_data = PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
+                                       generos: ['Acción', 'Ciencia ficción'], anio: 1999,
+                                       directores: ['Lana Wachowski', 'Lilly Wachowski'])
+      expect(repositorio.existe_pelicula?(pelicula_data)).to be false
+    end
+
+    it 'devuelve false si algun campo no coincide con el de la película guardada' do
+      repositorio.save(matrix)
+      pelicula_data = PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
+                                       generos: ['Acción'], anio: 2002,
+                                       directores: ['Lana Wachowski', 'Lilly Wachowski'])
+      expect(repositorio.existe_pelicula?(pelicula_data)).to be false
+    end
+  end
 end

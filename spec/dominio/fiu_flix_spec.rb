@@ -22,4 +22,15 @@ describe FiuFlix do
     pelicula = fiu_flix.cargar_pelicula(data_de_matrix)
     expect(pelicula.fecha_alta).to eq Date.new(2026, 11, 5)
   end
+
+  before do
+    allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(false)
+  end
+
+  it 'rechaza el alta de una pelicula que ya existe en el sistema' do
+    allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(true)
+
+    expect { fiu_flix.cargar_pelicula(data_de_matrix) }.to raise_error(PeliculaYaRegistradaError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
 end
