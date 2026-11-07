@@ -14,9 +14,8 @@ Característica: Alta de Película
       Cuando cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Wachowski"
       Entonces la película "Matrix" debería quedar registrada con fecha de alta "2026-11-05"
     
-    @wip
     Escenario: AP2 - Cargar dos películas en distintos momentos
-      Dado que cargué la película "Matrix"
+      Dado que cargo la película "Matrix"
       Cuando cargo una película con imdb id: "tt0120338", título: "Titanic", género: "Romance", año: "1997" y director: "James Cameron"
       Entonces las películas "Matrix" y "Titanic" deberían quedar registradas
 

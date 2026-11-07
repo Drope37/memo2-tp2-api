@@ -6,9 +6,14 @@ Dado('que hoy es {string}') do |fecha|
   Sinatra::Application.set :proveedor_de_fecha, ProveedorDeFechaFija.new(Date.parse(fecha))
 end
 
-Cuando('cargo una película con imdb id: {string}, título: {string}, género: {string}, año: {string} y director: {string}') do |imdb_id, titulo, genero, anio, director|
+def cargar_pelicula(imdb_id: 'tt0133093', titulo: 'Matrix', genero: 'Acción', anio: '1999',
+                    director: 'Wachowski')
   pelicula = { imdb_id:, titulo:, generos: [genero], anio: anio.to_i, directores: [director] }
   post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Cuando('cargo una película con imdb id: {string}, título: {string}, género: {string}, año: {string} y director: {string}') do |imdb_id, titulo, genero, anio, director|
+  cargar_pelicula(imdb_id:, titulo:, genero:, anio:, director:)
 end
 
 Entonces('la película {string} debería quedar registrada con fecha de alta {string}') do |titulo, fecha_alta|
@@ -16,4 +21,18 @@ Entonces('la película {string} debería quedar registrada con fecha de alta {st
   pelicula = JSON.parse(last_response.body)
   expect(pelicula['titulo']).to eq titulo
   expect(pelicula['fecha_alta']).to eq fecha_alta
+end
+
+Dado('que cargo la película {string}') do |titulo|
+  cargar_pelicula(titulo:)
+  expect(last_response.status).to eq 201
+end
+
+Entonces('las películas {string} y {string} deberían quedar registradas') do |titulo1, titulo2|
+  expect(last_response.status).to eq 201
+  pelicula = JSON.parse(last_response.body)
+  expect(pelicula['titulo']).to eq titulo2
+
+  peliculas = RepositorioContenidos.new.all
+  expect(peliculas.map(&:titulo)).to contain_exactly(titulo1, titulo2)
 end
