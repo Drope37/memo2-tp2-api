@@ -36,7 +36,7 @@ Característica: Alta de Película
     Escenario: AP6 - Cargar una película sin año
       Cuando cargo una película sin año
       Entonces debería recibir un mensaje de error de alta de película
-    @wip
+
     Escenario: AP7 - Cargar una película sin director
       Cuando cargo una película sin director
       Entonces debería recibir un mensaje de error de alta de película
