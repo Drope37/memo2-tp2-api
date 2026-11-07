@@ -36,3 +36,22 @@ Entonces('las películas {string} y {string} deberían quedar registradas') do |
   peliculas = RepositorioContenidos.new.all
   expect(peliculas.map(&:titulo)).to contain_exactly(titulo1, titulo2)
 end
+
+Cuando('cargo una película sin imdb id') do
+  pelicula = {
+    titulo: 'Matrix',
+    generos: ['Acción'],
+    anio: 1999,
+    directores: ['Wachowski']
+  }
+
+  post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de alta de película') do
+  expect(last_response.status).to eq 400
+  error = JSON.parse(last_response.body)
+  mensaje_error_esperado = 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
+  expect(error['error']).to eq mensaje_error_esperado
+  expect(RepositorioContenidos.new.all).to be_empty
+end

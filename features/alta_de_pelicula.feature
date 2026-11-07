@@ -20,7 +20,7 @@ Característica: Alta de Película
       Entonces las películas "Matrix" y "Titanic" deberían quedar registradas
 
   Regla: Campos obligatorios
-    @wip
+
     Escenario: AP3 - Cargar una película sin imdb id
       Cuando cargo una película sin imdb id
       Entonces debería recibir un mensaje de error de alta de película

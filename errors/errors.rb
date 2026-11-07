@@ -1,0 +1,7 @@
+class DatosFaltantesPeliculaError < StandardError
+  DEFAULT_MESSAGE = 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
