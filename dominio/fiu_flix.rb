@@ -18,4 +18,8 @@ class FiuFlix
     @repositorio_contenidos.save(pelicula)
     pelicula
   end
+
+  def cargar_peliculas(peliculas_data)
+    peliculas_data.map { |pelicula_data| cargar_pelicula(pelicula_data) }
+  end
 end

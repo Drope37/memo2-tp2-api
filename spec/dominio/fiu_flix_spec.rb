@@ -51,4 +51,15 @@ describe FiuFlix do
     expect { fiu_flix.cargar_pelicula(pelicula_data) }.to raise_error(GeneroNoConfiguradoError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
+
+  it 'carga varias peliculas a la vez' do
+    data_de_titanic = PeliculaData.new(
+      imdb_id: 'tt0120338', titulo: 'Titanic', generos: ['Drama'],
+      anio: 1997, directores: ['James Cameron']
+    )
+    peliculas = fiu_flix.cargar_peliculas([data_de_titanic, data_de_matrix])
+    expect(peliculas.size).to eq 2
+    expect(peliculas.map(&:titulo)).to contain_exactly('Titanic', 'Matrix')
+    expect(repositorio_contenidos).to have_received(:save).twice
+  end
 end
