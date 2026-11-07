@@ -50,9 +50,9 @@ Característica: Alta de Película
       Entonces debería recibir un mensaje de error de alta de película
 
   Regla: Varios directores y géneros
-    @wip
+
     Escenario: AP10 - Cargar una película con dos directores y dos géneros
-      Cuando cargo una película con género: "Acción, Ciencia ficción" y director: "Lana Wachowski, Lilly Wachowski"
+      Cuando cargo una película con género: "Acción" y "Ciencia ficción" y directores "Lana Wachowski" y "Lilly Wachowski"
       Entonces la película debería quedar registrada con los géneros "Acción" y "Ciencia ficción" y los directores "Lana Wachowski" y "Lilly Wachowski"
 
   Regla: Películas duplicadas

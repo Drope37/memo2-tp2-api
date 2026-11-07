@@ -103,3 +103,27 @@ end
 Cuando('cargo una película con título: {string}') do |titulo|
   cargar_pelicula(titulo:)
 end
+
+Cuando('cargo una película con género: {string} y {string} y directores {string} y {string}') do |genero1, genero2, director1, director2|
+  pelicula = {
+    imdb_id: 'tt0133093',
+    titulo: 'Matrix',
+    generos: [genero1, genero2],
+    anio: 1999,
+    directores: [director1, director2]
+  }
+
+  post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la película debería quedar registrada con los géneros {string} y {string} y los directores {string} y {string}') do |genero1, genero2, director1, director2|
+  expect(last_response.status).to eq 201
+  pelicula = JSON.parse(last_response.body)
+  expect(pelicula['generos']).to contain_exactly(genero1, genero2)
+  expect(pelicula['directores']).to contain_exactly(director1, director2)
+
+  peliculas = RepositorioContenidos.new.all
+  expect(peliculas.size).to eq 1
+  expect(peliculas.first.generos).to contain_exactly(genero1, genero2)
+  expect(peliculas.first.directores).to contain_exactly(director1, director2)
+end
