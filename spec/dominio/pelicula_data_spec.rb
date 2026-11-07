@@ -33,4 +33,11 @@ describe PeliculaData do
                        directores: ['Wachowski'])
     end.to raise_error(DatosFaltantesPeliculaError)
   end
+
+  it 'lanza una excepción si no recibe año' do
+    expect do
+      PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'], anio: nil,
+                       directores: ['Wachowski'])
+    end.to raise_error(DatosFaltantesPeliculaError)
+  end
 end

@@ -32,7 +32,7 @@ Característica: Alta de Película
     Escenario: AP5 - Cargar una película sin género
       Cuando cargo una película sin género
       Entonces debería recibir un mensaje de error de alta de película
-    @wip
+
     Escenario: AP6 - Cargar una película sin año
       Cuando cargo una película sin año
       Entonces debería recibir un mensaje de error de alta de película
