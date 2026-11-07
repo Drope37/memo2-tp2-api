@@ -137,3 +137,12 @@ Entonces('debería recibir un mensaje de error de película duplicada') do
   expect(peliculas.size).to eq 1
   expect(peliculas.map(&:imdb_id).count('tt0133093')).to eq 1
 end
+
+Entonces('deberian quedar registradas dos películas con el título {string}') do |titulo|
+  expect(last_response.status).to eq 201
+
+  peliculas = RepositorioContenidos.new.all
+  peliculas_con_titulo = peliculas.select { |pelicula| pelicula.titulo == titulo }
+  expect(peliculas_con_titulo.size).to eq 2
+  expect(peliculas_con_titulo.map(&:titulo)).to all(eq(titulo))
+end

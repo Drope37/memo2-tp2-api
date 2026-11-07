@@ -61,11 +61,11 @@ Característica: Alta de Película
       Dado cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Wachowski"
       Cuando cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Wachowski"
       Entonces debería recibir un mensaje de error de película duplicada
-    @wip
+
     Escenario: AP12 - Cargar dos películas distintas con el mismo título
       Dado cargo una película con imdb id: "tt0054215", título: "Psicosis", género: "Drama", año: "1960" y director: "Alfred Hitchcock"
       Cuando cargo una película con imdb id: "tt0155975", título: "Psicosis", género: "Drama", año: "1998" y director: "Gus Van Sant"
-      Entonces deberían quedar registradas dos películas con el título "Psicosis"
+      Entonces deberian quedar registradas dos películas con el título "Psicosis"
 
   Regla: Géneros predefinidos
     @wip
