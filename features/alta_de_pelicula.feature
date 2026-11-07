@@ -44,7 +44,7 @@ Característica: Alta de Película
     Escenario: AP8 - Cargar una película con título vacío
       Cuando cargo una película con título: ""
       Entonces debería recibir un mensaje de error de alta de película
-    @wip
+
     Escenario: AP9 - Cargar una película con título en blanco
       Cuando cargo una película con título: " "
       Entonces debería recibir un mensaje de error de alta de película
