@@ -127,3 +127,9 @@ Entonces('la película debería quedar registrada con los géneros {string} y {s
   expect(peliculas.first.generos).to contain_exactly(genero1, genero2)
   expect(peliculas.first.directores).to contain_exactly(director1, director2)
 end
+
+Entonces('debería recibir un mensaje de error de película duplicada') do
+  expect(last_response.status).to eq 400
+  error = JSON.parse(last_response.body)
+  expect(error['error']).to eq 'La película ya se encuentra registrada'
+end
