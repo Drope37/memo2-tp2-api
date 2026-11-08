@@ -1,4 +1,7 @@
-class DatosFaltantesPeliculaError < StandardError
+class ErrorDeDominio < StandardError
+end
+
+class DatosFaltantesPeliculaError < ErrorDeDominio
   DEFAULT_MESSAGE = 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'.freeze
 
   def initialize(msg = DEFAULT_MESSAGE)
@@ -6,7 +9,7 @@ class DatosFaltantesPeliculaError < StandardError
   end
 end
 
-class PeliculaYaRegistradaError < StandardError
+class PeliculaYaRegistradaError < ErrorDeDominio
   DEFAULT_MESSAGE = 'La película ya se encuentra registrada'.freeze
 
   def initialize(msg = DEFAULT_MESSAGE)
@@ -14,7 +17,7 @@ class PeliculaYaRegistradaError < StandardError
   end
 end
 
-class GeneroNoConfiguradoError < StandardError
+class GeneroNoConfiguradoError < ErrorDeDominio
   DEFAULT_MESSAGE = 'Uno o más géneros no están configurados en el sistema'.freeze
 
   def initialize(msg = DEFAULT_MESSAGE)

@@ -129,7 +129,7 @@ post '/peliculas' do
     status 201
     json(pelicula_a_json(pelicula))
   end
-rescue DatosFaltantesPeliculaError, PeliculaYaRegistradaError, GeneroNoConfiguradoError => e
+rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })
 end
