@@ -1,6 +1,7 @@
 require 'spec_helper'
 require 'date'
 require_relative '../../dominio/fiu_flix'
+require_relative '../../persistencia/repositorio_contenidos'
 
 describe FiuFlix do
   let(:repositorio_contenidos) { instance_double('RepositorioContenidos', save: nil) }

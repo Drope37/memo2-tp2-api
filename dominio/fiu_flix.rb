@@ -1,7 +1,6 @@
 require_relative 'pelicula_data'
 require_relative 'pelicula'
 require_relative '../errors/errors'
-require_relative '../persistencia/repositorio_contenidos'
 
 class FiuFlix
   def initialize(repositorio_contenidos:, proveedor_de_fecha:, generos:)
