@@ -57,7 +57,6 @@ Característica: Alta de Película
       Cuando cargo una película con la lista de géneros vacía
       Entonces debería recibir un mensaje de error de alta de película
 
-    @wip
     Escenario: AP17 - Cargar una película sin ningún director
       Cuando cargo una película con la lista de directores vacía
       Entonces debería recibir un mensaje de error de alta de película
