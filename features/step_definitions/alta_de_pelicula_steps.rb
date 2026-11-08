@@ -181,3 +181,19 @@ Entonces('las películas {string} y {string} deberían quedar registradas a la v
   titulos_en_repositorio = peliculas_en_repositorio.map(&:titulo)
   expect(titulos_en_repositorio).to contain_exactly(titulo1, titulo2)
 end
+
+Cuando('cargo una película con imdb id: {string}') do |imdb_id|
+  cargar_pelicula(imdb_id:)
+end
+
+Cuando('cargo una película con la lista de géneros vacía') do
+  pelicula = { imdb_id: 'tt0133093', titulo: 'Matrix', generos: [], anio: 1999,
+               directores: ['Wachowski'] }
+  post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Cuando('cargo una película con la lista de directores vacía') do
+  pelicula = { imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'], anio: 1999,
+               directores: [] }
+  post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
