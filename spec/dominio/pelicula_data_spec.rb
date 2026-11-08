@@ -68,4 +68,11 @@ describe PeliculaData do
                        directores: ['Wachowski'])
     end.to raise_error(DatosFaltantesPeliculaError)
   end
+
+  it 'lanza una excepción si la lista de géneros esta vacia' do
+    expect do
+      PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: [], anio: 1999,
+                       directores: ['Wachowski'])
+    end.to raise_error(DatosFaltantesPeliculaError)
+  end
 end
