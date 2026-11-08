@@ -48,7 +48,22 @@ Característica: Alta de Película
     Escenario: AP9 - Cargar una película con título en blanco
       Cuando cargo una película con título: " "
       Entonces debería recibir un mensaje de error de alta de película
+    
+    @wip
+    Escenario: AP15 - Cargar una película con imdb id vacío
+      Cuando cargo una película con imdb id: ""
+      Entonces debería recibir un mensaje de error de alta de película
 
+    @wip
+    Escenario: AP16 - Cargar una película sin ningún género
+      Cuando cargo una película con la lista de géneros vacía
+      Entonces debería recibir un mensaje de error de alta de película
+
+    @wip
+    Escenario: AP17 - Cargar una película sin ningún director
+      Cuando cargo una película con la lista de directores vacía
+      Entonces debería recibir un mensaje de error de alta de película
+      
   Regla: Varios directores y géneros
 
     Escenario: AP10 - Cargar una película con dos directores y dos géneros
