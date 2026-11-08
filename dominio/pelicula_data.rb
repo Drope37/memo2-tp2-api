@@ -16,9 +16,13 @@ class PeliculaData
   private
 
   def validar_campos(imdb_id, titulo, generos, anio, directores)
-    titulo_invalido = titulo.nil? || titulo.strip.empty?
-    return unless imdb_id.nil? || titulo_invalido || generos.nil? || anio.nil? || directores.nil?
+    return unless texto_vacio?(imdb_id) || texto_vacio?(titulo) || generos.nil? ||
+                  anio.nil? || directores.nil?
 
     raise DatosFaltantesPeliculaError
+  end
+
+  def texto_vacio?(texto)
+    texto.nil? || texto.strip.empty?
   end
 end

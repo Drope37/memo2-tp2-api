@@ -49,7 +49,6 @@ Característica: Alta de Película
       Cuando cargo una película con título: " "
       Entonces debería recibir un mensaje de error de alta de película
     
-    @wip
     Escenario: AP15 - Cargar una película con imdb id vacío
       Cuando cargo una película con imdb id: ""
       Entonces debería recibir un mensaje de error de alta de película
