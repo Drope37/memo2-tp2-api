@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Atuel - US1 Alta de película",
+    "description": "Pruebas de POST /peliculas. Cambiar la variable base_url para apuntar a otro ambiente. Se puede correr varias veces: los imdb_id se generan en cada corrida.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://api.9521.com.ar/atuel-test" }
+  ],
+  "item": [
+    {
+      "name": "1. Cargar una película válida (201)",
+      "event": [
+        { "listen": "prerequest", "script": { "exec": [
+          "pm.collectionVariables.set('imdb_matrix', 'tt' + Date.now());"
+        ] } },
+        { "listen": "test", "script": { "exec": [
+          "pm.test('201 Created', () => pm.response.to.have.status(201));",
+          "pm.test('Devuelve la película con fecha de alta', () => {",
+          "  const p = pm.response.json();",
+          "  pm.expect(p.titulo).to.eql('Matrix');",
+          "  pm.expect(p.fecha_alta).to.be.a('string');",
+          "});"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{base_url}}/peliculas",
+        "body": { "mode": "raw", "raw": "{\n  \"imdb_id\": \"{{imdb_matrix}}\",\n  \"titulo\": \"Matrix\",\n  \"generos\": [\"Acción\"],\n  \"anio\": 1999,\n  \"directores\": [\"Wachowski\"]\n}" }
+      }
+    },
+    {
+      "name": "2. Cargar la misma película otra vez (400, duplicada)",
+      "event": [
+        { "listen": "test", "script": { "exec": [
+          "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+          "pm.test('Mensaje de duplicada', () => pm.expect(pm.response.json().error).to.include('ya se encuentra registrada'));"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{base_url}}/peliculas",
+        "body": { "mode": "raw", "raw": "{\n  \"imdb_id\": \"{{imdb_matrix}}\",\n  \"titulo\": \"Matrix\",\n  \"generos\": [\"Acción\"],\n  \"anio\": 1999,\n  \"directores\": [\"Wachowski\"]\n}" }
+      }
+    },
+    {
+      "name": "3. Cargar varias películas a la vez (201)",
+      "event": [
+        { "listen": "prerequest", "script": { "exec": [
+          "const t = Date.now();",
+          "pm.collectionVariables.set('imdb_titanic', 'tt' + t + '1');",
+          "pm.collectionVariables.set('imdb_psicosis_1960', 'tt' + t + '2');"
+        ] } },
+        { "listen": "test", "script": { "exec": [
+          "pm.test('201 Created', () => pm.response.to.have.status(201));",
+          "pm.test('Devuelve las dos películas', () => pm.expect(pm.response.json().length).to.eql(2));"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{base_url}}/peliculas",
+        "body": { "mode": "raw", "raw": "[\n  {\n    \"imdb_id\": \"{{imdb_titanic}}\",\n    \"titulo\": \"Titanic\",\n    \"generos\": [\"Romance\"],\n    \"anio\": 1997,\n    \"directores\": [\"James Cameron\"]\n  },\n  {\n    \"imdb_id\": \"{{imdb_psicosis_1960}}\",\n    \"titulo\": \"Psicosis\",\n    \"generos\": [\"Drama\"],\n    \"anio\": 1960,\n    \"directores\": [\"Alfred Hitchcock\"]\n  }\n]" }
+      }
+    },
+    {
+      "name": "4. Mismo título, otros datos (201)",
+      "event": [
+        { "listen": "prerequest", "script": { "exec": [
+          "pm.collectionVariables.set('imdb_psicosis_1998', 'tt' + Date.now() + '3');"
+        ] } },
+        { "listen": "test", "script": { "exec": [
+          "pm.test('201 Created', () => pm.response.to.have.status(201));"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{base_url}}/peliculas",
+        "body": { "mode": "raw", "raw": "{\n  \"imdb_id\": \"{{imdb_psicosis_1998}}\",\n  \"titulo\": \"Psicosis\",\n  \"generos\": [\"Drama\"],\n  \"anio\": 1998,\n  \"directores\": [\"Gus Van Sant\"]\n}" }
+      }
+    },
+    {
+      "name": "5. Varios géneros y directores (201)",
+      "event": [
+        { "listen": "prerequest", "script": { "exec": [
+          "pm.collectionVariables.set('imdb_reloaded', 'tt' + Date.now() + '4');"
+        ] } },
+        { "listen": "test", "script": { "exec": [
+          "pm.test('201 Created', () => pm.response.to.have.status(201));",
+          "pm.test('Guarda los dos géneros y los dos directores', () => {",
+          "  const p = pm.response.json();",
+          "  pm.expect(p.generos).to.have.members(['Acción', 'Ciencia ficción']);",
+          "  pm.expect(p.directores).to.have.members(['Lana Wachowski', 'Lilly Wachowski']);",
+          "});"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{base_url}}/peliculas",
+        "body": { "mode": "raw", "raw": "{\n  \"imdb_id\": \"{{imdb_reloaded}}\",\n  \"titulo\": \"Matrix Reloaded\",\n  \"generos\": [\"Acción\", \"Ciencia ficción\"],\n  \"anio\": 2003,\n  \"directores\": [\"Lana Wachowski\", \"Lilly Wachowski\"]\n}" }
+      }
+    },
+    {
+      "name": "6. Sin título (400)",
+      "event": [
+        { "listen": "test", "script": { "exec": [
+          "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+          "pm.test('Mensaje de campos obligatorios', () => pm.expect(pm.response.json().error).to.include('obligatorios'));"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{base_url}}/peliculas",
+        "body": { "mode": "raw", "raw": "{\n  \"imdb_id\": \"tt0000001\",\n  \"generos\": [\"Acción\"],\n  \"anio\": 1999,\n  \"directores\": [\"Wachowski\"]\n}" }
+      }
+    },
+    {
+      "name": "7. Lista de géneros vacía (400)",
+      "event": [
+        { "listen": "test", "script": { "exec": [
+          "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{base_url}}/peliculas",
+        "body": { "mode": "raw", "raw": "{\n  \"imdb_id\": \"tt0000002\",\n  \"titulo\": \"Matrix\",\n  \"generos\": [],\n  \"anio\": 1999,\n  \"directores\": [\"Wachowski\"]\n}" }
+      }
+    },
+    {
+      "name": "8. Género no configurado (400)",
+      "event": [
+        { "listen": "test", "script": { "exec": [
+          "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+          "pm.test('Mensaje de género no configurado', () => pm.expect(pm.response.json().error).to.include('géneros no están configurados'));"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "{{base_url}}/peliculas",
+        "body": { "mode": "raw", "raw": "{\n  \"imdb_id\": \"tt0000003\",\n  \"titulo\": \"Los Simuladores\",\n  \"generos\": [\"Comedia\"],\n  \"anio\": 2002,\n  \"directores\": [\"Damián Szifron\"]\n}" }
+      }
+    }
+  ]
+}

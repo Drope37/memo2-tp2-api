@@ -1,138 +1,286 @@
 {
-    "openapi": "3.0.0",
-    "servers": [
-        {
-            "url": "http://0.0.0.0:3000",
-            "description": ""
-        },
-        {
-            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-test",
-            "description": ""
-        },
-        {
-            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-prod",
-            "description": ""
-        }
-    ],
-    "info": {
-        "description": "Swagger para la OpenAPI del servidor REST",
-        "version": "0.0.8",
-        "title": "Servidor REST",
-        "termsOfService": "",
-        "contact": {
-            "email": ""
-        }
+  "openapi": "3.0.0",
+  "servers": [
+    {
+      "url": "http://0.0.0.0:3000",
+      "description": ""
     },
-    "tags": [
-        {
-            "name": "usuarios",
-            "description": "Operaciones sobre las usuarios"
+    {
+      "url": "https://api.9521.com.ar/atuel-test",
+      "description": ""
+    },
+    {
+      "url": "https://api.9521.com.ar/atuel-prod",
+      "description": ""
+    }
+  ],
+  "info": {
+    "description": "Especificación de la API REST de FiuFlix",
+    "version": "0.0.8",
+    "title": "API FiuFlix - Equipo Atuel",
+    "termsOfService": "",
+    "contact": {
+      "email": ""
+    }
+  },
+  "tags": [
+    {
+      "name": "usuarios",
+      "description": "Operaciones sobre las usuarios"
+    }
+  ],
+  "paths": {
+    "/usuarios": {
+      "post": {
+        "summary": "Crear nuevo usuario",
+        "description": "Crear nuevo usuario",
+        "parameters": [],
+        "operationId": "Crear usuario",
+        "responses": {
+          "201": {
+            "description": "Creación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response201CrearUsuario"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "usuarios"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCrearUsuario"
+              }
+            }
+          },
+          "required": true
         }
-    ],
-    "paths": {
-        "/usuarios": {
-            "post": {
-                "summary": "Crear nuevo usuario",
-                "description": "Crear nuevo usuario",
-                "parameters": [],
-                "operationId": "Crear usuario",
-                "responses": {
-                    "201": {
-                        "description": "Creación exitosa",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Response201CrearUsuario"
-                                }
-                            }
-                        }
+      },
+      "get": {
+        "summary": "Obtener todos los usuarios",
+        "description": "Obtener todos los usuarios",
+        "parameters": [],
+        "operationId": "Obtener todos los usuarios",
+        "responses": {
+          "200": {
+            "description": "Todos traídos exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response200TodosUsuarios"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "usuarios"
+        ]
+      }
+    },
+    "/peliculas": {
+      "post": {
+        "tags": [
+          "Películas"
+        ],
+        "summary": "Alta de una o varias películas",
+        "description": "Recibe una película (objeto) o varias (array). Todos los campos son obligatorios. Los géneros tienen que estar configurados. No se aceptan dos películas con todos los campos iguales.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PeliculaNueva"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/PeliculaNueva"
                     }
-                },
-                "tags": [
-                    "usuarios"
+                  }
+                ]
+              },
+              "example": {
+                "imdb_id": "tt0133093",
+                "titulo": "Matrix",
+                "generos": [
+                  "Acción"
                 ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/RequestCrearUsuario"
-                            }
-                        }
-                    },
-                    "required": true
-                }
-            },
-            "get": {
-                "summary": "Obtener todos los usuarios",
-                "description": "Obtener todos los usuarios",
-                "parameters": [],
-                "operationId": "Obtener todos los usuarios",
-                "responses": {
-                    "200": {
-                        "description": "Todos traídos exitosamente",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Response200TodosUsuarios"
-                                }
-                            }
-                        }
-                    }
-                },
-                "tags": [
-                    "usuarios"
+                "anio": 1999,
+                "directores": [
+                  "Wachowski"
                 ]
+              }
             }
-        }
-    },
-    "components": {
-        "schemas": {
-            "RequestCrearUsuario": {
-                "type": "object",
-                "properties": {
-                    "email": {
-                        "type": "string",
-                        "example": "juan.perez@mail.com"
-                    }
-                },
-                "required": [
-                    "email"
-                ]
-            },
-            "Response201CrearUsuario": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "string",
-                        "example": 1
-                    },
-                    "email": {
-                        "type": "string",
-                        "example": "juan.perez@mail.com"
-                    }
-                }
-            },
-            "Response200TodosUsuarios": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "id": {
-                            "type": "integer",
-                            "example": 1
-                        },
-                        "email": {
-                            "type": "string",
-                            "example": "juan.perez@mail.com"
-                        }
-                    }
-                }
-            }
+          }
         },
-        "requestBodies": {},
-        "securitySchemes": {},
-        "links": {},
-        "callbacks": {}
+        "responses": {
+          "201": {
+            "description": "Película o películas registradas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Pelicula"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Pelicula"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Falta un campo, un género no está configurado o la película ya está registrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "La película ya se encuentra registrada"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RequestCrearUsuario": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "juan.perez@mail.com"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "Response201CrearUsuario": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": 1
+          },
+          "email": {
+            "type": "string",
+            "example": "juan.perez@mail.com"
+          }
+        }
+      },
+      "Response200TodosUsuarios": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "example": 1
+            },
+            "email": {
+              "type": "string",
+              "example": "juan.perez@mail.com"
+            }
+          }
+        }
+      },
+      "PeliculaNueva": {
+        "type": "object",
+        "required": [
+          "imdb_id",
+          "titulo",
+          "generos",
+          "anio",
+          "directores"
+        ],
+        "properties": {
+          "imdb_id": {
+            "type": "string",
+            "example": "tt0133093"
+          },
+          "titulo": {
+            "type": "string",
+            "example": "Matrix"
+          },
+          "generos": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Acción"
+            ]
+          },
+          "anio": {
+            "type": "integer",
+            "example": 1999
+          },
+          "directores": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Wachowski"
+            ]
+          }
+        }
+      },
+      "Pelicula": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PeliculaNueva"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1
+              },
+              "fecha_alta": {
+                "type": "string",
+                "format": "date",
+                "example": "2026-11-09"
+              }
+            }
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
     },
-    "security": []
+    "requestBodies": {},
+    "securitySchemes": {},
+    "links": {},
+    "callbacks": {}
+  },
+  "security": []
 }
