@@ -20,7 +20,7 @@ configure do
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :sistema, Sistema.new(RepositorioUsuarios.new)
   set :proveedor_de_fecha, ProveedorDeFechaReal.new
-  set :generos, ['Acción', 'Ciencia ficción', 'Drama']
+  set :generos, ['Acción', 'Ciencia ficción', 'Drama', 'Romance']
   customer_logger.info('Iniciando sistema...')
 end
 
