@@ -1,9 +1,22 @@
-Dado('que {string} con género {string} se cargó el {string}') do |titulo, genero, fecha|
+def cargar_pelicula_el(fecha, **pelicula)
   hoy = Sinatra::Application.settings.proveedor_de_fecha
   Sinatra::Application.set :proveedor_de_fecha, ProveedorDeFechaFija.new(Date.parse(fecha))
-  cargar_pelicula(titulo:, genero:)
+  cargar_pelicula(**pelicula)
   expect(last_response.status).to eq 201
   Sinatra::Application.set :proveedor_de_fecha, hoy
+end
+
+def titulos_de_las_novedades
+  expect(last_response.status).to eq 200
+  JSON.parse(last_response.body).map { |novedad| novedad['titulo'] }
+end
+
+Dado('que {string} con género {string} se cargó el {string}') do |titulo, genero, fecha|
+  cargar_pelicula_el(fecha, titulo:, genero:)
+end
+
+Dado('que {string} se cargó el {string}') do |titulo, fecha|
+  cargar_pelicula_el(fecha, titulo:)
 end
 
 Cuando('pido las novedades semanales desde la cuenta de Telegram {string}') do |telegram_id|
@@ -13,4 +26,8 @@ end
 Entonces('debería recibir {string} con género {string}') do |titulo, genero|
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq [{ 'titulo' => titulo, 'generos' => [genero] }]
+end
+
+Entonces('debería recibir {string} y {string}') do |un_titulo, otro_titulo|
+  expect(titulos_de_las_novedades).to contain_exactly(un_titulo, otro_titulo)
 end

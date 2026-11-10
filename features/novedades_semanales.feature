@@ -15,7 +15,6 @@ Característica: Novedades Semanales
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir "Matrix" con género "Acción"
     
-    @wip
     Escenario: NS2 - Dos contenidos cargados en la semana
       Dado que "Matrix" se cargó el "2026-11-04"
       Y que "Duro de matar" se cargó el "2026-11-01"
