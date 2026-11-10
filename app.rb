@@ -87,6 +87,27 @@ def contenido_data_desde(params)
   )
 end
 
+def capitulo_data_desde(params)
+  CapituloData.new(
+    imdb_id: params[:imdb_id],
+    titulo: params[:titulo],
+    anio: params[:anio],
+    directores: params[:directores]
+  )
+end
+
+def capitulo_a_json(capitulo)
+  {
+    id: capitulo.id,
+    imdb_id: capitulo.imdb_id,
+    numero: capitulo.numero,
+    titulo: capitulo.titulo,
+    anio: capitulo.anio,
+    directores: capitulo.directores,
+    fecha_alta: capitulo.fecha_alta.iso8601
+  }
+end
+
 options '*' do
   habilitar_cors(response)
   200
@@ -171,6 +192,24 @@ post '/miniseries' do
     status 201
     json(miniserie_a_json(miniserie))
   end
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
+end
+
+post '/miniseries/capitulos' do
+  logger.debug("POST /miniseries/capitulos: #{@params}")
+
+  miniserie_data = contenido_data_desde(@params[:miniserie])
+  capitulo_params = @params[:capitulos]
+  capitulo_data = capitulo_data_desde(capitulo_params)
+
+  capitulo = fiu_flix.cargar_capitulo_de_miniserie(
+    miniserie_data, capitulo_data, numero: capitulo_params[:numero]
+  )
+
+  status 201
+  json(capitulo_a_json(capitulo))
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })

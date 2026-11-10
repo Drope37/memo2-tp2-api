@@ -53,7 +53,7 @@ Característica: Alta de Miniserie
       Y debería informarse un error para la segunda miniserie del lote
 
   Regla: Capítulos de la miniserie
-    @wip
+
     Escenario: AM10 - Cargar el primer capítulo
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl"
