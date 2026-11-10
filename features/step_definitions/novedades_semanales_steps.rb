@@ -19,6 +19,10 @@ Dado('que {string} se cargó el {string}') do |titulo, fecha|
   cargar_pelicula_el(fecha, titulo:)
 end
 
+Dado('que no hay contenidos cargados') do
+  # Cada escenario arranca sin contenidos: el After de env.rb vacía la tabla.
+end
+
 Cuando('pido las novedades semanales desde la cuenta de Telegram {string}') do |telegram_id|
   get '/novedades/semanales', { telegram_id: }
 end

@@ -42,7 +42,6 @@ Característica: Novedades Semanales
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir "Matrix" pero no "Titanic"
     
-    @wip
     Escenario: NS7 - No hay ningún contenido cargado
       Dado que no hay contenidos cargados
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
