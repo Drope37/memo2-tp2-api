@@ -22,4 +22,10 @@ describe Usuario do
       described_class.new(telegram_id: 1001, email: 'juan.mail.com')
     end.to raise_error(MailInvalidoError)
   end
+
+  it 'no se puede crear con un mail sin dominio' do
+    expect do
+      described_class.new(telegram_id: 1001, email: 'juan@')
+    end.to raise_error(MailInvalidoError)
+  end
 end

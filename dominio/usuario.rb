@@ -17,6 +17,7 @@ class Usuario
   private
 
   def formato_valido?(email)
-    email.include?('@')
+    _nombre, dominio = email.split('@', 2)
+    !dominio.to_s.empty?
   end
 end
