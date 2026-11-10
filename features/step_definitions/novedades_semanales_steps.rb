@@ -49,3 +49,7 @@ Entonces('debería recibir {string} pero no {string}') do |titulo_incluido, titu
   expect(titulos).to include(titulo_incluido)
   expect(titulos).not_to include(titulo_excluido)
 end
+
+Entonces('debería recibir {string}, {string} y {string} en ese orden') do |primero, segundo, tercero|
+  expect(titulos_de_las_novedades).to eq [primero, segundo, tercero]
+end

@@ -37,7 +37,7 @@ class RepositorioContenidos < AbstractRepository
   end
 
   def contenidos_cargados_desde(fecha)
-    load_collection dataset.where(Sequel[:fecha_alta] >= fecha)
+    load_collection dataset.where(Sequel[:fecha_alta] >= fecha).order(Sequel.desc(:fecha_alta))
   end
 
   protected

@@ -147,5 +147,14 @@ describe 'RepositorioContenidos', :integration do
 
       expect(contenidos.map(&:titulo)).to eq ['Chernobyl']
     end
+
+    it 'devuelve los contenidos del más reciente al más antiguo' do
+      repositorio.save(matrix)
+      repositorio.save(chernobyl_miniserie)
+
+      contenidos = repositorio.contenidos_cargados_desde(Date.new(2026, 11, 5))
+
+      expect(contenidos.map(&:titulo)).to eq %w[Chernobyl Matrix]
+    end
   end
 end

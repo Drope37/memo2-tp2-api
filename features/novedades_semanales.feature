@@ -49,7 +49,6 @@ Característica: Novedades Semanales
 
   Regla: Orden de las novedades
     
-    @wip
     Escenario: NS8 - Novedades ordenadas de la más reciente a la más antigua
       Dado que "Duro de matar" se cargó el "2026-10-30"
       Y que "Matrix" se cargó el "2026-11-04"
