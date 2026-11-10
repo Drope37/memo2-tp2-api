@@ -42,6 +42,7 @@ Entonces('debería recibir un mensaje de error de alta de miniserie') do
 
   error = JSON.parse(last_response.body)
   expect(error['error']).to eq(
-    'Los campos imdb_id, titulo, generos, anio y directores son obligatorios para dar de alta una miniserie.'
+    'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
   )
   expect(RepositorioContenidos.new.all).to be_empty
+end
