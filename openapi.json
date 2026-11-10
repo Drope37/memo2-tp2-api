@@ -206,8 +206,8 @@
     "/miniseries/capitulos": {
       "post": {
         "tags": ["Miniseries"],
-        "summary": "Cargar un capítulo de una miniserie",
-        "description": "Identifica la miniserie por todos sus datos y registra un capítulo. Para miniseries, la temporada es 1 y no se incluye en la respuesta.",
+        "summary": "Cargar uno o varios capítulos de una miniserie",
+        "description": "Identifica la miniserie por todos sus datos y registra un capítulo o un lote de capítulos en el orden enviado. Para miniseries, la temporada es 1 y no se incluye en la respuesta.",
         "requestBody": {
           "required": true,
           "content": {
@@ -217,23 +217,64 @@
                 "required": ["miniserie", "capitulos"],
                 "properties": {
                   "miniserie": { "$ref": "#/components/schemas/MiniserieNueva" },
-                  "capitulos": { "$ref": "#/components/schemas/CapituloNuevo" }
+                  "capitulos": {
+                    "oneOf": [
+                      { "$ref": "#/components/schemas/CapituloNuevo" },
+                      {
+                        "type": "array",
+                        "items": { "$ref": "#/components/schemas/CapituloNuevo" }
+                      }
+                    ]
+                  }
                 }
               },
-              "example": {
-                "miniserie": {
-                  "imdb_id": "tt7366338",
-                  "titulo": "Chernobyl",
-                  "generos": ["Drama"],
-                  "anio": 2019,
-                  "directores": ["Johan Renck"]
+              "examples": {
+                "individual": {
+                  "summary": "Un capítulo",
+                  "value": {
+                    "miniserie": {
+                      "imdb_id": "tt7366338",
+                      "titulo": "Chernobyl",
+                      "generos": ["Drama"],
+                      "anio": 2019,
+                      "directores": ["Johan Renck"]
+                    },
+                    "capitulos": {
+                      "imdb_id": "tt8162428",
+                      "numero": 1,
+                      "titulo": "1:23:45",
+                      "anio": 2019,
+                      "directores": ["Johan Renck"]
+                    }
+                  }
                 },
-                "capitulos": {
-                  "imdb_id": "tt8162428",
-                  "numero": 1,
-                  "titulo": "1:23:45",
-                  "anio": 2019,
-                  "directores": ["Johan Renck"]
+                "lote": {
+                  "summary": "Varios capítulos",
+                  "value": {
+                    "miniserie": {
+                      "imdb_id": "tt7366338",
+                      "titulo": "Chernobyl",
+                      "generos": ["Drama"],
+                      "anio": 2019,
+                      "directores": ["Johan Renck"]
+                    },
+                    "capitulos": [
+                      {
+                        "imdb_id": "tt8162428",
+                        "numero": 1,
+                        "titulo": "1:23:45",
+                        "anio": 2019,
+                        "directores": ["Johan Renck"]
+                      },
+                      {
+                        "imdb_id": "tt8162429",
+                        "numero": 2,
+                        "titulo": "Capítulo 2",
+                        "anio": 2019,
+                        "directores": ["Johan Renck"]
+                      }
+                    ]
+                  }
                 }
               }
             }
@@ -241,10 +282,18 @@
         },
         "responses": {
           "201": {
-            "description": "Capítulo registrado",
+            "description": "Capítulo registrado o capítulos registrados en el orden solicitado",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/Capitulo" }
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/Capitulo" },
+                    {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Capitulo" }
+                    }
+                  ]
+                }
               }
             }
           },
