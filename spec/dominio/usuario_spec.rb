@@ -16,4 +16,10 @@ describe Usuario do
     expect { described_class.new(telegram_id: nil, email: 'juan@mail.com') }
       .to raise_error(CuentaRequeridaError)
   end
+
+  it 'no se puede crear con un mail sin @' do
+    expect do
+      described_class.new(telegram_id: 1001, email: 'juan.mail.com')
+    end.to raise_error(MailInvalidoError)
+  end
 end

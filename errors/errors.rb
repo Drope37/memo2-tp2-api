@@ -56,3 +56,11 @@ class CuentaRequeridaError < ErrorDeDominio
     super
   end
 end
+
+class MailInvalidoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'El mail no tiene un formato válido'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

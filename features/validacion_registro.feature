@@ -13,7 +13,7 @@ Característica: Validaciones de Registro
     Escenario: VR1 - Registrarse con un mail válido
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "juan@mail.com"
       Entonces la cuenta de Telegram "1001" debería quedar vinculada al mail "juan@mail.com"
-    @wip
+
     Escenario: VR2 - Registrarse con un mail sin @
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "juan.mail.com"
       Entonces debería recibir un mensaje de error de mail inválido

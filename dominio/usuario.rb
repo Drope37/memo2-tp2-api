@@ -7,9 +7,16 @@ class Usuario
   def initialize(telegram_id:, email:, id: nil)
     raise CuentaRequeridaError if telegram_id.nil?
     raise MailRequeridoError if email.nil?
+    raise MailInvalidoError unless formato_valido?(email)
 
     @telegram_id = telegram_id
     @email = email
     @id = id
+  end
+
+  private
+
+  def formato_valido?(email)
+    email.include?('@')
   end
 end
