@@ -36,7 +36,6 @@ Característica: Novedades Semanales
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir una lista de novedades vacía
     
-    @wip
     Escenario: NS6 - Contenido reciente y contenido viejo
       Dado que "Matrix" se cargó el "2026-11-03"
       Y que "Titanic" se cargó el "2026-10-26"

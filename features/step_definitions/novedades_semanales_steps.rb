@@ -39,3 +39,9 @@ end
 Entonces('debería recibir una lista de novedades vacía') do
   expect(titulos_de_las_novedades).to be_empty
 end
+
+Entonces('debería recibir {string} pero no {string}') do |titulo_incluido, titulo_excluido|
+  titulos = titulos_de_las_novedades
+  expect(titulos).to include(titulo_incluido)
+  expect(titulos).not_to include(titulo_excluido)
+end
