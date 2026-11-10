@@ -12,6 +12,12 @@ describe 'RepositorioContenidos', :integration do
                             directores: ['Lana Wachowski', 'Lilly Wachowski'])
     Pelicula.new(pelicula_data: data, fecha_alta: Date.new(2026, 11, 5))
   end
+  let(:chernobyl_miniserie) do
+    data = MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
+                             generos: ['Drama'], anio: 2019,
+                             directores: ['Johan Renck'])
+    Miniserie.new(miniserie_data: data, fecha_alta: Date.new(2026, 11, 10))
+  end
 
   it 'asigna un id a la película guardada' do
     repositorio.save(matrix)
@@ -25,6 +31,24 @@ describe 'RepositorioContenidos', :integration do
             recuperada.directores, recuperada.fecha_alta])
       .to eq ['tt0133093', 'Matrix', ['Acción', 'Ciencia ficción'], 1999,
               ['Lana Wachowski', 'Lilly Wachowski'], Date.new(2026, 11, 5)]
+  end
+
+  it 'guarda y recupera una miniserie con todos sus datos' do
+    repositorio.save(chernobyl_miniserie)
+    recuperada = repositorio.find(chernobyl_miniserie.id)
+    expect([recuperada.imdb_id, recuperada.titulo, recuperada.generos, recuperada.anio,
+            recuperada.directores, recuperada.fecha_alta])
+      .to eq ['tt1234567', 'Chernobyl', ['Drama'], 2019,
+              ['Johan Renck'], Date.new(2026, 11, 10)]
+  end
+
+  it 'recupera todas las películas y miniseries guardadas como tipos distintos' do
+    repositorio.save(matrix)
+    repositorio.save(chernobyl_miniserie)
+    contenidos = repositorio.all
+    expect(contenidos.size).to eq 2
+    expect(contenidos.map(&:titulo)).to include('Matrix', 'Chernobyl')
+    expect(contenidos.map(&:class)).to include(Pelicula, Miniserie)
   end
 
   describe 'existe_pelicula?' do
