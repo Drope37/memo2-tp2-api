@@ -21,7 +21,6 @@ Característica: Novedades Semanales
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir "Matrix" y "Duro de matar"
     
-    @wip
     Escenario: NS3 - Contenido cargado hoy
       Dado que "Matrix" se cargó el "2026-11-05"
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"

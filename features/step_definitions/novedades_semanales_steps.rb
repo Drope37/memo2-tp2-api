@@ -31,3 +31,7 @@ end
 Entonces('debería recibir {string} y {string}') do |un_titulo, otro_titulo|
   expect(titulos_de_las_novedades).to contain_exactly(un_titulo, otro_titulo)
 end
+
+Entonces('debería recibir {string}') do |titulo|
+  expect(titulos_de_las_novedades).to eq [titulo]
+end
