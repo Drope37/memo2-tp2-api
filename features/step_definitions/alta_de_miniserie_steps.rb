@@ -118,3 +118,37 @@ Entonces('las miniseries {string} y {string} deberían quedar registradas') do |
   expect(guardadas.size).to eq 2
   expect(guardadas.map(&:titulo)).to contain_exactly(titulo1, titulo2)
 end
+
+Cuando('cargo en un mismo lote la miniserie {string}, una miniserie sin título y la miniserie {string}') do |titulo1, titulo3|
+  miniseries = [
+    {
+      imdb_id: 'tt7366338', titulo: titulo1, generos: ['Drama'],
+      anio: 2019, directores: ['Johan Renck']
+    },
+    {
+      imdb_id: 'tt0000001', generos: ['Drama'],
+      anio: 2020, directores: ['Otro director']
+    },
+    {
+      imdb_id: 'tt10048342', titulo: titulo3, generos: ['Drama'],
+      anio: 2020, directores: ['Scott Frank']
+    }
+  ]
+
+  post '/miniseries', miniseries.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('solo las miniseries {string} y {string} deberían quedar registradas') do |titulo1, titulo3|
+  guardadas = RepositorioContenidos.new.all
+  expect(guardadas.map(&:titulo)).to contain_exactly(titulo1, titulo3)
+end
+
+Entonces('debería informarse un error para la segunda miniserie del lote') do
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.size).to eq 3
+  expect(respuesta[0]['error']).to be_nil
+  expect(respuesta[1]['error']).to eq(
+    'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
+  )
+  expect(respuesta[2]['error']).to be_nil
+end
