@@ -53,3 +53,8 @@ Entonces('debería recibir un mensaje de error de mail inválido') do
   expect(last_response.status).to eq 400
   expect(JSON.parse(last_response.body)['error']).to eq 'El mail no tiene un formato válido'
 end
+
+Entonces('deberia recibir un mensaje de error de mail ya registrado') do
+  expect(last_response.status).to eq 409
+  expect(JSON.parse(last_response.body)['error']).to eq 'El mail ya está registrado'
+end
