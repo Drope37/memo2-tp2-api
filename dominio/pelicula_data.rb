@@ -19,7 +19,7 @@ class PeliculaData
     return unless texto_vacio?(imdb_id) || texto_vacio?(titulo) || lista_vacia?(generos) ||
                   anio.nil? || lista_vacia?(directores)
 
-    raise DatosFaltantesPeliculaError
+    raise DatosFaltantesError
   end
 
   def texto_vacio?(texto)
