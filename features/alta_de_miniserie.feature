@@ -112,7 +112,7 @@ Característica: Alta de Miniserie
       Cuando cargo el capítulo 3 de "Chernobyl"
       Entonces debería recibir un mensaje de error de capítulo fuera de orden
       Y "Chernobyl" debería tener solo el capítulo 1
-    @wip
+
     Escenario: AM20 - Cargar como primer capítulo uno que no es el 1
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 2 de "Chernobyl"

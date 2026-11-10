@@ -99,5 +99,17 @@ describe Miniserie do
         .to raise_error(CapituloFueraDeOrdenError)
       expect(miniserie.capitulos).to eq [capitulo1]
     end
+
+    it 'rechaza el capítulo 2 como primer capítulo' do
+      datos = CapituloData.new(
+        imdb_id: 'tt8162429', titulo: 'Capítulo 2',
+        anio: 2019, directores: ['Johan Renck']
+      )
+      capitulo = Capitulo.new(capitulo_data: datos, numero: 2, fecha_alta: una_fecha)
+
+      expect { miniserie.agregar_capitulo(capitulo) }
+        .to raise_error(CapituloFueraDeOrdenError)
+      expect(miniserie.capitulos).to be_empty
+    end
   end
 end
