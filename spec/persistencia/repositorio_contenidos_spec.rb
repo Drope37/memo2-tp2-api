@@ -3,6 +3,8 @@ require 'date'
 require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/pelicula'
 require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../dominio/miniserie'
+require_relative '../../dominio/capitulo'
 
 describe 'RepositorioContenidos', :integration do
   let(:repositorio) { RepositorioContenidos.new }
@@ -49,6 +51,27 @@ describe 'RepositorioContenidos', :integration do
     expect(contenidos.size).to eq 2
     expect(contenidos.map(&:titulo)).to include('Matrix', 'Chernobyl')
     expect(contenidos.map(&:class)).to include(Pelicula, Miniserie)
+  end
+
+  it 'guarda un capitulo y recupera la miniserie con el capitulo incluido' do
+    repositorio.save(chernobyl_miniserie)
+    capitulo_data = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45',
+                                     anio: 2019, directores: ['Johan Renck'])
+    capitulo = Capitulo.new(capitulo_data:, numero: 1, fecha_alta: Date.new(2026, 11, 10))
+
+    repositorio.guardar_capitulo(chernobyl_miniserie, capitulo)
+
+    recuperada = repositorio.find(chernobyl_miniserie.id)
+    expect(recuperada.capitulos.size).to eq 1
+    expect(recuperada.capitulos.first).to have_attributes(
+      imdb_id: 'tt8162428',
+      numero: 1,
+      titulo: '1:23:45',
+      anio: 2019,
+      directores: ['Johan Renck'],
+      fecha_alta: Date.new(2026, 11, 10),
+      temporada: 1
+    )
   end
 
   describe 'existe_pelicula?' do

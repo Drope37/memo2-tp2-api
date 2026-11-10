@@ -2,6 +2,7 @@ require_relative './abstract_repository'
 require_relative '../dominio/contenido_data'
 require_relative '../dominio/pelicula'
 require_relative '../dominio/miniserie'
+require_relative '../dominio/capitulo'
 
 class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
@@ -29,30 +30,66 @@ class RepositorioContenidos < AbstractRepository
     ).count.positive?
   end
 
+  def guardar_capitulo(miniserie, capitulo)
+    capitulo.id = DB[:capitulos].insert(
+      contenido_id: miniserie.id,
+      imdb_id: capitulo.imdb_id,
+      temporada: capitulo.temporada,
+      numero: capitulo.numero,
+      titulo: capitulo.titulo,
+      anio: capitulo.anio,
+      directores: Sequel.pg_array(capitulo.directores, :text),
+      fecha_alta: capitulo.fecha_alta,
+      created_on: Date.today
+    )
+    capitulo
+  end
+
   protected
 
   def load_object(fila)
-    datos = {
-      imdb_id: fila[:imdb_id],
-      titulo: fila[:titulo],
-      generos: fila[:generos].to_a,
-      anio: fila[:anio],
-      directores: fila[:directores].to_a
-    }
+    contenido_data = reconstruir_contenido_data(fila)
     atributos = {
       fecha_alta: fila[:fecha_alta],
       id: fila[:id]
     }
 
-    contenido_data = ContenidoData.new(**datos)
-
     case fila[:tipo]
     when 'pelicula'
       Pelicula.new(contenido_data:, **atributos)
     when 'miniserie'
-      Miniserie.new(contenido_data:, **atributos)
+      Miniserie.new(contenido_data:, capitulos: cargar_capitulos(fila[:id]), **atributos)
     else
       raise "Tipo de contenido desconocido: #{fila[:tipo]}"
+    end
+  end
+
+  def reconstruir_contenido_data(fila)
+    ContenidoData.new(
+      imdb_id: fila[:imdb_id],
+      titulo: fila[:titulo],
+      generos: fila[:generos].to_a,
+      anio: fila[:anio],
+      directores: fila[:directores].to_a
+    )
+  end
+
+  def cargar_capitulos(contenido_id)
+    DB[:capitulos].where(contenido_id:).order(:temporada, :numero).map do |fila|
+      capitulo_data = CapituloData.new(
+        imdb_id: fila[:imdb_id],
+        titulo: fila[:titulo],
+        anio: fila[:anio],
+        directores: fila[:directores].to_a
+      )
+
+      Capitulo.new(
+        capitulo_data:,
+        numero: fila[:numero],
+        temporada: fila[:temporada],
+        fecha_alta: fila[:fecha_alta],
+        id: fila[:id]
+      )
     end
   end
 
