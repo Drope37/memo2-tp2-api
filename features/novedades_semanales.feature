@@ -10,7 +10,6 @@ Característica: Novedades Semanales
 
   Regla: Contenidos cargados en los últimos 7 días
     
-    @wip
     Escenario: NS1 - Contenido cargado hace 3 días
       Dado que "Matrix" con género "Acción" se cargó el "2026-11-02"
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"

@@ -114,6 +114,10 @@ def capitulo_a_json(capitulo)
   }
 end
 
+def novedad_a_json(contenido)
+  { titulo: contenido.titulo, generos: contenido.generos }
+end
+
 def resultado_de_capitulo_en_lote(miniserie_data, capitulo_params)
   capitulo_a_json(cargar_capitulo_desde(miniserie_data, capitulo_params))
 rescue ContenidoInexistenteError
@@ -235,4 +239,10 @@ rescue ContenidoInexistenteError => e
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })
+end
+
+get '/novedades/semanales' do
+  logger.debug("GET /novedades/semanales: #{params}")
+  novedades = fiu_flix.novedades_semanales
+  json(novedades.map { |contenido| novedad_a_json(contenido) })
 end
