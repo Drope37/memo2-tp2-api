@@ -114,6 +114,14 @@ def capitulo_a_json(capitulo)
   }
 end
 
+def resultado_de_capitulo_en_lote(miniserie_data, capitulo_params)
+  capitulo_a_json(cargar_capitulo_desde(miniserie_data, capitulo_params))
+rescue ContenidoInexistenteError
+  raise
+rescue ErrorDeDominio => e
+  { error: e.message }
+end
+
 options '*' do
   habilitar_cors(response)
   200
@@ -209,16 +217,18 @@ post '/miniseries/capitulos' do
   miniserie_data = contenido_data_desde(@params[:miniserie])
   capitulo_params = @params[:capitulos]
 
-  resultado = if capitulo_params.is_a?(Array)
-                capitulo_params.map do |capitulo_param|
-                  capitulo_a_json(cargar_capitulo_desde(miniserie_data, capitulo_param))
-                end
-              else
-                capitulo_a_json(cargar_capitulo_desde(miniserie_data, capitulo_params))
-              end
+  if capitulo_params.is_a?(Array)
+    resultados = capitulo_params.map do |param|
+      resultado_de_capitulo_en_lote(miniserie_data, param)
+    end
 
-  status 201
-  json(resultado)
+    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
+    json(resultados)
+  else
+    capitulo = cargar_capitulo_desde(miniserie_data, capitulo_params)
+    status 201
+    json(capitulo_a_json(capitulo))
+  end
 rescue ContenidoInexistenteError => e
   status 404
   json({ error: e.message })

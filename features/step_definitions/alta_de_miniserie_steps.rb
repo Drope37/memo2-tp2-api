@@ -376,3 +376,28 @@ Entonces('{string} debería tener solo el capítulo {int}') do |titulo, numero|
   expect(miniserie.titulo).to eq titulo
   expect(miniserie.capitulos.map(&:numero)).to eq [numero]
 end
+
+Cuando('cargo los capítulos 1 y 3 de {string} a la vez') do |titulo|
+  expect(@miniserie_data['titulo']).to eq titulo
+
+  @capitulos_enviados = [1, 3].map { |numero| datos_de_capitulo(numero) }
+  pedido = { miniserie: @miniserie_data, capitulos: @capitulos_enviados }
+
+  post '/miniseries/capitulos', pedido.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería informarse un error de capítulo fuera de orden para el capítulo {int}') do |numero|
+  expect(last_response.status).to eq 200
+
+  resultados = JSON.parse(last_response.body)
+  expect(resultados.size).to eq 2
+  expect(@capitulos_enviados.map { |capitulo| capitulo[:numero] }).to eq [1, numero]
+
+  expect(resultados[0]).to include(
+    'numero' => 1,
+    'imdb_id' => @capitulos_enviados[0][:imdb_id]
+  )
+  expect(resultados[0]['id']).to be_a(Integer)
+  expect(resultados[1]).to eq('error' => 'El capítulo está fuera de orden')
+end

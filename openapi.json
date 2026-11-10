@@ -207,7 +207,7 @@
       "post": {
         "tags": ["Miniseries"],
         "summary": "Cargar uno o varios capítulos de una miniserie",
-        "description": "Identifica la miniserie por todos sus datos y registra un capítulo o un lote de capítulos en el orden enviado. Para miniseries, la temporada es 1 y no se incluye en la respuesta.",
+        "description": "Identifica la miniserie por todos sus datos y registra un capítulo o un lote de capítulos en el orden enviado. En un lote, cada capítulo se procesa por separado: los válidos se guardan y los inválidos devuelven un error en su posición, sin detener el resto. Para miniseries, la temporada es 1 y no se incluye en la respuesta.",
         "requestBody": {
           "required": true,
           "content": {
@@ -281,6 +281,34 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "Resultado de un lote con uno o más errores. Se devuelve un resultado por capítulo, en el mismo orden del lote: el capítulo registrado o un objeto con el error correspondiente.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      { "$ref": "#/components/schemas/Capitulo" },
+                      { "$ref": "#/components/schemas/Error" }
+                    ]
+                  }
+                },
+                "example": [
+                  {
+                    "imdb_id": "tt8162428",
+                    "numero": 1,
+                    "titulo": "1:23:45",
+                    "anio": 2019,
+                    "directores": ["Johan Renck"],
+                    "id": 1,
+                    "fecha_alta": "2026-11-10"
+                  },
+                  { "error": "El capítulo está fuera de orden" }
+                ]
+              }
+            }
+          },
           "201": {
             "description": "Capítulo registrado o capítulos registrados en el orden solicitado",
             "content": {
