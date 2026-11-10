@@ -9,6 +9,7 @@ Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
 
 CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
+CODIGOS_DE_ERROR_DE_USUARIOS = { CuentaYaRegistradaError => 409 }.freeze
 
 configure do
   customer_logger = Configuration.logger
@@ -104,11 +105,8 @@ post '/usuarios' do
   usuario = fiu_flix.registrar_usuario(telegram_id: @params[:telegram_id], email: @params[:email])
   status 201
   json(usuario_a_json(usuario))
-rescue CuentaYaRegistradaError => e
-  status 409
-  json({ error: e.message })
 rescue ErrorDeDominio => e
-  status 400
+  status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
   json({ error: e.message })
 end
 
