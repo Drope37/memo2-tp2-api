@@ -22,7 +22,7 @@ Característica: Validaciones de Registro
     Escenario: VR3 - Registrarse con un mail sin dominio
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "juan@"
       Entonces debería recibir un mensaje de error de mail inválido
-    @wip
+
     Escenario: VR4 - Registrarse con un mail sin nombre
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "@mail.com"
       Entonces debería recibir un mensaje de error de mail inválido
