@@ -38,7 +38,7 @@ Característica: Validaciones de Registro
     Escenario: VR7 - Registrarse con un mail con dos arrobas
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "juan@@mail.com"
       Entonces debería recibir un mensaje de error de mail inválido
-    @wip
+
     Escenario: VR8 - Registrarse con espacios y mayúsculas en el mail
       Cuando me registro desde la cuenta de Telegram "1001" con el mail " Juan@Mail.com "
       Entonces la cuenta de Telegram "1001" debería quedar vinculada al mail "juan@mail.com"

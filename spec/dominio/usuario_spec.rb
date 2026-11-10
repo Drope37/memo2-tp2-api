@@ -50,4 +50,9 @@ describe Usuario do
       described_class.new(telegram_id: 1001, email: 'juan@@mail.com')
     end.to raise_error(MailInvalidoError)
   end
+
+  it 'guarda el mail sin espacios alrededor y en minusculas' do
+    usuario = described_class.new(telegram_id: 1001, email: ' Juan@Mail.com ')
+    expect(usuario.email).to eq 'juan@mail.com'
+  end
 end
