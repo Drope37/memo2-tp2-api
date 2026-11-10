@@ -308,3 +308,34 @@ Entonces('debería recibir un mensaje de error de alta de capítulo') do
   miniserie = RepositorioContenidos.new.find(@miniserie_id)
   expect(miniserie.capitulos).to be_empty
 end
+
+def cargar_capitulo_con_imdb_id(numero, titulo, imdb_id)
+  expect(@miniserie_data['titulo']).to eq titulo
+  capitulo = datos_de_capitulo(numero).merge(imdb_id:)
+  pedido = { miniserie: @miniserie_data, capitulos: capitulo }
+
+  post '/miniseries/capitulos', pedido.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Dado('que cargué la miniserie {string} con el capítulo {int} de imdb id {string}') do |titulo, numero, imdb_id|
+  preparar_miniserie_para_capitulos(titulo)
+  cargar_capitulo_con_imdb_id(numero, titulo, imdb_id)
+  expect(last_response.status).to eq 201
+  @imdb_id_inicial = imdb_id
+end
+
+Cuando('cargo el capítulo {int} de {string} con imdb id {string}') do |numero, titulo, imdb_id|
+  cargar_capitulo_con_imdb_id(numero, titulo, imdb_id)
+end
+
+Entonces('debería recibir un mensaje de error de capítulo duplicado') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq(
+    'error' => 'El capítulo ya se encuentra registrado'
+  )
+
+  miniserie = RepositorioContenidos.new.find(@miniserie_id)
+  expect(miniserie.capitulos.map(&:numero)).to eq [1]
+  expect(miniserie.capitulos.map(&:imdb_id)).to eq [@imdb_id_inicial]
+end
