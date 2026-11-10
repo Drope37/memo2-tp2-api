@@ -48,3 +48,8 @@ Entonces('debería recibir un mensaje de error de cuenta requerida') do
   expect(last_response.status).to eq 400
   expect(JSON.parse(last_response.body)['error']).to eq 'La cuenta de Telegram es obligatoria'
 end
+
+Entonces('debería recibir un mensaje de error de mail inválido') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)['error']).to eq 'El mail no tiene un formato válido'
+end
