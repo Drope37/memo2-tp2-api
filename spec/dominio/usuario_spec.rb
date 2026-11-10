@@ -7,4 +7,8 @@ describe Usuario do
 
     expect([usuario.telegram_id, usuario.email]).to eq [1001, 'juan@mail.com']
   end
+
+  it 'no se puede crear sin mail' do
+    expect { described_class.new(telegram_id: 1001, email: nil) }.to raise_error(MailRequeridoError)
+  end
 end

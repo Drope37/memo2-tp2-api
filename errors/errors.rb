@@ -32,3 +32,11 @@ class CuentaYaRegistradaError < ErrorDeDominio
     super
   end
 end
+
+class MailRequeridoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'El mail es obligatorio'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
