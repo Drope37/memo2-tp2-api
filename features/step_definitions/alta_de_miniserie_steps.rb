@@ -26,15 +26,37 @@ Entonces('la miniserie {string} debería quedar registrada con fecha de alta {st
   expect(miniseries.first.fecha_alta).to eq Date.parse(fecha_alta)
 end
 
-Cuando('cargo una miniserie sin título') do
+def cargar_miniserie_sin(campo)
   miniserie = {
     imdb_id: 'tt7366338',
+    titulo: 'Chernobyl',
     generos: ['Drama'],
     anio: 2019,
     directores: ['Johan Renck']
   }
+  miniserie.delete(campo)
 
   post '/miniseries', miniserie.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Cuando('cargo una miniserie sin imdb id') do
+  cargar_miniserie_sin(:imdb_id)
+end
+
+Cuando('cargo una miniserie sin título') do
+  cargar_miniserie_sin(:titulo)
+end
+
+Cuando('cargo una miniserie sin género') do
+  cargar_miniserie_sin(:generos)
+end
+
+Cuando('cargo una miniserie sin año') do
+  cargar_miniserie_sin(:anio)
+end
+
+Cuando('cargo una miniserie sin director') do
+  cargar_miniserie_sin(:directores)
 end
 
 Entonces('debería recibir un mensaje de error de alta de miniserie') do
