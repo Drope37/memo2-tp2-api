@@ -104,6 +104,9 @@ post '/usuarios' do
   usuario = fiu_flix.registrar_usuario(telegram_id: @params[:telegram_id], email: @params[:email])
   status 201
   json(usuario_a_json(usuario))
+rescue CuentaYaRegistradaError => e
+  status 409
+  json({ error: e.message })
 end
 
 get '/usuarios/telegram/:telegram_id' do

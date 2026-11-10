@@ -11,7 +11,6 @@ Característica: Registro de Usuario
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "juan@mail.com"
       Entonces la cuenta de Telegram "1001" debería quedar vinculada al mail "juan@mail.com"
 
-    @wip @indev
     Escenario: RU2 - Registrarse con una cuenta ya registrada
       Dado que la cuenta de Telegram "1001" está registrada con el mail "juan@mail.com"
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "otro@mail.com"
