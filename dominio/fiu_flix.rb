@@ -56,6 +56,8 @@ class FiuFlix
 
   def cargar_capitulo_de_miniserie(miniserie_data, capitulo_data, numero:)
     miniserie = @repositorio_contenidos.buscar_miniserie_por_data(miniserie_data)
+    raise ContenidoInexistenteError if miniserie.nil?
+
     capitulo = Capitulo.new(capitulo_data:,
                             numero:,
                             fecha_alta: @proveedor_de_fecha.fecha_actual)

@@ -145,4 +145,20 @@ describe FiuFlix do
 
     expect(fiu_flix.novedades_semanales).to eq [matrix]
   end
+
+  it 'rechaza un capítulo si la miniserie no existe' do
+    capitulo_data = CapituloData.new(
+      imdb_id: 'tt8162428', titulo: '1:23:45',
+      anio: 2019, directores: ['Johan Renck']
+    )
+    allow(repositorio_contenidos).to receive(:buscar_miniserie_por_data)
+      .with(data_de_chernobyl).and_return(nil)
+    allow(repositorio_contenidos).to receive(:guardar_capitulo)
+
+    expect do
+      fiu_flix.cargar_capitulo_de_miniserie(data_de_chernobyl, capitulo_data, numero: 1)
+    end.to raise_error(ContenidoInexistenteError)
+
+    expect(repositorio_contenidos).not_to have_received(:guardar_capitulo)
+  end
 end

@@ -95,7 +95,7 @@ Característica: Alta de Miniserie
       Dado que cargué la miniserie "Chernobyl" con el capítulo 1 de imdb id "tt8162428"
       Cuando cargo el capítulo 2 de "Chernobyl" con imdb id "tt8162428"
       Entonces debería recibir un mensaje de error de capítulo duplicado
-    @wip
+
     Escenario: AM17 - Cargar un capítulo de una miniserie que no existe
       Cuando cargo el capítulo 1 de una miniserie con imdb id "tt0000000"
       Entonces debería recibir un mensaje de error de contenido inexistente

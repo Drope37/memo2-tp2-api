@@ -84,3 +84,9 @@ class CapituloYaRegistradoError < ErrorDeDominio
     super('El capítulo ya se encuentra registrado')
   end
 end
+
+class ContenidoInexistenteError < ErrorDeDominio
+  def initialize
+    super('El contenido no existe')
+  end
+end
