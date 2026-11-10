@@ -80,5 +80,24 @@ describe Miniserie do
         .to raise_error(CapituloYaRegistradoError)
       expect(miniserie.capitulos).to eq [capitulo1]
     end
+
+    it 'rechaza el capitulo 3 si despues del 1 falta el 2' do
+      datos1 = CapituloData.new(
+        imdb_id: 'tt8162428', titulo: '1:23:45',
+        anio: 2019, directores: ['Johan Renck']
+      )
+      datos3 = CapituloData.new(
+        imdb_id: 'tt8888888', titulo: 'Capítulo 3',
+        anio: 2019, directores: ['Johan Renck']
+      )
+      capitulo1 = Capitulo.new(capitulo_data: datos1, numero: 1, fecha_alta: una_fecha)
+      capitulo3 = Capitulo.new(capitulo_data: datos3, numero: 3, fecha_alta: una_fecha)
+
+      miniserie.agregar_capitulo(capitulo1)
+
+      expect { miniserie.agregar_capitulo(capitulo3) }
+        .to raise_error(CapituloFueraDeOrdenError)
+      expect(miniserie.capitulos).to eq [capitulo1]
+    end
   end
 end

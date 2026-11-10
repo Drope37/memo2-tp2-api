@@ -90,3 +90,9 @@ class ContenidoInexistenteError < ErrorDeDominio
     super('El contenido no existe')
   end
 end
+
+class CapituloFueraDeOrdenError < ErrorDeDominio
+  def initialize
+    super('El capítulo está fuera de orden')
+  end
+end

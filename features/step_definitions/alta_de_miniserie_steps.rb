@@ -362,3 +362,17 @@ Entonces('debería recibir un mensaje de error de contenido inexistente') do
   )
   expect(RepositorioContenidos.new.all).to be_empty
 end
+
+Entonces('debería recibir un mensaje de error de capítulo fuera de orden') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq(
+    'error' => 'El capítulo está fuera de orden'
+  )
+end
+
+Entonces('{string} debería tener solo el capítulo {int}') do |titulo, numero|
+  miniserie = RepositorioContenidos.new.find(@miniserie_id)
+
+  expect(miniserie.titulo).to eq titulo
+  expect(miniserie.capitulos.map(&:numero)).to eq [numero]
+end

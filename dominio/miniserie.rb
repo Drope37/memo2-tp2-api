@@ -15,6 +15,11 @@ class Miniserie < Contenido
     end
     raise CapituloYaRegistradoError if duplicado
 
+    if @capitulos.any?
+      siguiente_numero = @capitulos.last.numero + 1
+      raise CapituloFueraDeOrdenError unless siguiente_numero == capitulo.numero
+    end
+
     @capitulos << capitulo
   end
 end
