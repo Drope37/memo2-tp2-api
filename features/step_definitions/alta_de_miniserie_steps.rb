@@ -339,3 +339,25 @@ Entonces('debería recibir un mensaje de error de capítulo duplicado') do
   expect(miniserie.capitulos.map(&:numero)).to eq [1]
   expect(miniserie.capitulos.map(&:imdb_id)).to eq [@imdb_id_inicial]
 end
+
+Cuando('cargo el capítulo {int} de una miniserie con imdb id {string}') do |numero, imdb_id|
+  miniserie = {
+    imdb_id:,
+    titulo: 'Chernobyl',
+    generos: ['Drama'],
+    anio: 2019,
+    directores: ['Johan Renck']
+  }
+  pedido = { miniserie:, capitulos: datos_de_capitulo(numero) }
+
+  post '/miniseries/capitulos', pedido.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de contenido inexistente') do
+  expect(last_response.status).to eq 404
+  expect(JSON.parse(last_response.body)).to eq(
+    'error' => 'El contenido no existe'
+  )
+  expect(RepositorioContenidos.new.all).to be_empty
+end
