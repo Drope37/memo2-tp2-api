@@ -1,6 +1,8 @@
 require 'spec_helper'
 require 'date'
 require_relative '../../dominio/fiu_flix'
+require_relative '../../dominio/pelicula_data'
+require_relative '../../dominio/miniserie_data'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 
@@ -20,6 +22,10 @@ describe FiuFlix do
   let(:data_de_matrix) do
     PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
                      anio: 1999, directores: ['Wachowski'])
+  end
+  let(:data_de_chernobyl) do
+    MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl', generos: ['Drama'], anio: 2019,
+                      directores: ['Johan Renck'])
   end
 
   it 'guarda la película cargada en el repositorio de contenidos' do
@@ -89,5 +95,10 @@ describe FiuFlix do
     expect { fiu_flix.registrar_usuario(telegram_id: 1001, email: 'otro@mail.com') }
       .to raise_error(CuentaYaRegistradaError)
     expect(repositorio_usuarios).not_to have_received(:save)
+  end
+
+  it 'guarda la miniserie cargada en el repositorio de contenidos' do
+    miniserie = fiu_flix.cargar_miniserie(data_de_chernobyl)
+    expect(repositorio_contenidos).to have_received(:save).with(miniserie)
   end
 end

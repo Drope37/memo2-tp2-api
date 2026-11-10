@@ -1,5 +1,7 @@
 require_relative 'pelicula_data'
 require_relative 'pelicula'
+require_relative 'miniserie_data'
+require_relative 'miniserie'
 require_relative 'usuario'
 require_relative '../errors/errors'
 
@@ -34,5 +36,11 @@ class FiuFlix
 
   def usuario_de_telegram(telegram_id)
     @repositorio_usuarios.buscar_por_telegram_id(telegram_id)
+  end
+
+  def cargar_miniserie(miniserie_data)
+    miniserie = Miniserie.new(miniserie_data:, fecha_alta: @proveedor_de_fecha.fecha_actual)
+    @repositorio_contenidos.save(miniserie)
+    miniserie
   end
 end
