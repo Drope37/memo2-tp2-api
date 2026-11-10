@@ -12,6 +12,7 @@ class RepositorioUsuarios < AbstractRepository
 
   def changeset(usuario)
     {
+      telegram_id: usuario.telegram_id,
       email: usuario.email
     }
   end
