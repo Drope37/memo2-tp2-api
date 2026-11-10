@@ -6,7 +6,9 @@ require_relative '../../persistencia/repositorio_usuarios'
 
 describe FiuFlix do
   let(:repositorio_contenidos) { instance_double('RepositorioContenidos', save: nil) }
-  let(:repositorio_usuarios) { instance_double('RepositorioUsuarios', save: nil) }
+  let(:repositorio_usuarios) do
+    instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil)
+  end
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
   end
@@ -78,5 +80,14 @@ describe FiuFlix do
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
 
     expect(fiu_flix.usuario_de_telegram(1001)).to eq juan
+  end
+
+  it 'rechaza registrar una cuenta de Telegram que ya está registrada' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
+
+    expect { fiu_flix.registrar_usuario(telegram_id: 1001, email: 'otro@mail.com') }
+      .to raise_error(CuentaYaRegistradaError)
+    expect(repositorio_usuarios).not_to have_received(:save)
   end
 end

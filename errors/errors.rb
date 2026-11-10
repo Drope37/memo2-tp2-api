@@ -24,3 +24,11 @@ class GeneroNoConfiguradoError < ErrorDeDominio
     super
   end
 end
+
+class CuentaYaRegistradaError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La cuenta de Telegram ya está registrada'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

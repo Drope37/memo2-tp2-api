@@ -25,6 +25,8 @@ class FiuFlix
   end
 
   def registrar_usuario(telegram_id:, email:)
+    raise CuentaYaRegistradaError unless usuario_de_telegram(telegram_id).nil?
+
     usuario = Usuario.new(telegram_id:, email:)
     @repositorio_usuarios.save(usuario)
     usuario
