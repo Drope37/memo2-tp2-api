@@ -18,6 +18,7 @@ configure do
   set :logger, customer_logger
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
+  set :host_authorization, { permitted_hosts: [] }
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :proveedor_de_fecha, ProveedorDeFechaReal.new
   set :generos, ['Acción', 'Ciencia ficción', 'Drama', 'Romance']
