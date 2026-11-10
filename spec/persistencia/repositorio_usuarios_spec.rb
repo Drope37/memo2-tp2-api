@@ -26,4 +26,13 @@ describe 'RepositorioUsuarios', :integration do
 
     expect([recuperado.telegram_id, recuperado.email]).to eq [1001, 'juan@mail.com']
   end
+
+  it 'busca al usuario por su cuenta de Telegram' do
+    repositorio = RepositorioUsuarios.new
+    repositorio.save(Usuario.new(telegram_id: 1001, email: 'juan@mail.com'))
+
+    encontrado = repositorio.buscar_por_telegram_id(1001)
+
+    expect(encontrado.email).to eq 'juan@mail.com'
+  end
 end

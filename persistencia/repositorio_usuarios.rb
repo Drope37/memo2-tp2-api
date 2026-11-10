@@ -4,6 +4,10 @@ class RepositorioUsuarios < AbstractRepository
   self.table_name = :usuarios
   self.model_class = 'Usuario'
 
+  def buscar_por_telegram_id(telegram_id)
+    load_object(dataset.first(telegram_id:))
+  end
+
   protected
 
   def load_object(a_hash)
