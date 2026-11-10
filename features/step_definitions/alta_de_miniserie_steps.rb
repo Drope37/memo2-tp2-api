@@ -160,3 +160,59 @@ Entonces('debería informarse un error para la segunda miniserie del lote') do
   expect(respuesta[2]['titulo']).to eq 'Gambito de dama'
   expect(respuesta[2]['error']).to be_nil
 end
+
+Dado('que cargué la miniserie {string}') do |titulo|
+  cargar_miniserie(titulo: titulo)
+  expect(last_response.status).to eq 201
+
+  respuesta = JSON.parse(last_response.body)
+  @miniserie_id = respuesta.fetch('id')
+  @miniserie_data = respuesta.slice(
+    'imdb_id', 'titulo', 'generos', 'anio', 'directores'
+  )
+end
+
+Cuando('cargo el capítulo {int} de {string}') do |numero, miniserie|
+  expect(@miniserie_data['titulo']).to eq miniserie
+
+  @capitulo_enviado = {
+    imdb_id: 'tt8162428',
+    numero: numero,
+    titulo: '1:23:45',
+    anio: 2019,
+    directores: ['Johan Renck']
+  }
+
+  pedido = {
+    miniserie: @miniserie_data,
+    capitulos: @capitulo_enviado
+  }
+
+  post '/miniseries/capitulos', pedido.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('{string} debería tener el capítulo {int} con fecha de alta {string}') do |titulo, numero, fecha_alta|
+  expect(last_response.status).to eq 201
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta).to include(
+    'imdb_id' => @capitulo_enviado[:imdb_id],
+    'numero' => numero,
+    'titulo' => @capitulo_enviado[:titulo],
+    'anio' => @capitulo_enviado[:anio],
+    'directores' => @capitulo_enviado[:directores],
+    'fecha_alta' => fecha_alta
+  )
+  expect(respuesta['id']).not_to be_nil
+  expect(respuesta).not_to have_key('temporada')
+
+  miniserie = RepositorioContenidos.new.find(@miniserie_id)
+  expect(miniserie.titulo).to eq titulo
+  expect(miniserie.capitulos.size).to eq 1
+
+  capitulo = miniserie.capitulos.first
+  expect(capitulo.numero).to eq numero
+  expect(capitulo.imdb_id).to eq @capitulo_enviado[:imdb_id]
+  expect(capitulo.fecha_alta).to eq Date.parse(fecha_alta)
+  expect(capitulo.temporada).to eq 1
+end

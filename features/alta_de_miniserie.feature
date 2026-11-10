@@ -56,7 +56,7 @@ Característica: Alta de Miniserie
     @wip
     Escenario: AM10 - Cargar el primer capítulo
       Dado que cargué la miniserie "Chernobyl"
-      Cuando cargo el capítulo 1 de "Chernobyl" con imdb id: "tt8162428", título: "1:23:45", año: "2019" y director: "Johan Renck"
+      Cuando cargo el capítulo 1 de "Chernobyl"
       Entonces "Chernobyl" debería tener el capítulo 1 con fecha de alta "2026-11-10"
     @wip
     Escenario: AM11 - Cargar capítulos en distintos momentos
