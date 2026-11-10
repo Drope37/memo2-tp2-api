@@ -18,7 +18,6 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :sistema, Sistema.new(RepositorioUsuarios.new)
   set :proveedor_de_fecha, ProveedorDeFechaReal.new
   set :generos, ['Acción', 'Ciencia ficción', 'Drama', 'Romance']
   customer_logger.info('Iniciando sistema...')
@@ -37,10 +36,6 @@ before do
     request.body.rewind
     @params = JSON.parse(request.body.read, symbolize_names: true)
   end
-end
-
-def sistema
-  settings.sistema
 end
 
 def fiu_flix
@@ -97,22 +92,6 @@ end
 
 post '/reset' do
   status 200
-end
-
-get '/usuarios' do
-  logger.debug("GET /usuarios: #{@params}")
-  usuarios = sistema.usuarios
-  respuesta = []
-  usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
-  status 200
-  json(respuesta)
-end
-
-post '/usuarios' do
-  logger.debug("POST /usuarios: #{@params}")
-  usuario = sistema.crear_usuario(@params[:email])
-  status 201
-  { id: usuario.id, email: usuario.email }.to_json
 end
 
 post '/peliculas' do
