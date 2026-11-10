@@ -161,4 +161,12 @@ describe FiuFlix do
 
     expect(repositorio_contenidos).not_to have_received(:guardar_capitulo)
   end
+
+  it 'deja afuera de las novedades semanales lo cargado hace más de 7 días' do
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 10, 29))
+    chernobyl = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 10, 28))
+    allow(repositorio_contenidos).to receive(:all).and_return([matrix, chernobyl])
+
+    expect(fiu_flix.novedades_semanales.map(&:titulo)).to eq ['Matrix']
+  end
 end

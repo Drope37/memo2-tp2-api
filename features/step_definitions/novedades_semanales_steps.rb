@@ -35,3 +35,7 @@ end
 Entonces('debería recibir {string}') do |titulo|
   expect(titulos_de_las_novedades).to eq [titulo]
 end
+
+Entonces('debería recibir una lista de novedades vacía') do
+  expect(titulos_de_las_novedades).to be_empty
+end

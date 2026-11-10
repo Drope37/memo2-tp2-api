@@ -7,6 +7,8 @@ require_relative '../errors/errors'
 require_relative 'padron_de_usuarios'
 
 class FiuFlix
+  DIAS_DE_NOVEDADES = 7
+
   def initialize(repositorio_contenidos:, repositorio_usuarios:, proveedor_de_fecha:, generos:)
     @repositorio_contenidos = repositorio_contenidos
     @repositorio_usuarios = repositorio_usuarios
@@ -37,7 +39,8 @@ class FiuFlix
   end
 
   def novedades_semanales
-    @repositorio_contenidos.all
+    desde = @proveedor_de_fecha.fecha_actual - DIAS_DE_NOVEDADES
+    @repositorio_contenidos.all.select { |contenido| contenido.fecha_alta >= desde }
   end
 
   def cargar_miniserie(contenido_data)
