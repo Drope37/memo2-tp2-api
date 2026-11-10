@@ -85,6 +85,16 @@ def pelicula_data_desde(params)
   )
 end
 
+def miniserie_data_desde(params)
+  MiniserieData.new(
+    imdb_id: params[:imdb_id],
+    titulo: params[:titulo],
+    generos: params[:generos],
+    anio: params[:anio],
+    directores: params[:directores]
+  )
+end
+
 options '*' do
   habilitar_cors(response)
   200
@@ -153,16 +163,16 @@ end
 post '/miniseries' do
   logger.debug("POST /miniseries: #{@params}")
 
-  miniserie_data = MiniserieData.new(
-    imdb_id: @params[:imdb_id],
-    titulo: @params[:titulo],
-    generos: @params[:generos],
-    anio: @params[:anio],
-    directores: @params[:directores]
-  )
-  miniserie = fiu_flix.cargar_miniserie(miniserie_data)
-  status 201
-  json(miniserie_a_json(miniserie))
+  if @params.is_a?(Array)
+    datos = @params.map { |params| miniserie_data_desde(params) }
+    miniseries = fiu_flix.cargar_miniseries(datos)
+    status 201
+    json(miniseries.map { |miniserie| miniserie_a_json(miniserie) })
+  else
+    miniserie = fiu_flix.cargar_miniserie(miniserie_data_desde(@params))
+    status 201
+    json(miniserie_a_json(miniserie))
+  end
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })

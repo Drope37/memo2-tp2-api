@@ -42,7 +42,7 @@ Característica: Alta de Miniserie
       Dado cargo la miniserie "Chernobyl"
       Cuando cargo otra vez la miniserie "Chernobyl" con los mismos datos
       Entonces debería recibir un mensaje de error de miniserie duplicada
-    @wip
+
     Escenario: AM9 - Cargar varias miniseries a la vez
       Cuando cargo las miniseries "Chernobyl" y "Gambito de dama" a la vez
       Entonces las miniseries "Chernobyl" y "Gambito de dama" deberían quedar registradas
