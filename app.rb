@@ -57,6 +57,10 @@ def pelicula_a_json(pelicula)
   }
 end
 
+def usuario_a_json(usuario)
+  { id: usuario.id, telegram_id: usuario.telegram_id, email: usuario.email }
+end
+
 def pelicula_data_desde(params)
   PeliculaData.new(
     imdb_id: params[:imdb_id],
@@ -93,6 +97,21 @@ end
 
 post '/reset' do
   status 200
+end
+
+post '/usuarios' do
+  logger.debug("POST /usuarios: #{@params}")
+  usuario = fiu_flix.registrar_usuario(telegram_id: @params[:telegram_id], email: @params[:email])
+  status 201
+  json(usuario_a_json(usuario))
+end
+
+get '/usuarios/telegram/:telegram_id' do
+  logger.debug("GET /usuarios/telegram/#{params[:telegram_id]}")
+  usuario = fiu_flix.usuario_de_telegram(params[:telegram_id].to_i)
+  halt 404, json({ error: 'La cuenta de Telegram no está registrada' }) if usuario.nil?
+
+  json(usuario_a_json(usuario))
 end
 
 post '/peliculas' do

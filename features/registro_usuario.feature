@@ -6,7 +6,6 @@ Característica: Registro de Usuario
 
   Regla: Mail vinculado a la cuenta de Telegram
 
-    @wip @indev
     Escenario: RU1 - Registrarse con un mail
       Dado que la cuenta de Telegram "1001" no está registrada
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "juan@mail.com"
