@@ -8,7 +8,8 @@ require_relative '../../persistencia/repositorio_usuarios'
 describe FiuFlix do
   let(:repositorio_contenidos) { instance_double('RepositorioContenidos', save: nil) }
   let(:repositorio_usuarios) do
-    instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil)
+    instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil,
+                                           buscar_por_email: nil)
   end
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))

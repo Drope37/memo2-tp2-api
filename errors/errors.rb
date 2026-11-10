@@ -64,3 +64,11 @@ class MailInvalidoError < ErrorDeDominio
     super
   end
 end
+
+class MailYaRegistradoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'El mail ya está registrado'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

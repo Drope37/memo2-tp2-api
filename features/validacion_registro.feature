@@ -44,13 +44,13 @@ Característica: Validaciones de Registro
       Entonces la cuenta de Telegram "1001" debería quedar vinculada al mail "juan@mail.com"
 
   Regla: Mail único
-    @wip
+
     Escenario: VR9 - Registrarse con un mail vinculado a otra cuenta de Telegram
       Dado que la cuenta de Telegram "2002" está registrada con el mail "juan@mail.com"
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "juan@mail.com"
       Entonces debería recibir un mensaje de error de mail ya registrado
       Y la cuenta de Telegram "1001" no debería quedar registrada
-    @wip
+
     Escenario: VR10 - Registrarse con un mail vinculado a otra cuenta con distintas mayúsculas
       Dado que la cuenta de Telegram "2002" está registrada con el mail "juan@mail.com"
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "JUAN@mail.com"

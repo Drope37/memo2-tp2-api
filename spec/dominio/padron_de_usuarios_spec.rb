@@ -5,7 +5,8 @@ require_relative '../../persistencia/repositorio_usuarios'
 
 describe PadronDeUsuarios do
   let(:repositorio_usuarios) do
-    instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil)
+    instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil,
+                                           buscar_por_email: nil)
   end
   let(:padron) { described_class.new(repositorio_usuarios) }
 
@@ -24,6 +25,17 @@ describe PadronDeUsuarios do
       padron.registrar(Usuario.new(telegram_id: 1001,
                                    email: 'otro@mail.com'))
     end.to raise_error(CuentaYaRegistradaError)
+    expect(repositorio_usuarios).not_to have_received(:save)
+  end
+
+  it 'rechaza registrar un mail vinculado a otra cuenta de Telegram' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    allow(repositorio_usuarios).to receive(:buscar_por_email).with('juan@mail.com').and_return(juan)
+
+    expect do
+      padron.registrar(Usuario.new(telegram_id: 1002,
+                                   email: 'juan@mail.com'))
+    end.to raise_error(MailYaRegistradoError)
     expect(repositorio_usuarios).not_to have_received(:save)
   end
 end

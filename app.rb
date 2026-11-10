@@ -9,7 +9,8 @@ Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
 
 CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
-CODIGOS_DE_ERROR_DE_USUARIOS = { CuentaYaRegistradaError => 409 }.freeze
+CODIGOS_DE_ERROR_DE_USUARIOS = { CuentaYaRegistradaError => 409,
+                                 MailYaRegistradoError => 409 }.freeze
 
 configure do
   customer_logger = Configuration.logger
