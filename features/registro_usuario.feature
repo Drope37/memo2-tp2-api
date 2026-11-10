@@ -19,7 +19,6 @@ Característica: Registro de Usuario
 
   Regla: Datos obligatorios
 
-    @wip @indev
     Escenario: RU3 - Registrarse sin mail
       Dado que la cuenta de Telegram "1001" no está registrada
       Cuando me registro desde la cuenta de Telegram "1001" sin mail

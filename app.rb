@@ -107,6 +107,9 @@ post '/usuarios' do
 rescue CuentaYaRegistradaError => e
   status 409
   json({ error: e.message })
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
 end
 
 get '/usuarios/telegram/:telegram_id' do
