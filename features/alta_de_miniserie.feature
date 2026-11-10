@@ -37,7 +37,7 @@ Característica: Alta de Miniserie
     Escenario: AM7 - Cargar una miniserie con un género no configurado
       Cuando cargo una miniserie con género: "Comedia"
       Entonces debería recibir un mensaje de error de genero no configurado en el sistema
-    @wip
+
     Escenario: AM8 - Cargar la misma miniserie dos veces
       Dado cargo la miniserie "Chernobyl"
       Cuando cargo otra vez la miniserie "Chernobyl" con los mismos datos

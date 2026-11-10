@@ -75,18 +75,18 @@ Cuando('cargo una miniserie con género: {string}') do |genero|
 end
 
 Dado('cargo la miniserie {string}') do |titulo|
-  cargar_miniserie('tt7366338', titulo, 'Drama', '2019', 'Johan Renck')
+  cargar_miniserie(titulo: titulo)
   expect(last_response.status).to eq 201
 end
 
 Cuando('cargo otra vez la miniserie {string} con los mismos datos') do |titulo|
-  cargar_miniserie('tt7366338', titulo, 'Drama', '2019', 'Johan Renck')
+  cargar_miniserie(titulo: titulo)
 end
 
 Entonces('debería recibir un mensaje de error de miniserie duplicada') do
   expect(last_response.status).to eq 400
-
-  error = JSON.parse(last_response.body)
-  expect(error['error']).to eq('La miniserie ya está registrada en el sistema')
-  expect(RepositorioContenidos.new.all).to have_attributes(size: 1)
+  expect(JSON.parse(last_response.body)['error']).to eq(
+    'La miniserie ya se encuentra registrada'
+  )
+  expect(RepositorioContenidos.new.all.size).to eq 1
 end

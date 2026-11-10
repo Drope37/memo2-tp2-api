@@ -40,6 +40,7 @@ describe FiuFlix do
 
   before do
     allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(false)
+    allow(repositorio_contenidos).to receive(:existe_miniserie?).and_return(false)
   end
 
   it 'rechaza el alta de una pelicula que ya existe en el sistema' do
@@ -107,6 +108,16 @@ describe FiuFlix do
                                        generos: ['Comedia'], anio: 2019,
                                        directores: ['Johan Renck'])
     expect { fiu_flix.cargar_miniserie(miniserie_data) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'rechaza una miniserie ya registrada' do
+    allow(repositorio_contenidos)
+      .to receive(:existe_miniserie?).with(data_de_chernobyl).and_return(true)
+
+    expect do
+      fiu_flix.cargar_miniserie(data_de_chernobyl)
+    end.to raise_error(MiniserieYaRegistradaError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
 end

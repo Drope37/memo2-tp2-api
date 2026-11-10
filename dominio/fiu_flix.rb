@@ -40,6 +40,7 @@ class FiuFlix
 
   def cargar_miniserie(miniserie_data)
     raise GeneroNoConfiguradoError if (miniserie_data.generos - @generos).any?
+    raise MiniserieYaRegistradaError if @repositorio_contenidos.existe_miniserie?(miniserie_data)
 
     miniserie = Miniserie.new(miniserie_data:, fecha_alta: @proveedor_de_fecha.fecha_actual)
     @repositorio_contenidos.save(miniserie)

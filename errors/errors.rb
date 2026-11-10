@@ -17,6 +17,14 @@ class PeliculaYaRegistradaError < ErrorDeDominio
   end
 end
 
+class MiniserieYaRegistradaError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La miniserie ya se encuentra registrada'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
+
 class GeneroNoConfiguradoError < ErrorDeDominio
   DEFAULT_MESSAGE = 'Uno o más géneros no están configurados en el sistema'.freeze
 
