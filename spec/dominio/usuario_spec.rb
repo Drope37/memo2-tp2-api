@@ -34,4 +34,8 @@ describe Usuario do
       described_class.new(telegram_id: 1001, email: '@mail.com')
     end.to raise_error(MailInvalidoError)
   end
+
+  it 'no se puede crear con un mail vacío' do
+    expect { described_class.new(telegram_id: 1001, email: '') }.to raise_error(MailInvalidoError)
+  end
 end
