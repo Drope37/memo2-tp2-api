@@ -32,56 +32,56 @@
   "paths": {
     "/usuarios": {
       "post": {
-        "summary": "Crear nuevo usuario",
-        "description": "Crear nuevo usuario",
+        "summary": "Registrar un usuario",
+        "description": "Vincula una cuenta de Telegram con un mail. Cada cuenta de Telegram se registra una sola vez.",
         "parameters": [],
-        "operationId": "Crear usuario",
+        "operationId": "Registrar usuario",
         "responses": {
           "201": {
-            "description": "Creación exitosa",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Response201CrearUsuario"
-                }
-              }
-            }
+            "description": "Usuario registrado",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Usuario" } } }
+          },
+          "400": {
+            "description": "Falta la cuenta de Telegram o el mail",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "example": { "error": "El mail es obligatorio" } } }
+          },
+          "409": {
+            "description": "La cuenta de Telegram ya está registrada",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "example": { "error": "La cuenta de Telegram ya está registrada" } } }
           }
         },
-        "tags": [
-          "usuarios"
-        ],
+        "tags": ["usuarios"],
         "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RequestCrearUsuario"
-              }
-            }
-          },
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RequestRegistrarUsuario" } } },
           "required": true
         }
-      },
+      }
+    },
+    "/usuarios/telegram/{telegram_id}": {
       "get": {
-        "summary": "Obtener todos los usuarios",
-        "description": "Obtener todos los usuarios",
-        "parameters": [],
-        "operationId": "Obtener todos los usuarios",
+        "summary": "Consultar un usuario por su cuenta de Telegram",
+        "description": "Devuelve el usuario vinculado a la cuenta de Telegram, si está registrada.",
+        "parameters": [
+          {
+            "name": "telegram_id",
+            "in": "path",
+            "required": true,
+            "description": "Id de la cuenta de Telegram (el chat.id del chat privado con el bot)",
+            "schema": { "type": "integer", "example": 141733544 }
+          }
+        ],
+        "operationId": "Consultar usuario por cuenta de Telegram",
         "responses": {
           "200": {
-            "description": "Todos traídos exitosamente",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Response200TodosUsuarios"
-                }
-              }
-            }
+            "description": "Usuario registrado",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Usuario" } } }
+          },
+          "404": {
+            "description": "La cuenta de Telegram no está registrada",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "example": { "error": "La cuenta de Telegram no está registrada" } } }
           }
         },
-        "tags": [
-          "usuarios"
-        ]
+        "tags": ["Registro de usuarios del bot"]
       }
     },
     "/miniseries": {
@@ -250,45 +250,20 @@
   },
   "components": {
     "schemas": {
-      "RequestCrearUsuario": {
+      "RequestRegistrarUsuario": {
         "type": "object",
         "properties": {
-          "email": {
-            "type": "string",
-            "example": "juan.perez@mail.com"
-          }
+          "telegram_id": { "type": "integer", "example": 141733544 },
+          "email": { "type": "string", "example": "juan.perez@mail.com" }
         },
-        "required": [
-          "email"
-        ]
+        "required": ["telegram_id", "email"]
       },
-      "Response201CrearUsuario": {
+      "Usuario": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "example": 1
-          },
-          "email": {
-            "type": "string",
-            "example": "juan.perez@mail.com"
-          }
-        }
-      },
-      "Response200TodosUsuarios": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "id": {
-              "type": "integer",
-              "example": 1
-            },
-            "email": {
-              "type": "string",
-              "example": "juan.perez@mail.com"
-            }
-          }
+          "id": { "type": "integer", "example": 1 },
+          "telegram_id": { "type": "integer", "example": 141733544 },
+          "email": { "type": "string", "example": "juan.perez@mail.com" }
         }
       },
       "MiniserieNueva": {
