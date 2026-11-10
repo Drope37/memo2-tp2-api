@@ -72,4 +72,26 @@ describe 'RepositorioContenidos', :integration do
       expect(repositorio.existe_pelicula?(pelicula_data)).to be false
     end
   end
+
+  describe 'existe_miniserie?' do
+    it 'devuelve true si la miniserie ya existe en el repositorio' do
+      repositorio.save(chernobyl_miniserie)
+      expect(repositorio.existe_miniserie?(chernobyl_miniserie.miniserie_data)).to be true
+    end
+
+    it 'devuelve false si la miniserie no existe en el repositorio' do
+      miniserie_data = MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
+                                         generos: ['Drama'], anio: 2019,
+                                         directores: ['Johan Renck'])
+      expect(repositorio.existe_miniserie?(miniserie_data)).to be false
+    end
+
+    it 'devuelve false si algun campo no coincide con el de la miniserie guardada' do
+      repositorio.save(chernobyl_miniserie)
+      miniserie_data = MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
+                                         generos: ['Drama'], anio: 2020,
+                                         directores: ['Johan Renck'])
+      expect(repositorio.existe_miniserie?(miniserie_data)).to be false
+    end
+  end
 end

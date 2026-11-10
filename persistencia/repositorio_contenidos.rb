@@ -15,6 +15,17 @@ class RepositorioContenidos < AbstractRepository
     ).count.positive?
   end
 
+  def existe_miniserie?(miniserie_data)
+    dataset.where(
+      tipo: 'miniserie',
+      imdb_id: miniserie_data.imdb_id,
+      titulo: miniserie_data.titulo,
+      generos: Sequel.pg_array(miniserie_data.generos, :text),
+      anio: miniserie_data.anio,
+      directores: Sequel.pg_array(miniserie_data.directores, :text)
+    ).count.positive?
+  end
+
   protected
 
   def load_object(fila)
