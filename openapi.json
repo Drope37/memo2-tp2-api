@@ -203,6 +203,62 @@
         }
       }
     },
+    "/miniseries/capitulos": {
+      "post": {
+        "tags": ["Miniseries"],
+        "summary": "Cargar un capítulo de una miniserie",
+        "description": "Identifica la miniserie por todos sus datos y registra un capítulo. Para miniseries, la temporada es 1 y no se incluye en la respuesta.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["miniserie", "capitulos"],
+                "properties": {
+                  "miniserie": { "$ref": "#/components/schemas/MiniserieNueva" },
+                  "capitulos": { "$ref": "#/components/schemas/CapituloNuevo" }
+                }
+              },
+              "example": {
+                "miniserie": {
+                  "imdb_id": "tt7366338",
+                  "titulo": "Chernobyl",
+                  "generos": ["Drama"],
+                  "anio": 2019,
+                  "directores": ["Johan Renck"]
+                },
+                "capitulos": {
+                  "imdb_id": "tt8162428",
+                  "numero": 1,
+                  "titulo": "1:23:45",
+                  "anio": 2019,
+                  "directores": ["Johan Renck"]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Capítulo registrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Capitulo" }
+              }
+            }
+          },
+          "400": {
+            "description": "Error de dominio al cargar el capítulo",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/peliculas": {
       "post": {
         "tags": [
@@ -360,6 +416,38 @@
                   "type": "object"
                 },
                 "example": []
+              }
+            }
+          }
+        ]
+      },
+      "CapituloNuevo": {
+        "type": "object",
+        "required": ["imdb_id", "numero", "titulo", "anio", "directores"],
+        "properties": {
+          "imdb_id": { "type": "string", "example": "tt8162428" },
+          "numero": { "type": "integer", "example": 1 },
+          "titulo": { "type": "string", "example": "1:23:45" },
+          "anio": { "type": "integer", "example": 2019 },
+          "directores": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["Johan Renck"]
+          }
+        }
+      },
+      "Capitulo": {
+        "allOf": [
+          { "$ref": "#/components/schemas/CapituloNuevo" },
+          {
+            "type": "object",
+            "required": ["id", "fecha_alta"],
+            "properties": {
+              "id": { "type": "integer", "example": 1 },
+              "fecha_alta": {
+                "type": "string",
+                "format": "date",
+                "example": "2026-11-10"
               }
             }
           }
