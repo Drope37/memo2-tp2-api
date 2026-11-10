@@ -33,7 +33,7 @@ Característica: Alta de Miniserie
     Escenario: AM6 - Cargar una miniserie sin director
       Cuando cargo una miniserie sin director
       Entonces debería recibir un mensaje de error de alta de miniserie
-    @wip
+
     Escenario: AM7 - Cargar una miniserie con un género no configurado
       Cuando cargo una miniserie con género: "Comedia"
       Entonces debería recibir un mensaje de error de genero no configurado en el sistema
