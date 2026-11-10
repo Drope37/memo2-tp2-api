@@ -5,7 +5,8 @@ class RepositorioUsuarios < AbstractRepository
   self.model_class = 'Usuario'
 
   def buscar_por_telegram_id(telegram_id)
-    load_object(dataset.first(telegram_id:))
+    fila = dataset.first(telegram_id:)
+    fila && load_object(fila)
   end
 
   protected

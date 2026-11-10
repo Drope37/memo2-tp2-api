@@ -35,4 +35,8 @@ describe 'RepositorioUsuarios', :integration do
 
     expect(encontrado.email).to eq 'juan@mail.com'
   end
+
+  it 'no encuentra usuario si la cuenta de Telegram no está registrada' do
+    expect(RepositorioUsuarios.new.buscar_por_telegram_id(1001)).to be_nil
+  end
 end
