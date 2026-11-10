@@ -47,6 +47,12 @@ Característica: Alta de Miniserie
       Cuando cargo las miniseries "Chernobyl" y "Gambito de dama" a la vez
       Entonces las miniseries "Chernobyl" y "Gambito de dama" deberían quedar registradas
 
+    @wip
+    Escenario: AM21 - Continuar la carga en lote si una miniserie es inválida
+      Cuando cargo en un mismo lote la miniserie "Chernobyl", una miniserie sin título y la miniserie "Gambito de dama"
+      Entonces solo las miniseries "Chernobyl" y "Gambito de dama" deberían quedar registradas
+      Y debería informarse un error para la segunda miniserie del lote
+
   Regla: Capítulos de la miniserie
     @wip
     Escenario: AM10 - Cargar el primer capítulo
@@ -64,6 +70,12 @@ Característica: Alta de Miniserie
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo los capítulos 1, 2 y 3 de "Chernobyl" a la vez
       Entonces "Chernobyl" debería tener los capítulos 1, 2 y 3
+    @wip
+    Escenario: AM22 - Cargar en lote capítulos con un salto en la numeración
+      Dado que cargué la miniserie "Chernobyl"
+      Cuando cargo los capítulos 1 y 3 de "Chernobyl" a la vez
+      Entonces "Chernobyl" debería tener solo el capítulo 1
+      Y debería informarse un error de capítulo fuera de orden para el capítulo 3
     @wip
     Escenario: AM13 - Cargar un capítulo sin título
       Dado que cargué la miniserie "Chernobyl"
