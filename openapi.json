@@ -89,14 +89,24 @@
         "tags": [
           "Miniseries"
         ],
-        "summary": "Alta de una miniserie",
-        "description": "Registra una miniserie con sus datos principales y sin capítulos iniciales.",
+        "summary": "Alta de una o varias miniseries",
+        "description": "Recibe una miniserie (objeto) o varias (array). Cada miniserie se registra sin capítulos iniciales. Todos los campos son obligatorios, los géneros deben estar configurados y no se aceptan dos miniseries con todos los campos iguales.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MiniserieNueva"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/MiniserieNueva"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/MiniserieNueva"
+                    }
+                  }
+                ]
               },
               "example": {
                 "imdb_id": "tt7366338",
@@ -110,11 +120,31 @@
         },
         "responses": {
           "201": {
-            "description": "Miniserie registrada",
+            "description": "Miniserie o miniseries registradas",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Miniserie"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Miniserie"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Miniserie"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Falta un campo, un género no está configurado o la miniserie ya está registrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
