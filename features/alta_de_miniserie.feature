@@ -13,23 +13,23 @@ Característica: Alta de Miniserie
     Escenario: AM1 - Cargar una miniserie válida
       Cuando cargo una miniserie con imdb id: "tt7366338", título: "Chernobyl", género: "Drama", año: "2019" y director: "Johan Renck"
       Entonces la miniserie "Chernobyl" debería quedar registrada con fecha de alta "2026-11-10"
-    @wip
+
     Escenario: AM2 - Cargar una miniserie sin título
       Cuando cargo una miniserie sin título
       Entonces debería recibir un mensaje de error de alta de miniserie
-    @wip
+
     Escenario: AM3 - Cargar una miniserie sin imdb id
       Cuando cargo una miniserie sin imdb id
       Entonces debería recibir un mensaje de error de alta de miniserie
-    @wip
+
     Escenario: AM4 - Cargar una miniserie sin género
       Cuando cargo una miniserie sin género
       Entonces debería recibir un mensaje de error de alta de miniserie
-    @wip
+
     Escenario: AM5 - Cargar una miniserie sin año
       Cuando cargo una miniserie sin año
       Entonces debería recibir un mensaje de error de alta de miniserie
-    @wip
+
     Escenario: AM6 - Cargar una miniserie sin director
       Cuando cargo una miniserie sin director
       Entonces debería recibir un mensaje de error de alta de miniserie

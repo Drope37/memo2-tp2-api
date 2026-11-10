@@ -163,4 +163,7 @@ post '/miniseries' do
   miniserie = fiu_flix.cargar_miniserie(miniserie_data)
   status 201
   json(miniserie_a_json(miniserie))
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
 end
