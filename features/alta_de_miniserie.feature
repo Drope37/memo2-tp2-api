@@ -39,7 +39,7 @@ Característica: Alta de Miniserie
       Entonces debería recibir un mensaje de error de genero no configurado en el sistema
     @wip
     Escenario: AM8 - Cargar la misma miniserie dos veces
-      Dado que cargué la miniserie "Chernobyl"
+      Dado cargo la miniserie "Chernobyl"
       Cuando cargo otra vez la miniserie "Chernobyl" con los mismos datos
       Entonces debería recibir un mensaje de error de miniserie duplicada
     @wip
