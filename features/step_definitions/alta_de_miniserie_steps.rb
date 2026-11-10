@@ -1,4 +1,5 @@
-def cargar_miniserie(imdb_id, titulo, genero, anio, director)
+def cargar_miniserie(imdb_id: 'tt7366338', titulo: 'Chernobyl', genero: 'Drama', anio: '2019',
+                     director: 'Johan Renck')
   miniserie = {
     imdb_id: imdb_id,
     titulo: titulo,
@@ -11,7 +12,7 @@ def cargar_miniserie(imdb_id, titulo, genero, anio, director)
 end
 
 Cuando('cargo una miniserie con imdb id: {string}, título: {string}, género: {string}, año: {string} y director: {string}') do |imdb_id, titulo, genero, anio, director|
-  cargar_miniserie(imdb_id, titulo, genero, anio, director)
+  cargar_miniserie(imdb_id: imdb_id, titulo: titulo, genero: genero, anio: anio, director: director)
 end
 
 Entonces('la miniserie {string} debería quedar registrada con fecha de alta {string}') do |titulo, fecha_alta|
@@ -67,4 +68,8 @@ Entonces('debería recibir un mensaje de error de alta de miniserie') do
     'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
   )
   expect(RepositorioContenidos.new.all).to be_empty
+end
+
+Cuando('cargo una miniserie con género: {string}') do |genero|
+  cargar_miniserie(genero: genero)
 end
