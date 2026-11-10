@@ -58,7 +58,7 @@ Característica: Alta de Miniserie
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl"
       Entonces "Chernobyl" debería tener el capítulo 1 con fecha de alta "2026-11-10"
-    @wip
+
     Escenario: AM11 - Cargar capítulos en distintos momentos
       Dado que cargué la miniserie "Chernobyl" con el capítulo 1
       Cuando cargo el capítulo 2 de "Chernobyl"

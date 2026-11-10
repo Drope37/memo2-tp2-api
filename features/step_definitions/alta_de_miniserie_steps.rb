@@ -161,7 +161,7 @@ Entonces('debería informarse un error para la segunda miniserie del lote') do
   expect(respuesta[2]['error']).to be_nil
 end
 
-Dado('que cargué la miniserie {string}') do |titulo|
+def preparar_miniserie_para_capitulos(titulo)
   cargar_miniserie(titulo: titulo)
   expect(last_response.status).to eq 201
 
@@ -170,18 +170,27 @@ Dado('que cargué la miniserie {string}') do |titulo|
   @miniserie_data = respuesta.slice(
     'imdb_id', 'titulo', 'generos', 'anio', 'directores'
   )
+  @estados_capitulos = []
 end
 
-Cuando('cargo el capítulo {int} de {string}') do |numero, miniserie|
-  expect(@miniserie_data['titulo']).to eq miniserie
+Dado('que cargué la miniserie {string}') do |titulo|
+  preparar_miniserie_para_capitulos(titulo)
+end
 
-  @capitulo_enviado = {
-    imdb_id: 'tt8162428',
-    numero: numero,
-    titulo: '1:23:45',
+def cargar_capitulo_para(numero, titulo)
+  expect(@miniserie_data['titulo']).to eq titulo
+
+  datos = {
+    1 => { imdb_id: 'tt8162428', titulo: '1:23:45' },
+    2 => { imdb_id: 'tt8162429', titulo: 'Capítulo 2' },
+    3 => { imdb_id: 'tt8162430', titulo: 'Capítulo 3' }
+  }.fetch(numero)
+
+  @capitulo_enviado = datos.merge(
+    numero:,
     anio: 2019,
     directores: ['Johan Renck']
-  }
+  )
 
   pedido = {
     miniserie: @miniserie_data,
@@ -189,6 +198,11 @@ Cuando('cargo el capítulo {int} de {string}') do |numero, miniserie|
   }
 
   post '/miniseries/capitulos', pedido.to_json, { 'CONTENT_TYPE' => 'application/json' }
+  @estados_capitulos << last_response.status
+end
+
+Cuando('cargo el capítulo {int} de {string}') do |numero, miniserie|
+  cargar_capitulo_para(numero, miniserie)
 end
 
 Entonces('{string} debería tener el capítulo {int} con fecha de alta {string}') do |titulo, numero, fecha_alta|
@@ -215,4 +229,23 @@ Entonces('{string} debería tener el capítulo {int} con fecha de alta {string}'
   expect(capitulo.imdb_id).to eq @capitulo_enviado[:imdb_id]
   expect(capitulo.fecha_alta).to eq Date.parse(fecha_alta)
   expect(capitulo.temporada).to eq 1
+end
+
+Dado('que cargué la miniserie {string} con el capítulo {int}') do |titulo, numero|
+  preparar_miniserie_para_capitulos(titulo)
+  cargar_capitulo_para(numero, titulo)
+  expect(last_response.status).to eq 201
+end
+
+Entonces('{string} debería tener los capítulos 1, 2 y 3') do |titulo|
+  expect(@estados_capitulos).to eq [201, 201, 201]
+
+  miniserie = RepositorioContenidos.new.find(@miniserie_id)
+  expect(miniserie.titulo).to eq titulo
+  expect(miniserie.capitulos.size).to eq 3
+  expect(miniserie.capitulos.map(&:numero)).to contain_exactly(1, 2, 3)
+  expect(miniserie.capitulos.map(&:titulo)).to contain_exactly('1:23:45', 'Capítulo 2',
+                                                               'Capítulo 3')
+  expect(miniserie.capitulos.map(&:temporada)).to all(eq(1))
+  expect(miniserie.capitulos.map(&:fecha_alta)).to all(eq(Date.new(2026, 11, 10)))
 end
