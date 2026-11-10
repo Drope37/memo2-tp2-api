@@ -101,10 +101,10 @@ Característica: Alta de Miniserie
       Entonces debería recibir un mensaje de error de contenido inexistente
 
   Regla: Orden de los capítulos
-    @wip
-    Escenario: AM18 - Cargar el mismo capítulo dos veces
+
+    Escenario: AM18 - Cargar el mismo numero de capítulo dos veces
       Dado que cargué la miniserie "Chernobyl" con el capítulo 1
-      Cuando cargo el capítulo 1 de "Chernobyl"
+      Cuando cargo el capítulo 1 de "Chernobyl" con imdb id "tt8162429"
       Entonces debería recibir un mensaje de error de capítulo duplicado
     @wip
     Escenario: AM19 - Cargar un capítulo salteando el anterior

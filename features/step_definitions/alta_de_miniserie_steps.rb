@@ -235,6 +235,7 @@ Dado('que cargué la miniserie {string} con el capítulo {int}') do |titulo, num
   preparar_miniserie_para_capitulos(titulo)
   cargar_capitulo_para(numero, titulo)
   expect(last_response.status).to eq 201
+  @imdb_id_inicial = @capitulo_enviado[:imdb_id]
 end
 
 Entonces('{string} debería tener los capítulos 1, 2 y 3') do |titulo|

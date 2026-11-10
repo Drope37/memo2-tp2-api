@@ -10,7 +10,10 @@ class Miniserie < Contenido
   end
 
   def agregar_capitulo(capitulo)
-    raise CapituloYaRegistradoError if @capitulos.any? { |c| c.imdb_id == capitulo.imdb_id }
+    duplicado = @capitulos.any? do |existente|
+      existente.imdb_id == capitulo.imdb_id || existente.numero == capitulo.numero
+    end
+    raise CapituloYaRegistradoError if duplicado
 
     @capitulos << capitulo
   end
