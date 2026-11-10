@@ -58,6 +58,19 @@ def pelicula_a_json(pelicula)
   }
 end
 
+def miniserie_a_json(miniserie)
+  {
+    id: miniserie.id,
+    imdb_id: miniserie.imdb_id,
+    titulo: miniserie.titulo,
+    generos: miniserie.generos,
+    anio: miniserie.anio,
+    directores: miniserie.directores,
+    fecha_alta: miniserie.fecha_alta.iso8601,
+    capitulos: miniserie.capitulos
+  }
+end
+
 def usuario_a_json(usuario)
   { id: usuario.id, telegram_id: usuario.telegram_id, email: usuario.email }
 end
@@ -135,4 +148,19 @@ post '/peliculas' do
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })
+end
+
+post '/miniseries' do
+  logger.debug("POST /miniseries: #{@params}")
+
+  miniserie_data = MiniserieData.new(
+    imdb_id: @params[:imdb_id],
+    titulo: @params[:titulo],
+    generos: @params[:generos],
+    anio: @params[:anio],
+    directores: @params[:directores]
+  )
+  miniserie = fiu_flix.cargar_miniserie(miniserie_data)
+  status 201
+  json(miniserie_a_json(miniserie))
 end

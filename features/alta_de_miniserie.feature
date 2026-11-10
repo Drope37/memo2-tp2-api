@@ -9,7 +9,7 @@ Característica: Alta de Miniserie
     Y que hoy es "2026-11-10"
 
   Regla: Alta de la miniserie
-    @wip
+
     Escenario: AM1 - Cargar una miniserie válida
       Cuando cargo una miniserie con imdb id: "tt7366338", título: "Chernobyl", género: "Drama", año: "2019" y director: "Johan Renck"
       Entonces la miniserie "Chernobyl" debería quedar registrada con fecha de alta "2026-11-10"

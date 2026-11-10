@@ -2,9 +2,9 @@ def cargar_miniserie(imdb_id, titulo, genero, anio, director)
   miniserie = {
     imdb_id: imdb_id,
     titulo: titulo,
-    genero: [genero],
+    generos: [genero],
     anio: anio.to_i,
-    director: [director]
+    directores: [director]
   }
 
   post '/miniseries', miniserie.to_json, { 'CONTENT_TYPE' => 'application/json' }

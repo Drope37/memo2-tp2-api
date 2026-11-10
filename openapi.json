@@ -84,6 +84,44 @@
         ]
       }
     },
+    "/miniseries": {
+      "post": {
+        "tags": [
+          "Miniseries"
+        ],
+        "summary": "Alta de una miniserie",
+        "description": "Registra una miniserie con sus datos principales y sin capítulos iniciales.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MiniserieNueva"
+              },
+              "example": {
+                "imdb_id": "tt7366338",
+                "titulo": "Chernobyl",
+                "generos": ["Drama"],
+                "anio": 2019,
+                "directores": ["Johan Renck"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Miniserie registrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Miniserie"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/peliculas": {
       "post": {
         "tags": [
@@ -202,6 +240,74 @@
             }
           }
         }
+      },
+      "MiniserieNueva": {
+        "type": "object",
+        "required": [
+          "imdb_id",
+          "titulo",
+          "generos",
+          "anio",
+          "directores"
+        ],
+        "properties": {
+          "imdb_id": {
+            "type": "string",
+            "example": "tt7366338"
+          },
+          "titulo": {
+            "type": "string",
+            "example": "Chernobyl"
+          },
+          "generos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": ["Drama"]
+          },
+          "anio": {
+            "type": "integer",
+            "example": 2019
+          },
+          "directores": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": ["Johan Renck"]
+          }
+        }
+      },
+      "Miniserie": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MiniserieNueva"
+          },
+          {
+            "type": "object",
+            "required": ["id", "fecha_alta", "capitulos"],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1
+              },
+              "fecha_alta": {
+                "type": "string",
+                "format": "date",
+                "example": "2026-11-10"
+              },
+              "capitulos": {
+                "type": "array",
+                "description": "En el alta inicial se devuelve una lista vacía.",
+                "items": {
+                  "type": "object"
+                },
+                "example": []
+              }
+            }
+          }
+        ]
       },
       "PeliculaNueva": {
         "type": "object",
