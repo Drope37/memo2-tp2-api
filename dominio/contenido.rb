@@ -1,0 +1,18 @@
+require 'forwardable'
+
+class Contenido
+  extend Forwardable
+
+  attr_reader :contenido_data, :fecha_alta, :created_on, :updated_on
+  attr_accessor :id
+
+  def_delegators :@contenido_data, :imdb_id, :titulo, :generos, :anio, :directores
+
+  def initialize(contenido_data:, fecha_alta:, id: nil)
+    @contenido_data = contenido_data
+    @fecha_alta = fecha_alta
+    @id = id
+    @created_on = nil
+    @updated_on = nil
+  end
+end

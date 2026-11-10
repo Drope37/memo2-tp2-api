@@ -1,28 +1,31 @@
 require_relative './abstract_repository'
+require_relative '../dominio/contenido_data'
+require_relative '../dominio/pelicula'
+require_relative '../dominio/miniserie'
 
 class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Pelicula'
 
-  def existe_pelicula?(pelicula_data)
+  def existe_pelicula?(contenido_data)
     dataset.where(
       tipo: 'pelicula',
-      imdb_id: pelicula_data.imdb_id,
-      titulo: pelicula_data.titulo,
-      generos: Sequel.pg_array(pelicula_data.generos, :text),
-      anio: pelicula_data.anio,
-      directores: Sequel.pg_array(pelicula_data.directores, :text)
+      imdb_id: contenido_data.imdb_id,
+      titulo: contenido_data.titulo,
+      generos: Sequel.pg_array(contenido_data.generos, :text),
+      anio: contenido_data.anio,
+      directores: Sequel.pg_array(contenido_data.directores, :text)
     ).count.positive?
   end
 
-  def existe_miniserie?(miniserie_data)
+  def existe_miniserie?(contenido_data)
     dataset.where(
       tipo: 'miniserie',
-      imdb_id: miniserie_data.imdb_id,
-      titulo: miniserie_data.titulo,
-      generos: Sequel.pg_array(miniserie_data.generos, :text),
-      anio: miniserie_data.anio,
-      directores: Sequel.pg_array(miniserie_data.directores, :text)
+      imdb_id: contenido_data.imdb_id,
+      titulo: contenido_data.titulo,
+      generos: Sequel.pg_array(contenido_data.generos, :text),
+      anio: contenido_data.anio,
+      directores: Sequel.pg_array(contenido_data.directores, :text)
     ).count.positive?
   end
 
@@ -41,13 +44,13 @@ class RepositorioContenidos < AbstractRepository
       id: fila[:id]
     }
 
+    contenido_data = ContenidoData.new(**datos)
+
     case fila[:tipo]
     when 'pelicula'
-      pelicula_data = PeliculaData.new(**datos)
-      Pelicula.new(pelicula_data:, **atributos)
+      Pelicula.new(contenido_data:, **atributos)
     when 'miniserie'
-      miniserie_data = MiniserieData.new(**datos)
-      Miniserie.new(miniserie_data:, **atributos)
+      Miniserie.new(contenido_data:, **atributos)
     else
       raise "Tipo de contenido desconocido: #{fila[:tipo]}"
     end

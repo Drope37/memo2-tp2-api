@@ -1,22 +1,22 @@
 require 'integration_helper'
 require 'date'
-require_relative '../../dominio/pelicula_data'
+require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/pelicula'
 require_relative '../../persistencia/repositorio_contenidos'
 
 describe 'RepositorioContenidos', :integration do
   let(:repositorio) { RepositorioContenidos.new }
   let(:matrix) do
-    data = PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
-                            generos: ['Acción', 'Ciencia ficción'], anio: 1999,
-                            directores: ['Lana Wachowski', 'Lilly Wachowski'])
-    Pelicula.new(pelicula_data: data, fecha_alta: Date.new(2026, 11, 5))
+    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
+                             generos: ['Acción', 'Ciencia ficción'], anio: 1999,
+                             directores: ['Lana Wachowski', 'Lilly Wachowski'])
+    Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
   end
   let(:chernobyl_miniserie) do
-    data = MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
+    data = ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
                              generos: ['Drama'], anio: 2019,
                              directores: ['Johan Renck'])
-    Miniserie.new(miniserie_data: data, fecha_alta: Date.new(2026, 11, 10))
+    Miniserie.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 10))
   end
 
   it 'asigna un id a la película guardada' do
@@ -54,44 +54,44 @@ describe 'RepositorioContenidos', :integration do
   describe 'existe_pelicula?' do
     it 'devuelve true si la película ya existe en el repositorio' do
       repositorio.save(matrix)
-      expect(repositorio.existe_pelicula?(matrix.pelicula_data)).to be true
+      expect(repositorio.existe_pelicula?(matrix.contenido_data)).to be true
     end
 
     it 'devuelve false si la película no existe en el repositorio' do
-      pelicula_data = PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
-                                       generos: ['Acción', 'Ciencia ficción'], anio: 1999,
-                                       directores: ['Lana Wachowski', 'Lilly Wachowski'])
-      expect(repositorio.existe_pelicula?(pelicula_data)).to be false
+      contenido_data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
+                                         generos: ['Acción', 'Ciencia ficción'], anio: 1999,
+                                         directores: ['Lana Wachowski', 'Lilly Wachowski'])
+      expect(repositorio.existe_pelicula?(contenido_data)).to be false
     end
 
     it 'devuelve false si algun campo no coincide con el de la película guardada' do
       repositorio.save(matrix)
-      pelicula_data = PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
-                                       generos: ['Acción'], anio: 2002,
-                                       directores: ['Lana Wachowski', 'Lilly Wachowski'])
-      expect(repositorio.existe_pelicula?(pelicula_data)).to be false
+      contenido_data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
+                                         generos: ['Acción'], anio: 2002,
+                                         directores: ['Lana Wachowski', 'Lilly Wachowski'])
+      expect(repositorio.existe_pelicula?(contenido_data)).to be false
     end
   end
 
   describe 'existe_miniserie?' do
     it 'devuelve true si la miniserie ya existe en el repositorio' do
       repositorio.save(chernobyl_miniserie)
-      expect(repositorio.existe_miniserie?(chernobyl_miniserie.miniserie_data)).to be true
+      expect(repositorio.existe_miniserie?(chernobyl_miniserie.contenido_data)).to be true
     end
 
     it 'devuelve false si la miniserie no existe en el repositorio' do
-      miniserie_data = MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
+      contenido_data = ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
                                          generos: ['Drama'], anio: 2019,
                                          directores: ['Johan Renck'])
-      expect(repositorio.existe_miniserie?(miniserie_data)).to be false
+      expect(repositorio.existe_miniserie?(contenido_data)).to be false
     end
 
     it 'devuelve false si algun campo no coincide con el de la miniserie guardada' do
       repositorio.save(chernobyl_miniserie)
-      miniserie_data = MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
+      contenido_data = ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
                                          generos: ['Drama'], anio: 2020,
                                          directores: ['Johan Renck'])
-      expect(repositorio.existe_miniserie?(miniserie_data)).to be false
+      expect(repositorio.existe_miniserie?(contenido_data)).to be false
     end
   end
 end

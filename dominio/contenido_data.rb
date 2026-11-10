@@ -1,6 +1,6 @@
 require_relative '../errors/errors'
 
-class PeliculaData
+class ContenidoData
   attr_reader :imdb_id, :titulo, :generos, :anio, :directores
 
   def initialize(imdb_id:, titulo:, generos:, anio:, directores:)
@@ -16,8 +16,8 @@ class PeliculaData
   private
 
   def validar_campos(imdb_id, titulo, generos, anio, directores)
-    return unless texto_vacio?(imdb_id) || texto_vacio?(titulo) || lista_vacia?(generos) ||
-                  anio.nil? || lista_vacia?(directores)
+    return unless texto_vacio?(imdb_id) || texto_vacio?(titulo) ||
+                  lista_vacia?(generos) || anio.nil? || lista_vacia?(directores)
 
     raise DatosFaltantesError
   end

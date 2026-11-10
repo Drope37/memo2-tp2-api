@@ -1,8 +1,7 @@
 require 'spec_helper'
 require 'date'
 require_relative '../../dominio/fiu_flix'
-require_relative '../../dominio/pelicula_data'
-require_relative '../../dominio/miniserie_data'
+require_relative '../../dominio/contenido_data'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 
@@ -20,11 +19,11 @@ describe FiuFlix do
                         generos:)
   end
   let(:data_de_matrix) do
-    PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
-                     anio: 1999, directores: ['Wachowski'])
+    ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                      anio: 1999, directores: ['Wachowski'])
   end
   let(:data_de_chernobyl) do
-    MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl', generos: ['Drama'], anio: 2019,
+    ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl', generos: ['Drama'], anio: 2019,
                       directores: ['Johan Renck'])
   end
 
@@ -51,22 +50,22 @@ describe FiuFlix do
   end
 
   it 'rechaza una pelicula con un género no configurado en el sistema' do
-    pelicula_data = PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Comedia'],
-                                     anio: 1999, directores: ['Wachowski'])
-    expect { fiu_flix.cargar_pelicula(pelicula_data) }.to raise_error(GeneroNoConfiguradoError)
+    contenido_data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Comedia'],
+                                       anio: 1999, directores: ['Wachowski'])
+    expect { fiu_flix.cargar_pelicula(contenido_data) }.to raise_error(GeneroNoConfiguradoError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
 
   it 'rechaza la pelicula si uno de sus generos no está configurado en el sistema' do
-    pelicula_data = PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
-                                     generos: %w[Acción Comedia],
-                                     anio: 1999, directores: ['Wachowski'])
-    expect { fiu_flix.cargar_pelicula(pelicula_data) }.to raise_error(GeneroNoConfiguradoError)
+    contenido_data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
+                                       generos: %w[Acción Comedia],
+                                       anio: 1999, directores: ['Wachowski'])
+    expect { fiu_flix.cargar_pelicula(contenido_data) }.to raise_error(GeneroNoConfiguradoError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
 
   it 'carga varias peliculas a la vez' do
-    data_de_titanic = PeliculaData.new(
+    data_de_titanic = ContenidoData.new(
       imdb_id: 'tt0120338', titulo: 'Titanic', generos: ['Drama'],
       anio: 1997, directores: ['James Cameron']
     )
@@ -104,10 +103,10 @@ describe FiuFlix do
   end
 
   it 'rechaza una miniserie con un género no configurado en el sistema' do
-    miniserie_data = MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
+    contenido_data = ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
                                        generos: ['Comedia'], anio: 2019,
                                        directores: ['Johan Renck'])
-    expect { fiu_flix.cargar_miniserie(miniserie_data) }.to raise_error(GeneroNoConfiguradoError)
+    expect { fiu_flix.cargar_miniserie(contenido_data) }.to raise_error(GeneroNoConfiguradoError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
 
@@ -122,7 +121,7 @@ describe FiuFlix do
   end
 
   it 'carga varias miniseries a la vez' do
-    data_de_gambito = MiniserieData.new(
+    data_de_gambito = ContenidoData.new(
       imdb_id: 'tt10048342', titulo: 'Gambito de dama', generos: ['Drama'],
       anio: 2020, directores: ['Scott Frank']
     )

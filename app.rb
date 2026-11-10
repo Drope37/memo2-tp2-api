@@ -75,18 +75,8 @@ def usuario_a_json(usuario)
   { id: usuario.id, telegram_id: usuario.telegram_id, email: usuario.email }
 end
 
-def pelicula_data_desde(params)
-  PeliculaData.new(
-    imdb_id: params[:imdb_id],
-    titulo: params[:titulo],
-    generos: params[:generos],
-    anio: params[:anio],
-    directores: params[:directores]
-  )
-end
-
-def miniserie_data_desde(params)
-  MiniserieData.new(
+def contenido_data_desde(params)
+  ContenidoData.new(
     imdb_id: params[:imdb_id],
     titulo: params[:titulo],
     generos: params[:generos],
@@ -145,13 +135,13 @@ post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
 
   if @params.is_a?(Array)
-    datos_de_peliculas = @params.map { |params| pelicula_data_desde(params) }
+    datos_de_peliculas = @params.map { |params| contenido_data_desde(params) }
     peliculas = fiu_flix.cargar_peliculas(datos_de_peliculas)
     status 201
     json(peliculas.map { |pelicula| pelicula_a_json(pelicula) })
   else
-    pelicula_data = pelicula_data_desde(@params)
-    pelicula = fiu_flix.cargar_pelicula(pelicula_data)
+    contenido_data = contenido_data_desde(@params)
+    pelicula = fiu_flix.cargar_pelicula(contenido_data)
     status 201
     json(pelicula_a_json(pelicula))
   end
@@ -166,7 +156,7 @@ post '/miniseries' do
   if @params.is_a?(Array)
 
     resultados = @params.map do |params|
-      miniserie = fiu_flix.cargar_miniserie(miniserie_data_desde(params))
+      miniserie = fiu_flix.cargar_miniserie(contenido_data_desde(params))
       miniserie_a_json(miniserie)
     rescue ErrorDeDominio => e
       { error: e.message }
@@ -175,7 +165,7 @@ post '/miniseries' do
     status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
     json(resultados)
   else
-    miniserie = fiu_flix.cargar_miniserie(miniserie_data_desde(@params))
+    miniserie = fiu_flix.cargar_miniserie(contenido_data_desde(@params))
     status 201
     json(miniserie_a_json(miniserie))
   end
