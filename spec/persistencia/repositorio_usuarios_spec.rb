@@ -39,4 +39,11 @@ describe 'RepositorioUsuarios', :integration do
   it 'no encuentra usuario si la cuenta de Telegram no está registrada' do
     expect(RepositorioUsuarios.new.buscar_por_telegram_id(1001)).to be_nil
   end
+
+  it 'busca un usuario por su mail' do
+    repositorio = RepositorioUsuarios.new
+    repositorio.save(Usuario.new(telegram_id: 1001, email: 'juan@mail.com'))
+
+    expect(repositorio.buscar_por_email('juan@mail.com').telegram_id).to eq 1001
+  end
 end

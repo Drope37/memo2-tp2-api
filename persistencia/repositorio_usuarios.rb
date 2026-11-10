@@ -9,6 +9,11 @@ class RepositorioUsuarios < AbstractRepository
     fila && load_object(fila)
   end
 
+  def buscar_por_email(email)
+    fila = dataset.first(email:)
+    fila && load_object(fila)
+  end
+
   protected
 
   def load_object(a_hash)
