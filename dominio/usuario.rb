@@ -18,6 +18,8 @@ class Usuario
 
   def formato_valido?(email)
     nombre, dominio = email.split('@', 2)
-    !nombre.to_s.empty? && !dominio.to_s.empty? && !email.match?(/\s/)
+    return false if nombre.to_s.empty? || dominio.to_s.empty?
+
+    !dominio.include?('@') && !email.match?(/\s/)
   end
 end
