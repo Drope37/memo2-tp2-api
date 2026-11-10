@@ -177,20 +177,20 @@ Dado('que cargué la miniserie {string}') do |titulo|
   preparar_miniserie_para_capitulos(titulo)
 end
 
-def cargar_capitulo_para(numero, titulo)
-  expect(@miniserie_data['titulo']).to eq titulo
-
+def datos_de_capitulo(numero)
   datos = {
     1 => { imdb_id: 'tt8162428', titulo: '1:23:45' },
     2 => { imdb_id: 'tt8162429', titulo: 'Capítulo 2' },
     3 => { imdb_id: 'tt8162430', titulo: 'Capítulo 3' }
   }.fetch(numero)
 
-  @capitulo_enviado = datos.merge(
-    numero:,
-    anio: 2019,
-    directores: ['Johan Renck']
-  )
+  datos.merge(numero:, anio: 2019, directores: ['Johan Renck'])
+end
+
+def cargar_capitulo_para(numero, titulo)
+  expect(@miniserie_data['titulo']).to eq titulo
+
+  @capitulo_enviado = datos_de_capitulo(numero)
 
   pedido = {
     miniserie: @miniserie_data,
@@ -238,7 +238,20 @@ Dado('que cargué la miniserie {string} con el capítulo {int}') do |titulo, num
 end
 
 Entonces('{string} debería tener los capítulos 1, 2 y 3') do |titulo|
-  expect(@estados_capitulos).to eq [201, 201, 201]
+  if @capitulos_enviados
+    expect(last_response.status).to eq 201
+
+    respuesta = JSON.parse(last_response.body)
+    expect(respuesta).to be_an(Array)
+    expect(respuesta.map { |capitulo| capitulo['numero'] }).to eq [1, 2, 3]
+
+    ids_recibidos = respuesta.map { |capitulo| capitulo['imdb_id'] }
+    ids_enviados = @capitulos_enviados.map { |capitulo| capitulo[:imdb_id] }
+    expect(ids_recibidos).to eq ids_enviados
+    expect(respuesta.map { |capitulo| capitulo['id'] }).to all(be_a(Integer))
+  else
+    expect(@estados_capitulos).to eq [201, 201, 201]
+  end
 
   miniserie = RepositorioContenidos.new.find(@miniserie_id)
   expect(miniserie.titulo).to eq titulo
@@ -248,4 +261,16 @@ Entonces('{string} debería tener los capítulos 1, 2 y 3') do |titulo|
                                                                'Capítulo 3')
   expect(miniserie.capitulos.map(&:temporada)).to all(eq(1))
   expect(miniserie.capitulos.map(&:fecha_alta)).to all(eq(Date.new(2026, 11, 10)))
+end
+
+Cuando('cargo los capitulos 1, 2 y 3 de {string} a la vez') do |titulo|
+  expect(@miniserie_data['titulo']).to eq titulo
+
+  @capitulos_enviados = (1..3).map { |numero| datos_de_capitulo(numero, titulo) }
+  pedido = {
+    miniserie: @miniserie_data,
+    capitulos: @capitulos_enviados
+  }
+
+  post '/miniseries/capitulos', pedido.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
