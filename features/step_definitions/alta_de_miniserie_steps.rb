@@ -263,10 +263,10 @@ Entonces('{string} debería tener los capítulos 1, 2 y 3') do |titulo|
   expect(miniserie.capitulos.map(&:fecha_alta)).to all(eq(Date.new(2026, 11, 10)))
 end
 
-Cuando('cargo los capitulos 1, 2 y 3 de {string} a la vez') do |titulo|
+Cuando('cargo los capítulos 1, 2 y 3 de {string} a la vez') do |titulo|
   expect(@miniserie_data['titulo']).to eq titulo
 
-  @capitulos_enviados = (1..3).map { |numero| datos_de_capitulo(numero, titulo) }
+  @capitulos_enviados = (1..3).map { |numero| datos_de_capitulo(numero) }
   pedido = {
     miniserie: @miniserie_data,
     capitulos: @capitulos_enviados

@@ -64,7 +64,7 @@ Característica: Alta de Miniserie
       Cuando cargo el capítulo 2 de "Chernobyl"
       Y cargo el capítulo 3 de "Chernobyl"
       Entonces "Chernobyl" debería tener los capítulos 1, 2 y 3
-    @wip
+
     Escenario: AM12 - Cargar varios capítulos a la vez
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo los capítulos 1, 2 y 3 de "Chernobyl" a la vez

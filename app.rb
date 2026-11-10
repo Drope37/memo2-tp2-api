@@ -96,6 +96,12 @@ def capitulo_data_desde(params)
   )
 end
 
+def cargar_capitulo_desde(miniserie_data, capitulo_params)
+  capitulo_data = capitulo_data_desde(capitulo_params)
+  fiu_flix.cargar_capitulo_de_miniserie(miniserie_data, capitulo_data,
+                                        numero: capitulo_params[:numero])
+end
+
 def capitulo_a_json(capitulo)
   {
     id: capitulo.id,
@@ -202,14 +208,17 @@ post '/miniseries/capitulos' do
 
   miniserie_data = contenido_data_desde(@params[:miniserie])
   capitulo_params = @params[:capitulos]
-  capitulo_data = capitulo_data_desde(capitulo_params)
 
-  capitulo = fiu_flix.cargar_capitulo_de_miniserie(
-    miniserie_data, capitulo_data, numero: capitulo_params[:numero]
-  )
+  resultado = if capitulo_params.is_a?(Array)
+                capitulo_params.map do |capitulo_param|
+                  capitulo_a_json(cargar_capitulo_desde(miniserie_data, capitulo_param))
+                end
+              else
+                capitulo_a_json(cargar_capitulo_desde(miniserie_data, capitulo_params))
+              end
 
   status 201
-  json(capitulo_a_json(capitulo))
+  json(resultado)
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })
