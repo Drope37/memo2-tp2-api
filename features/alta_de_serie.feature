@@ -28,6 +28,15 @@ Característica: Alta de Serie
       Cuando cargo otra vez la serie "Dark" con los mismos datos
       Entonces debería recibir un mensaje de error de serie duplicada
 
+    Escenario: AS17 - Cargar varias series a la vez
+      Cuando cargo las series "Dark" y "The Crown" a la vez
+      Entonces las series "Dark" y "The Crown" deberían quedar registradas
+
+    Escenario: AS18 - Continuar la carga en lote si una serie es inválida
+      Cuando cargo en un mismo lote la serie "Dark", una serie sin título y la serie "The Crown"
+      Entonces solo las series "Dark" y "The Crown" deberían quedar registradas
+      Y debería informarse un error para la segunda serie del lote
+
   Regla: Capítulos y temporadas
 
     Escenario: AS5 - Cargar el primer capítulo de la temporada 1
@@ -39,6 +48,12 @@ Característica: Alta de Serie
       Dado que cargué la serie "Dark"
       Cuando cargo los capítulos 1, 2 y 3 de la temporada 1 de "Dark" a la vez
       Entonces "Dark" debería tener los capítulos 1, 2 y 3 de la temporada 1
+
+    Escenario: AS19 - Cargar en lote capítulos con un salto dentro de la temporada
+      Dado que cargué la serie "Dark"
+      Cuando cargo los capítulos 1 y 3 de la temporada 1 de "Dark" a la vez
+      Entonces "Dark" debería tener solo el capítulo 1 de la temporada 1
+      Y debería informarse un error de capítulo fuera de orden para el capítulo 3 de la temporada 1
 
     Escenario: AS7 - Cargar una temporada nueva más tarde
       Dado que cargué la serie "Dark" con los capítulos 1, 2 y 3 de la temporada 1
