@@ -90,3 +90,31 @@ Entonces('debería recibir un mensaje de error de miniserie duplicada') do
   )
   expect(RepositorioContenidos.new.all.size).to eq 1
 end
+
+Cuando('cargo las miniseries {string} y {string} a la vez') do |titulo1, titulo2|
+  miniseries = [
+    {
+      imdb_id: 'tt7366338', titulo: titulo1, generos: ['Drama'],
+      anio: 2019, directores: ['Johan Renck']
+    },
+    {
+      imdb_id: 'tt10048342', titulo: titulo2, generos: ['Drama'],
+      anio: 2020, directores: ['Scott Frank']
+    }
+  ]
+
+  post '/miniseries', miniseries.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('las miniseries {string} y {string} deberían quedar registradas') do |titulo1, titulo2|
+  expect(last_response.status).to eq 201
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.size).to eq 2
+  expect(respuesta.map { |m| m['titulo'] }).to contain_exactly(titulo1, titulo2)
+  expect(respuesta.map { |m| m['capitulos'] }).to all(eq([]))
+
+  guardadas = RepositorioContenidos.new.all
+  expect(guardadas.size).to eq 2
+  expect(guardadas.map(&:titulo)).to contain_exactly(titulo1, titulo2)
+end
