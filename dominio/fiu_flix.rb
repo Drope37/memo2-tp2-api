@@ -46,4 +46,8 @@ class FiuFlix
     @repositorio_contenidos.save(miniserie)
     miniserie
   end
+
+  def cargar_miniseries(miniseries_data)
+    miniseries_data.map { |miniserie_data| cargar_miniserie(miniserie_data) }
+  end
 end
