@@ -25,7 +25,7 @@ Característica: Registro de Usuario
       Entonces debería recibir un mensaje de error de mail requerido
       Y la cuenta de Telegram "1001" no debería quedar registrada
 
-    @wip
+    @wip @indev
     Escenario: RU4 - Registrarse sin cuenta de Telegram
       Cuando me registro sin cuenta de Telegram con el mail "juan@mail.com"
       Entonces debería recibir un mensaje de error de cuenta requerida

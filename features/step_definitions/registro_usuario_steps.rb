@@ -38,3 +38,13 @@ Entonces('la cuenta de Telegram {string} no debería quedar registrada') do |tel
   get "/usuarios/telegram/#{telegram_id}"
   expect(last_response.status).to eq 404
 end
+
+Cuando('me registro sin cuenta de Telegram con el mail {string}') do |email|
+  usuario = { email: }
+  post '/usuarios', usuario.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de cuenta requerida') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)['error']).to eq 'La cuenta de Telegram es obligatoria'
+end
