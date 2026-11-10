@@ -90,7 +90,7 @@ Característica: Alta de Miniserie
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl" sin imdb id
       Entonces debería recibir un mensaje de error de alta de capítulo
-    @wip
+
     Escenario: AM16 - Cargar un capítulo con el imdb id de otro capítulo
       Dado que cargué la miniserie "Chernobyl" con el capítulo 1 de imdb id "tt8162428"
       Cuando cargo el capítulo 2 de "Chernobyl" con imdb id "tt8162428"

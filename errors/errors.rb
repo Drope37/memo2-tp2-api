@@ -78,3 +78,9 @@ class DatosFaltantesCapituloError < ErrorDeDominio
     super('Los campos imdb_id, titulo, anio y directores son obligatorios')
   end
 end
+
+class CapituloYaRegistradoError < ErrorDeDominio
+  def initialize
+    super('El capítulo ya se encuentra registrado')
+  end
+end
