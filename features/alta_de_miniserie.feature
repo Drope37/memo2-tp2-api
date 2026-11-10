@@ -46,7 +46,7 @@ Característica: Alta de Miniserie
     Escenario: AM9 - Cargar varias miniseries a la vez
       Cuando cargo las miniseries "Chernobyl" y "Gambito de dama" a la vez
       Entonces las miniseries "Chernobyl" y "Gambito de dama" deberían quedar registradas
-    @wip
+
     Escenario: AM21 - Continuar la carga en lote si una miniserie es inválida
       Cuando cargo en un mismo lote la miniserie "Chernobyl", una miniserie sin título y la miniserie "Gambito de dama"
       Entonces solo las miniseries "Chernobyl" y "Gambito de dama" deberían quedar registradas

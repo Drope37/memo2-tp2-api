@@ -144,11 +144,19 @@ Entonces('solo las miniseries {string} y {string} deberían quedar registradas')
 end
 
 Entonces('debería informarse un error para la segunda miniserie del lote') do
+  expect(last_response.status).to eq 200
+
   respuesta = JSON.parse(last_response.body)
+  expect(respuesta).to be_an(Array)
   expect(respuesta.size).to eq 3
+
+  expect(respuesta[0]['titulo']).to eq 'Chernobyl'
   expect(respuesta[0]['error']).to be_nil
-  expect(respuesta[1]['error']).to eq(
-    'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
+
+  expect(respuesta[1]).to eq(
+    'error' => 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
   )
+
+  expect(respuesta[2]['titulo']).to eq 'Gambito de dama'
   expect(respuesta[2]['error']).to be_nil
 end

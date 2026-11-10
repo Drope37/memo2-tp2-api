@@ -90,7 +90,7 @@
           "Miniseries"
         ],
         "summary": "Alta de una o varias miniseries",
-        "description": "Recibe una miniserie (objeto) o varias (array). Cada miniserie se registra sin capítulos iniciales. Todos los campos son obligatorios, los géneros deben estar configurados y no se aceptan dos miniseries con todos los campos iguales.",
+        "description": "Recibe una miniserie (objeto) o varias (array). Cada miniserie se registra sin capítulos iniciales. Todos los campos son obligatorios, los géneros deben estar configurados y no se aceptan dos miniseries con todos los campos iguales. En la carga en lote, cada entrada se procesa por separado: las válidas se guardan y las inválidas devuelven un error en su posición, sin detener el resto del lote.",
         "requestBody": {
           "required": true,
           "content": {
@@ -119,6 +119,26 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "Resultado de un lote con uno o más errores. Se devuelve un resultado por entrada, en el mismo orden del lote: la miniserie registrada o un objeto con el error correspondiente.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/Miniserie"
+                      },
+                      {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "201": {
             "description": "Miniserie o miniseries registradas",
             "content": {
@@ -406,6 +426,7 @@
       },
       "Error": {
         "type": "object",
+        "required": ["error"],
         "properties": {
           "error": {
             "type": "string"

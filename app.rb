@@ -164,10 +164,16 @@ post '/miniseries' do
   logger.debug("POST /miniseries: #{@params}")
 
   if @params.is_a?(Array)
-    datos = @params.map { |params| miniserie_data_desde(params) }
-    miniseries = fiu_flix.cargar_miniseries(datos)
-    status 201
-    json(miniseries.map { |miniserie| miniserie_a_json(miniserie) })
+
+    resultados = @params.map do |params|
+      miniserie = fiu_flix.cargar_miniserie(miniserie_data_desde(params))
+      miniserie_a_json(miniserie)
+    rescue ErrorDeDominio => e
+      { error: e.message }
+    end
+
+    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
+    json(resultados)
   else
     miniserie = fiu_flix.cargar_miniserie(miniserie_data_desde(@params))
     status 201
