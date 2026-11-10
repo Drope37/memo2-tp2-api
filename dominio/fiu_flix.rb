@@ -29,4 +29,8 @@ class FiuFlix
     @repositorio_usuarios.save(usuario)
     usuario
   end
+
+  def usuario_de_telegram(telegram_id)
+    @repositorio_usuarios.buscar_por_telegram_id(telegram_id)
+  end
 end

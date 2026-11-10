@@ -72,4 +72,11 @@ describe FiuFlix do
 
     expect(repositorio_usuarios).to have_received(:save).with(usuario)
   end
+
+  it 'busca al usuario por su cuenta de Telegram en el repositorio de usuarios' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
+
+    expect(fiu_flix.usuario_de_telegram(1001)).to eq juan
+  end
 end
