@@ -58,7 +58,6 @@ Característica: Novedades Semanales
 
   Regla: Mismas novedades para todos los usuarios
     
-    @wip
     Escenario: NS9 - Dos usuarios piden las novedades el mismo día
       Dado que la cuenta de Telegram "2002" está registrada con el mail "ana@mail.com"
       Y que "Matrix" se cargó el "2026-11-02"

@@ -6,9 +6,9 @@ def cargar_pelicula_el(fecha, **pelicula)
   Sinatra::Application.set :proveedor_de_fecha, hoy
 end
 
-def titulos_de_las_novedades
-  expect(last_response.status).to eq 200
-  JSON.parse(last_response.body).map { |novedad| novedad['titulo'] }
+def titulos_de_las_novedades(respuesta = last_response)
+  expect(respuesta.status).to eq 200
+  JSON.parse(respuesta.body).map { |novedad| novedad['titulo'] }
 end
 
 Dado('que {string} con género {string} se cargó el {string}') do |titulo, genero, fecha|
@@ -25,6 +25,8 @@ end
 
 Cuando('pido las novedades semanales desde la cuenta de Telegram {string}') do |telegram_id|
   get '/novedades/semanales', { telegram_id: }
+  @respuestas_de_novedades ||= {}
+  @respuestas_de_novedades[telegram_id] = last_response
 end
 
 Entonces('debería recibir {string} con género {string}') do |titulo, genero|
@@ -52,4 +54,11 @@ end
 
 Entonces('debería recibir {string}, {string} y {string} en ese orden') do |primero, segundo, tercero|
   expect(titulos_de_las_novedades).to eq [primero, segundo, tercero]
+end
+
+Entonces('las dos cuentas deberían recibir {string}') do |titulo|
+  expect(@respuestas_de_novedades.size).to eq 2
+  @respuestas_de_novedades.each_value do |respuesta|
+    expect(titulos_de_las_novedades(respuesta)).to eq [titulo]
+  end
 end
