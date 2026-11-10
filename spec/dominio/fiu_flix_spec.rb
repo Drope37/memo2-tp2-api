@@ -121,4 +121,21 @@ describe FiuFlix do
     expect(miniseries.map(&:titulo)).to contain_exactly('Chernobyl', 'Gambito de dama')
     expect(repositorio_contenidos).to have_received(:save).twice
   end
+
+  it 'carga el primer capitulo de una miniserie existente' do
+    miniserie = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 11, 5))
+    capitulo_data = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
+                                     directores: ['Johan Renck'])
+    allow(repositorio_contenidos).to receive(:buscar_miniserie_por_data)
+      .with(data_de_chernobyl).and_return(miniserie)
+    allow(repositorio_contenidos).to receive(:guardar_capitulo)
+
+    capitulo = fiu_flix.cargar_capitulo_de_miniserie(data_de_chernobyl, capitulo_data, numero: 1)
+
+    expect(capitulo).to be_a(Capitulo)
+    expect(capitulo.numero).to eq 1
+    expect(capitulo.fecha_alta).to eq Date.new(2026, 11, 5)
+    expect(miniserie.capitulos).to include(capitulo)
+    expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(miniserie, capitulo)
+  end
 end

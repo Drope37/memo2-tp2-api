@@ -1,5 +1,6 @@
 require_relative 'pelicula'
 require_relative 'miniserie'
+require_relative 'capitulo'
 require_relative 'contenido_data'
 require_relative 'usuario'
 require_relative '../errors/errors'
@@ -47,5 +48,15 @@ class FiuFlix
 
   def cargar_miniseries(miniseries_data)
     miniseries_data.map { |contenido_data| cargar_miniserie(contenido_data) }
+  end
+
+  def cargar_capitulo_de_miniserie(miniserie_data, capitulo_data, numero:)
+    miniserie = @repositorio_contenidos.buscar_miniserie_por_data(miniserie_data)
+    capitulo = Capitulo.new(capitulo_data:,
+                            numero:,
+                            fecha_alta: @proveedor_de_fecha.fecha_actual)
+    miniserie.agregar_capitulo(capitulo)
+    @repositorio_contenidos.guardar_capitulo(miniserie, capitulo)
+    capitulo
   end
 end
