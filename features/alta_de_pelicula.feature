@@ -90,3 +90,9 @@ Característica: Alta de Película
     Escenario: AP14 - Cargar varias películas a la vez
       Cuando cargo las películas "Matrix" y "Titanic" a la vez
       Entonces las películas "Matrix" y "Titanic" deberían quedar registradas a la vez
+
+    @wip
+    Escenario: AP18 - Continuar la carga en lote si una película es inválida
+      Cuando cargo en un mismo lote la película "Matrix", una película sin título y la película "Titanic"
+      Entonces solo las películas "Matrix" y "Titanic" deberían quedar registradas
+      Y debería informarse un error para la segunda película del lote
