@@ -139,13 +139,6 @@ describe FiuFlix do
     expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(miniserie, capitulo)
   end
 
-  it 'devuelve como novedades semanales los contenidos del repositorio' do
-    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 2))
-    allow(repositorio_contenidos).to receive(:all).and_return([matrix])
-
-    expect(fiu_flix.novedades_semanales).to eq [matrix]
-  end
-
   it 'rechaza un capítulo si la miniserie no existe' do
     capitulo_data = CapituloData.new(
       imdb_id: 'tt8162428', titulo: '1:23:45',
@@ -162,11 +155,11 @@ describe FiuFlix do
     expect(repositorio_contenidos).not_to have_received(:guardar_capitulo)
   end
 
-  it 'deja afuera de las novedades semanales lo cargado hace más de 7 días' do
+  it 'pide como novedades semanales los contenidos cargados desde hace 7 días' do
     matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 10, 29))
-    chernobyl = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 10, 28))
-    allow(repositorio_contenidos).to receive(:all).and_return([matrix, chernobyl])
+    allow(repositorio_contenidos).to receive(:contenidos_cargados_desde)
+      .with(Date.new(2026, 10, 29)).and_return([matrix])
 
-    expect(fiu_flix.novedades_semanales.map(&:titulo)).to eq ['Matrix']
+    expect(fiu_flix.novedades_semanales).to eq [matrix]
   end
 end

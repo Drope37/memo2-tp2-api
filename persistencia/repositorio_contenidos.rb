@@ -36,6 +36,10 @@ class RepositorioContenidos < AbstractRepository
     capitulo
   end
 
+  def contenidos_cargados_desde(fecha)
+    load_collection dataset.where(Sequel[:fecha_alta] >= fecha)
+  end
+
   protected
 
   def load_object(fila)

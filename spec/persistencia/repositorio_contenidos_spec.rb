@@ -137,4 +137,15 @@ describe 'RepositorioContenidos', :integration do
       expect(repositorio.existe_miniserie?(contenido_data)).to be false
     end
   end
+
+  describe 'contenidos_cargados_desde' do
+    it 'devuelve los contenidos cargados desde la fecha indicada, inclusive' do
+      repositorio.save(matrix)
+      repositorio.save(chernobyl_miniserie)
+
+      contenidos = repositorio.contenidos_cargados_desde(Date.new(2026, 11, 10))
+
+      expect(contenidos.map(&:titulo)).to eq ['Chernobyl']
+    end
+  end
 end

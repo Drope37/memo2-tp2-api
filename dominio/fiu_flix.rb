@@ -40,7 +40,7 @@ class FiuFlix
 
   def novedades_semanales
     desde = @proveedor_de_fecha.fecha_actual - DIAS_DE_NOVEDADES
-    @repositorio_contenidos.all.select { |contenido| contenido.fecha_alta >= desde }
+    @repositorio_contenidos.contenidos_cargados_desde(desde)
   end
 
   def cargar_miniserie(contenido_data)
