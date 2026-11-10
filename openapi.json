@@ -33,7 +33,7 @@
     "/usuarios": {
       "post": {
         "summary": "Registrar un usuario",
-        "description": "Vincula una cuenta de Telegram con un mail. Cada cuenta de Telegram se registra una sola vez.",
+        "description": "Vincula una cuenta de Telegram con un mail. Cada cuenta de Telegram y cada mail se registran una sola vez. El mail se guarda sin espacios alrededor y en minúsculas.",
         "parameters": [],
         "operationId": "Registrar usuario",
         "responses": {
@@ -42,12 +42,43 @@
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Usuario" } } }
           },
           "400": {
-            "description": "Falta la cuenta de Telegram o el mail",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "example": { "error": "El mail es obligatorio" } } }
+            "description": "Falta la cuenta de Telegram o el mail, o el mail no tiene un formato válido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "mail_requerido": {
+                    "value": { "error": "El mail es obligatorio" }
+                  },
+                  "cuenta_requerida": {
+                    "value": { "error": "La cuenta de Telegram es obligatoria" }
+                  },
+                  "mail_invalido": {
+                    "value": { "error": "El mail no tiene un formato válido" }
+                  }
+                }
+              }
+            }
           },
           "409": {
-            "description": "La cuenta de Telegram ya está registrada",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "example": { "error": "La cuenta de Telegram ya está registrada" } } }
+            "description": "La cuenta de Telegram o el mail ya están registrados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "cuenta_ya_registrada": {
+                    "value": { "error": "La cuenta de Telegram ya está registrada" }
+                  },
+                  "mail_ya_registrado": {
+                    "value": { "error": "El mail ya está registrado" }
+                  }
+                }
+              }
+            }
           }
         },
         "tags": ["usuarios"],
