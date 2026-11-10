@@ -138,4 +138,11 @@ describe FiuFlix do
     expect(miniserie.capitulos).to include(capitulo)
     expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(miniserie, capitulo)
   end
+
+  it 'devuelve como novedades semanales los contenidos del repositorio' do
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 2))
+    allow(repositorio_contenidos).to receive(:all).and_return([matrix])
+
+    expect(fiu_flix.novedades_semanales).to eq [matrix]
+  end
 end

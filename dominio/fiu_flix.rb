@@ -36,6 +36,10 @@ class FiuFlix
     @repositorio_usuarios.buscar_por_telegram_id(telegram_id)
   end
 
+  def novedades_semanales
+    @repositorio_contenidos.all
+  end
+
   def cargar_miniserie(contenido_data)
     raise GeneroNoConfiguradoError if (contenido_data.generos - @generos).any?
     raise MiniserieYaRegistradaError if @repositorio_contenidos.existe_miniserie?(contenido_data)
