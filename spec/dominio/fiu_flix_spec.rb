@@ -88,15 +88,6 @@ describe FiuFlix do
     expect(fiu_flix.usuario_de_telegram(1001)).to eq juan
   end
 
-  it 'rechaza registrar una cuenta de Telegram que ya está registrada' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
-
-    expect { fiu_flix.registrar_usuario(telegram_id: 1001, email: 'otro@mail.com') }
-      .to raise_error(CuentaYaRegistradaError)
-    expect(repositorio_usuarios).not_to have_received(:save)
-  end
-
   it 'guarda la miniserie cargada en el repositorio de contenidos' do
     miniserie = fiu_flix.cargar_miniserie(data_de_chernobyl)
     expect(repositorio_contenidos).to have_received(:save).with(miniserie)

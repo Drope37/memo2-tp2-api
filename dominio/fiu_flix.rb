@@ -3,6 +3,7 @@ require_relative 'miniserie'
 require_relative 'contenido_data'
 require_relative 'usuario'
 require_relative '../errors/errors'
+require_relative 'padron_de_usuarios'
 
 class FiuFlix
   def initialize(repositorio_contenidos:, repositorio_usuarios:, proveedor_de_fecha:, generos:)
@@ -27,11 +28,7 @@ class FiuFlix
   end
 
   def registrar_usuario(telegram_id:, email:)
-    raise CuentaYaRegistradaError unless usuario_de_telegram(telegram_id).nil?
-
-    usuario = Usuario.new(telegram_id:, email:)
-    @repositorio_usuarios.save(usuario)
-    usuario
+    PadronDeUsuarios.new(@repositorio_usuarios).registrar(Usuario.new(telegram_id:, email:))
   end
 
   def usuario_de_telegram(telegram_id)

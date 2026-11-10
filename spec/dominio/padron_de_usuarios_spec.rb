@@ -1,0 +1,29 @@
+require 'spec_helper'
+require_relative '../../dominio/padron_de_usuarios'
+require_relative '../../dominio/usuario'
+require_relative '../../persistencia/repositorio_usuarios'
+
+describe PadronDeUsuarios do
+  let(:repositorio_usuarios) do
+    instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil)
+  end
+  let(:padron) { described_class.new(repositorio_usuarios) }
+
+  it 'guarda un usuario nuevo en el repositorio de usuarios' do
+    usuario = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    padron.registrar(usuario)
+
+    expect(repositorio_usuarios).to have_received(:save).with(usuario)
+  end
+
+  it 'rechaza registrar una cuenta de Telegram que ya está registrada' do
+    usuario = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(usuario)
+
+    expect do
+      padron.registrar(Usuario.new(telegram_id: 1001,
+                                   email: 'otro@mail.com'))
+    end.to raise_error(CuentaYaRegistradaError)
+    expect(repositorio_usuarios).not_to have_received(:save)
+  end
+end
