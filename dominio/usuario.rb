@@ -5,6 +5,7 @@ class Usuario
   attr_accessor :id
 
   def initialize(telegram_id:, email:, id: nil)
+    raise CuentaRequeridaError if telegram_id.nil?
     raise MailRequeridoError if email.nil?
 
     @telegram_id = telegram_id

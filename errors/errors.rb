@@ -40,3 +40,11 @@ class MailRequeridoError < ErrorDeDominio
     super
   end
 end
+
+class CuentaRequeridaError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La cuenta de Telegram es obligatoria'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

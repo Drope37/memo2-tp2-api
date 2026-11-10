@@ -11,4 +11,9 @@ describe Usuario do
   it 'no se puede crear sin mail' do
     expect { described_class.new(telegram_id: 1001, email: nil) }.to raise_error(MailRequeridoError)
   end
+
+  it 'no se puede crear sin cuenta de Telegram' do
+    expect { described_class.new(telegram_id: nil, email: 'juan@mail.com') }
+      .to raise_error(CuentaRequeridaError)
+  end
 end
