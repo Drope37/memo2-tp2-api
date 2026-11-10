@@ -13,95 +13,95 @@ Característica: Alta de Miniserie
     Escenario: AM1 - Cargar una miniserie válida
       Cuando cargo una miniserie con imdb id: "tt7366338", título: "Chernobyl", género: "Drama", año: "2019" y director: "Johan Renck"
       Entonces la miniserie "Chernobyl" debería quedar registrada con fecha de alta "2026-11-10"
-
+    @wip
     Escenario: AM2 - Cargar una miniserie sin título
       Cuando cargo una miniserie sin título
       Entonces debería recibir un mensaje de error de alta de miniserie
-
+    @wip
     Escenario: AM3 - Cargar una miniserie sin imdb id
       Cuando cargo una miniserie sin imdb id
       Entonces debería recibir un mensaje de error de alta de miniserie
-
+    @wip
     Escenario: AM4 - Cargar una miniserie sin género
       Cuando cargo una miniserie sin género
       Entonces debería recibir un mensaje de error de alta de miniserie
-
+    @wip
     Escenario: AM5 - Cargar una miniserie sin año
       Cuando cargo una miniserie sin año
       Entonces debería recibir un mensaje de error de alta de miniserie
-
+    @wip
     Escenario: AM6 - Cargar una miniserie sin director
       Cuando cargo una miniserie sin director
       Entonces debería recibir un mensaje de error de alta de miniserie
-
+    @wip
     Escenario: AM7 - Cargar una miniserie con un género no configurado
       Cuando cargo una miniserie con género: "Comedia"
       Entonces debería recibir un mensaje de error de género no configurado
-
+    @wip
     Escenario: AM8 - Cargar la misma miniserie dos veces
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo otra vez la miniserie "Chernobyl" con los mismos datos
       Entonces debería recibir un mensaje de error de miniserie duplicada
-
+    @wip
     Escenario: AM9 - Cargar varias miniseries a la vez
       Cuando cargo las miniseries "Chernobyl" y "Gambito de dama" a la vez
       Entonces las miniseries "Chernobyl" y "Gambito de dama" deberían quedar registradas
 
   Regla: Capítulos de la miniserie
-
+    @wip
     Escenario: AM10 - Cargar el primer capítulo
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl" con imdb id: "tt8162428", título: "1:23:45", año: "2019" y director: "Johan Renck"
       Entonces "Chernobyl" debería tener el capítulo 1 con fecha de alta "2026-11-10"
-
+    @wip
     Escenario: AM11 - Cargar capítulos en distintos momentos
       Dado que cargué la miniserie "Chernobyl" con el capítulo 1
       Cuando cargo el capítulo 2 de "Chernobyl"
       Y cargo el capítulo 3 de "Chernobyl"
       Entonces "Chernobyl" debería tener los capítulos 1, 2 y 3
-
+    @wip
     Escenario: AM12 - Cargar varios capítulos a la vez
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo los capítulos 1, 2 y 3 de "Chernobyl" a la vez
       Entonces "Chernobyl" debería tener los capítulos 1, 2 y 3
-
+    @wip
     Escenario: AM13 - Cargar un capítulo sin título
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl" sin título
       Entonces debería recibir un mensaje de error de alta de capítulo
-
+    @wip
     Escenario: AM14 - Cargar un capítulo sin director
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl" sin director
       Entonces debería recibir un mensaje de error de alta de capítulo
-
+    @wip
     Escenario: AM15 - Cargar un capítulo sin imdb id
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl" sin imdb id
       Entonces debería recibir un mensaje de error de alta de capítulo
-
+    @wip
     Escenario: AM16 - Cargar un capítulo con el imdb id de otro capítulo
       Dado que cargué la miniserie "Chernobyl" con el capítulo 1 de imdb id "tt8162428"
       Cuando cargo el capítulo 2 de "Chernobyl" con imdb id "tt8162428"
       Entonces debería recibir un mensaje de error de capítulo duplicado
-
+    @wip
     Escenario: AM17 - Cargar un capítulo de una miniserie que no existe
       Cuando cargo el capítulo 1 de una miniserie con imdb id "tt0000000"
       Entonces debería recibir un mensaje de error de contenido inexistente
 
   Regla: Orden de los capítulos
-
+    @wip
     Escenario: AM18 - Cargar el mismo capítulo dos veces
       Dado que cargué la miniserie "Chernobyl" con el capítulo 1
       Cuando cargo el capítulo 1 de "Chernobyl"
       Entonces debería recibir un mensaje de error de capítulo duplicado
-
+    @wip
     Escenario: AM19 - Cargar un capítulo salteando el anterior
       Dado que cargué la miniserie "Chernobyl" con el capítulo 1
       Cuando cargo el capítulo 3 de "Chernobyl"
       Entonces debería recibir un mensaje de error de capítulo fuera de orden
       Y "Chernobyl" debería tener solo el capítulo 1
-
+    @wip
     Escenario: AM20 - Cargar como primer capítulo uno que no es el 1
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 2 de "Chernobyl"

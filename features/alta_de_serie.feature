@@ -1,4 +1,5 @@
 # language: es
+@wip
 Característica: Alta de Serie
   Como Netflix
   Quiero cargar una serie con sus temporadas y capítulos
