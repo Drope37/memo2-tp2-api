@@ -101,4 +101,12 @@ describe FiuFlix do
     miniserie = fiu_flix.cargar_miniserie(data_de_chernobyl)
     expect(repositorio_contenidos).to have_received(:save).with(miniserie)
   end
+
+  it 'rechaza una miniserie con un género no configurado en el sistema' do
+    miniserie_data = MiniserieData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
+                                       generos: ['Comedia'], anio: 2019,
+                                       directores: ['Johan Renck'])
+    expect { fiu_flix.cargar_miniserie(miniserie_data) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
 end
