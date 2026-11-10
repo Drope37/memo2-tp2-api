@@ -243,6 +243,6 @@ end
 
 get '/novedades/semanales' do
   logger.debug("GET /novedades/semanales: #{params}")
-  novedades = fiu_flix.novedades_semanales
+  novedades = fiu_flix.novedades_semanales(params[:telegram_id].to_i)
   json(novedades.map { |contenido| novedad_a_json(contenido) })
 end

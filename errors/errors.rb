@@ -96,3 +96,11 @@ class CapituloFueraDeOrdenError < ErrorDeDominio
     super('El capítulo está fuera de orden')
   end
 end
+
+class CuentaNoRegistradaError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La cuenta de Telegram no está registrada'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

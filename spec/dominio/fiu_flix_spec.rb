@@ -156,10 +156,16 @@ describe FiuFlix do
   end
 
   it 'pide como novedades semanales los contenidos cargados desde hace 7 días' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 10, 29))
     allow(repositorio_contenidos).to receive(:contenidos_cargados_desde)
       .with(Date.new(2026, 10, 29)).and_return([matrix])
 
-    expect(fiu_flix.novedades_semanales).to eq [matrix]
+    expect(fiu_flix.novedades_semanales(1001)).to eq [matrix]
+  end
+
+  it 'no da novedades semanales a una cuenta de Telegram no registrada' do
+    expect { fiu_flix.novedades_semanales(3003) }.to raise_error(CuentaNoRegistradaError)
   end
 end

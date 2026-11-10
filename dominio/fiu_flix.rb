@@ -38,7 +38,9 @@ class FiuFlix
     @repositorio_usuarios.buscar_por_telegram_id(telegram_id)
   end
 
-  def novedades_semanales
+  def novedades_semanales(telegram_id)
+    raise CuentaNoRegistradaError if usuario_de_telegram(telegram_id).nil?
+
     desde = @proveedor_de_fecha.fecha_actual - DIAS_DE_NOVEDADES
     @repositorio_contenidos.contenidos_cargados_desde(desde)
   end
