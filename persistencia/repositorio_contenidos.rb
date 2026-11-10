@@ -6,28 +6,19 @@ require_relative '../dominio/capitulo'
 
 class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
-  self.model_class = 'Pelicula'
+  self.model_class = 'Contenido'
 
   def existe_pelicula?(contenido_data)
-    dataset.where(
-      tipo: 'pelicula',
-      imdb_id: contenido_data.imdb_id,
-      titulo: contenido_data.titulo,
-      generos: Sequel.pg_array(contenido_data.generos, :text),
-      anio: contenido_data.anio,
-      directores: Sequel.pg_array(contenido_data.directores, :text)
-    ).count.positive?
+    dataset_de_contenido('pelicula', contenido_data).count.positive?
   end
 
   def existe_miniserie?(contenido_data)
-    dataset.where(
-      tipo: 'miniserie',
-      imdb_id: contenido_data.imdb_id,
-      titulo: contenido_data.titulo,
-      generos: Sequel.pg_array(contenido_data.generos, :text),
-      anio: contenido_data.anio,
-      directores: Sequel.pg_array(contenido_data.directores, :text)
-    ).count.positive?
+    dataset_de_contenido('miniserie', contenido_data).count.positive?
+  end
+
+  def buscar_miniserie_por_data(contenido_data)
+    fila = dataset_de_contenido('miniserie', contenido_data).first
+    fila ? load_object(fila) : nil
   end
 
   def guardar_capitulo(miniserie, capitulo)
@@ -103,6 +94,17 @@ class RepositorioContenidos < AbstractRepository
       directores: Sequel.pg_array(contenido.directores, :text),
       fecha_alta: contenido.fecha_alta
     }
+  end
+
+  def dataset_de_contenido(tipo, contenido_data)
+    dataset.where(
+      tipo:,
+      imdb_id: contenido_data.imdb_id,
+      titulo: contenido_data.titulo,
+      generos: Sequel.pg_array(contenido_data.generos, :text),
+      anio: contenido_data.anio,
+      directores: Sequel.pg_array(contenido_data.directores, :text)
+    )
   end
 
   def tipo_de_contenido(contenido)

@@ -74,6 +74,26 @@ describe 'RepositorioContenidos', :integration do
     )
   end
 
+  describe 'buscar_miniserie_por_data' do
+    it 'busca una miniserie por todos sus datos' do
+      repositorio.save(chernobyl_miniserie)
+
+      otros_datos = ContenidoData.new(
+        imdb_id: chernobyl_miniserie.imdb_id,
+        titulo: 'Otra miniserie',
+        generos: chernobyl_miniserie.generos,
+        anio: chernobyl_miniserie.anio,
+        directores: chernobyl_miniserie.directores
+      )
+
+      encontrada = repositorio.buscar_miniserie_por_data(chernobyl_miniserie.contenido_data)
+
+      expect(encontrada).to be_a(Miniserie)
+      expect(encontrada.id).to eq chernobyl_miniserie.id
+      expect(repositorio.buscar_miniserie_por_data(otros_datos)).to be_nil
+    end
+  end
+
   describe 'existe_pelicula?' do
     it 'devuelve true si la película ya existe en el repositorio' do
       repositorio.save(matrix)
