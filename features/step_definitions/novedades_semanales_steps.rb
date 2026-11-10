@@ -62,3 +62,9 @@ Entonces('las dos cuentas deberían recibir {string}') do |titulo|
     expect(titulos_de_las_novedades(respuesta)).to eq [titulo]
   end
 end
+
+Entonces('debería recibir un mensaje de error de usuario no registrado') do
+  expect(last_response.status).to eq 403
+  error = JSON.parse(last_response.body)['error']
+  expect(error).to eq 'La cuenta de Telegram no está registrada'
+end

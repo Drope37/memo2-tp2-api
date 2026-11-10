@@ -67,7 +67,6 @@ Característica: Novedades Semanales
 
   Regla: Solo usuarios registrados
     
-    @wip
     Escenario: NS10 - Usuario no registrado pide las novedades
       Dado que la cuenta de Telegram "3003" no está registrada
       Cuando pido las novedades semanales desde la cuenta de Telegram "3003"
