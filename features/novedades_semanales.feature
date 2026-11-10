@@ -26,7 +26,6 @@ Característica: Novedades Semanales
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir "Matrix"
     
-    @wip
     Escenario: NS4 - Contenido cargado hace exactamente 7 días
       Dado que "Matrix" se cargó el "2026-10-29"
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
