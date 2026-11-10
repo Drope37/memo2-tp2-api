@@ -1,10 +1,12 @@
 require_relative 'pelicula_data'
 require_relative 'pelicula'
+require_relative 'usuario'
 require_relative '../errors/errors'
 
 class FiuFlix
-  def initialize(repositorio_contenidos:, proveedor_de_fecha:, generos:)
+  def initialize(repositorio_contenidos:, repositorio_usuarios:, proveedor_de_fecha:, generos:)
     @repositorio_contenidos = repositorio_contenidos
+    @repositorio_usuarios = repositorio_usuarios
     @proveedor_de_fecha = proveedor_de_fecha
     @generos = generos
   end
@@ -20,5 +22,11 @@ class FiuFlix
 
   def cargar_peliculas(peliculas_data)
     peliculas_data.map { |pelicula_data| cargar_pelicula(pelicula_data) }
+  end
+
+  def registrar_usuario(telegram_id:, email:)
+    usuario = Usuario.new(telegram_id:, email:)
+    @repositorio_usuarios.save(usuario)
+    usuario
   end
 end

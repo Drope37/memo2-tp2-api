@@ -2,15 +2,18 @@ require 'spec_helper'
 require 'date'
 require_relative '../../dominio/fiu_flix'
 require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_usuarios'
 
 describe FiuFlix do
   let(:repositorio_contenidos) { instance_double('RepositorioContenidos', save: nil) }
+  let(:repositorio_usuarios) { instance_double('RepositorioUsuarios', save: nil) }
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
   end
   let(:generos) { ['Acción', 'Ciencia ficción', 'Drama'] }
   let(:fiu_flix) do
-    described_class.new(repositorio_contenidos:, proveedor_de_fecha:, generos:)
+    described_class.new(repositorio_contenidos:, repositorio_usuarios:, proveedor_de_fecha:,
+                        generos:)
   end
   let(:data_de_matrix) do
     PeliculaData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
@@ -62,5 +65,11 @@ describe FiuFlix do
     expect(peliculas.size).to eq 2
     expect(peliculas.map(&:titulo)).to contain_exactly('Titanic', 'Matrix')
     expect(repositorio_contenidos).to have_received(:save).twice
+  end
+
+  it 'guarda el usuario registrado en el repositorio de usuarios' do
+    usuario = fiu_flix.registrar_usuario(telegram_id: 1001, email: 'juan@mail.com')
+
+    expect(repositorio_usuarios).to have_received(:save).with(usuario)
   end
 end
