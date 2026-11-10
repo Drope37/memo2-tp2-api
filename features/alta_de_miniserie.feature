@@ -75,17 +75,17 @@ Característica: Alta de Miniserie
       Cuando cargo los capítulos 1 y 3 de "Chernobyl" a la vez
       Entonces "Chernobyl" debería tener solo el capítulo 1
       Y debería informarse un error de capítulo fuera de orden para el capítulo 3
-    @wip
+
     Escenario: AM13 - Cargar un capítulo sin título
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl" sin título
       Entonces debería recibir un mensaje de error de alta de capítulo
-    @wip
+
     Escenario: AM14 - Cargar un capítulo sin director
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl" sin director
       Entonces debería recibir un mensaje de error de alta de capítulo
-    @wip
+
     Escenario: AM15 - Cargar un capítulo sin imdb id
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 1 de "Chernobyl" sin imdb id

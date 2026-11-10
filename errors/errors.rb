@@ -72,3 +72,9 @@ class MailYaRegistradoError < ErrorDeDominio
     super
   end
 end
+
+class DatosFaltantesCapituloError < ErrorDeDominio
+  def initialize
+    super('Los campos imdb_id, titulo, anio y directores son obligatorios')
+  end
+end

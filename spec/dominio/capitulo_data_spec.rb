@@ -17,4 +17,48 @@ describe CapituloData do
       directores: ['Johan Renck']
     )
   end
+
+  it 'no se puede crear sin imdb_id' do
+    expect do
+      described_class.new(
+        imdb_id: nil,
+        titulo: '1:23:45',
+        anio: 2019,
+        directores: ['Johan Renck']
+      )
+    end.to raise_error(DatosFaltantesCapituloError)
+  end
+
+  it 'no se puede crear sin título' do
+    expect do
+      described_class.new(
+        imdb_id: 'tt8162428',
+        titulo: nil,
+        anio: 2019,
+        directores: ['Johan Renck']
+      )
+    end.to raise_error(DatosFaltantesCapituloError)
+  end
+
+  it 'no se puede crear sin año' do
+    expect do
+      described_class.new(
+        imdb_id: 'tt8162428',
+        titulo: '1:23:45',
+        anio: nil,
+        directores: ['Johan Renck']
+      )
+    end.to raise_error(DatosFaltantesCapituloError)
+  end
+
+  it 'no se puede crear sin directores' do
+    expect do
+      described_class.new(
+        imdb_id: 'tt8162428',
+        titulo: '1:23:45',
+        anio: 2019,
+        directores: nil
+      )
+    end.to raise_error(DatosFaltantesCapituloError)
+  end
 end

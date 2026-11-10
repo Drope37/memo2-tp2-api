@@ -274,3 +274,37 @@ Cuando('cargo los capítulos 1, 2 y 3 de {string} a la vez') do |titulo|
 
   post '/miniseries/capitulos', pedido.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
+
+def cargar_capitulo_sin(numero, campo)
+  capitulo = datos_de_capitulo(numero)
+  capitulo.delete(campo)
+
+  pedido = { miniserie: @miniserie_data, capitulos: capitulo }
+  post '/miniseries/capitulos', pedido.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Cuando('cargo el capítulo {int} de {string} sin título') do |numero, titulo|
+  expect(@miniserie_data['titulo']).to eq titulo
+  cargar_capitulo_sin(numero, :titulo)
+end
+
+Cuando('cargo el capítulo {int} de {string} sin director') do |numero, titulo|
+  expect(@miniserie_data['titulo']).to eq titulo
+  cargar_capitulo_sin(numero, :directores)
+end
+
+Cuando('cargo el capítulo {int} de {string} sin imdb id') do |numero, titulo|
+  expect(@miniserie_data['titulo']).to eq titulo
+  cargar_capitulo_sin(numero, :imdb_id)
+end
+
+Entonces('debería recibir un mensaje de error de alta de capítulo') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq(
+    'error' => 'Los campos imdb_id, titulo, anio y directores son obligatorios'
+  )
+
+  miniserie = RepositorioContenidos.new.find(@miniserie_id)
+  expect(miniserie.capitulos).to be_empty
+end
