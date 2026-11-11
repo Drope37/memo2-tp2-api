@@ -28,3 +28,22 @@ Entonces('la serie {string} debería quedar registrada con fecha de alta {string
   expect(guardadas.first.titulo).to eq titulo
   expect(guardadas.first.fecha_alta).to eq Date.parse(fecha_alta)
 end
+
+Cuando('cargo una serie sin título') do
+  serie = {
+    imdb_id: 'tt5753856',
+    generos: ['Ciencia ficción'],
+    anio: 2017,
+    directores: ['Baran bo Odar']
+  }
+
+  post '/series', serie.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de alta de serie') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)['error']).to eq(
+    'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
+  )
+  expect(RepositorioContenidos.new.all).to be_empty
+end

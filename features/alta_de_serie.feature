@@ -13,7 +13,7 @@ Característica: Alta de Serie
     Escenario: AS1 - Cargar una serie válida
       Cuando cargo una serie con imdb id: "tt5753856", título: "Dark", género: "Ciencia ficción", año: "2017" y director: "Baran bo Odar"
       Entonces la serie "Dark" debería quedar registrada con fecha de alta "2026-11-10"
-    @wip
+
     Escenario: AS2 - Cargar una serie sin título
       Cuando cargo una serie sin título
       Entonces debería recibir un mensaje de error de alta de serie
