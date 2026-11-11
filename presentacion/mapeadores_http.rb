@@ -1,0 +1,58 @@
+def contenido_a_json(contenido)
+  {
+    id: contenido.id,
+    imdb_id: contenido.imdb_id,
+    titulo: contenido.titulo,
+    generos: contenido.generos,
+    anio: contenido.anio,
+    directores: contenido.directores,
+    fecha_alta: contenido.fecha_alta.iso8601
+  }
+end
+
+def miniserie_a_json(miniserie)
+  contenido_a_json(miniserie).merge(capitulos: miniserie.capitulos)
+end
+
+def serie_a_json(serie)
+  contenido_a_json(serie).merge(capitulos: serie.capitulos)
+end
+
+def usuario_a_json(usuario)
+  { id: usuario.id, telegram_id: usuario.telegram_id, email: usuario.email }
+end
+
+def contenido_data_desde(params)
+  ContenidoData.new(
+    imdb_id: params[:imdb_id],
+    titulo: params[:titulo],
+    generos: params[:generos],
+    anio: params[:anio],
+    directores: params[:directores]
+  )
+end
+
+def capitulo_data_desde(params)
+  CapituloData.new(
+    imdb_id: params[:imdb_id],
+    titulo: params[:titulo],
+    anio: params[:anio],
+    directores: params[:directores]
+  )
+end
+
+def capitulo_a_json(capitulo)
+  {
+    id: capitulo.id,
+    imdb_id: capitulo.imdb_id,
+    numero: capitulo.numero,
+    titulo: capitulo.titulo,
+    anio: capitulo.anio,
+    directores: capitulo.directores,
+    fecha_alta: capitulo.fecha_alta.iso8601
+  }
+end
+
+def novedad_a_json(contenido)
+  { titulo: contenido.titulo, generos: contenido.generos }
+end

@@ -6,6 +6,7 @@ require_relative './config/configuration'
 require_relative './lib/version'
 Dir[File.join(__dir__, 'dominio', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
+require_relative './presentacion/mapeadores_http'
 
 CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
@@ -49,87 +50,10 @@ def fiu_flix
               generos: settings.generos)
 end
 
-def pelicula_a_json(pelicula)
-  {
-    id: pelicula.id,
-    imdb_id: pelicula.imdb_id,
-    titulo: pelicula.titulo,
-    generos: pelicula.generos,
-    anio: pelicula.anio,
-    directores: pelicula.directores,
-    fecha_alta: pelicula.fecha_alta.iso8601
-  }
-end
-
-def miniserie_a_json(miniserie)
-  {
-    id: miniserie.id,
-    imdb_id: miniserie.imdb_id,
-    titulo: miniserie.titulo,
-    generos: miniserie.generos,
-    anio: miniserie.anio,
-    directores: miniserie.directores,
-    fecha_alta: miniserie.fecha_alta.iso8601,
-    capitulos: miniserie.capitulos
-  }
-end
-
-def usuario_a_json(usuario)
-  { id: usuario.id, telegram_id: usuario.telegram_id, email: usuario.email }
-end
-
-def contenido_data_desde(params)
-  ContenidoData.new(
-    imdb_id: params[:imdb_id],
-    titulo: params[:titulo],
-    generos: params[:generos],
-    anio: params[:anio],
-    directores: params[:directores]
-  )
-end
-
-def capitulo_data_desde(params)
-  CapituloData.new(
-    imdb_id: params[:imdb_id],
-    titulo: params[:titulo],
-    anio: params[:anio],
-    directores: params[:directores]
-  )
-end
-
 def cargar_capitulo_desde(miniserie_data, capitulo_params)
   capitulo_data = capitulo_data_desde(capitulo_params)
   fiu_flix.cargar_capitulo_de_miniserie(miniserie_data, capitulo_data,
                                         numero: capitulo_params[:numero])
-end
-
-def capitulo_a_json(capitulo)
-  {
-    id: capitulo.id,
-    imdb_id: capitulo.imdb_id,
-    numero: capitulo.numero,
-    titulo: capitulo.titulo,
-    anio: capitulo.anio,
-    directores: capitulo.directores,
-    fecha_alta: capitulo.fecha_alta.iso8601
-  }
-end
-
-def serie_a_json(serie)
-  {
-    id: serie.id,
-    imdb_id: serie.imdb_id,
-    titulo: serie.titulo,
-    generos: serie.generos,
-    anio: serie.anio,
-    directores: serie.directores,
-    fecha_alta: serie.fecha_alta.iso8601,
-    capitulos: serie.capitulos
-  }
-end
-
-def novedad_a_json(contenido)
-  { titulo: contenido.titulo, generos: contenido.generos }
 end
 
 def resultado_de_capitulo_en_lote(miniserie_data, capitulo_params)
@@ -140,13 +64,24 @@ rescue ErrorDeDominio => e
   { error: e.message }
 end
 
-options '*' do
-  habilitar_cors(response)
-  200
+def responder_alta_en_lote(params)
+  resultados = params.map do |param|
+    yield(param)
+  rescue ErrorDeDominio => e
+    { error: e.message }
+  end
+
+  status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
+  json(resultados)
 end
 
 def servir_swagger
   erb :swagger
+end
+
+options '*' do
+  habilitar_cors(response)
+  200
 end
 
 get '/version' do
@@ -196,19 +131,16 @@ post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
 
   if @params.is_a?(Array)
-    resultados = @params.map do |params|
-      pelicula_a_json(fiu_flix.cargar_pelicula(contenido_data_desde(params)))
-    rescue ErrorDeDominio => e
-      { error: e.message }
+    responder_alta_en_lote(@params) do |params|
+      contenido_data = contenido_data_desde(params)
+      pelicula = fiu_flix.cargar_pelicula(contenido_data)
+      contenido_a_json(pelicula)
     end
-
-    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
-    json(resultados)
   else
     contenido_data = contenido_data_desde(@params)
     pelicula = fiu_flix.cargar_pelicula(contenido_data)
     status 201
-    json(pelicula_a_json(pelicula))
+    json(contenido_a_json(pelicula))
   end
 rescue ErrorDeDominio => e
   status 400
@@ -219,18 +151,14 @@ post '/miniseries' do
   logger.debug("POST /miniseries: #{@params}")
 
   if @params.is_a?(Array)
-
-    resultados = @params.map do |params|
-      miniserie = fiu_flix.cargar_miniserie(contenido_data_desde(params))
+    responder_alta_en_lote(@params) do |params|
+      contenido_data = contenido_data_desde(params)
+      miniserie = fiu_flix.cargar_miniserie(contenido_data)
       miniserie_a_json(miniserie)
-    rescue ErrorDeDominio => e
-      { error: e.message }
     end
-
-    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
-    json(resultados)
   else
-    miniserie = fiu_flix.cargar_miniserie(contenido_data_desde(@params))
+    contenido_data = contenido_data_desde(@params)
+    miniserie = fiu_flix.cargar_miniserie(contenido_data)
     status 201
     json(miniserie_a_json(miniserie))
   end
@@ -243,16 +171,14 @@ post '/series' do
   logger.debug("POST /series: #{@params}")
 
   if @params.is_a?(Array)
-    resultados = @params.map do |params|
-      serie_a_json(fiu_flix.cargar_serie(contenido_data_desde(params)))
-    rescue ErrorDeDominio => e
-      { error: e.message }
+    responder_alta_en_lote(@params) do |params|
+      contenido_data = contenido_data_desde(params)
+      serie = fiu_flix.cargar_serie(contenido_data)
+      serie_a_json(serie)
     end
-
-    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
-    json(resultados)
   else
-    serie = fiu_flix.cargar_serie(contenido_data_desde(@params))
+    contenido_data = contenido_data_desde(@params)
+    serie = fiu_flix.cargar_serie(contenido_data)
     status 201
     json(serie_a_json(serie))
   end
@@ -268,12 +194,9 @@ post '/miniseries/capitulos' do
   capitulo_params = @params[:capitulos]
 
   if capitulo_params.is_a?(Array)
-    resultados = capitulo_params.map do |param|
+    responder_alta_en_lote(capitulo_params) do |param|
       resultado_de_capitulo_en_lote(miniserie_data, param)
     end
-
-    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
-    json(resultados)
   else
     capitulo = cargar_capitulo_desde(miniserie_data, capitulo_params)
     status 201
