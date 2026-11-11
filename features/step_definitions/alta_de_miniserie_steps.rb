@@ -299,7 +299,7 @@ Entonces('debería recibir un mensaje de error de alta de capítulo') do
     'error' => 'Los campos imdb_id, titulo, anio y directores son obligatorios'
   )
 
-  miniserie = RepositorioContenidos.new.find(@miniserie_id)
+  miniserie = RepositorioContenidos.new.find(@miniserie_id || @serie_id)
   expect(miniserie.capitulos).to be_empty
 end
 

@@ -79,6 +79,12 @@ class DatosFaltantesCapituloError < ErrorDeDominio
   end
 end
 
+class CapituloSinTemporadaError < ErrorDeDominio
+  def initialize
+    super('El capítulo debe tener una temporada asociada')
+  end
+end
+
 class CapituloYaRegistradoError < ErrorDeDominio
   def initialize
     super('El capítulo ya se encuentra registrado')

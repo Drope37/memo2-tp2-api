@@ -79,22 +79,22 @@ Característica: Alta de Serie
       Dado que cargué la serie "Dark" con el capítulo 1 de la temporada 1
       Cuando cargo el capítulo 1 de la temporada 3 de "Dark"
       Entonces "Dark" debería tener las temporadas 1 y 3
-    @wip
+
     Escenario: AS9 - Cargar un capítulo sin título
       Dado que cargué la serie "Dark"
       Cuando cargo el capítulo 1 de la temporada 1 de "Dark" sin título
       Entonces debería recibir un mensaje de error de alta de capítulo
-    @wip
+
     Escenario: AS10 - Cargar un capítulo sin temporada
       Dado que cargué la serie "Dark"
       Cuando cargo el capítulo 1 de "Dark" sin temporada
-      Entonces debería recibir un mensaje de error de alta de capítulo
-    @wip
+      Entonces debería recibir un mensaje de error de alta de capítulo por falta de temporada
+
     Escenario: AS11 - Cargar un capítulo sin imdb id
       Dado que cargué la serie "Dark"
       Cuando cargo el capítulo 1 de la temporada 1 de "Dark" sin imdb id
       Entonces debería recibir un mensaje de error de alta de capítulo
-    @wip
+
     Escenario: AS12 - Cargar un capítulo de una serie que no existe
       Cuando cargo el capítulo 1 de la temporada 1 de una serie con imdb id "tt0000000"
       Entonces debería recibir un mensaje de error de contenido inexistente

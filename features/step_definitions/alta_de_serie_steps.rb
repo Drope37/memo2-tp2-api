@@ -278,3 +278,35 @@ Entonces('{string} debería tener las temporadas {int} y {int}') do |titulo, pri
   expect(serie.capitulos.select { |capitulo| capitulo.temporada == nueva }.map(&:numero))
     .to eq [1]
 end
+
+def enviar_capitulo_de_serie_sin(numero, temporada, campo)
+  capitulo = datos_de_capitulo_de_serie(numero, temporada)
+  capitulo.delete(campo)
+  enviar_capitulos_de_serie(capitulo)
+end
+
+Cuando('cargo el capítulo {int} de la temporada {int} de {string} sin título') do |numero, temporada, _titulo|
+  enviar_capitulo_de_serie_sin(numero, temporada, :titulo)
+end
+
+Cuando('cargo el capítulo {int} de la temporada {int} de {string} sin imdb id') do |numero, temporada, _titulo|
+  enviar_capitulo_de_serie_sin(numero, temporada, :imdb_id)
+end
+
+Cuando('cargo el capítulo {int} de {string} sin temporada') do |numero, _titulo|
+  enviar_capitulo_de_serie_sin(numero, 1, :temporada)
+end
+
+Cuando('cargo el capítulo {int} de la temporada {int} de una serie con imdb id {string}') do |numero, temporada, imdb_id|
+  post "/series/#{imdb_id}/capitulos",
+       datos_de_capitulo_de_serie(numero, temporada).to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de alta de capítulo por falta de temporada') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq(
+    'error' => 'El capítulo debe tener una temporada asociada'
+  )
+  expect(RepositorioContenidos.new.find(@serie_id).capitulos).to be_empty
+end

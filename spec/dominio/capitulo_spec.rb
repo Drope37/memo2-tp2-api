@@ -27,4 +27,11 @@ describe Capitulo do
       temporada: 1
     )
   end
+
+  it 'rechaza un capítulo sin temporada' do
+    fecha_alta = Date.new(2026, 11, 10)
+    expect do
+      described_class.new(capitulo_data:, numero: 1, fecha_alta:, temporada: nil)
+    end.to raise_error(CapituloSinTemporadaError)
+  end
 end

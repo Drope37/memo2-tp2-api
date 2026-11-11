@@ -11,6 +11,8 @@ class Capitulo
   def_delegators :@capitulo_data, :imdb_id, :titulo, :anio, :directores
 
   def initialize(capitulo_data:, numero:, fecha_alta:, temporada: 1, id: nil)
+    raise CapituloSinTemporadaError if temporada.nil?
+
     @capitulo_data = capitulo_data
     @numero = numero
     @temporada = temporada
