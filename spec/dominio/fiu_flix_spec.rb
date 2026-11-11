@@ -27,6 +27,10 @@ describe FiuFlix do
     ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl', generos: ['Drama'], anio: 2019,
                       directores: ['Johan Renck'])
   end
+  let(:data_de_dark) do
+    ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
+                      anio: 2017, directores: ['Baran bo Odar'])
+  end
 
   it 'guarda la película cargada en el repositorio de contenidos' do
     pelicula = fiu_flix.cargar_pelicula(data_de_matrix)
@@ -146,5 +150,14 @@ describe FiuFlix do
 
   it 'no da novedades semanales a una cuenta de Telegram no registrada' do
     expect { fiu_flix.novedades_semanales(3003) }.to raise_error(CuentaNoRegistradaError)
+  end
+
+  it 'carga una serie con todos sus datos' do
+    serie = fiu_flix.cargar_serie(data_de_dark)
+
+    expect(repositorio_contenidos).to have_received(:save).with(serie)
+    expect(serie).to be_a(Serie)
+    expect(serie.contenido_data).to eq data_de_dark
+    expect(serie.fecha_alta).to eq Date.new(2026, 11, 5)
   end
 end

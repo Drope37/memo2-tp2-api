@@ -1,5 +1,6 @@
 require_relative 'pelicula'
 require_relative 'miniserie'
+require_relative 'serie'
 require_relative 'capitulo'
 require_relative 'contenido_data'
 require_relative 'usuario'
@@ -49,6 +50,15 @@ class FiuFlix
                               fecha_alta: @proveedor_de_fecha.fecha_actual)
     @repositorio_contenidos.save(miniserie)
     miniserie
+  end
+
+  def cargar_serie(contenido_data)
+    serie = Serie.new(
+      contenido_data:,
+      fecha_alta: @proveedor_de_fecha.fecha_actual
+    )
+    @repositorio_contenidos.save(serie)
+    serie
   end
 
   def cargar_capitulo_de_miniserie(miniserie_data, capitulo_data, numero:)

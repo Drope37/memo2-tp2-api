@@ -115,6 +115,19 @@ def capitulo_a_json(capitulo)
   }
 end
 
+def serie_a_json(serie)
+  {
+    id: serie.id,
+    imdb_id: serie.imdb_id,
+    titulo: serie.titulo,
+    generos: serie.generos,
+    anio: serie.anio,
+    directores: serie.directores,
+    fecha_alta: serie.fecha_alta.iso8601,
+    capitulos: serie.capitulos
+  }
+end
+
 def novedad_a_json(contenido)
   { titulo: contenido.titulo, generos: contenido.generos }
 end
@@ -215,6 +228,17 @@ post '/miniseries' do
     status 201
     json(miniserie_a_json(miniserie))
   end
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
+end
+
+post '/series' do
+  logger.debug("POST /series: #{@params}")
+
+  serie = fiu_flix.cargar_serie(contenido_data_desde(@params))
+  status 201
+  json(serie_a_json(serie))
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })

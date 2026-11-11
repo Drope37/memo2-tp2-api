@@ -9,7 +9,7 @@ Característica: Alta de Serie
     Y que hoy es "2026-11-10"
 
   Regla: Alta de la serie
-    @wip
+
     Escenario: AS1 - Cargar una serie válida
       Cuando cargo una serie con imdb id: "tt5753856", título: "Dark", género: "Ciencia ficción", año: "2017" y director: "Baran bo Odar"
       Entonces la serie "Dark" debería quedar registrada con fecha de alta "2026-11-10"
