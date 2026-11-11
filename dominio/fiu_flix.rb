@@ -53,6 +53,8 @@ class FiuFlix
   end
 
   def cargar_serie(contenido_data)
+    raise GeneroNoConfiguradoError if (contenido_data.generos - @generos).any?
+
     serie = Serie.new(
       contenido_data:,
       fecha_alta: @proveedor_de_fecha.fecha_actual

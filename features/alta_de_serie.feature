@@ -34,7 +34,6 @@ Característica: Alta de Serie
       Cuando cargo una serie sin director
       Entonces debería recibir un mensaje de error de alta de serie
 
-    @wip
     Escenario: AS3 - Cargar una serie con un género no configurado
       Cuando cargo una serie con género: "Comedia"
       Entonces debería recibir un mensaje de error de género no configurado

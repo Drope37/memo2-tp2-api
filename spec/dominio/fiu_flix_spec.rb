@@ -160,4 +160,14 @@ describe FiuFlix do
     expect(serie.contenido_data).to eq data_de_dark
     expect(serie.fecha_alta).to eq Date.new(2026, 11, 5)
   end
+
+  it 'rechaza una serie con un género no configurado' do
+    datos = ContenidoData.new(
+      imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Comedia'],
+      anio: 2017, directores: ['Baran bo Odar']
+    )
+
+    expect { fiu_flix.cargar_serie(datos) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
 end
