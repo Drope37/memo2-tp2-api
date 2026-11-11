@@ -214,9 +214,18 @@ end
 post '/series/:serie_id/capitulos' do
   logger.debug("POST /series/#{params[:serie_id]}/capitulos: #{@json_body}")
 
-  capitulo = cargar_capitulo_de_serie_desde(params[:serie_id], @json_body)
-  status 201
-  json(capitulo_de_serie_a_json(capitulo))
+  serie_imdb_id = params[:serie_id]
+
+  if @json_body.is_a?(Array)
+    responder_alta_en_lote(@json_body) do |param|
+      capitulo = cargar_capitulo_de_serie_desde(serie_imdb_id, param)
+      capitulo_de_serie_a_json(capitulo)
+    end
+  else
+    capitulo = cargar_capitulo_de_serie_desde(serie_imdb_id, @json_body)
+    status 201
+    json(capitulo_de_serie_a_json(capitulo))
+  end
 rescue ContenidoInexistenteError => e
   status 404
   json({ error: e.message })

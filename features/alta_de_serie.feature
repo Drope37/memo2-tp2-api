@@ -58,7 +58,7 @@ Característica: Alta de Serie
       Dado que cargué la serie "Dark"
       Cuando cargo el capítulo 1 de la temporada 1 de "Dark" con imdb id: "tt6305578", título: "Secretos", año: "2017" y director: "Baran bo Odar"
       Entonces "Dark" debería tener el capítulo 1 de la temporada 1 con fecha de alta "2026-11-10"
-    @wip
+
     Escenario: AS6 - Cargar una temporada completa a la vez
       Dado que cargué la serie "Dark"
       Cuando cargo los capítulos 1, 2 y 3 de la temporada 1 de "Dark" a la vez

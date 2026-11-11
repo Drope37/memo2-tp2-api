@@ -197,3 +197,36 @@ Entonces('{string} debería tener el capítulo {int} de la temporada {int} con f
     fecha_alta: Date.parse(fecha_alta)
   )
 end
+
+Cuando('cargo los capítulos 1, 2 y 3 de la temporada {int} de {string} a la vez') do |temporada, _titulo|
+  @capitulos_enviados = [
+    { imdb_id: 'tt6305578', titulo: 'Secretos', numero: 1, temporada:, anio: 2017,
+      directores: ['Baran bo Odar'] },
+    { imdb_id: 'tt6305579', titulo: 'Mentiras', numero: 2, temporada:, anio: 2017,
+      directores: ['Baran bo Odar'] },
+    { imdb_id: 'tt6305580', titulo: 'Pasado y presente', numero: 3, temporada:, anio: 2017,
+      directores: ['Baran bo Odar'] }
+  ]
+
+  post "/series/#{@serie_imdb_id}/capitulos", @capitulos_enviados.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('{string} debería tener los capítulos 1, 2 y 3 de la temporada {int}') do |titulo, temporada|
+  expect(last_response.status).to eq 201
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta).to be_a(Array)
+  expect(respuesta.size).to eq 3
+  expect(respuesta.map { |capitulo| capitulo['numero'] }).to eq [1, 2, 3]
+  expect(respuesta.map { |capitulo| capitulo['temporada'] }).to eq [temporada] * 3
+  expect(respuesta.map { |capitulo| capitulo['imdb_id'] })
+    .to eq(@capitulos_enviados.map { |capitulo| capitulo[:imdb_id] })
+
+  serie = RepositorioContenidos.new.find(@serie_id)
+  expect(serie.titulo).to eq titulo
+  expect(serie.capitulos.map(&:numero)).to eq [1, 2, 3]
+  expect(serie.capitulos.map(&:temporada)).to eq [temporada] * 3
+  expect(serie.capitulos.map(&:imdb_id))
+    .to eq(@capitulos_enviados.map { |capitulo| capitulo[:imdb_id] })
+end
