@@ -197,3 +197,32 @@ Cuando('cargo una película con la lista de directores vacía') do
                directores: [] }
   post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
+
+Cuando('cargo en un mismo lote la película {string}, una película sin título y la película {string}') do |titulo1, titulo3|
+  peliculas = [
+    { imdb_id: 'tt0133093', titulo: titulo1, generos: ['Acción'], anio: 1999,
+      directores: ['Wachowski'] },
+    { imdb_id: 'tt0000001', generos: ['Drama'], anio: 2000,
+      directores: ['Otro director'] },
+    { imdb_id: 'tt0120338', titulo: titulo3, generos: ['Drama'], anio: 1997,
+      directores: ['James Cameron'] }
+  ]
+  post '/peliculas', peliculas.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('solo las películas {string} y {string} deberían quedar registradas') do |titulo1, titulo3|
+  guardadas = RepositorioContenidos.new.all
+  expect(guardadas.map(&:titulo)).to contain_exactly(titulo1, titulo3)
+end
+
+Entonces('debería informarse un error para la segunda película del lote') do
+  expect(last_response.status).to eq 200
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.size).to eq 3
+  expect(respuesta[0]['titulo']).to eq 'Matrix'
+  expect(respuesta[1]).to eq(
+    'error' => 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
+  )
+  expect(respuesta[2]['titulo']).to eq 'Titanic'
+end
