@@ -101,16 +101,6 @@ describe FiuFlix do
     expect(repositorio_contenidos).not_to have_received(:save)
   end
 
-  it 'carga varias miniseries a la vez' do
-    data_de_gambito = ContenidoData.new(
-      imdb_id: 'tt10048342', titulo: 'Gambito de dama', generos: ['Drama'],
-      anio: 2020, directores: ['Scott Frank']
-    )
-    miniseries = fiu_flix.cargar_miniseries([data_de_chernobyl, data_de_gambito])
-    expect(miniseries.map(&:titulo)).to contain_exactly('Chernobyl', 'Gambito de dama')
-    expect(repositorio_contenidos).to have_received(:save).twice
-  end
-
   it 'carga el primer capitulo de una miniserie existente' do
     miniserie = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 11, 5))
     capitulo_data = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,

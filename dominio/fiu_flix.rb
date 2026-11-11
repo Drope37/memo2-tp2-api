@@ -51,10 +51,6 @@ class FiuFlix
     miniserie
   end
 
-  def cargar_miniseries(miniseries_data)
-    miniseries_data.map { |contenido_data| cargar_miniserie(contenido_data) }
-  end
-
   def cargar_capitulo_de_miniserie(miniserie_data, capitulo_data, numero:)
     miniserie = @repositorio_contenidos.buscar_miniserie_por_data(miniserie_data)
     raise ContenidoInexistenteError if miniserie.nil?
