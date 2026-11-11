@@ -17,6 +17,23 @@ Característica: Alta de Serie
     Escenario: AS2 - Cargar una serie sin título
       Cuando cargo una serie sin título
       Entonces debería recibir un mensaje de error de alta de serie
+
+    Escenario: AS2.1 - Cargar una serie sin imdb id
+      Cuando cargo una serie sin imdb id
+      Entonces debería recibir un mensaje de error de alta de serie
+
+    Escenario: AS2.2 - Cargar una serie sin género
+      Cuando cargo una serie sin género
+      Entonces debería recibir un mensaje de error de alta de serie
+
+    Escenario: AS2.3 - Cargar una serie sin año
+      Cuando cargo una serie sin año
+      Entonces debería recibir un mensaje de error de alta de serie
+
+    Escenario: AS2.4 - Cargar una serie sin director
+      Cuando cargo una serie sin director
+      Entonces debería recibir un mensaje de error de alta de serie
+
     @wip
     Escenario: AS3 - Cargar una serie con un género no configurado
       Cuando cargo una serie con género: "Comedia"

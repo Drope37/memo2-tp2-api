@@ -29,16 +29,24 @@ Entonces('la serie {string} debería quedar registrada con fecha de alta {string
   expect(guardadas.first.fecha_alta).to eq Date.parse(fecha_alta)
 end
 
-Cuando('cargo una serie sin título') do
+def cargar_serie_sin(campo)
   serie = {
     imdb_id: 'tt5753856',
+    titulo: 'Dark',
     generos: ['Ciencia ficción'],
     anio: 2017,
     directores: ['Baran bo Odar']
   }
+  serie.delete(campo)
 
   post '/series', serie.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
+
+Cuando('cargo una serie sin título') { cargar_serie_sin(:titulo) }
+Cuando('cargo una serie sin imdb id') { cargar_serie_sin(:imdb_id) }
+Cuando('cargo una serie sin género') { cargar_serie_sin(:generos) }
+Cuando('cargo una serie sin año') { cargar_serie_sin(:anio) }
+Cuando('cargo una serie sin director') { cargar_serie_sin(:directores) }
 
 Entonces('debería recibir un mensaje de error de alta de serie') do
   expect(last_response.status).to eq 400
