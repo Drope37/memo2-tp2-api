@@ -115,6 +115,33 @@
         "tags": ["Registro de usuarios del bot"]
       }
     },
+    "/novedades/semanales": {
+      "get": {
+        "summary": "Consultar las novedades semanales",
+        "description": "Devuelve los contenidos (películas y miniseries) cargados en los últimos 7 días, contando el día de hoy, ordenados del más reciente al más antiguo. Solo puede pedirlas una cuenta de Telegram registrada.",
+        "parameters": [
+          {
+            "name": "telegram_id",
+            "in": "query",
+            "required": true,
+            "description": "Id de la cuenta de Telegram que pide las novedades (el chat.id del chat privado con el bot)",
+            "schema": { "type": "integer", "example": 141733544 }
+          }
+        ],
+        "operationId": "Consultar novedades semanales",
+        "responses": {
+          "200": {
+            "description": "Novedades de la semana, de la más reciente a la más antigua. Si no hay, la lista viene vacía.",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Novedad" } } } }
+          },
+          "403": {
+            "description": "La cuenta de Telegram no está registrada",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "example": { "error": "La cuenta de Telegram no está registrada" } } }
+          }
+        },
+        "tags": ["Novedades"]
+      }
+    },    
     "/miniseries": {
       "post": {
         "tags": [
@@ -436,6 +463,13 @@
           "id": { "type": "integer", "example": 1 },
           "telegram_id": { "type": "integer", "example": 141733544 },
           "email": { "type": "string", "example": "juan.perez@mail.com" }
+        }
+      },
+      "Novedad": {
+        "type": "object",
+        "properties": {
+          "titulo": { "type": "string", "example": "Matrix" },
+          "generos": { "type": "array", "items": { "type": "string" }, "example": ["Acción"] }
         }
       },
       "MiniserieNueva": {
