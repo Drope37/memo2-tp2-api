@@ -63,7 +63,7 @@ Característica: Alta de Serie
       Dado que cargué la serie "Dark"
       Cuando cargo los capítulos 1, 2 y 3 de la temporada 1 de "Dark" a la vez
       Entonces "Dark" debería tener los capítulos 1, 2 y 3 de la temporada 1
-    @wip
+
     Escenario: AS19 - Cargar en lote capítulos con un salto dentro de la temporada
       Dado que cargué la serie "Dark"
       Cuando cargo los capítulos 1 y 3 de la temporada 1 de "Dark" a la vez
@@ -100,22 +100,22 @@ Característica: Alta de Serie
       Entonces debería recibir un mensaje de error de contenido inexistente
 
   Regla: Orden de los capítulos dentro de la temporada
-    @wip
+
     Escenario: AS13 - Cargar el mismo capítulo dos veces
       Dado que cargué la serie "Dark" con el capítulo 1 de la temporada 1
       Cuando cargo el capítulo 1 de la temporada 1 de "Dark"
       Entonces debería recibir un mensaje de error de capítulo duplicado
-    @wip
+
     Escenario: AS14 - Cargar un capítulo salteando el anterior en la misma temporada
       Dado que cargué la serie "Dark" con el capítulo 1 de la temporada 1
       Cuando cargo el capítulo 3 de la temporada 1 de "Dark"
       Entonces debería recibir un mensaje de error de capítulo fuera de orden
-    @wip
+
     Escenario: AS15 - Empezar una temporada por un capítulo que no es el 1
       Dado que cargué la serie "Dark" con el capítulo 1 de la temporada 1
       Cuando cargo el capítulo 2 de la temporada 2 de "Dark"
       Entonces debería recibir un mensaje de error de capítulo fuera de orden
-    @wip
+
     Escenario: AS16 - El mismo número de capítulo en temporadas distintas
       Dado que cargué la serie "Dark" con el capítulo 1 de la temporada 1
       Cuando cargo el capítulo 1 de la temporada 2 de "Dark"
