@@ -26,10 +26,6 @@ class FiuFlix
     pelicula
   end
 
-  def cargar_peliculas(peliculas_data)
-    peliculas_data.map { |contenido_data| cargar_pelicula(contenido_data) }
-  end
-
   def registrar_usuario(telegram_id:, email:)
     PadronDeUsuarios.new(@repositorio_usuarios).registrar(Usuario.new(telegram_id:, email:))
   end

@@ -65,17 +65,6 @@ describe FiuFlix do
     expect(repositorio_contenidos).not_to have_received(:save)
   end
 
-  it 'carga varias peliculas a la vez' do
-    data_de_titanic = ContenidoData.new(
-      imdb_id: 'tt0120338', titulo: 'Titanic', generos: ['Drama'],
-      anio: 1997, directores: ['James Cameron']
-    )
-    peliculas = fiu_flix.cargar_peliculas([data_de_titanic, data_de_matrix])
-    expect(peliculas.size).to eq 2
-    expect(peliculas.map(&:titulo)).to contain_exactly('Titanic', 'Matrix')
-    expect(repositorio_contenidos).to have_received(:save).twice
-  end
-
   it 'guarda el usuario registrado en el repositorio de usuarios' do
     usuario = fiu_flix.registrar_usuario(telegram_id: 1001, email: 'juan@mail.com')
 
