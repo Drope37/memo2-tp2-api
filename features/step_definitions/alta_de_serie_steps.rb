@@ -71,7 +71,7 @@ Entonces('debería recibir un mensaje de error de género no configurado') do
   expect(RepositorioContenidos.new.all).to be_empty
 end
 
-Dado('que cargué la serie {string}') do |titulo|
+def preparar_serie_para_capitulos(titulo)
   cargar_serie(imdb_id: 'tt5753856', titulo:, genero: 'Ciencia ficción',
                anio: '2017', director: 'Baran bo Odar')
   expect(last_response.status).to eq 201
@@ -80,6 +80,10 @@ Dado('que cargué la serie {string}') do |titulo|
   @serie_id = respuesta.fetch('id')
   @serie_imdb_id = respuesta.fetch('imdb_id')
   @serie_titulo = titulo
+end
+
+Dado('que cargué la serie {string}') do |titulo|
+  preparar_serie_para_capitulos(titulo)
 end
 
 Cuando('cargo otra vez la serie {string} con los mismos datos') do |titulo|
@@ -229,4 +233,48 @@ Entonces('{string} debería tener los capítulos 1, 2 y 3 de la temporada {int}'
   expect(serie.capitulos.map(&:temporada)).to eq [temporada] * 3
   expect(serie.capitulos.map(&:imdb_id))
     .to eq(@capitulos_enviados.map { |capitulo| capitulo[:imdb_id] })
+end
+
+def datos_de_capitulo_de_serie(numero, temporada)
+  {
+    imdb_id: format('tt%07d', temporada * 100 + numero),
+    titulo: "Capítulo #{numero}",
+    anio: 2017,
+    directores: ['Baran bo Odar'],
+    numero:,
+    temporada:
+  }
+end
+
+def enviar_capitulos_de_serie(capitulos)
+  post "/series/#{@serie_imdb_id}/capitulos", capitulos.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Dado('que cargué la serie {string} con los capítulos 1, 2 y 3 de la temporada 1') do |titulo|
+  preparar_serie_para_capitulos(titulo)
+  capitulos = (1..3).map { |numero| datos_de_capitulo_de_serie(numero, 1) }
+  enviar_capitulos_de_serie(capitulos)
+  expect(last_response.status).to eq 201
+end
+
+Dado('que cargué la serie {string} con el capítulo 1 de la temporada 1') do |titulo|
+  preparar_serie_para_capitulos(titulo)
+  enviar_capitulos_de_serie(datos_de_capitulo_de_serie(1, 1))
+  expect(last_response.status).to eq 201
+end
+
+Cuando('cargo el capítulo 1 de la temporada {int} de {string}') do |temporada, _titulo|
+  enviar_capitulos_de_serie(datos_de_capitulo_de_serie(1, temporada))
+end
+
+Entonces('{string} debería tener las temporadas {int} y {int}') do |titulo, primera, nueva|
+  expect(last_response.status).to eq 201
+  expect(JSON.parse(last_response.body)).to include('numero' => 1, 'temporada' => nueva)
+
+  serie = RepositorioContenidos.new.find(@serie_id)
+  expect(serie.titulo).to eq titulo
+  expect(serie.capitulos.map(&:temporada).uniq).to eq [primera, nueva]
+  expect(serie.capitulos.select { |capitulo| capitulo.temporada == nueva }.map(&:numero))
+    .to eq [1]
 end

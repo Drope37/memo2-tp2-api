@@ -69,12 +69,12 @@ Característica: Alta de Serie
       Cuando cargo los capítulos 1 y 3 de la temporada 1 de "Dark" a la vez
       Entonces "Dark" debería tener solo el capítulo 1 de la temporada 1
       Y debería informarse un error de capítulo fuera de orden para el capítulo 3 de la temporada 1
-    @wip
+
     Escenario: AS7 - Cargar una temporada nueva más tarde
       Dado que cargué la serie "Dark" con los capítulos 1, 2 y 3 de la temporada 1
       Cuando cargo el capítulo 1 de la temporada 2 de "Dark"
       Entonces "Dark" debería tener las temporadas 1 y 2
-    @wip
+
     Escenario: AS8 - Cargar una temporada salteando la anterior
       Dado que cargué la serie "Dark" con el capítulo 1 de la temporada 1
       Cuando cargo el capítulo 1 de la temporada 3 de "Dark"
