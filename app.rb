@@ -178,6 +178,12 @@ rescue ErrorDeDominio => e
   json({ error: e.message })
 end
 
+get '/usuarios' do
+  logger.debug("GET /usuarios: #{params}")
+  usuario = fiu_flix.usuario_de_telegram(params[:telegram_id].to_i)
+  json([usuario].compact.map { |encontrado| usuario_a_json(encontrado) })
+end
+
 get '/usuarios/telegram/:telegram_id' do
   logger.debug("GET /usuarios/telegram/#{params[:telegram_id]}")
   usuario = fiu_flix.usuario_de_telegram(params[:telegram_id].to_i)

@@ -8,9 +8,9 @@ Cuando('me registro desde la cuenta de Telegram {string} con el mail {string}') 
 end
 
 Entonces('la cuenta de Telegram {string} debería quedar vinculada al mail {string}') do |telegram_id, email|
-  get "/usuarios/telegram/#{telegram_id}"
+  get '/usuarios', { telegram_id: }
   expect(last_response.status).to eq 200
-  expect(JSON.parse(last_response.body)['email']).to eq email
+  expect(JSON.parse(last_response.body).map { |usuario| usuario['email'] }).to eq [email]
 end
 
 Dado('que la cuenta de Telegram {string} está registrada con el mail {string}') do |telegram_id, email|
@@ -35,8 +35,9 @@ Entonces('debería recibir un mensaje de error de mail requerido') do
 end
 
 Entonces('la cuenta de Telegram {string} no debería quedar registrada') do |telegram_id|
-  get "/usuarios/telegram/#{telegram_id}"
-  expect(last_response.status).to eq 404
+  get '/usuarios', { telegram_id: }
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to be_empty
 end
 
 Cuando('me registro sin cuenta de Telegram con el mail {string}') do |email|
