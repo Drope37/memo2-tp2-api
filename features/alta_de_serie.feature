@@ -42,7 +42,7 @@ Característica: Alta de Serie
       Dado que cargué la serie "Dark"
       Cuando cargo otra vez la serie "Dark" con los mismos datos
       Entonces debería recibir un mensaje de error de serie duplicada
-    @wip
+
     Escenario: AS17 - Cargar varias series a la vez
       Cuando cargo las series "Dark" y "The Crown" a la vez
       Entonces las series "Dark" y "The Crown" deberían quedar registradas

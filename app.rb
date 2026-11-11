@@ -236,9 +236,17 @@ end
 post '/series' do
   logger.debug("POST /series: #{@params}")
 
-  serie = fiu_flix.cargar_serie(contenido_data_desde(@params))
-  status 201
-  json(serie_a_json(serie))
+  if @params.is_a?(Array)
+    resultados = @params.map do |params|
+      serie_a_json(fiu_flix.cargar_serie(contenido_data_desde(params)))
+    end
+    status 201
+    json(resultados)
+  else
+    serie = fiu_flix.cargar_serie(contenido_data_desde(@params))
+    status 201
+    json(serie_a_json(serie))
+  end
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })
