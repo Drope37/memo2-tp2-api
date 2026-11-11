@@ -56,6 +56,13 @@ def cargar_capitulo_desde(miniserie_imdb_id, capitulo_params)
                                         numero: capitulo_params[:numero])
 end
 
+def cargar_capitulo_de_serie_desde(serie_imdb_id, capitulo_params)
+  capitulo_data = capitulo_data_desde(capitulo_params)
+  numero = capitulo_params[:numero]
+  temporada = capitulo_params[:temporada]
+  fiu_flix.cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
+end
+
 def resultado_de_capitulo_en_lote(miniserie_imdb_id, capitulo_params)
   capitulo_a_json(cargar_capitulo_desde(miniserie_imdb_id, capitulo_params))
 rescue ContenidoInexistenteError
@@ -196,6 +203,20 @@ post '/miniseries/:miniserie_id/capitulos' do
     status 201
     json(capitulo_a_json(capitulo))
   end
+rescue ContenidoInexistenteError => e
+  status 404
+  json({ error: e.message })
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
+end
+
+post '/series/:serie_id/capitulos' do
+  logger.debug("POST /series/#{params[:serie_id]}/capitulos: #{@json_body}")
+
+  capitulo = cargar_capitulo_de_serie_desde(params[:serie_id], @json_body)
+  status 201
+  json(capitulo_de_serie_a_json(capitulo))
 rescue ContenidoInexistenteError => e
   status 404
   json({ error: e.message })

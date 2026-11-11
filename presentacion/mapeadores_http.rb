@@ -53,6 +53,10 @@ def capitulo_a_json(capitulo)
   }
 end
 
+def capitulo_de_serie_a_json(capitulo)
+  capitulo_a_json(capitulo).merge(temporada: capitulo.temporada)
+end
+
 def novedad_a_json(contenido)
   { titulo: contenido.titulo, generos: contenido.generos }
 end

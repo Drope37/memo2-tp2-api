@@ -9,13 +9,9 @@ class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Contenido'
 
-  def existe_pelicula?(contenido_data) = dataset_de_contenido('pelicula',
-                                                              contenido_data).count.positive?
-
-  def existe_miniserie?(contenido_data) = dataset_de_contenido('miniserie',
-                                                               contenido_data).count.positive?
-
-  def existe_serie?(contenido_data) = dataset_de_contenido('serie', contenido_data).count.positive?
+  def existe_pelicula?(data) = dataset_de_contenido('pelicula', data).count.positive?
+  def existe_miniserie?(data) = dataset_de_contenido('miniserie', data).count.positive?
+  def existe_serie?(data) = dataset_de_contenido('serie', data).count.positive?
 
   def buscar_miniserie_por_data(contenido_data)
     fila = dataset_de_contenido('miniserie', contenido_data).first
@@ -23,7 +19,7 @@ class RepositorioContenidos < AbstractRepository
   end
 
   def buscar_miniseries_por_imdb_id(imdb_id) = load_collection(dataset.where(tipo: 'miniserie',
-                                                                             imdb_id: imdb_id).all)
+                                                                             imdb_id:).all)
 
   def buscar_series_por_imdb_id(imdb_id) = load_collection(dataset.where(tipo: 'serie',
                                                                          imdb_id:).all)

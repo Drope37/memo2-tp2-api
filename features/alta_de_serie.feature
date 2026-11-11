@@ -53,7 +53,7 @@ Característica: Alta de Serie
       Y debería informarse un error para la segunda serie del lote
 
   Regla: Capítulos y temporadas
-    @wip
+
     Escenario: AS5 - Cargar el primer capítulo de la temporada 1
       Dado que cargué la serie "Dark"
       Cuando cargo el capítulo 1 de la temporada 1 de "Dark" con imdb id: "tt6305578", título: "Secretos", año: "2017" y director: "Baran bo Odar"
