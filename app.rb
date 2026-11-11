@@ -177,10 +177,14 @@ post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
 
   if @params.is_a?(Array)
-    datos_de_peliculas = @params.map { |params| contenido_data_desde(params) }
-    peliculas = fiu_flix.cargar_peliculas(datos_de_peliculas)
-    status 201
-    json(peliculas.map { |pelicula| pelicula_a_json(pelicula) })
+    resultados = @params.map do |params|
+      pelicula_a_json(fiu_flix.cargar_pelicula(contenido_data_desde(params)))
+    rescue ErrorDeDominio => e
+      { error: e.message }
+    end
+
+    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
+    json(resultados)
   else
     contenido_data = contenido_data_desde(@params)
     pelicula = fiu_flix.cargar_pelicula(contenido_data)
