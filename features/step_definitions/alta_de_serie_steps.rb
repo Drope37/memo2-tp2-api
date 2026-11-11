@@ -75,6 +75,11 @@ Dado('que cargué la serie {string}') do |titulo|
   cargar_serie(imdb_id: 'tt5753856', titulo:, genero: 'Ciencia ficción',
                anio: '2017', director: 'Baran bo Odar')
   expect(last_response.status).to eq 201
+
+  respuesta = JSON.parse(last_response.body)
+  @serie_id = respuesta.fetch('id')
+  @serie_imdb_id = respuesta.fetch('imdb_id')
+  @serie_titulo = titulo
 end
 
 Cuando('cargo otra vez la serie {string} con los mismos datos') do |titulo|
@@ -149,4 +154,46 @@ Entonces('debería informarse un error para la segunda serie del lote') do
     'error' => 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
   )
   expect(respuesta[2]['titulo']).to eq 'The Crown'
+end
+
+Cuando(
+  'cargo el capítulo {int} de la temporada {int} de {string} ' \
+  'con imdb id: {string}, título: {string}, año: {string} y director: {string}'
+) do |numero, temporada, serie_titulo, imdb_id, titulo, anio, director| # rubocop:disable Metrics/ParameterLists
+  expect(serie_titulo).to eq @serie_titulo
+
+  @capitulo_enviado = {
+    imdb_id:, titulo:, anio: anio.to_i, directores: [director],
+    numero:, temporada:
+  }
+
+  post "/series/#{@serie_imdb_id}/capitulos", @capitulo_enviado.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('{string} debería tener el capítulo {int} de la temporada {int} con fecha de alta {string}') do |titulo, numero, temporada, fecha_alta|
+  expect(last_response.status).to eq 201
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta).to include(
+    'imdb_id' => @capitulo_enviado[:imdb_id],
+    'numero' => numero,
+    'temporada' => temporada,
+    'titulo' => @capitulo_enviado[:titulo],
+    'anio' => @capitulo_enviado[:anio],
+    'directores' => @capitulo_enviado[:directores],
+    'fecha_alta' => fecha_alta
+  )
+  expect(respuesta['id']).to be_a(Integer)
+
+  serie = RepositorioContenidos.new.find(@serie_id)
+  expect(serie).to be_a(Serie)
+  expect(serie.titulo).to eq titulo
+  expect(serie.capitulos.size).to eq 1
+  expect(serie.capitulos.first).to have_attributes(
+    imdb_id: @capitulo_enviado[:imdb_id],
+    numero:,
+    temporada:,
+    fecha_alta: Date.parse(fecha_alta)
+  )
 end
