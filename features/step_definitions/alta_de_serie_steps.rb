@@ -55,3 +55,18 @@ Entonces('debería recibir un mensaje de error de alta de serie') do
   )
   expect(RepositorioContenidos.new.all).to be_empty
 end
+
+Cuando('cargo una serie con género: {string}') do |genero|
+  cargar_serie(
+    imdb_id: 'tt5753856', titulo: 'Dark', genero:,
+    anio: '2017', director: 'Baran bo Odar'
+  )
+end
+
+Entonces('debería recibir un mensaje de error de género no configurado') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)['error']).to eq(
+    'Uno o más géneros no están configurados en el sistema'
+  )
+  expect(RepositorioContenidos.new.all).to be_empty
+end
