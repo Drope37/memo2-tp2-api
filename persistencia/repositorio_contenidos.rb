@@ -3,6 +3,7 @@ require_relative '../dominio/contenido_data'
 require_relative '../dominio/pelicula'
 require_relative '../dominio/miniserie'
 require_relative '../dominio/capitulo'
+require_relative '../dominio/serie'
 
 class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
@@ -44,16 +45,15 @@ class RepositorioContenidos < AbstractRepository
 
   def load_object(fila)
     contenido_data = reconstruir_contenido_data(fila)
-    atributos = {
-      fecha_alta: fila[:fecha_alta],
-      id: fila[:id]
-    }
+    atributos = { fecha_alta: fila[:fecha_alta], id: fila[:id] }
 
     case fila[:tipo]
     when 'pelicula'
       Pelicula.new(contenido_data:, **atributos)
     when 'miniserie'
       Miniserie.new(contenido_data:, capitulos: cargar_capitulos(fila[:id]), **atributos)
+    when 'serie'
+      Serie.new(contenido_data:, capitulos: cargar_capitulos(fila[:id]), **atributos)
     else
       raise "Tipo de contenido desconocido: #{fila[:tipo]}"
     end
@@ -115,6 +115,7 @@ class RepositorioContenidos < AbstractRepository
     case contenido
     when Pelicula then 'pelicula'
     when Miniserie then 'miniserie'
+    when Serie then 'serie'
     else raise ArgumentError, 'Tipo de contenido desconocido'
     end
   end

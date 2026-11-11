@@ -5,6 +5,7 @@ require_relative '../../dominio/pelicula'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../dominio/miniserie'
 require_relative '../../dominio/capitulo'
+require_relative '../../dominio/serie'
 
 describe 'RepositorioContenidos', :integration do
   let(:repositorio) { RepositorioContenidos.new }
@@ -71,6 +72,31 @@ describe 'RepositorioContenidos', :integration do
       directores: ['Johan Renck'],
       fecha_alta: Date.new(2026, 11, 10),
       temporada: 1
+    )
+  end
+
+  it 'guarda y recupera una serie con todos sus datos' do
+    datos = ContenidoData.new(
+      imdb_id: 'tt5753856',
+      titulo: 'Dark',
+      generos: ['Ciencia ficción'],
+      anio: 2017,
+      directores: ['Baran bo Odar']
+    )
+    serie = Serie.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 10))
+
+    repositorio.save(serie)
+    recuperada = repositorio.find(serie.id)
+
+    expect(recuperada).to be_a(Serie)
+    expect(recuperada).to have_attributes(
+      imdb_id: 'tt5753856',
+      titulo: 'Dark',
+      generos: ['Ciencia ficción'],
+      anio: 2017,
+      directores: ['Baran bo Odar'],
+      fecha_alta: Date.new(2026, 11, 10),
+      capitulos: []
     )
   end
 
