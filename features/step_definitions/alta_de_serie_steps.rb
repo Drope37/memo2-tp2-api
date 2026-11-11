@@ -260,12 +260,14 @@ end
 
 Dado('que cargué la serie {string} con el capítulo 1 de la temporada 1') do |titulo|
   preparar_serie_para_capitulos(titulo)
-  enviar_capitulos_de_serie(datos_de_capitulo_de_serie(1, 1))
+  capitulo = datos_de_capitulo_de_serie(1, 1)
+  enviar_capitulos_de_serie([capitulo])
   expect(last_response.status).to eq 201
+  @imdb_id_inicial = capitulo[:imdb_id]
 end
 
-Cuando('cargo el capítulo 1 de la temporada {int} de {string}') do |temporada, _titulo|
-  enviar_capitulos_de_serie(datos_de_capitulo_de_serie(1, temporada))
+Cuando('cargo el capítulo {int} de la temporada {int} de {string}') do |numero, temporada, _titulo|
+  enviar_capitulos_de_serie(datos_de_capitulo_de_serie(numero, temporada))
 end
 
 Entonces('{string} debería tener las temporadas {int} y {int}') do |titulo, primera, nueva|
@@ -309,4 +311,46 @@ Entonces('debería recibir un mensaje de error de alta de capítulo por falta de
     'error' => 'El capítulo debe tener una temporada asociada'
   )
   expect(RepositorioContenidos.new.find(@serie_id).capitulos).to be_empty
+end
+
+Entonces('{string} debería tener el capítulo {int} en las temporadas {int} y {int}') do |titulo, numero, primera, segunda|
+  expect(last_response.status).to eq 201
+  expect(JSON.parse(last_response.body)).to include(
+    'numero' => numero, 'temporada' => segunda
+  )
+
+  serie = RepositorioContenidos.new.find(@serie_id)
+  expect(serie.titulo).to eq titulo
+  expect(serie.capitulos.map { |capitulo| [capitulo.temporada, capitulo.numero] })
+    .to eq [[primera, numero], [segunda, numero]]
+end
+
+Cuando('cargo los capítulos 1 y 3 de la temporada {int} de {string} a la vez') do |temporada, titulo|
+  expect(titulo).to eq @serie_titulo
+  @capitulos_enviados = [1, 3].map do |numero|
+    datos_de_capitulo_de_serie(numero, temporada)
+  end
+  enviar_capitulos_de_serie(@capitulos_enviados)
+end
+
+Entonces('{string} debería tener solo el capítulo {int} de la temporada {int}') do |titulo, numero, temporada|
+  serie = RepositorioContenidos.new.find(@serie_id)
+  expect(serie.titulo).to eq titulo
+  expect(serie.capitulos.map { |capitulo| [capitulo.temporada, capitulo.numero] })
+    .to eq [[temporada, numero]]
+end
+
+Entonces('debería informarse un error de capítulo fuera de orden para el capítulo {int} de la temporada {int}') do |numero, temporada|
+  expect(last_response.status).to eq 200
+
+  resultados = JSON.parse(last_response.body)
+  expect(resultados.size).to eq 2
+  expect(resultados[0]).to include(
+    'imdb_id' => @capitulos_enviados[0][:imdb_id],
+    'numero' => 1,
+    'temporada' => temporada
+  )
+  expect(resultados[0]['id']).to be_a(Integer)
+  expect(@capitulos_enviados[1]).to include(numero:, temporada:)
+  expect(resultados[1]).to eq('error' => 'El capítulo está fuera de orden')
 end

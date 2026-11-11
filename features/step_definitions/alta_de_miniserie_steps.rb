@@ -326,7 +326,7 @@ Entonces('debería recibir un mensaje de error de capítulo duplicado') do
     'error' => 'El capítulo ya se encuentra registrado'
   )
 
-  miniserie = RepositorioContenidos.new.find(@miniserie_id)
+  miniserie = RepositorioContenidos.new.find(@miniserie_id || @serie_id)
   expect(miniserie.capitulos.map(&:numero)).to eq [1]
   expect(miniserie.capitulos.map(&:imdb_id)).to eq [@imdb_id_inicial]
 end
