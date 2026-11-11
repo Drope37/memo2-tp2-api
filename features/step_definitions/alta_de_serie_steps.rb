@@ -70,3 +70,22 @@ Entonces('debería recibir un mensaje de error de género no configurado') do
   )
   expect(RepositorioContenidos.new.all).to be_empty
 end
+
+Dado('que cargué la serie {string}') do |titulo|
+  cargar_serie(imdb_id: 'tt5753856', titulo:, genero: 'Ciencia ficción',
+               anio: '2017', director: 'Baran bo Odar')
+  expect(last_response.status).to eq 201
+end
+
+Cuando('cargo otra vez la serie {string} con los mismos datos') do |titulo|
+  cargar_serie(imdb_id: 'tt5753856', titulo:, genero: 'Ciencia ficción',
+               anio: '2017', director: 'Baran bo Odar')
+end
+
+Entonces('debería recibir un mensaje de error de serie duplicada') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)['error']).to eq(
+    'La serie ya se encuentra registrada'
+  )
+  expect(RepositorioContenidos.new.all.size).to eq 1
+end
