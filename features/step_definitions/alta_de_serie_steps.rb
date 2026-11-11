@@ -89,3 +89,29 @@ Entonces('debería recibir un mensaje de error de serie duplicada') do
   )
   expect(RepositorioContenidos.new.all.size).to eq 1
 end
+
+Cuando('cargo las series {string} y {string} a la vez') do |titulo1, titulo2|
+  series = [
+    {
+      imdb_id: 'tt5753856', titulo: titulo1, generos: ['Ciencia ficción'],
+      anio: 2017, directores: ['Baran bo Odar']
+    },
+    {
+      imdb_id: 'tt4786824', titulo: titulo2, generos: ['Drama'],
+      anio: 2016, directores: ['Peter Morgan']
+    }
+  ]
+
+  post '/series', series.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('las series {string} y {string} deberían quedar registradas') do |titulo1, titulo2|
+  expect(last_response.status).to eq 201
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.map { |serie| serie['titulo'] }).to eq [titulo1, titulo2]
+  expect(respuesta.map { |serie| serie['capitulos'] }).to all(eq([]))
+
+  guardadas = RepositorioContenidos.new.all
+  expect(guardadas.map(&:titulo)).to contain_exactly(titulo1, titulo2)
+end
