@@ -37,7 +37,7 @@ Característica: Alta de Serie
     Escenario: AS3 - Cargar una serie con un género no configurado
       Cuando cargo una serie con género: "Comedia"
       Entonces debería recibir un mensaje de error de género no configurado
-    @wip
+
     Escenario: AS4 - Cargar la misma serie dos veces
       Dado que cargué la serie "Dark"
       Cuando cargo otra vez la serie "Dark" con los mismos datos

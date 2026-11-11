@@ -104,3 +104,11 @@ class CuentaNoRegistradaError < ErrorDeDominio
     super
   end
 end
+
+class SerieYaRegistradaError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La serie ya se encuentra registrada'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

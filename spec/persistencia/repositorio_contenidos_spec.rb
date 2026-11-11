@@ -100,6 +100,20 @@ describe 'RepositorioContenidos', :integration do
     )
   end
 
+  it 'detecta una serie registrada sin confundirla con una miniserie' do
+    datos = ContenidoData.new(
+      imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
+      anio: 2017, directores: ['Baran bo Odar']
+    )
+    fecha = Date.new(2026, 11, 10)
+
+    repositorio.save(Miniserie.new(contenido_data: datos, fecha_alta: fecha))
+    expect(repositorio.existe_serie?(datos)).to be false
+
+    repositorio.save(Serie.new(contenido_data: datos, fecha_alta: fecha))
+    expect(repositorio.existe_serie?(datos)).to be true
+  end
+
   describe 'buscar_miniserie_por_data' do
     it 'busca una miniserie por todos sus datos' do
       repositorio.save(chernobyl_miniserie)

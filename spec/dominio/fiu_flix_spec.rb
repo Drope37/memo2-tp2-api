@@ -45,6 +45,7 @@ describe FiuFlix do
   before do
     allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(false)
     allow(repositorio_contenidos).to receive(:existe_miniserie?).and_return(false)
+    allow(repositorio_contenidos).to receive(:existe_serie?).and_return(false)
   end
 
   it 'rechaza el alta de una pelicula que ya existe en el sistema' do
@@ -168,6 +169,14 @@ describe FiuFlix do
     )
 
     expect { fiu_flix.cargar_serie(datos) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'rechaza una serie ya registrada' do
+    allow(repositorio_contenidos).to receive(:existe_serie?)
+      .with(data_de_dark).and_return(true)
+
+    expect { fiu_flix.cargar_serie(data_de_dark) }.to raise_error(SerieYaRegistradaError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
 end

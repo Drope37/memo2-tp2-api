@@ -54,6 +54,7 @@ class FiuFlix
 
   def cargar_serie(contenido_data)
     raise GeneroNoConfiguradoError if (contenido_data.generos - @generos).any?
+    raise SerieYaRegistradaError if @repositorio_contenidos.existe_serie?(contenido_data)
 
     serie = Serie.new(
       contenido_data:,

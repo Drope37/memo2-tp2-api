@@ -9,13 +9,13 @@ class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Contenido'
 
-  def existe_pelicula?(contenido_data)
-    dataset_de_contenido('pelicula', contenido_data).count.positive?
-  end
+  def existe_pelicula?(contenido_data) = dataset_de_contenido('pelicula',
+                                                              contenido_data).count.positive?
 
-  def existe_miniserie?(contenido_data)
-    dataset_de_contenido('miniserie', contenido_data).count.positive?
-  end
+  def existe_miniserie?(contenido_data) = dataset_de_contenido('miniserie',
+                                                               contenido_data).count.positive?
+
+  def existe_serie?(contenido_data) = dataset_de_contenido('serie', contenido_data).count.positive?
 
   def buscar_miniserie_por_data(contenido_data)
     fila = dataset_de_contenido('miniserie', contenido_data).first
