@@ -197,4 +197,34 @@ describe 'RepositorioContenidos', :integration do
       expect(contenidos.map(&:titulo)).to eq %w[Chernobyl Matrix]
     end
   end
+
+  describe 'buscar_miniserie_por_imdb_id' do
+    it 'busca solo miniseries por imdb id y devuelve todas las coincidencias' do
+      otros_datos = ContenidoData.new(
+        imdb_id: chernobyl_miniserie.imdb_id,
+        titulo: 'Otra miniserie',
+        generos: ['Drama'],
+        anio: 2019,
+        directores: ['Johan Renck']
+      )
+      otra_miniserie = Miniserie.new(
+        contenido_data: otros_datos,
+        fecha_alta: Date.new(2026, 11, 10)
+      )
+      pelicula = Pelicula.new(
+        contenido_data: chernobyl_miniserie.contenido_data,
+        fecha_alta: Date.new(2026, 11, 10)
+      )
+
+      repositorio.save(chernobyl_miniserie)
+      repositorio.save(otra_miniserie)
+      repositorio.save(pelicula)
+
+      encontradas = repositorio.buscar_miniseries_por_imdb_id(chernobyl_miniserie.imdb_id)
+
+      expect(encontradas.map(&:id))
+        .to contain_exactly(chernobyl_miniserie.id, otra_miniserie.id)
+      expect(repositorio.buscar_miniseries_por_imdb_id('tt0000000')).to be_empty
+    end
+  end
 end

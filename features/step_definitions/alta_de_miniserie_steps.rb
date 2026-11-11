@@ -187,17 +187,17 @@ def datos_de_capitulo(numero)
   datos.merge(numero:, anio: 2019, directores: ['Johan Renck'])
 end
 
+def enviar_capitulos(capitulos)
+  post "/miniseries/#{@miniserie_data.fetch('imdb_id')}/capitulos", capitulos.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end
+
 def cargar_capitulo_para(numero, titulo)
   expect(@miniserie_data['titulo']).to eq titulo
 
   @capitulo_enviado = datos_de_capitulo(numero)
 
-  pedido = {
-    miniserie: @miniserie_data,
-    capitulos: @capitulo_enviado
-  }
-
-  post '/miniseries/capitulos', pedido.to_json, { 'CONTENT_TYPE' => 'application/json' }
+  enviar_capitulos(@capitulo_enviado)
   @estados_capitulos << last_response.status
 end
 
@@ -268,21 +268,14 @@ Cuando('cargo los capítulos 1, 2 y 3 de {string} a la vez') do |titulo|
   expect(@miniserie_data['titulo']).to eq titulo
 
   @capitulos_enviados = (1..3).map { |numero| datos_de_capitulo(numero) }
-  pedido = {
-    miniserie: @miniserie_data,
-    capitulos: @capitulos_enviados
-  }
-
-  post '/miniseries/capitulos', pedido.to_json, { 'CONTENT_TYPE' => 'application/json' }
+  enviar_capitulos(@capitulos_enviados)
 end
 
 def cargar_capitulo_sin(numero, campo)
   capitulo = datos_de_capitulo(numero)
   capitulo.delete(campo)
 
-  pedido = { miniserie: @miniserie_data, capitulos: capitulo }
-  post '/miniseries/capitulos', pedido.to_json,
-       { 'CONTENT_TYPE' => 'application/json' }
+  enviar_capitulos(capitulo)
 end
 
 Cuando('cargo el capítulo {int} de {string} sin título') do |numero, titulo|
@@ -313,10 +306,7 @@ end
 def cargar_capitulo_con_imdb_id(numero, titulo, imdb_id)
   expect(@miniserie_data['titulo']).to eq titulo
   capitulo = datos_de_capitulo(numero).merge(imdb_id:)
-  pedido = { miniserie: @miniserie_data, capitulos: capitulo }
-
-  post '/miniseries/capitulos', pedido.to_json,
-       { 'CONTENT_TYPE' => 'application/json' }
+  enviar_capitulos(capitulo)
 end
 
 Dado('que cargué la miniserie {string} con el capítulo {int} de imdb id {string}') do |titulo, numero, imdb_id|
@@ -342,16 +332,7 @@ Entonces('debería recibir un mensaje de error de capítulo duplicado') do
 end
 
 Cuando('cargo el capítulo {int} de una miniserie con imdb id {string}') do |numero, imdb_id|
-  miniserie = {
-    imdb_id:,
-    titulo: 'Chernobyl',
-    generos: ['Drama'],
-    anio: 2019,
-    directores: ['Johan Renck']
-  }
-  pedido = { miniserie:, capitulos: datos_de_capitulo(numero) }
-
-  post '/miniseries/capitulos', pedido.to_json,
+  post "/miniseries/#{imdb_id}/capitulos", datos_de_capitulo(numero).to_json,
        { 'CONTENT_TYPE' => 'application/json' }
 end
 
@@ -381,10 +362,7 @@ Cuando('cargo los capítulos 1 y 3 de {string} a la vez') do |titulo|
   expect(@miniserie_data['titulo']).to eq titulo
 
   @capitulos_enviados = [1, 3].map { |numero| datos_de_capitulo(numero) }
-  pedido = { miniserie: @miniserie_data, capitulos: @capitulos_enviados }
-
-  post '/miniseries/capitulos', pedido.to_json,
-       { 'CONTENT_TYPE' => 'application/json' }
+  enviar_capitulos(@capitulos_enviados)
 end
 
 Entonces('debería informarse un error de capítulo fuera de orden para el capítulo {int}') do |numero|

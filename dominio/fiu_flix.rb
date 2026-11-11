@@ -64,8 +64,8 @@ class FiuFlix
     serie
   end
 
-  def cargar_capitulo_de_miniserie(miniserie_data, capitulo_data, numero:)
-    miniserie = @repositorio_contenidos.buscar_miniserie_por_data(miniserie_data)
+  def cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
+    miniserie = @repositorio_contenidos.buscar_miniseries_por_imdb_id(miniserie_imdb_id).first
     raise ContenidoInexistenteError if miniserie.nil?
 
     capitulo = Capitulo.new(capitulo_data:,

@@ -227,78 +227,62 @@
         }
       }
     },
-    "/miniseries/capitulos": {
+    "/miniseries/{miniserie_id}/capitulos": {
       "post": {
         "tags": ["Miniseries"],
         "summary": "Cargar uno o varios capítulos de una miniserie",
-        "description": "Identifica la miniserie por todos sus datos y registra un capítulo o un lote de capítulos en el orden enviado. En un lote, cada capítulo se procesa por separado: los válidos se guardan y los inválidos devuelven un error en su posición, sin detener el resto. Para miniseries, la temporada es 1 y no se incluye en la respuesta.",
+        "description": "Busca la miniserie por el IMDb ID indicado en la ruta y registra un capítulo o un lote de capítulos en el orden enviado. En un lote, cada capítulo se procesa por separado: los válidos se guardan y los inválidos devuelven un error en su posición, sin detener el resto. Para miniseries, la temporada es 1 y no se incluye en la respuesta.",
+        "parameters": [
+          {
+            "name": "miniserie_id",
+            "in": "path",
+            "required": true,
+            "description": "IMDb ID de la miniserie, correspondiente al campo imdb_id devuelto por su alta",
+            "schema": { "type": "string", "example": "tt7366338" }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "required": ["miniserie", "capitulos"],
-                "properties": {
-                  "miniserie": { "$ref": "#/components/schemas/MiniserieNueva" },
-                  "capitulos": {
-                    "oneOf": [
-                      { "$ref": "#/components/schemas/CapituloNuevo" },
-                      {
-                        "type": "array",
-                        "items": { "$ref": "#/components/schemas/CapituloNuevo" }
-                      }
-                    ]
+                "oneOf": [
+                  { "$ref": "#/components/schemas/CapituloNuevo" },
+                  {
+                    "type": "array",
+                    "items": { "$ref": "#/components/schemas/CapituloNuevo" }
                   }
-                }
+                ]
               },
               "examples": {
                 "individual": {
                   "summary": "Un capítulo",
                   "value": {
-                    "miniserie": {
-                      "imdb_id": "tt7366338",
-                      "titulo": "Chernobyl",
-                      "generos": ["Drama"],
-                      "anio": 2019,
-                      "directores": ["Johan Renck"]
-                    },
-                    "capitulos": {
+                    "imdb_id": "tt8162428",
+                    "numero": 1,
+                    "titulo": "1:23:45",
+                    "anio": 2019,
+                    "directores": ["Johan Renck"]
+                  }
+                },
+                "lote": {
+                  "summary": "Varios capítulos",
+                  "value": [
+                    {
                       "imdb_id": "tt8162428",
                       "numero": 1,
                       "titulo": "1:23:45",
                       "anio": 2019,
                       "directores": ["Johan Renck"]
-                    }
-                  }
-                },
-                "lote": {
-                  "summary": "Varios capítulos",
-                  "value": {
-                    "miniserie": {
-                      "imdb_id": "tt7366338",
-                      "titulo": "Chernobyl",
-                      "generos": ["Drama"],
+                    },
+                    {
+                      "imdb_id": "tt8162429",
+                      "numero": 2,
+                      "titulo": "Capítulo 2",
                       "anio": 2019,
                       "directores": ["Johan Renck"]
-                    },
-                    "capitulos": [
-                      {
-                        "imdb_id": "tt8162428",
-                        "numero": 1,
-                        "titulo": "1:23:45",
-                        "anio": 2019,
-                        "directores": ["Johan Renck"]
-                      },
-                      {
-                        "imdb_id": "tt8162429",
-                        "numero": 2,
-                        "titulo": "Capítulo 2",
-                        "anio": 2019,
-                        "directores": ["Johan Renck"]
-                      }
-                    ]
-                  }
+                    }
+                  ]
                 }
               }
             }
@@ -358,7 +342,7 @@
             }
           },
           "404": {
-            "description": "La miniserie indicada no existe",
+            "description": "No existe una miniserie con el IMDb ID indicado",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/Error" }

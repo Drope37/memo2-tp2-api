@@ -39,7 +39,7 @@ before do
 
   if !request.body.nil? && request.body.size.positive?
     request.body.rewind
-    @params = JSON.parse(request.body.read, symbolize_names: true)
+    @json_body = JSON.parse(request.body.read, symbolize_names: true)
   end
 end
 
@@ -50,14 +50,14 @@ def fiu_flix
               generos: settings.generos)
 end
 
-def cargar_capitulo_desde(miniserie_data, capitulo_params)
+def cargar_capitulo_desde(miniserie_imdb_id, capitulo_params)
   capitulo_data = capitulo_data_desde(capitulo_params)
-  fiu_flix.cargar_capitulo_de_miniserie(miniserie_data, capitulo_data,
+  fiu_flix.cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data,
                                         numero: capitulo_params[:numero])
 end
 
-def resultado_de_capitulo_en_lote(miniserie_data, capitulo_params)
-  capitulo_a_json(cargar_capitulo_desde(miniserie_data, capitulo_params))
+def resultado_de_capitulo_en_lote(miniserie_imdb_id, capitulo_params)
+  capitulo_a_json(cargar_capitulo_desde(miniserie_imdb_id, capitulo_params))
 rescue ContenidoInexistenteError
   raise
 rescue ErrorDeDominio => e
@@ -67,6 +67,8 @@ end
 def responder_alta_en_lote(params)
   resultados = params.map do |param|
     yield(param)
+  rescue ContenidoInexistenteError
+    raise
   rescue ErrorDeDominio => e
     { error: e.message }
   end
@@ -104,8 +106,9 @@ post '/reset' do
 end
 
 post '/usuarios' do
-  logger.debug("POST /usuarios: #{@params}")
-  usuario = fiu_flix.registrar_usuario(telegram_id: @params[:telegram_id], email: @params[:email])
+  logger.debug("POST /usuarios: #{@json_body}")
+  usuario = fiu_flix.registrar_usuario(telegram_id: @json_body[:telegram_id],
+                                       email: @json_body[:email])
   status 201
   json(usuario_a_json(usuario))
 rescue ErrorDeDominio => e
@@ -120,16 +123,16 @@ get '/usuarios' do
 end
 
 post '/peliculas' do
-  logger.debug("POST /peliculas: #{@params}")
+  logger.debug("POST /peliculas: #{@json_body}")
 
-  if @params.is_a?(Array)
-    responder_alta_en_lote(@params) do |params|
+  if @json_body.is_a?(Array)
+    responder_alta_en_lote(@json_body) do |params|
       contenido_data = contenido_data_desde(params)
       pelicula = fiu_flix.cargar_pelicula(contenido_data)
       contenido_a_json(pelicula)
     end
   else
-    contenido_data = contenido_data_desde(@params)
+    contenido_data = contenido_data_desde(@json_body)
     pelicula = fiu_flix.cargar_pelicula(contenido_data)
     status 201
     json(contenido_a_json(pelicula))
@@ -140,16 +143,16 @@ rescue ErrorDeDominio => e
 end
 
 post '/miniseries' do
-  logger.debug("POST /miniseries: #{@params}")
+  logger.debug("POST /miniseries: #{@json_body}")
 
-  if @params.is_a?(Array)
-    responder_alta_en_lote(@params) do |params|
+  if @json_body.is_a?(Array)
+    responder_alta_en_lote(@json_body) do |params|
       contenido_data = contenido_data_desde(params)
       miniserie = fiu_flix.cargar_miniserie(contenido_data)
       miniserie_a_json(miniserie)
     end
   else
-    contenido_data = contenido_data_desde(@params)
+    contenido_data = contenido_data_desde(@json_body)
     miniserie = fiu_flix.cargar_miniserie(contenido_data)
     status 201
     json(miniserie_a_json(miniserie))
@@ -160,16 +163,16 @@ rescue ErrorDeDominio => e
 end
 
 post '/series' do
-  logger.debug("POST /series: #{@params}")
+  logger.debug("POST /series: #{@json_body}")
 
-  if @params.is_a?(Array)
-    responder_alta_en_lote(@params) do |params|
+  if @json_body.is_a?(Array)
+    responder_alta_en_lote(@json_body) do |params|
       contenido_data = contenido_data_desde(params)
       serie = fiu_flix.cargar_serie(contenido_data)
       serie_a_json(serie)
     end
   else
-    contenido_data = contenido_data_desde(@params)
+    contenido_data = contenido_data_desde(@json_body)
     serie = fiu_flix.cargar_serie(contenido_data)
     status 201
     json(serie_a_json(serie))
@@ -179,18 +182,17 @@ rescue ErrorDeDominio => e
   json({ error: e.message })
 end
 
-post '/miniseries/capitulos' do
-  logger.debug("POST /miniseries/capitulos: #{@params}")
+post '/miniseries/:miniserie_id/capitulos' do
+  logger.debug("POST /miniseries/#{params[:miniserie_id]}/capitulos: #{@json_body}")
 
-  miniserie_data = contenido_data_desde(@params[:miniserie])
-  capitulo_params = @params[:capitulos]
+  miniserie_imdb_id = params[:miniserie_id]
 
-  if capitulo_params.is_a?(Array)
-    responder_alta_en_lote(capitulo_params) do |param|
-      resultado_de_capitulo_en_lote(miniserie_data, param)
+  if @json_body.is_a?(Array)
+    responder_alta_en_lote(@json_body) do |param|
+      resultado_de_capitulo_en_lote(miniserie_imdb_id, param)
     end
   else
-    capitulo = cargar_capitulo_desde(miniserie_data, capitulo_params)
+    capitulo = cargar_capitulo_desde(miniserie_imdb_id, @json_body)
     status 201
     json(capitulo_a_json(capitulo))
   end
