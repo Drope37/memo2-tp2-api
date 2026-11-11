@@ -180,4 +180,28 @@ describe FiuFlix do
     expect { fiu_flix.cargar_serie(data_de_dark) }.to raise_error(SerieYaRegistradaError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
+
+  it 'carga el primer capitulo de una serie en la temporada 1' do
+    serie = Serie.new(contenido_data: data_de_dark, fecha_alta: Date.new(2026, 11, 5))
+    capitulo_data = CapituloData.new(imdb_id: 'tt5753856-01x01', titulo: 'Secretos', anio: 2017,
+                                     directores: ['Baran bo Odar'])
+    allow(repositorio_contenidos).to receive(:buscar_series_por_imdb_id)
+      .with(data_de_dark.imdb_id).and_return([serie])
+    allow(repositorio_contenidos).to receive(:guardar_capitulo)
+
+    capitulo = fiu_flix.cargar_capitulo_de_serie(data_de_dark.imdb_id, capitulo_data, numero: 1,
+                                                                                      temporada: 1)
+
+    expect(capitulo).to have_attributes(
+      imdb_id: 'tt5753856-01x01',
+      titulo: 'Secretos',
+      anio: 2017,
+      directores: ['Baran bo Odar'],
+      numero: 1,
+      temporada: 1,
+      fecha_alta: Date.new(2026, 11, 5)
+    )
+    expect(serie.capitulos).to include(capitulo)
+    expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(serie, capitulo)
+  end
 end

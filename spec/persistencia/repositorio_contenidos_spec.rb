@@ -227,4 +227,22 @@ describe 'RepositorioContenidos', :integration do
       expect(repositorio.buscar_miniseries_por_imdb_id('tt0000000')).to be_empty
     end
   end
+
+  describe 'buscar_series_por_imdb_id' do
+    it 'busca series por imdb id' do
+      datos = ContenidoData.new(
+        imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
+        anio: 2017, directores: ['Baran bo Odar']
+      )
+      fecha = Date.new(2026, 11, 10)
+      serie = Serie.new(contenido_data: datos, fecha_alta: fecha)
+      miniserie = Miniserie.new(contenido_data: datos, fecha_alta: fecha)
+      repositorio.save(serie)
+      repositorio.save(miniserie)
+
+      expect(repositorio.buscar_series_por_imdb_id('tt5753856').map(&:id))
+        .to eq [serie.id]
+      expect(repositorio.buscar_series_por_imdb_id('tt0000000')).to be_empty
+    end
+  end
 end
