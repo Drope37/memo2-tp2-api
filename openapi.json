@@ -31,6 +31,30 @@
   ],
   "paths": {
     "/usuarios": {
+      "get": {
+        "summary": "Buscar usuarios",
+        "description": "Devuelve los usuarios que coinciden con el filtro. Vacío si la cuenta de Telegram no está registrada.",
+        "parameters": [
+          {
+            "name": "telegram_id",
+            "in": "query",
+            "required": true,
+            "description": "Id de la cuenta de Telegram (el chat.id del chat privado con el bot)",
+            "schema": { "type": "integer", "example": 141733544 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuarios encontrados",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Usuario" } }
+              }
+            }
+          }
+        },
+        "tags": ["Registro de usuarios del bot"]
+      },
       "post": {
         "summary": "Registrar un usuario",
         "description": "Vincula una cuenta de Telegram con un mail. Cada cuenta de Telegram y cada mail se registran una sola vez. El mail se guarda sin espacios alrededor y en minúsculas.",
