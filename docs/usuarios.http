@@ -1,7 +1,7 @@
 @urlBase=http://localhost:3000
 ###
 
-# registrar usuario (201; 409 si la cuenta ya está registrada; 400 si falta un dato)
+# registrar usuario (201; 409 si la cuenta o el mail ya están registrados; 400 si falta un dato o el mail no es válido)
 POST {{urlBase}}/usuarios
 content-type: application/json
 
@@ -12,5 +12,5 @@ content-type: application/json
 
 ###
 
-# consultar usuario por cuenta de Telegram (200; 404 si no está registrada)
-GET {{urlBase}}/usuarios/telegram/141733544
+# buscar usuarios por cuenta de Telegram (200 con el usuario; 200 con [] si no está registrada)
+GET {{urlBase}}/usuarios?telegram_id=141733544

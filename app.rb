@@ -119,14 +119,6 @@ get '/usuarios' do
   json([usuario].compact.map { |encontrado| usuario_a_json(encontrado) })
 end
 
-get '/usuarios/telegram/:telegram_id' do
-  logger.debug("GET /usuarios/telegram/#{params[:telegram_id]}")
-  usuario = fiu_flix.usuario_de_telegram(params[:telegram_id].to_i)
-  halt 404, json({ error: 'La cuenta de Telegram no está registrada' }) if usuario.nil?
-
-  json(usuario_a_json(usuario))
-end
-
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
 

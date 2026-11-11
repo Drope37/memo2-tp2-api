@@ -112,33 +112,6 @@
         }
       }
     },
-    "/usuarios/telegram/{telegram_id}": {
-      "get": {
-        "summary": "Consultar un usuario por su cuenta de Telegram",
-        "description": "Devuelve el usuario vinculado a la cuenta de Telegram, si está registrada.",
-        "parameters": [
-          {
-            "name": "telegram_id",
-            "in": "path",
-            "required": true,
-            "description": "Id de la cuenta de Telegram (el chat.id del chat privado con el bot)",
-            "schema": { "type": "integer", "example": 141733544 }
-          }
-        ],
-        "operationId": "Consultar usuario por cuenta de Telegram",
-        "responses": {
-          "200": {
-            "description": "Usuario registrado",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Usuario" } } }
-          },
-          "404": {
-            "description": "La cuenta de Telegram no está registrada",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" }, "example": { "error": "La cuenta de Telegram no está registrada" } } }
-          }
-        },
-        "tags": ["Registro de usuarios del bot"]
-      }
-    },
     "/novedades/semanales": {
       "get": {
         "summary": "Consultar las novedades semanales",
