@@ -24,9 +24,9 @@ class RepositorioContenidos < AbstractRepository
   def buscar_series_por_imdb_id(imdb_id) = load_collection(dataset.where(tipo: 'serie',
                                                                          imdb_id:).all)
 
-  def guardar_capitulo(miniserie, capitulo)
+  def guardar_capitulo(contenido_con_capitulos, capitulo)
     capitulo.id = DB[:capitulos].insert(
-      contenido_id: miniserie.id,
+      contenido_id: contenido_con_capitulos.id,
       imdb_id: capitulo.imdb_id,
       temporada: capitulo.temporada,
       numero: capitulo.numero,

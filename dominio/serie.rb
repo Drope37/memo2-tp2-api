@@ -1,14 +1,4 @@
-require_relative 'contenido'
+require_relative 'contenido_con_capitulos'
 
-class Serie < Contenido
-  attr_reader :capitulos
-
-  def initialize(contenido_data:, fecha_alta:, id: nil, capitulos: [])
-    super(contenido_data:, fecha_alta:, id:)
-    @capitulos = capitulos
-  end
-
-  def agregar_capitulo(capitulo)
-    @capitulos << capitulo
-  end
+class Serie < ContenidoConCapitulos
 end
