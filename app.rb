@@ -239,8 +239,11 @@ post '/series' do
   if @params.is_a?(Array)
     resultados = @params.map do |params|
       serie_a_json(fiu_flix.cargar_serie(contenido_data_desde(params)))
+    rescue ErrorDeDominio => e
+      { error: e.message }
     end
-    status 201
+
+    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
     json(resultados)
   else
     serie = fiu_flix.cargar_serie(contenido_data_desde(@params))

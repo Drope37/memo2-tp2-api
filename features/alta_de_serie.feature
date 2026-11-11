@@ -46,7 +46,7 @@ Característica: Alta de Serie
     Escenario: AS17 - Cargar varias series a la vez
       Cuando cargo las series "Dark" y "The Crown" a la vez
       Entonces las series "Dark" y "The Crown" deberían quedar registradas
-    @wip
+
     Escenario: AS18 - Continuar la carga en lote si una serie es inválida
       Cuando cargo en un mismo lote la serie "Dark", una serie sin título y la serie "The Crown"
       Entonces solo las series "Dark" y "The Crown" deberían quedar registradas

@@ -115,3 +115,38 @@ Entonces('las series {string} y {string} deberían quedar registradas') do |titu
   guardadas = RepositorioContenidos.new.all
   expect(guardadas.map(&:titulo)).to contain_exactly(titulo1, titulo2)
 end
+
+Cuando('cargo en un mismo lote la serie {string}, una serie sin título y la serie {string}') do |titulo1, titulo3|
+  series = [
+    {
+      imdb_id: 'tt5753856', titulo: titulo1, generos: ['Ciencia ficción'],
+      anio: 2017, directores: ['Baran bo Odar']
+    },
+    {
+      imdb_id: 'tt0000001', generos: ['Drama'],
+      anio: 2020, directores: ['Otro director']
+    },
+    {
+      imdb_id: 'tt4786824', titulo: titulo3, generos: ['Drama'],
+      anio: 2016, directores: ['Peter Morgan']
+    }
+  ]
+
+  post '/series', series.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('solo las series {string} y {string} deberían quedar registradas') do |titulo1, titulo3|
+  expect(RepositorioContenidos.new.all.map(&:titulo)).to contain_exactly(titulo1, titulo3)
+end
+
+Entonces('debería informarse un error para la segunda serie del lote') do
+  expect(last_response.status).to eq 200
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.size).to eq 3
+  expect(respuesta[0]['titulo']).to eq 'Dark'
+  expect(respuesta[1]).to eq(
+    'error' => 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
+  )
+  expect(respuesta[2]['titulo']).to eq 'The Crown'
+end
