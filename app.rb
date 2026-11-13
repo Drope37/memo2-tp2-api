@@ -13,6 +13,7 @@ FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
 CODIGOS_DE_ERROR_DE_USUARIOS = { CuentaYaRegistradaError => 409,
                                  MailYaRegistradoError => 409,
                                  CuentaNoRegistradaError => 403 }.freeze
+CODIGOS_DE_ERROR_DE_VISUALIZACIONES = { MailNoRegistradoError => 403 }.freeze
 
 configure do
   customer_logger = Configuration.logger
@@ -242,7 +243,7 @@ post '/visualizaciones' do
   status 201
   json(visualizacion_a_json(email, visualizacion))
 rescue ErrorDeDominio => e
-  status 400
+  status CODIGOS_DE_ERROR_DE_VISUALIZACIONES.fetch(e.class, 400)
   json({ error: e.message })
 end
 
