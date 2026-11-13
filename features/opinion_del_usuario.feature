@@ -35,17 +35,20 @@ Característica: Opinión del usuario a partir de sus calificaciones
     Escenario: OP5 - Opinión sobre un contenido calificado
       Dado que Juan calificó "Matrix" con 4
       Y que Juan calificó otros nueve contenidos con 5, 5, 4, 4, 4, 3, 3, 2 y 2
-      Entonces la opinión de Juan sobre "Matrix" debería ser Like
+      Cuando Netflix consulta la opinión de Juan sobre "Matrix"
+      Entonces la opinión debería ser Like
 
     Escenario: OP6 - Opinión sobre un contenido que no calificó
       Dado que Juan calificó "Matrix" con 4
       Y que Juan no calificó "Titanic"
-      Entonces la opinión de Juan sobre "Titanic" debería ser Sin definir
+      Cuando Netflix consulta la opinión de Juan sobre "Titanic"
+      Entonces la opinión debería ser Sin definir
 
     Escenario: OP7 - Misma regla para películas, series y miniseries
       Dado que Juan calificó la miniserie "Chernobyl" con 5
       Y que Juan calificó cuatro películas con 4, 3, 2 y 1
-      Entonces la opinión de Juan sobre "Chernobyl" debería ser Super Like
+      Cuando Netflix consulta la opinión de Juan sobre "Chernobyl"
+      Entonces la opinión debería ser Super Like
 
   Regla: La opinión se recalcula con cada calificación nueva
 
@@ -60,14 +63,17 @@ Característica: Opinión del usuario a partir de sus calificaciones
 
     Escenario: OP9 - Una sola calificación
       Dado que Juan calificó "Matrix" con 4
-      Entonces la opinión de Juan sobre "Matrix" debería ser Super Like
+      Cuando Netflix consulta la opinión de Juan sobre "Matrix"
+      Entonces la opinión debería ser Super Like
 
     Escenario: OP10 - Cantidad de calificaciones que no da un número entero
       Dado que Juan calificó tres contenidos con 5, 3 y 1
-      Entonces para Juan, 5 debería ser Super Like
+      Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
+      Entonces 5 debería ser Super Like
       Y 3 debería ser Like
       Y 1 debería ser Dislike
 
     Escenario: OP11 - Todas las calificaciones iguales
       Dado que Juan calificó cinco contenidos con 4
-      Entonces para Juan, 4 debería ser Super Like
+      Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
+      Entonces 4 debería ser Super Like
