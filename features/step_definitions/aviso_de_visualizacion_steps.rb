@@ -57,3 +57,8 @@ end
 Entonces('{string} debería tener {int} visualización del capítulo {int} de {string}') do |email, cantidad, numero, titulo|
   expect(visualizaciones_de(email, imdb_id_del_capitulo(numero, titulo))).to eq cantidad
 end
+
+Entonces('debería recibir un mensaje de error de contenido no visualizable') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)['error']).to eq 'Solo se pueden ver películas y capítulos'
+end

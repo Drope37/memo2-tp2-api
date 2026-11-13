@@ -21,12 +21,12 @@ Característica: Aviso de visualización de contenido
       Cuando informo que "juan@mail.com" vio el capítulo 1 de "Chernobyl"
       Entonces "juan@mail.com" debería tener 1 visualización del capítulo 1 de "Chernobyl"
 
-    @wip
+    @wip @indev
     Escenario: VI3 - Informar una miniserie entera
       Cuando informo que "juan@mail.com" vio "Chernobyl"
       Entonces debería recibir un mensaje de error de contenido no visualizable
 
-    @wip
+    @wip @indev
     Escenario: VI4 - Informar una serie entera
       Cuando informo que "juan@mail.com" vio "Breaking Bad"
       Entonces debería recibir un mensaje de error de contenido no visualizable
