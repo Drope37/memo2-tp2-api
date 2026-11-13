@@ -11,3 +11,7 @@ end
 Cuando('consulto la fecha de la API') do
   get '/fecha'
 end
+
+Cuando('vuelvo a la fecha real') do
+  delete '/fecha'
+end

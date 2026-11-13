@@ -18,35 +18,35 @@ Característica: Fijar la fecha en el ambiente de test
     @wip
     Escenario: FE3 - Volver a la fecha real
       Dado que hoy es "2026-11-12"
-      Y que fijé la fecha en "2026-12-01"
+      Y fijo la fecha en "2026-12-01"
       Cuando vuelvo a la fecha real
       Entonces la fecha de la API debería ser "2026-11-12"
 
   Regla: La fecha fijada vale para todo lo que depende de la fecha
     @wip
     Escenario: FE4 - Cargar una película con la fecha fijada
-      Dado que fijé la fecha en "2026-11-20"
+      Dado fijo la fecha en "2026-11-20"
       Cuando cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Wachowski"
       Entonces la película "Matrix" debería quedar registrada con fecha de alta "2026-11-20"
     @wip
     Escenario: FE5 - Novedades con la fecha fijada 7 días después de la carga
       Dado que la cuenta de Telegram "1001" está registrada con el mail "juan@mail.com"
       Y que "Matrix" se cargó el "2026-11-20"
-      Y que fijé la fecha en "2026-11-27"
+      Y fijo la fecha en "2026-11-27"
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir "Matrix"
     @wip
     Escenario: FE6 - Novedades con la fecha fijada 8 días después de la carga
       Dado que la cuenta de Telegram "1001" está registrada con el mail "juan@mail.com"
       Y que "Matrix" se cargó el "2026-11-20"
-      Y que fijé la fecha en "2026-11-28"
+      Y fijo la fecha en "2026-11-28"
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir una lista de novedades vacía
 
   Regla: La fecha tiene que ser válida
     @wip
     Escenario: FE7 - Fijar una fecha inválida
-      Dado que fijé la fecha en "2026-12-01"
+      Dado fijo la fecha en "2026-12-01"
       Cuando fijo la fecha en "2026-13-45"
       Entonces debería recibir un mensaje de error de fecha inválida
       Y la fecha de la API debería ser "2026-12-01"
