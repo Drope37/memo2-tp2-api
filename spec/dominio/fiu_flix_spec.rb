@@ -227,4 +227,10 @@ describe FiuFlix do
       .to raise_error(ContenidoNoVisualizableError)
     expect(repositorio_visualizaciones).not_to have_received(:save)
   end
+
+  it 'rechaza la visualización de un mail no registrado' do
+    expect { fiu_flix.registrar_visualizacion(email: 'pedro@mail.com', imdb_id: 'tt0133093') }
+      .to raise_error(MailNoRegistradoError)
+    expect(repositorio_visualizaciones).not_to have_received(:save)
+  end
 end

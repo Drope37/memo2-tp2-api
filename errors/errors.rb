@@ -126,3 +126,11 @@ class ContenidoNoVisualizableError < ErrorDeDominio
     super
   end
 end
+
+class MailNoRegistradoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'El mail no está registrado'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

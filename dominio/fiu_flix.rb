@@ -82,6 +82,8 @@ class FiuFlix
     raise ContenidoNoVisualizableError if contenido && !contenido.visualizable?
 
     usuario = @repositorio_usuarios.buscar_por_email(email)
+    raise MailNoRegistradoError if usuario.nil?
+
     visualizacion = Visualizacion.new(usuario_id: usuario.id, imdb_id:)
     @repositorio_visualizaciones.save(visualizacion)
     visualizacion
