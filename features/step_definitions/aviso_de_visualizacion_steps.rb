@@ -66,3 +66,16 @@ end
 Cuando('informo que {string} vio el contenido con imdb id {string}') do |email, imdb_id|
   informar_visualizacion(email, imdb_id)
 end
+
+Cuando('informo a la vez que {string} vio {string}, el contenido con imdb id {string} y {string}') do |email, titulo1, imdb_id, titulo2|
+  visualizaciones = [imdb_ids.fetch(titulo1), imdb_id, imdb_ids.fetch(titulo2)].map do |id|
+    { email:, imdb_id: id }
+  end
+  post '/visualizaciones', visualizaciones.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de contenido inexistente para la segunda visualización') do
+  expect(last_response.status).to eq 200
+  resultados = JSON.parse(last_response.body)
+  expect(resultados[1]['error']).to eq 'El contenido no existe'
+end
