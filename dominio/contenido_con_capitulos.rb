@@ -8,6 +8,8 @@ class ContenidoConCapitulos < Contenido
     @capitulos = capitulos
   end
 
+  def visualizable? = false
+
   def agregar_capitulo(capitulo)
     raise CapituloYaRegistradoError if duplicado?(capitulo)
     raise CapituloFueraDeOrdenError unless capitulo.numero == siguiente_numero_para(capitulo)

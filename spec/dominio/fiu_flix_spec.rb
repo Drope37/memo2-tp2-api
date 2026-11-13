@@ -7,7 +7,9 @@ require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe FiuFlix do
-  let(:repositorio_contenidos) { instance_double('RepositorioContenidos', save: nil) }
+  let(:repositorio_contenidos) do
+    instance_double('RepositorioContenidos', save: nil, buscar_por_imdb_id: nil)
+  end
   let(:repositorio_usuarios) do
     instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil,
                                            buscar_por_email: nil)
@@ -215,5 +217,14 @@ describe FiuFlix do
 
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
     expect([visualizacion.usuario_id, visualizacion.imdb_id]).to eq [7, 'tt0133093']
+  end
+
+  it 'rechaza la visualización de una serie entera' do
+    dark = Serie.new(contenido_data: data_de_dark, fecha_alta: Date.new(2026, 11, 5))
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt5753856').and_return(dark)
+
+    expect { fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt5753856') }
+      .to raise_error(ContenidoNoVisualizableError)
+    expect(repositorio_visualizaciones).not_to have_received(:save)
   end
 end

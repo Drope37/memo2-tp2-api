@@ -118,3 +118,11 @@ class SerieYaRegistradaError < ErrorDeDominio
     super
   end
 end
+
+class ContenidoNoVisualizableError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'Solo se pueden ver películas y capítulos'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
