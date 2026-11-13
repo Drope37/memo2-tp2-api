@@ -241,6 +241,9 @@ post '/visualizaciones' do
   visualizacion = fiu_flix.registrar_visualizacion(email:, imdb_id: @json_body[:imdb_id])
   status 201
   json(visualizacion_a_json(email, visualizacion))
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
 end
 
 get '/novedades/semanales' do
