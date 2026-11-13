@@ -79,7 +79,8 @@ class FiuFlix
 
   def registrar_visualizacion(email:, imdb_id:)
     contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
-    raise ContenidoNoVisualizableError if contenido && !contenido.visualizable?
+    raise ContenidoInexistenteError if contenido.nil?
+    raise ContenidoNoVisualizableError unless contenido.visualizable?
 
     usuario = @repositorio_usuarios.buscar_por_email(email)
     raise MailNoRegistradoError if usuario.nil?

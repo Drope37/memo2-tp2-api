@@ -8,7 +8,8 @@ require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe FiuFlix do
   let(:repositorio_contenidos) do
-    instance_double('RepositorioContenidos', save: nil, buscar_por_imdb_id: nil)
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
+    instance_double('RepositorioContenidos', save: nil, buscar_por_imdb_id: matrix)
   end
   let(:repositorio_usuarios) do
     instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil,
@@ -231,6 +232,14 @@ describe FiuFlix do
   it 'rechaza la visualización de un mail no registrado' do
     expect { fiu_flix.registrar_visualizacion(email: 'pedro@mail.com', imdb_id: 'tt0133093') }
       .to raise_error(MailNoRegistradoError)
+    expect(repositorio_visualizaciones).not_to have_received(:save)
+  end
+
+  it 'rechaza la visualización de un contenido que no existe' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt9999999').and_return(nil)
+
+    expect { fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt9999999') }
+      .to raise_error(ContenidoInexistenteError)
     expect(repositorio_visualizaciones).not_to have_received(:save)
   end
 end
