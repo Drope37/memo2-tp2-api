@@ -3,6 +3,8 @@ Dado('que los géneros configurados son {string}, {string}, {string} y {string}'
 end
 
 Dado('que hoy es {string}') do |fecha|
+  proveedor = ProveedorDeFechaFija.new(Date.parse(fecha))
+  Sinatra::Application.set :proveedor_de_fecha_base, proveedor
   Sinatra::Application.set :proveedor_de_fecha, ProveedorDeFechaFija.new(Date.parse(fecha))
 end
 

@@ -24,7 +24,9 @@ configure do
   set :environment, ENV['APP_MODE'].to_sym
   set :host_authorization, { permitted_hosts: [] }
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :proveedor_de_fecha, ProveedorDeFechaReal.new
+  proveedor_base = ProveedorDeFechaReal.new
+  set :proveedor_de_fecha_base, proveedor_base
+  set :proveedor_de_fecha, proveedor_base
   set :generos, ['Acción', 'Ciencia ficción', 'Drama', 'Romance']
   customer_logger.info('Iniciando sistema...')
 end
@@ -127,6 +129,12 @@ if ENV['FECHA_AJUSTABLE'] == 'true'
     logger.debug('GET /fecha')
     status 200
     json({ fecha: settings.proveedor_de_fecha.fecha_actual.to_s })
+  end
+
+  delete '/fecha' do
+    logger.debug('DELETE /fecha')
+    settings.proveedor_de_fecha = settings.proveedor_de_fecha_base
+    status 204
   end
 end
 
