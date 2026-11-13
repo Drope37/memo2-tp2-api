@@ -40,3 +40,8 @@ end
 Entonces('{string} debería tener {int} visualización/visualizaciones de {string}') do |email, cantidad, titulo|
   expect(visualizaciones_de(email, imdb_ids.fetch(titulo))).to eq cantidad
 end
+
+Dado('que informé que {string} vio {string}') do |email, titulo|
+  informar_visualizacion(email, imdb_ids.fetch(titulo))
+  expect(last_response.status).to eq 201
+end

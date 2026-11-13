@@ -34,7 +34,6 @@ Característica: Aviso de visualización de contenido
 
   Regla: Ver dos veces lo mismo son dos visualizaciones
 
-    @wip
     Escenario: VI5 - Ver dos veces la misma película
       Dado que informé que "juan@mail.com" vio "Matrix"
       Cuando informo que "juan@mail.com" vio "Matrix"
