@@ -5,7 +5,7 @@ Característica: Fijar la fecha en el ambiente de test
   Para probar a mano las reglas que dependen de la fecha
 
   Regla: Fijar, consultar y volver a la fecha real
-    @wip
+
     Escenario: FE1 - Fijar la fecha
       Dado que hoy es "2026-11-12"
       Cuando fijo la fecha en "2026-12-01"

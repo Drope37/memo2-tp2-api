@@ -4,5 +4,6 @@ metadata:
   name: apiconfig
 data:
   APP_MODE: production
+  FECHA_AJUSTABLE: "true"
   LOG_LEVEL: debug
   PORT: "3000"

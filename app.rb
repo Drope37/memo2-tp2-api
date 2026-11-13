@@ -114,6 +114,22 @@ post '/reset' do
   status 200
 end
 
+if ENV['FECHA_AJUSTABLE'] == 'true'
+  put '/fecha' do
+    logger.debug("PUT /fecha: #{@json_body}")
+    fecha = Date.parse(@json_body[:fecha])
+    settings.proveedor_de_fecha = ProveedorDeFechaFija.new(fecha)
+    status 200
+    json({ fecha: settings.proveedor_de_fecha.fecha_actual.to_s })
+  end
+
+  get '/fecha' do
+    logger.debug('GET /fecha')
+    status 200
+    json({ fecha: settings.proveedor_de_fecha.fecha_actual.to_s })
+  end
+end
+
 post '/usuarios' do
   logger.debug("POST /usuarios: #{@json_body}")
   usuario = fiu_flix.registrar_usuario(telegram_id: @json_body[:telegram_id],

@@ -2,6 +2,7 @@
 ENV['APP_MODE'] = 'test'
 require 'rack/test'
 require 'rspec/expectations'
+ENV['FECHA_AJUSTABLE'] = 'true'
 require_relative '../../app.rb'
 require 'faraday'
 
