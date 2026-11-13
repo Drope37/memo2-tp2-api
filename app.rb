@@ -13,8 +13,8 @@ FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
 CODIGOS_DE_ERROR_DE_USUARIOS = { CuentaYaRegistradaError => 409,
                                  MailYaRegistradoError => 409,
                                  CuentaNoRegistradaError => 403 }.freeze
-CODIGOS_DE_ERROR_DE_VISUALIZACIONES = { MailNoRegistradoError => 403 }.freeze
-
+CODIGOS_DE_ERROR_DE_VISUALIZACIONES = { MailNoRegistradoError => 403,
+                                        ContenidoInexistenteError => 404 }.freeze
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
