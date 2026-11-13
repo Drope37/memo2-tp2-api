@@ -235,6 +235,14 @@ rescue ErrorDeDominio => e
   json({ error: e.message })
 end
 
+post '/visualizaciones' do
+  logger.debug("POST /visualizaciones: #{@json_body}")
+  email = @json_body[:email]
+  visualizacion = fiu_flix.registrar_visualizacion(email:, imdb_id: @json_body[:imdb_id])
+  status 201
+  json(visualizacion_a_json(email, visualizacion))
+end
+
 get '/novedades/semanales' do
   logger.debug("GET /novedades/semanales: #{params}")
   novedades = fiu_flix.novedades_semanales(params[:telegram_id].to_i)

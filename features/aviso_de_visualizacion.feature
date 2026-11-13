@@ -13,7 +13,6 @@ Característica: Aviso de visualización de contenido
 
   Regla: Se ven películas y capítulos
 
-    @wip @indev
     Escenario: VI1 - Ver una película
       Cuando informo que "juan@mail.com" vio "Matrix"
       Entonces "juan@mail.com" debería tener 1 visualización de "Matrix"
