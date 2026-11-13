@@ -46,6 +46,7 @@ end
 def fiu_flix
   FiuFlix.new(repositorio_contenidos: RepositorioContenidos.new,
               repositorio_usuarios: RepositorioUsuarios.new,
+              repositorio_visualizaciones: RepositorioVisualizaciones.new,
               proveedor_de_fecha: settings.proveedor_de_fecha,
               generos: settings.generos)
 end

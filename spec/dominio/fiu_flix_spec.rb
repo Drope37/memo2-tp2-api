@@ -4,6 +4,7 @@ require_relative '../../dominio/fiu_flix'
 require_relative '../../dominio/contenido_data'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
+require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe FiuFlix do
   let(:repositorio_contenidos) { instance_double('RepositorioContenidos', save: nil) }
@@ -11,13 +12,14 @@ describe FiuFlix do
     instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil,
                                            buscar_por_email: nil)
   end
+  let(:repositorio_visualizaciones) { instance_double('RepositorioVisualizaciones', save: nil) }
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
   end
   let(:generos) { ['Acción', 'Ciencia ficción', 'Drama'] }
   let(:fiu_flix) do
-    described_class.new(repositorio_contenidos:, repositorio_usuarios:, proveedor_de_fecha:,
-                        generos:)
+    described_class.new(repositorio_contenidos:, repositorio_usuarios:,
+                        repositorio_visualizaciones:, proveedor_de_fecha:, generos:)
   end
   let(:data_de_matrix) do
     ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
@@ -203,5 +205,15 @@ describe FiuFlix do
     )
     expect(serie.capitulos).to include(capitulo)
     expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(serie, capitulo)
+  end
+
+  it 'registra la visualización del usuario con el mail informado' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
+    allow(repositorio_usuarios).to receive(:buscar_por_email).with('juan@mail.com').and_return(juan)
+
+    visualizacion = fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt0133093')
+
+    expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
+    expect([visualizacion.usuario_id, visualizacion.imdb_id]).to eq [7, 'tt0133093']
   end
 end

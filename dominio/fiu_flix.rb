@@ -6,13 +6,16 @@ require_relative 'contenido_data'
 require_relative 'usuario'
 require_relative '../errors/errors'
 require_relative 'padron_de_usuarios'
+require_relative 'visualizacion'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
 
-  def initialize(repositorio_contenidos:, repositorio_usuarios:, proveedor_de_fecha:, generos:)
+  def initialize(repositorio_contenidos:, repositorio_usuarios:, repositorio_visualizaciones:,
+                 proveedor_de_fecha:, generos:)
     @repositorio_contenidos = repositorio_contenidos
     @repositorio_usuarios = repositorio_usuarios
+    @repositorio_visualizaciones = repositorio_visualizaciones
     @proveedor_de_fecha = proveedor_de_fecha
     @generos = generos
   end
@@ -72,6 +75,13 @@ class FiuFlix
   def cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
     serie = @repositorio_contenidos.buscar_series_por_imdb_id(serie_imdb_id).first
     cargar_capitulo(serie, capitulo_data, numero:, temporada:)
+  end
+
+  def registrar_visualizacion(email:, imdb_id:)
+    usuario = @repositorio_usuarios.buscar_por_email(email)
+    visualizacion = Visualizacion.new(usuario_id: usuario.id, imdb_id:)
+    @repositorio_visualizaciones.save(visualizacion)
+    visualizacion
   end
 
   private
