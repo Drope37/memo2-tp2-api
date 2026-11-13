@@ -1,0 +1,44 @@
+require 'date'
+require_relative '../dominio/capitulo'
+require_relative '../dominio/capitulo_data'
+
+class RepositorioCapitulos
+  def guardar(contenido_con_capitulos, capitulo)
+    capitulo.id = DB[:capitulos].insert(
+      contenido_id: contenido_con_capitulos.id,
+      imdb_id: capitulo.imdb_id,
+      temporada: capitulo.temporada,
+      numero: capitulo.numero,
+      titulo: capitulo.titulo,
+      anio: capitulo.anio,
+      directores: Sequel.pg_array(capitulo.directores, :text),
+      fecha_alta: capitulo.fecha_alta,
+      created_on: Date.today
+    )
+    capitulo
+  end
+
+  def de_contenido(contenido_id)
+    DB[:capitulos].where(contenido_id:).order(:temporada, :numero)
+                  .map { |fila| capitulo_desde(fila) }
+  end
+
+  private
+
+  def capitulo_desde(fila)
+    capitulo_data = CapituloData.new(
+      imdb_id: fila[:imdb_id],
+      titulo: fila[:titulo],
+      anio: fila[:anio],
+      directores: fila[:directores].to_a
+    )
+
+    Capitulo.new(
+      capitulo_data:,
+      numero: fila[:numero],
+      temporada: fila[:temporada],
+      fecha_alta: fila[:fecha_alta],
+      id: fila[:id]
+    )
+  end
+end
