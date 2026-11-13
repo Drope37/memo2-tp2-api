@@ -62,3 +62,7 @@ Entonces('debería recibir un mensaje de error de contenido no visualizable') do
   expect(last_response.status).to eq 400
   expect(JSON.parse(last_response.body)['error']).to eq 'Solo se pueden ver películas y capítulos'
 end
+
+Cuando('informo que {string} vio el contenido con imdb id {string}') do |email, imdb_id|
+  informar_visualizacion(email, imdb_id)
+end

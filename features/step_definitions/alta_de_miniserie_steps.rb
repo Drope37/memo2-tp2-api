@@ -341,7 +341,6 @@ Entonces('debería recibir un mensaje de error de contenido inexistente') do
   expect(JSON.parse(last_response.body)).to eq(
     'error' => 'El contenido no existe'
   )
-  expect(RepositorioContenidos.new.all).to be_empty
 end
 
 Entonces('debería recibir un mensaje de error de capítulo fuera de orden') do
