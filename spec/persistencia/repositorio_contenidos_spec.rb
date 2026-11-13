@@ -245,4 +245,14 @@ describe 'RepositorioContenidos', :integration do
       expect(repositorio.buscar_series_por_imdb_id('tt0000000')).to be_empty
     end
   end
+
+  it 'busca un contenido por su imdb id' do
+    repositorio.save(matrix)
+
+    expect(repositorio.buscar_por_imdb_id('tt0133093').titulo).to eq 'Matrix'
+  end
+
+  it 'no encuentra contenido si el imdb id no está cargado' do
+    expect(repositorio.buscar_por_imdb_id('tt9999999')).to be_nil
+  end
 end
