@@ -45,3 +45,15 @@ Dado('que informé que {string} vio {string}') do |email, titulo|
   informar_visualizacion(email, imdb_ids.fetch(titulo))
   expect(last_response.status).to eq 201
 end
+
+def imdb_id_del_capitulo(numero, titulo)
+  imdb_ids.fetch("capítulo #{numero} de #{titulo}")
+end
+
+Cuando('informo que {string} vio el capítulo {int} de {string}') do |email, numero, titulo|
+  informar_visualizacion(email, imdb_id_del_capitulo(numero, titulo))
+end
+
+Entonces('{string} debería tener {int} visualización del capítulo {int} de {string}') do |email, cantidad, numero, titulo|
+  expect(visualizaciones_de(email, imdb_id_del_capitulo(numero, titulo))).to eq cantidad
+end

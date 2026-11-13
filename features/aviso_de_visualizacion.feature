@@ -17,7 +17,6 @@ Característica: Aviso de visualización de contenido
       Cuando informo que "juan@mail.com" vio "Matrix"
       Entonces "juan@mail.com" debería tener 1 visualización de "Matrix"
 
-    @wip
     Escenario: VI2 - Ver un capítulo
       Cuando informo que "juan@mail.com" vio el capítulo 1 de "Chernobyl"
       Entonces "juan@mail.com" debería tener 1 visualización del capítulo 1 de "Chernobyl"
