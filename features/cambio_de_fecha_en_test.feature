@@ -10,7 +10,7 @@ Característica: Fijar la fecha en el ambiente de test
       Dado que hoy es "2026-11-12"
       Cuando fijo la fecha en "2026-12-01"
       Entonces la fecha de la API debería ser "2026-12-01"
-    @wip
+
     Escenario: FE2 - Consultar la fecha sin haberla fijado
       Dado que hoy es "2026-11-12"
       Cuando consulto la fecha de la API

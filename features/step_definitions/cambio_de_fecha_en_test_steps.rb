@@ -7,3 +7,7 @@ Entonces('la fecha de la API debería ser {string}') do |fecha|
   expect(last_response.status).to eq(200)
   expect(JSON.parse(last_response.body)['fecha']).to eq(fecha)
 end
+
+Cuando('consulto la fecha de la API') do
+  get '/fecha'
+end
