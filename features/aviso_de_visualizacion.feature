@@ -1,5 +1,4 @@
 # language: es
-@wip
 Característica: Aviso de visualización de contenido
   Como Netflix
   Quiero informar que un usuario vio una película o un capítulo
@@ -14,24 +13,29 @@ Característica: Aviso de visualización de contenido
 
   Regla: Se ven películas y capítulos
 
+    @wip @indev
     Escenario: VI1 - Ver una película
       Cuando informo que "juan@mail.com" vio "Matrix"
       Entonces "juan@mail.com" debería tener 1 visualización de "Matrix"
 
+    @wip
     Escenario: VI2 - Ver un capítulo
       Cuando informo que "juan@mail.com" vio el capítulo 1 de "Chernobyl"
       Entonces "juan@mail.com" debería tener 1 visualización del capítulo 1 de "Chernobyl"
 
+    @wip
     Escenario: VI3 - Informar una miniserie entera
       Cuando informo que "juan@mail.com" vio "Chernobyl"
       Entonces debería recibir un mensaje de error de contenido no visualizable
 
+    @wip
     Escenario: VI4 - Informar una serie entera
       Cuando informo que "juan@mail.com" vio "Breaking Bad"
       Entonces debería recibir un mensaje de error de contenido no visualizable
 
   Regla: Ver dos veces lo mismo son dos visualizaciones
 
+    @wip
     Escenario: VI5 - Ver dos veces la misma película
       Dado que informé que "juan@mail.com" vio "Matrix"
       Cuando informo que "juan@mail.com" vio "Matrix"
@@ -39,16 +43,19 @@ Característica: Aviso de visualización de contenido
 
   Regla: El usuario y el contenido tienen que existir
 
+    @wip
     Escenario: VI6 - Informar una visualización de un mail no registrado
       Cuando informo que "pedro@mail.com" vio "Matrix"
       Entonces debería recibir un mensaje de error de usuario no registrado
 
+    @wip
     Escenario: VI7 - Informar una visualización de un contenido inexistente
       Cuando informo que "juan@mail.com" vio el contenido con imdb id "tt9999999"
       Entonces debería recibir un mensaje de error de contenido inexistente
 
   Regla: Varias visualizaciones a la vez
 
+    @wip
     Escenario: VI8 - Informar varias visualizaciones con una inválida
       Cuando informo a la vez que "juan@mail.com" vio "Matrix", el contenido con imdb id "tt9999999" y "Titanic"
       Entonces "juan@mail.com" debería tener 1 visualización de "Matrix"

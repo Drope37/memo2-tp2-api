@@ -1,0 +1,42 @@
+def imdb_ids
+  @imdb_ids ||= {}
+end
+
+Dado('que está cargada la película {string} con imdb id {string}') do |titulo, imdb_id|
+  cargar_pelicula(imdb_id:, titulo:)
+  expect(last_response.status).to eq 201
+  imdb_ids[titulo] = imdb_id
+end
+
+Dado('que está cargada la miniserie {string} con imdb id {string} y su capítulo {int} con imdb id {string}') do |titulo, imdb_id, numero, imdb_id_capitulo|
+  cargar_miniserie(imdb_id:, titulo:)
+  expect(last_response.status).to eq 201
+  capitulo = datos_de_capitulo(numero).merge(imdb_id: imdb_id_capitulo)
+  post "/miniseries/#{imdb_id}/capitulos", capitulo.to_json, { 'CONTENT_TYPE' => 'application/json' }
+  expect(last_response.status).to eq 201
+  imdb_ids[titulo] = imdb_id
+  imdb_ids["capítulo #{numero} de #{titulo}"] = imdb_id_capitulo
+end
+
+Dado('que está cargada la serie {string} con imdb id {string}') do |titulo, imdb_id|
+  cargar_serie(imdb_id:, titulo:, genero: 'Drama', anio: '2008', director: 'Vince Gilligan')
+  expect(last_response.status).to eq 201
+  imdb_ids[titulo] = imdb_id
+end
+
+def informar_visualizacion(email, imdb_id)
+  post '/visualizaciones', { email:, imdb_id: }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+def visualizaciones_de(email, imdb_id)
+  usuario = RepositorioUsuarios.new.buscar_por_email(email)
+  RepositorioVisualizaciones.new.cantidad(usuario_id: usuario.id, imdb_id:)
+end
+
+Cuando('informo que {string} vio {string}') do |email, titulo|
+  informar_visualizacion(email, imdb_ids.fetch(titulo))
+end
+
+Entonces('{string} debería tener {int} visualización/visualizaciones de {string}') do |email, cantidad, titulo|
+  expect(visualizaciones_de(email, imdb_ids.fetch(titulo))).to eq cantidad
+end
