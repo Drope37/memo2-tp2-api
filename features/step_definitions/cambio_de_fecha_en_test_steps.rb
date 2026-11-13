@@ -15,3 +15,8 @@ end
 Cuando('vuelvo a la fecha real') do
   delete '/fecha'
 end
+
+Entonces('debería recibir un mensaje de error de fecha inválida') do
+  expect(last_response.status).to eq(400)
+  expect(JSON.parse(last_response.body)['error']).to eq('Fecha inválida')
+end

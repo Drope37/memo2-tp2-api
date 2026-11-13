@@ -44,7 +44,7 @@ Característica: Fijar la fecha en el ambiente de test
       Entonces debería recibir una lista de novedades vacía
 
   Regla: La fecha tiene que ser válida
-    @wip
+
     Escenario: FE7 - Fijar una fecha inválida
       Dado fijo la fecha en "2026-12-01"
       Cuando fijo la fecha en "2026-13-45"

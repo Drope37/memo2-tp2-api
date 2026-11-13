@@ -123,6 +123,9 @@ if ENV['FECHA_AJUSTABLE'] == 'true'
     settings.proveedor_de_fecha = ProveedorDeFechaFija.new(fecha)
     status 200
     json({ fecha: settings.proveedor_de_fecha.fecha_actual.to_s })
+  rescue Date::Error
+    status 400
+    json({ error: 'Fecha inválida' })
   end
 
   get '/fecha' do
