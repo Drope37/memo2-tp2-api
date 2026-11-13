@@ -1,3 +1,8 @@
+MENSAJES_DE_USUARIO_NO_REGISTRADO = {
+  '/novedades/semanales' => 'La cuenta de Telegram no está registrada',
+  '/visualizaciones' => 'El mail no está registrado'
+}.freeze
+
 def cargar_pelicula_el(fecha, **pelicula)
   hoy = Sinatra::Application.settings.proveedor_de_fecha
   Sinatra::Application.set :proveedor_de_fecha, ProveedorDeFechaFija.new(Date.parse(fecha))
@@ -66,5 +71,5 @@ end
 Entonces('debería recibir un mensaje de error de usuario no registrado') do
   expect(last_response.status).to eq 403
   error = JSON.parse(last_response.body)['error']
-  expect(error).to eq 'La cuenta de Telegram no está registrada'
+  expect(error).to eq MENSAJES_DE_USUARIO_NO_REGISTRADO.fetch(last_request.path)
 end

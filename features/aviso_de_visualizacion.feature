@@ -38,7 +38,7 @@ Característica: Aviso de visualización de contenido
 
   Regla: El usuario y el contenido tienen que existir
 
-    @wip
+    @wip @indev
     Escenario: VI6 - Informar una visualización de un mail no registrado
       Cuando informo que "pedro@mail.com" vio "Matrix"
       Entonces debería recibir un mensaje de error de usuario no registrado
