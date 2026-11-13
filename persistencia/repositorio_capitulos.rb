@@ -23,6 +23,11 @@ class RepositorioCapitulos
                   .map { |fila| capitulo_desde(fila) }
   end
 
+  def buscar_por_imdb_id(imdb_id)
+    fila = DB[:capitulos].first(imdb_id:)
+    fila ? capitulo_desde(fila) : nil
+  end
+
   private
 
   def capitulo_desde(fila)

@@ -34,4 +34,10 @@ describe Capitulo do
       described_class.new(capitulo_data:, numero: 1, fecha_alta:, temporada: nil)
     end.to raise_error(CapituloSinTemporadaError)
   end
+
+  it 'se puede ver' do
+    capitulo = described_class.new(capitulo_data:, numero: 1, fecha_alta: Date.new(2026, 11, 10))
+
+    expect(capitulo.visualizable?).to be true
+  end
 end

@@ -255,4 +255,14 @@ describe 'RepositorioContenidos', :integration do
   it 'no encuentra contenido si el imdb id no está cargado' do
     expect(repositorio.buscar_por_imdb_id('tt9999999')).to be_nil
   end
+
+  it 'busca un capítulo por su imdb id' do
+    repositorio.save(chernobyl_miniserie)
+    capitulo_data = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45',
+                                     anio: 2019, directores: ['Johan Renck'])
+    capitulo = Capitulo.new(capitulo_data:, numero: 1, fecha_alta: Date.new(2026, 11, 10))
+    repositorio.guardar_capitulo(chernobyl_miniserie, capitulo)
+
+    expect(repositorio.buscar_por_imdb_id('tt8162428').titulo).to eq '1:23:45'
+  end
 end

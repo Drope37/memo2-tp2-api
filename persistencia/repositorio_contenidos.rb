@@ -27,7 +27,7 @@ class RepositorioContenidos < AbstractRepository
 
   def buscar_por_imdb_id(imdb_id)
     fila = dataset.first(imdb_id:)
-    fila ? load_object(fila) : nil
+    fila ? load_object(fila) : RepositorioCapitulos.new.buscar_por_imdb_id(imdb_id)
   end
 
   def guardar_capitulo(contenido_con_capitulos, capitulo)

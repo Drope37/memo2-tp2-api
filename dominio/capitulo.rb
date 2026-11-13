@@ -21,4 +21,6 @@ class Capitulo
     @created_on = nil
     @updated_on = nil
   end
+
+  def visualizable? = true
 end
