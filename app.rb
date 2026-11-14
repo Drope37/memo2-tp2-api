@@ -92,6 +92,17 @@ def servir_swagger
   erb :swagger
 end
 
+def registrar_visualizacion_desde(params)
+  visualizacion = fiu_flix.registrar_visualizacion(email: params[:email], imdb_id: params[:imdb_id])
+  visualizacion_a_json(params[:email], visualizacion)
+end
+
+def resultado_de_visualizacion_en_lote(params)
+  registrar_visualizacion_desde(params)
+rescue ErrorDeDominio => e
+  { error: e.message }
+end
+
 options '*' do
   habilitar_cors(response)
   200
@@ -265,10 +276,15 @@ end
 
 post '/visualizaciones' do
   logger.debug("POST /visualizaciones: #{@json_body}")
-  email = @json_body[:email]
-  visualizacion = fiu_flix.registrar_visualizacion(email:, imdb_id: @json_body[:imdb_id])
-  status 201
-  json(visualizacion_a_json(email, visualizacion))
+
+  if @json_body.is_a?(Array)
+    resultados = @json_body.map { |params| resultado_de_visualizacion_en_lote(params) }
+    status resultados.any? { |resultado| resultado.key?(:error) } ? 200 : 201
+    json(resultados)
+  else
+    status 201
+    json(registrar_visualizacion_desde(@json_body))
+  end
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_VISUALIZACIONES.fetch(e.class, 400)
   json({ error: e.message })

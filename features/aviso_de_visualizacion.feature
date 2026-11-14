@@ -48,7 +48,6 @@ Característica: Aviso de visualización de contenido
 
   Regla: Varias visualizaciones a la vez
 
-    @wip @indev
     Escenario: VI8 - Informar varias visualizaciones con una inválida
       Cuando informo a la vez que "juan@mail.com" vio "Matrix", el contenido con imdb id "tt9999999" y "Titanic"
       Entonces "juan@mail.com" debería tener 1 visualización de "Matrix"
