@@ -1,0 +1,24 @@
+@urlBase=http://localhost:3000
+###
+
+# informar una visualización (201; 403 si el mail no está registrado; 404 si el contenido no existe;
+# 400 si el imdb_id es de una serie o miniserie entera)
+POST {{urlBase}}/visualizaciones
+content-type: application/json
+
+{
+  "email": "juan@mail.com",
+  "imdb_id": "tt0133093"
+}
+
+###
+
+# informar varias visualizaciones a la vez (201 si todas son válidas; 200 con un resultado por posición si alguna falla)
+POST {{urlBase}}/visualizaciones
+content-type: application/json
+
+[
+  { "email": "juan@mail.com", "imdb_id": "tt0133093" },
+  { "email": "juan@mail.com", "imdb_id": "tt9999999" },
+  { "email": "juan@mail.com", "imdb_id": "tt0120338" }
+]

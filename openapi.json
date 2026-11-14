@@ -437,6 +437,81 @@
           }
         }
       }
+    },
+    "/visualizaciones": {
+      "post": {
+        "tags": ["Visualizaciones"],
+        "summary": "Informar una o varias visualizaciones",
+        "description": "Netflix informa que un usuario vio una película o un capítulo. Recibe una visualización (objeto) o varias (array). En un array se guardan las válidas y se devuelve un resultado por posición.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  { "$ref": "#/components/schemas/VisualizacionNueva" },
+                  { "type": "array", "items": { "$ref": "#/components/schemas/VisualizacionNueva" } }
+                ]
+              },
+              "example": { "email": "juan@mail.com", "imdb_id": "tt0133093" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Visualización o visualizaciones registradas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/Visualizacion" },
+                    { "type": "array", "items": { "$ref": "#/components/schemas/Visualizacion" } }
+                  ]
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Carga en lote con al menos una visualización inválida: se guardan las válidas y se devuelve un resultado por posición",
+            "content": {
+              "application/json": {
+                "example": [
+                  { "email": "juan@mail.com", "imdb_id": "tt0133093" },
+                  { "error": "El contenido no existe" },
+                  { "email": "juan@mail.com", "imdb_id": "tt0120338" }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "El imdb_id es de una serie o miniserie entera",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": "Solo se pueden ver películas y capítulos" }
+              }
+            }
+          },
+          "403": {
+            "description": "El mail no está registrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": "El mail no está registrado" }
+              }
+            }
+          },
+          "404": {
+            "description": "No hay película ni capítulo con ese imdb_id",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": "El contenido no existe" }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -628,6 +703,21 @@
             }
           }
         ]
+      },
+      "VisualizacionNueva": {
+        "type": "object",
+        "required": ["email", "imdb_id"],
+        "properties": {
+          "email": { "type": "string", "example": "juan@mail.com" },
+          "imdb_id": { "type": "string", "example": "tt0133093" }
+        }
+      },
+      "Visualizacion": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "example": "juan@mail.com" },
+          "imdb_id": { "type": "string", "example": "tt0133093" }
+        }
       },
       "Error": {
         "type": "object",
