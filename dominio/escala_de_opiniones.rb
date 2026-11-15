@@ -9,6 +9,7 @@ class EscalaDeOpiniones
   end
 
   def opinion_de(puntaje)
+    return Opinion::SIN_DEFINIR if puntaje.nil?
     return Opinion::SUPER_LIKE if puntaje >= minimo_del_tramo(PORCENTAJE_SUPER_LIKE)
     return Opinion::LIKE if puntaje >= minimo_del_tramo(PORCENTAJE_LIKE)
 

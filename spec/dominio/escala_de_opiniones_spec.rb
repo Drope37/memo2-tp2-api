@@ -69,4 +69,8 @@ describe EscalaDeOpiniones do
   it 'con todas iguales, todas son Super Like (OP11)' do
     expect(described_class.new([4, 4, 4, 4, 4]).opinion_de(4)).to eq(Opinion::SUPER_LIKE)
   end
+
+  it 'sin puntaje, la opinion es Sin definir (OP6)' do
+    expect(described_class.new([4]).opinion_de(nil)).to eq(Opinion::SIN_DEFINIR)
+  end
 end
