@@ -22,6 +22,15 @@ Característica: Calificar película vista
       Entonces la calificación de "Matrix" para la cuenta de Telegram "1001" debería ser 4
       Y la cuenta de Telegram "1001" no debería tener pendiente calificar "Matrix"
 
+  Regla: La calificación no se puede cambiar
+
+    Escenario: CP3 - Calificar de nuevo una película ya calificada
+      Dado que Netflix informó que "juan@mail.com" vio "Matrix"
+      Y que califiqué "Matrix" con 4 desde la cuenta de Telegram "1001"
+      Cuando califico "Matrix" con 2 desde la cuenta de Telegram "1001"
+      Entonces debería recibir un mensaje de error de película ya calificada
+      Y la calificación de "Matrix" para la cuenta de Telegram "1001" debería ser 4
+
   Regla: El puntaje va del 1 al 5
 
     Escenario: CP4 - Calificar con un puntaje fuera de rango
@@ -29,6 +38,12 @@ Característica: Calificar película vista
       Cuando califico "Matrix" con 6 desde la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de puntaje inválido
       Y la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix"
+
+  Regla: Solo se califica lo que se vio
+
+    Escenario: CP5 - Calificar una película que no vi
+      Cuando califico "Duro de matar" con 5 desde la cuenta de Telegram "1001"
+      Entonces debería recibir un mensaje de error de película no vista
 
   Regla: Volver a ver una película
 
@@ -51,3 +66,17 @@ Característica: Calificar película vista
       Cuando califico "Duro de matar" con 3 desde la cuenta de Telegram "1001"
       Entonces la calificación de "Duro de matar" para la cuenta de Telegram "1001" debería ser 3
       Y la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix"
+
+  Regla: El bot pregunta una sola vez
+
+    Escenario: CP9 - El bot no vuelve a preguntar por una pendiente
+      Dado que Netflix informó que "juan@mail.com" vio "Matrix"
+      Y que el bot ya le preguntó a la cuenta de Telegram "1001" por "Matrix"
+      Cuando el bot consulta las calificaciones pendientes sin preguntar
+      Entonces no debería recibir "Matrix" para la cuenta de Telegram "1001"
+
+    Escenario: CP10 - Volver a ver una película ya preguntada y sin calificar
+      Dado que Netflix informó que "juan@mail.com" vio "Matrix"
+      Y que el bot ya le preguntó a la cuenta de Telegram "1001" por "Matrix"
+      Cuando Netflix informa que "juan@mail.com" vio "Matrix"
+      Entonces el bot debería recibir "Matrix" para la cuenta de Telegram "1001" al consultar las calificaciones pendientes sin preguntar
