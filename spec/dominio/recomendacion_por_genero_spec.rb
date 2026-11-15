@@ -27,4 +27,19 @@ describe RecomendacionPorGenero do
 
     expect(recomendacion.contenidos_recomendados.map(&:titulo)).to eq(['Matrix', 'Duro de Matar'])
   end
+
+  it 'no recomienda una pelicula ya vista (RG3)' do
+    recomendacion = described_class.new(contenidos: [gladiador, duro_de_matar, matrix], opiniones:,
+                                        imdb_ids_vistos: ['tt0133093'])
+
+    expect(recomendacion.contenidos_recomendados.map(&:titulo)).to eq(['Duro de Matar',
+                                                                       'Gladiador'])
+  end
+
+  it 'no recomienda nada si ya vió todo el genero (RG4)' do
+    recomendacion = described_class.new(contenidos: [gladiador, duro_de_matar, matrix], opiniones:,
+                                        imdb_ids_vistos: %w[tt0133093 tt0095016 tt0172495])
+
+    expect(recomendacion.contenidos_recomendados).to be_empty
+  end
 end
