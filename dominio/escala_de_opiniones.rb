@@ -18,7 +18,7 @@ class EscalaDeOpiniones
   private
 
   def minimo_del_tramo(porcentaje)
-    cantidad = @puntajes.size * porcentaje / 100
+    cantidad = ((@puntajes.size * porcentaje) + 99) / 100
     @puntajes[cantidad - 1]
   end
 end

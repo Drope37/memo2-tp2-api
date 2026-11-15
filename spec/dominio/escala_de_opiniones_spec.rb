@@ -54,4 +54,19 @@ describe EscalaDeOpiniones do
       expect(escala.opinion_de(1)).to eq(Opinion::DISLIKE)
     end
   end
+
+  it 'con una sola calificación, es Super Like (OP9)' do
+    expect(described_class.new([4]).opinion_de(4)).to eq(Opinion::SUPER_LIKE)
+  end
+
+  it 'con 5, 3 y 1, el 5 es Super Like, el 3 es Like y el 1 es Dislike (OP10)' do
+    escala = described_class.new([5, 3, 1])
+    expect(escala.opinion_de(5)).to eq(Opinion::SUPER_LIKE)
+    expect(escala.opinion_de(3)).to eq(Opinion::LIKE)
+    expect(escala.opinion_de(1)).to eq(Opinion::DISLIKE)
+  end
+
+  it 'con todas iguales, todas son Super Like (OP11)' do
+    expect(described_class.new([4, 4, 4, 4, 4]).opinion_de(4)).to eq(Opinion::SUPER_LIKE)
+  end
 end
