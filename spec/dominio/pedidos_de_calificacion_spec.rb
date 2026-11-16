@@ -14,7 +14,7 @@ describe PedidosDeCalificacion do
     instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil)
   end
   let(:repositorio_calificaciones) do
-    instance_double('RepositorioCalificaciones', save: nil)
+    instance_double('RepositorioCalificaciones', save: nil, calificada?: false)
   end
   let(:pedidos) do
     described_class.new(repositorio_calificaciones_pendientes:, repositorio_calificaciones:)
@@ -50,5 +50,13 @@ describe PedidosDeCalificacion do
     expect(repositorio_calificaciones).to have_received(:save)
     expect(repositorio_calificaciones_pendientes)
       .to have_received(:borrar).with(usuario_id: 1, imdb_id: 'tt0133093')
+  end
+
+  it 'no deja calificar dos veces la misma película' do
+    allow(repositorio_calificaciones).to receive(:calificada?)
+      .with(usuario_id: 1, imdb_id: 'tt0133093').and_return(true)
+
+    expect { pedidos.calificar(juan, matrix, 2) }.to raise_error(PeliculaYaCalificadaError)
+    expect(repositorio_calificaciones).not_to have_received(:save)
   end
 end

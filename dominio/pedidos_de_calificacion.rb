@@ -1,5 +1,6 @@
 require_relative 'calificacion_pendiente'
 require_relative 'calificacion'
+require_relative '../errors/errors'
 
 class PedidosDeCalificacion
   def initialize(repositorio_calificaciones_pendientes:, repositorio_calificaciones:)
@@ -15,6 +16,10 @@ class PedidosDeCalificacion
   end
 
   def calificar(usuario, contenido, puntaje)
+    ya_calificada = @repositorio_calificaciones.calificada?(usuario_id: usuario.id,
+                                                            imdb_id: contenido.imdb_id)
+    raise PeliculaYaCalificadaError if ya_calificada
+
     calificacion = Calificacion.new(usuario_id: usuario.id, contenido:, puntaje:)
     @repositorio_calificaciones.save(calificacion)
     @repositorio_calificaciones_pendientes.borrar(usuario_id: usuario.id,

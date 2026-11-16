@@ -134,3 +134,6 @@ class MailNoRegistradoError < ErrorDeDominio
     super
   end
 end
+
+class PeliculaYaCalificadaError < ErrorDeDominio
+end

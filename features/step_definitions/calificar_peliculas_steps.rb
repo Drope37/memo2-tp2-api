@@ -25,6 +25,11 @@ Cuando('califico {string} con {int} desde la cuenta de Telegram {string}') do |t
   calificar(titulo, puntaje, telegram_id)
 end
 
+Dado('que califiqué {string} con {int} desde la cuenta de Telegram {string}') do |titulo, puntaje, telegram_id|
+  calificar(titulo, puntaje, telegram_id)
+  expect(last_response.status).to eq 201
+end
+
 Entonces('la calificación de {string} para la cuenta de Telegram {string} debería ser {int}') do |titulo, telegram_id, puntaje|
   usuario = RepositorioUsuarios.new.buscar_por_telegram_id(telegram_id.to_i)
   expect(RepositorioCalificaciones.new.puntaje_de(usuario_id: usuario.id,
@@ -33,4 +38,9 @@ end
 
 Entonces('la cuenta de Telegram {string} no debería tener pendiente calificar {string}') do |telegram_id, titulo|
   expect(pendientes_de(telegram_id, imdb_ids.fetch(titulo))).to eq 0
+end
+
+Entonces('debería recibir un mensaje de error de película ya calificada') do
+  expect(last_response.status).to eq 409
+  expect(JSON.parse(last_response.body)['error']).to eq 'La película ya fue calificada'
 end

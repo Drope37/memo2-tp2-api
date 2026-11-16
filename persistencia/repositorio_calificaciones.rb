@@ -10,6 +10,8 @@ class RepositorioCalificaciones < AbstractRepository
     fila && fila[:puntaje]
   end
 
+  def calificada?(usuario_id:, imdb_id:); end
+
   protected
 
   def changeset(calificacion)

@@ -22,7 +22,7 @@ describe FiuFlix do
     instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil)
   end
   let(:repositorio_calificaciones) do
-    instance_double('RepositorioCalificaciones', save: nil)
+    instance_double('RepositorioCalificaciones', save: nil, calificada?: false)
   end
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
