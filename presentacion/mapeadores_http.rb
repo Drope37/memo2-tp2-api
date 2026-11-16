@@ -64,3 +64,8 @@ end
 def visualizacion_a_json(email, visualizacion)
   { email:, imdb_id: visualizacion.imdb_id }
 end
+
+def calificacion_a_json(telegram_id, calificacion)
+  { telegram_id:, imdb_id: calificacion.imdb_id, puntaje: calificacion.puntaje,
+    titulo: calificacion.titulo }
+end

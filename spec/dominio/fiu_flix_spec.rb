@@ -19,7 +19,7 @@ describe FiuFlix do
   end
   let(:repositorio_visualizaciones) { instance_double('RepositorioVisualizaciones', save: nil) }
   let(:repositorio_calificaciones_pendientes) do
-    instance_double('RepositorioCalificacionesPendientes', save: nil)
+    instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil)
   end
   let(:repositorio_calificaciones) do
     instance_double('RepositorioCalificaciones', save: nil)
@@ -263,5 +263,14 @@ describe FiuFlix do
     fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt0133093')
 
     expect(repositorio_calificaciones_pendientes).to have_received(:save)
+  end
+
+  it 'registra la calificación de una película' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
+
+    fiu_flix.calificar(telegram_id: 1001, imdb_id: 'tt0133093', puntaje: 4)
+
+    expect(repositorio_calificaciones).to have_received(:save)
   end
 end

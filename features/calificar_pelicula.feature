@@ -14,7 +14,7 @@ Característica: Calificar película vista
     Escenario: CP1 - Ver una película deja pendiente su calificación
       Cuando Netflix informa que "juan@mail.com" vio "Matrix"
       Entonces la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix"
-    @wip
+
     Escenario: CP2 - Calificar una película vista
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Cuando califico "Matrix" con 4 desde la cuenta de Telegram "1001"

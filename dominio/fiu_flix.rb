@@ -94,6 +94,16 @@ class FiuFlix
     visualizacion
   end
 
+  def calificar(telegram_id:, imdb_id:, puntaje:)
+    usuario = usuario_de_telegram(telegram_id)
+    raise CuentaNoRegistradaError if usuario.nil?
+
+    contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
+    raise ContenidoInexistenteError if contenido.nil?
+
+    pedidos_de_calificacion.calificar(usuario, contenido, puntaje)
+  end
+
   private
 
   def cargar_capitulo(contenido, capitulo_data, numero:, temporada:)

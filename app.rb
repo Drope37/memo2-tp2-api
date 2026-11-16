@@ -294,6 +294,17 @@ rescue ErrorDeDominio => e
   json({ error: e.message })
 end
 
+post '/calificaciones' do
+  logger.debug("POST /calificaciones: #{@json_body}")
+  calificacion = fiu_flix.calificar(telegram_id: @json_body[:telegram_id],
+                                    imdb_id: @json_body[:imdb_id], puntaje: @json_body[:puntaje])
+  status 201
+  json(calificacion_a_json(@json_body[:telegram_id], calificacion))
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
+  json({ error: e.message })
+end
+
 get '/novedades/semanales' do
   logger.debug("GET /novedades/semanales: #{params}")
   novedades = fiu_flix.novedades_semanales(params[:telegram_id].to_i)
