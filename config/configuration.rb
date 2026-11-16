@@ -3,7 +3,7 @@ require 'sequel'
 
 class Configuration
   def self.logger
-    SemanticLogger.default_level = (ENV['LOG_LEVEL'] || 'debug').to_sym
+    SemanticLogger.default_level = (ENV['LOG_LEVEL'] || 'info').to_sym
     SemanticLogger.add_appender(io: $stdout)
     log_url = ENV['LOG_URL']
     unless log_url.nil? || log_url.empty?

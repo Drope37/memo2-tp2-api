@@ -12,6 +12,7 @@
 # the additional setup, and require it from the spec files that actually need
 # it.
 #
+ENV['LOG_LEVEL'] ||= 'error'
 unless ARGV.include?('--dry-run')
   require 'simplecov'
   SimpleCov.minimum_coverage 75

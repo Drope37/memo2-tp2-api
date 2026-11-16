@@ -1,4 +1,5 @@
 # rubocop:disable all
+ENV['LOG_LEVEL'] ||= 'error'
 ENV['APP_MODE'] = 'test'
 require 'rack/test'
 require 'rspec/expectations'
