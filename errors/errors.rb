@@ -152,4 +152,9 @@ class PuntajeInvalidoError < ErrorDeDominio
 end
 
 class PeliculaNoVistaError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'Solo se pueden calificar películas vistas'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
 end

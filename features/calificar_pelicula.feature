@@ -39,7 +39,7 @@ Característica: Calificar película vista
       Y la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix"
 
   Regla: Solo se califica lo que se vio
-    @wip
+
     Escenario: CP5 - Calificar una película que no vi
       Cuando califico "Duro de matar" con 5 desde la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de película no vista
