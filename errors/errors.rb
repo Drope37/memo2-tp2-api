@@ -144,4 +144,9 @@ class PeliculaYaCalificadaError < ErrorDeDominio
 end
 
 class PuntajeInvalidoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'El puntaje debe ser un número del 1 al 5'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
 end

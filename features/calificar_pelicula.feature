@@ -31,7 +31,7 @@ Característica: Calificar película vista
       Y la calificación de "Matrix" para la cuenta de Telegram "1001" debería ser 4
 
   Regla: El puntaje va del 1 al 5
-    @wip
+  
     Escenario: CP4 - Calificar con un puntaje fuera de rango
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Cuando califico "Matrix" con 6 desde la cuenta de Telegram "1001"
