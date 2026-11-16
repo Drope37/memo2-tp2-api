@@ -18,6 +18,7 @@ RSpec.configure do |config|
 
   config.after :each do
     RepositorioVisualizaciones.new.delete_all
+    RepositorioCalificacionesPendientes.new.delete_all
     RepositorioUsuarios.new.delete_all
     RepositorioContenidos.new.delete_all
   end
