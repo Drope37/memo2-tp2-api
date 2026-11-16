@@ -58,7 +58,7 @@ Característica: Calificar película vista
       Entonces la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix" una sola vez
 
   Regla: Varias películas pendientes
-    @wip
+
     Escenario: CP8 - Calificar una de dos películas pendientes
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que Netflix informó que "juan@mail.com" vio "Duro de matar"
