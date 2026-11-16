@@ -142,3 +142,6 @@ class PeliculaYaCalificadaError < ErrorDeDominio
     super
   end
 end
+
+class PuntajeInvalidoError < ErrorDeDominio
+end
