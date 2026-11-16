@@ -11,6 +11,10 @@ Entonces('la cuenta de Telegram {string} debería tener pendiente calificar {str
   expect(pendientes_de(telegram_id, imdb_ids.fetch(titulo))).to eq 1
 end
 
+Entonces('la cuenta de Telegram {string} debería tener pendiente calificar {string} una sola vez') do |telegram_id, titulo|
+  expect(pendientes_de(telegram_id, imdb_ids.fetch(titulo))).to eq 1
+end
+
 def calificar(titulo, puntaje, telegram_id)
   calificacion = { telegram_id: telegram_id.to_i, imdb_id: imdb_ids.fetch(titulo), puntaje: }
   post '/calificaciones', calificacion.to_json, { 'CONTENT_TYPE' => 'application/json' }
