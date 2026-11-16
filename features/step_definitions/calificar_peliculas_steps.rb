@@ -49,3 +49,8 @@ Entonces('debería recibir un mensaje de error de puntaje inválido') do
   expect(last_response.status).to eq 400
   expect(JSON.parse(last_response.body)['error']).to eq 'El puntaje debe ser un número del 1 al 5'
 end
+
+Entonces('debería recibir un mensaje de error de película no vista') do
+  expect(last_response.status).to eq 403
+  expect(JSON.parse(last_response.body)['error']).to eq 'Solo se pueden calificar películas vistas'
+end
