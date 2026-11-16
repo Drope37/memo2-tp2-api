@@ -12,19 +12,14 @@ class PedidosDeCalificacion
 
   def al_ver(usuario, contenido)
     return unless contenido.pide_calificacion_al_verse?
-
-    ya_calificada = @repositorio_calificaciones.calificada?(usuario_id: usuario.id,
-                                                            imdb_id: contenido.imdb_id)
-    return if ya_calificada
+    return if ya_calificada?(usuario, contenido)
 
     pendiente = CalificacionPendiente.new(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
     @repositorio_calificaciones_pendientes.save(pendiente)
   end
 
   def calificar(usuario, contenido, puntaje)
-    ya_calificada = @repositorio_calificaciones.calificada?(usuario_id: usuario.id,
-                                                            imdb_id: contenido.imdb_id)
-    raise PeliculaYaCalificadaError if ya_calificada
+    raise PeliculaYaCalificadaError if ya_calificada?(usuario, contenido)
 
     vista = @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
     raise PeliculaNoVistaError unless vista
@@ -34,5 +29,11 @@ class PedidosDeCalificacion
     @repositorio_calificaciones_pendientes.borrar(usuario_id: usuario.id,
                                                   imdb_id: contenido.imdb_id)
     calificacion
+  end
+
+  private
+
+  def ya_calificada?(usuario, contenido)
+    @repositorio_calificaciones.calificada?(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
   end
 end
