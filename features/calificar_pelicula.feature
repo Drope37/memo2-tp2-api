@@ -45,7 +45,7 @@ Característica: Calificar película vista
       Entonces debería recibir un mensaje de error de película no vista
 
   Regla: Volver a ver una película
-    @wip
+
     Escenario: CP6 - Volver a ver una película ya calificada
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que califiqué "Matrix" con 4 desde la cuenta de Telegram "1001"

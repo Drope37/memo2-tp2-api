@@ -72,4 +72,13 @@ describe PedidosDeCalificacion do
     expect { pedidos.calificar(juan, matrix, 4) }.to raise_error(PeliculaNoVistaError)
     expect(repositorio_calificaciones).not_to have_received(:save)
   end
+
+  it 'no deja pendiente la calificación de una película ya calificada' do
+    allow(repositorio_calificaciones).to receive(:calificada?)
+      .with(usuario_id: 1, imdb_id: 'tt0133093').and_return(true)
+
+    pedidos.al_ver(juan, matrix)
+
+    expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
+  end
 end
