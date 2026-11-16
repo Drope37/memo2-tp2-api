@@ -51,7 +51,7 @@ Característica: Calificar película vista
       Y que califiqué "Matrix" con 4 desde la cuenta de Telegram "1001"
       Cuando Netflix informa que "juan@mail.com" vio "Matrix"
       Entonces la cuenta de Telegram "1001" no debería tener pendiente calificar "Matrix"
-    @wip
+
     Escenario: CP7 - Volver a ver una película sin calificarla
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Cuando Netflix informa que "juan@mail.com" vio "Matrix"

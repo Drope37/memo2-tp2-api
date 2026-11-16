@@ -13,7 +13,9 @@ class RepositorioCalificacionesPendientes < AbstractRepository
     dataset.where(usuario_id:, imdb_id:).delete
   end
 
-  def existe?(usuario_id:, imdb_id:); end
+  def existe?(usuario_id:, imdb_id:)
+    !dataset.where(usuario_id:, imdb_id:).empty?
+  end
 
   protected
 
