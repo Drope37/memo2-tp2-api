@@ -18,6 +18,7 @@ class FiuFlix
     @repositorio_usuarios = repositorios.usuarios
     @repositorio_visualizaciones = repositorios.visualizaciones
     @repositorio_calificaciones_pendientes = repositorios.calificaciones_pendientes
+    @repositorio_calificaciones = repositorios.calificaciones
     @proveedor_de_fecha = proveedor_de_fecha
     @generos = generos
   end
@@ -109,7 +110,8 @@ class FiuFlix
 
   def pedidos_de_calificacion
     PedidosDeCalificacion.new(
-      repositorio_calificaciones_pendientes: @repositorio_calificaciones_pendientes
+      repositorio_calificaciones_pendientes: @repositorio_calificaciones_pendientes,
+      repositorio_calificaciones: @repositorio_calificaciones
     )
   end
 end

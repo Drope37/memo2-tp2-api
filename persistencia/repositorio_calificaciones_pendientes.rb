@@ -9,6 +9,10 @@ class RepositorioCalificacionesPendientes < AbstractRepository
     dataset.where(usuario_id:, imdb_id:).count
   end
 
+  def borrar(usuario_id:, imdb_id:)
+    dataset.where(usuario_id:, imdb_id:).delete
+  end
+
   protected
 
   def load_object(fila)

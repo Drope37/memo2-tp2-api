@@ -6,6 +6,7 @@ require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
+require_relative '../../persistencia/repositorio_calificaciones'
 
 describe FiuFlix do
   let(:repositorio_contenidos) do
@@ -20,6 +21,9 @@ describe FiuFlix do
   let(:repositorio_calificaciones_pendientes) do
     instance_double('RepositorioCalificacionesPendientes', save: nil)
   end
+  let(:repositorio_calificaciones) do
+    instance_double('RepositorioCalificaciones', save: nil)
+  end
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
   end
@@ -27,7 +31,8 @@ describe FiuFlix do
   let(:repositorios) do
     Repositorios.new(contenidos: repositorio_contenidos, usuarios: repositorio_usuarios,
                      visualizaciones: repositorio_visualizaciones,
-                     calificaciones_pendientes: repositorio_calificaciones_pendientes)
+                     calificaciones_pendientes: repositorio_calificaciones_pendientes,
+                     calificaciones: repositorio_calificaciones)
   end
   let(:fiu_flix) do
     described_class.new(repositorios:, proveedor_de_fecha:, generos:)

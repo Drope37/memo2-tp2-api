@@ -51,7 +51,8 @@ def fiu_flix
     contenidos: RepositorioContenidos.new,
     usuarios: RepositorioUsuarios.new,
     visualizaciones: RepositorioVisualizaciones.new,
-    calificaciones_pendientes: RepositorioCalificacionesPendientes.new
+    calificaciones_pendientes: RepositorioCalificacionesPendientes.new,
+    calificaciones: RepositorioCalificaciones.new
   )
   FiuFlix.new(repositorios:, proveedor_de_fecha: settings.proveedor_de_fecha,
               generos: settings.generos)

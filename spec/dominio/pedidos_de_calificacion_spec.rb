@@ -7,12 +7,18 @@ require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/capitulo_data'
 require_relative '../../dominio/usuario'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
+require_relative '../../persistencia/repositorio_calificaciones'
 
 describe PedidosDeCalificacion do
   let(:repositorio_calificaciones_pendientes) do
-    instance_double('RepositorioCalificacionesPendientes', save: nil)
+    instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil)
   end
-  let(:pedidos) { described_class.new(repositorio_calificaciones_pendientes:) }
+  let(:repositorio_calificaciones) do
+    instance_double('RepositorioCalificaciones', save: nil)
+  end
+  let(:pedidos) do
+    described_class.new(repositorio_calificaciones_pendientes:, repositorio_calificaciones:)
+  end
   let(:juan) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1) }
   let(:fecha_alta) { Date.new(2026, 11, 5) }
   let(:data_de_matrix) do
@@ -36,5 +42,13 @@ describe PedidosDeCalificacion do
     pedidos.al_ver(juan, capitulo)
 
     expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
+  end
+
+  it 'registra la calificacion y saca la pendiente' do
+    pedidos.calificar(juan, matrix, 4)
+
+    expect(repositorio_calificaciones).to have_received(:save)
+    expect(repositorio_calificaciones_pendientes)
+      .to have_received(:borrar).with(usuario_id: 1, imdb_id: 'tt0133093')
   end
 end
