@@ -1,0 +1,40 @@
+require 'spec_helper'
+require 'date'
+require_relative '../../dominio/pedidos_de_calificacion'
+require_relative '../../dominio/pelicula'
+require_relative '../../dominio/capitulo'
+require_relative '../../dominio/contenido_data'
+require_relative '../../dominio/capitulo_data'
+require_relative '../../dominio/usuario'
+require_relative '../../persistencia/repositorio_calificaciones_pendientes'
+
+describe PedidosDeCalificacion do
+  let(:repositorio_calificaciones_pendientes) do
+    instance_double('RepositorioCalificacionesPendientes', save: nil)
+  end
+  let(:pedidos) { described_class.new(repositorio_calificaciones_pendientes:) }
+  let(:juan) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1) }
+  let(:fecha_alta) { Date.new(2026, 11, 5) }
+  let(:data_de_matrix) do
+    ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                      anio: 1999, directores: ['Wachowski'])
+  end
+  let(:matrix) { Pelicula.new(contenido_data: data_de_matrix, fecha_alta:) }
+  let(:data_del_capitulo) do
+    CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
+                     directores: ['Johan Renck'])
+  end
+  let(:capitulo) { Capitulo.new(capitulo_data: data_del_capitulo, numero: 1, fecha_alta:) }
+
+  it 'deja pendiente la calificación de la película vista' do
+    pedidos.al_ver(juan, matrix)
+
+    expect(repositorio_calificaciones_pendientes).to have_received(:save)
+  end
+
+  it 'no deja pendiente la calificación de un capítulo visto' do
+    pedidos.al_ver(juan, capitulo)
+
+    expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
+  end
+end

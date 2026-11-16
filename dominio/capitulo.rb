@@ -23,4 +23,6 @@ class Capitulo
   end
 
   def visualizable? = true
+
+  def pide_calificacion_al_verse? = false
 end
