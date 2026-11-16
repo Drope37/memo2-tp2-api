@@ -10,6 +10,7 @@ class Configuration
       SemanticLogger.add_appender(
         appender: :http,
         url: log_url,
+        application: 'api',
         header: {
           'Authorization' => "Bearer #{ENV['LOG_TOKEN']}",
           'Content-Type' => 'application/x-ndjson'
