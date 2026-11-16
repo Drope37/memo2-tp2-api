@@ -9,6 +9,10 @@ class RepositorioVisualizaciones < AbstractRepository
     dataset.where(usuario_id:, imdb_id:).count
   end
 
+  def vio?(usuario_id:, imdb_id:)
+    !dataset.where(usuario_id:, imdb_id:).empty?
+  end
+
   protected
 
   def load_object(fila)
