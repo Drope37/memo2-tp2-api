@@ -150,3 +150,6 @@ class PuntajeInvalidoError < ErrorDeDominio
     super
   end
 end
+
+class PeliculaNoVistaError < ErrorDeDominio
+end

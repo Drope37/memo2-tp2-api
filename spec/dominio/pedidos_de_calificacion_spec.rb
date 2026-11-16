@@ -8,6 +8,7 @@ require_relative '../../dominio/capitulo_data'
 require_relative '../../dominio/usuario'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
 require_relative '../../persistencia/repositorio_calificaciones'
+require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe PedidosDeCalificacion do
   let(:repositorio_calificaciones_pendientes) do
@@ -16,8 +17,12 @@ describe PedidosDeCalificacion do
   let(:repositorio_calificaciones) do
     instance_double('RepositorioCalificaciones', save: nil, calificada?: false)
   end
+  let(:repositorio_visualizaciones) do
+    instance_double('RepositorioVisualizaciones', vio?: true)
+  end
   let(:pedidos) do
-    described_class.new(repositorio_calificaciones_pendientes:, repositorio_calificaciones:)
+    described_class.new(repositorio_calificaciones_pendientes:, repositorio_calificaciones:,
+                        repositorio_visualizaciones:)
   end
   let(:juan) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1) }
   let(:fecha_alta) { Date.new(2026, 11, 5) }
@@ -57,6 +62,14 @@ describe PedidosDeCalificacion do
       .with(usuario_id: 1, imdb_id: 'tt0133093').and_return(true)
 
     expect { pedidos.calificar(juan, matrix, 2) }.to raise_error(PeliculaYaCalificadaError)
+    expect(repositorio_calificaciones).not_to have_received(:save)
+  end
+
+  it 'no deja calificar una película que no se vio' do
+    allow(repositorio_visualizaciones).to receive(:vio?)
+      .with(usuario_id: 1, imdb_id: 'tt0133093').and_return(false)
+
+    expect { pedidos.calificar(juan, matrix, 4) }.to raise_error(PeliculaNoVistaError)
     expect(repositorio_calificaciones).not_to have_received(:save)
   end
 end

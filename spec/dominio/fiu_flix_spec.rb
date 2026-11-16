@@ -17,7 +17,9 @@ describe FiuFlix do
     instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil,
                                            buscar_por_email: nil)
   end
-  let(:repositorio_visualizaciones) { instance_double('RepositorioVisualizaciones', save: nil) }
+  let(:repositorio_visualizaciones) do
+    instance_double('RepositorioVisualizaciones', save: nil, vio?: true)
+  end
   let(:repositorio_calificaciones_pendientes) do
     instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil)
   end

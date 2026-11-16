@@ -121,7 +121,8 @@ class FiuFlix
   def pedidos_de_calificacion
     PedidosDeCalificacion.new(
       repositorio_calificaciones_pendientes: @repositorio_calificaciones_pendientes,
-      repositorio_calificaciones: @repositorio_calificaciones
+      repositorio_calificaciones: @repositorio_calificaciones,
+      repositorio_visualizaciones: @repositorio_visualizaciones
     )
   end
 end
