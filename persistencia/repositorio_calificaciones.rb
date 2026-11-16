@@ -1,0 +1,19 @@
+require_relative './abstract_repository'
+require_relative '../dominio/calificacion'
+
+class RepositorioCalificaciones < AbstractRepository
+  self.table_name = :calificaciones
+  self.model_class = 'Calificacion'
+
+  def puntaje_de(usuario_id:, imdb_id:)
+    fila = dataset.first(usuario_id:, imdb_id:)
+    fila && fila[:puntaje]
+  end
+
+  protected
+
+  def changeset(calificacion)
+    { usuario_id: calificacion.usuario_id, imdb_id: calificacion.imdb_id,
+      puntaje: calificacion.puntaje }
+  end
+end
