@@ -21,12 +21,12 @@ Dado('que Netflix informó que {string} vio {string}') do |email, titulo|
   expect(last_response.status).to eq 201
 end
 
-Cuando('califico {string} con {int} desde la cuenta de Telegram {string}') do |_titulo, puntaje, telegram_id|
-  calificar(totulo, puntaje, telegram_id)
+Cuando('califico {string} con {int} desde la cuenta de Telegram {string}') do |titulo, puntaje, telegram_id|
+  calificar(titulo, puntaje, telegram_id)
 end
 
 Entonces('la calificación de {string} para la cuenta de Telegram {string} debería ser {int}') do |titulo, telegram_id, puntaje|
-  usuario = RepositorioUsuarios.new(buscar_por_telegram_id(telegram_id.to_i))
+  usuario = RepositorioUsuarios.new.buscar_por_telegram_id(telegram_id.to_i)
   expect(RepositorioCalificaciones.new.puntaje_de(usuario_id: usuario.id,
                                                   imdb_id: imdb_ids.fetch(titulo))).to eq puntaje
 end
