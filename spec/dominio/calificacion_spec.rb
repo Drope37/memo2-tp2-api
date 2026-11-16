@@ -20,4 +20,12 @@ describe Calificacion do
     expect { described_class.new(usuario_id: 1, contenido: matrix, puntaje: 0) }
       .to raise_error(PuntajeInvalidoError)
   end
+
+  it 'se puede crear con los puntajes de los extremos, 1 y 5' do
+    puntajes = [1, 5].map do |puntaje|
+      described_class.new(usuario_id: 1, contenido: matrix, puntaje:).puntaje
+    end
+
+    expect(puntajes).to eq [1, 5]
+  end
 end
