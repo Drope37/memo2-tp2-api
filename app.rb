@@ -47,9 +47,12 @@ before do
 end
 
 def fiu_flix
-  repositorios = Repositorios.new(contenidos: RepositorioContenidos.new,
-                                  usuarios: RepositorioUsuarios.new,
-                                  visualizaciones: RepositorioVisualizaciones.new)
+  repositorios = Repositorios.new(
+    contenidos: RepositorioContenidos.new,
+    usuarios: RepositorioUsuarios.new,
+    visualizaciones: RepositorioVisualizaciones.new,
+    calificaciones_pendientes: RepositorioCalificacionesPendientes.new
+  )
   FiuFlix.new(repositorios:, proveedor_de_fecha: settings.proveedor_de_fecha,
               generos: settings.generos)
 end

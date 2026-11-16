@@ -8,6 +8,7 @@ require_relative '../errors/errors'
 require_relative 'padron_de_usuarios'
 require_relative 'visualizacion'
 require_relative 'repositorios'
+require_relative 'pedidos_de_calificacion'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
@@ -16,6 +17,7 @@ class FiuFlix
     @repositorio_contenidos = repositorios.contenidos
     @repositorio_usuarios = repositorios.usuarios
     @repositorio_visualizaciones = repositorios.visualizaciones
+    @repositorio_calificaciones_pendientes = repositorios.calificaciones_pendientes
     @proveedor_de_fecha = proveedor_de_fecha
     @generos = generos
   end
@@ -87,6 +89,7 @@ class FiuFlix
 
     visualizacion = Visualizacion.new(usuario_id: usuario.id, imdb_id:)
     @repositorio_visualizaciones.save(visualizacion)
+    pedidos_de_calificacion.al_ver(usuario, contenido)
     visualizacion
   end
 
@@ -102,5 +105,11 @@ class FiuFlix
     contenido.agregar_capitulo(capitulo)
     @repositorio_contenidos.guardar_capitulo(contenido, capitulo)
     capitulo
+  end
+
+  def pedidos_de_calificacion
+    PedidosDeCalificacion.new(
+      repositorio_calificaciones_pendientes: @repositorio_calificaciones_pendientes
+    )
   end
 end

@@ -1,5 +1,4 @@
 # language: es
-@wip
 Característica: Calificar película vista
   Como usuario
   Quiero calificar del 1 al 5 una película que vi
@@ -15,7 +14,7 @@ Característica: Calificar película vista
     Escenario: CP1 - Ver una película deja pendiente su calificación
       Cuando Netflix informa que "juan@mail.com" vio "Matrix"
       Entonces la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix"
-
+    @wip
     Escenario: CP2 - Calificar una película vista
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Cuando califico "Matrix" con 4 desde la cuenta de Telegram "1001"
@@ -23,7 +22,7 @@ Característica: Calificar película vista
       Y la cuenta de Telegram "1001" no debería tener pendiente calificar "Matrix"
 
   Regla: La calificación no se puede cambiar
-
+    @wip
     Escenario: CP3 - Calificar de nuevo una película ya calificada
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que califiqué "Matrix" con 4 desde la cuenta de Telegram "1001"
@@ -32,7 +31,7 @@ Característica: Calificar película vista
       Y la calificación de "Matrix" para la cuenta de Telegram "1001" debería ser 4
 
   Regla: El puntaje va del 1 al 5
-
+    @wip
     Escenario: CP4 - Calificar con un puntaje fuera de rango
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Cuando califico "Matrix" con 6 desde la cuenta de Telegram "1001"
@@ -40,26 +39,26 @@ Característica: Calificar película vista
       Y la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix"
 
   Regla: Solo se califica lo que se vio
-
+    @wip
     Escenario: CP5 - Calificar una película que no vi
       Cuando califico "Duro de matar" con 5 desde la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de película no vista
 
   Regla: Volver a ver una película
-
+    @wip
     Escenario: CP6 - Volver a ver una película ya calificada
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que califiqué "Matrix" con 4 desde la cuenta de Telegram "1001"
       Cuando Netflix informa que "juan@mail.com" vio "Matrix"
       Entonces la cuenta de Telegram "1001" no debería tener pendiente calificar "Matrix"
-
+    @wip
     Escenario: CP7 - Volver a ver una película sin calificarla
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Cuando Netflix informa que "juan@mail.com" vio "Matrix"
       Entonces la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix" una sola vez
 
   Regla: Varias películas pendientes
-
+    @wip
     Escenario: CP8 - Calificar una de dos películas pendientes
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que Netflix informó que "juan@mail.com" vio "Duro de matar"
@@ -68,13 +67,13 @@ Característica: Calificar película vista
       Y la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix"
 
   Regla: El bot pregunta una sola vez
-
+    @wip
     Escenario: CP9 - El bot no vuelve a preguntar por una pendiente
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que el bot ya le preguntó a la cuenta de Telegram "1001" por "Matrix"
       Cuando el bot consulta las calificaciones pendientes sin preguntar
       Entonces no debería recibir "Matrix" para la cuenta de Telegram "1001"
-
+    @wip
     Escenario: CP10 - Volver a ver una película ya preguntada y sin calificar
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que el bot ya le preguntó a la cuenta de Telegram "1001" por "Matrix"

@@ -5,6 +5,7 @@ require_relative '../../dominio/contenido_data'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
+require_relative '../../persistencia/repositorio_calificaciones_pendientes'
 
 describe FiuFlix do
   let(:repositorio_contenidos) do
@@ -16,13 +17,17 @@ describe FiuFlix do
                                            buscar_por_email: nil)
   end
   let(:repositorio_visualizaciones) { instance_double('RepositorioVisualizaciones', save: nil) }
+  let(:repositorio_calificaciones_pendientes) do
+    instance_double('RepositorioCalificacionesPendientes', save: nil)
+  end
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
   end
   let(:generos) { ['Acción', 'Ciencia ficción', 'Drama'] }
   let(:repositorios) do
     Repositorios.new(contenidos: repositorio_contenidos, usuarios: repositorio_usuarios,
-                     visualizaciones: repositorio_visualizaciones)
+                     visualizaciones: repositorio_visualizaciones,
+                     calificaciones_pendientes: repositorio_calificaciones_pendientes)
   end
   let(:fiu_flix) do
     described_class.new(repositorios:, proveedor_de_fecha:, generos:)
@@ -244,5 +249,14 @@ describe FiuFlix do
     expect { fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt9999999') }
       .to raise_error(ContenidoInexistenteError)
     expect(repositorio_visualizaciones).not_to have_received(:save)
+  end
+
+  it 'deja pendiente la calificación al registrar la visualización de una película' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
+    allow(repositorio_usuarios).to receive(:buscar_por_email).with('juan@mail.com').and_return(juan)
+
+    fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt0133093')
+
+    expect(repositorio_calificaciones_pendientes).to have_received(:save)
   end
 end
