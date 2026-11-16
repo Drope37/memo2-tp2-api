@@ -14,6 +14,10 @@ class PedidosDeCalificacion
     return unless contenido.pide_calificacion_al_verse?
     return if ya_calificada?(usuario, contenido)
 
+    ya_pendiente = @repositorio_calificaciones_pendientes.existe?(usuario_id: usuario.id,
+                                                                  imdb_id: contenido.imdb_id)
+    return if ya_pendiente
+
     pendiente = CalificacionPendiente.new(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
     @repositorio_calificaciones_pendientes.save(pendiente)
   end

@@ -21,7 +21,7 @@ describe FiuFlix do
     instance_double('RepositorioVisualizaciones', save: nil, vio?: true)
   end
   let(:repositorio_calificaciones_pendientes) do
-    instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil)
+    instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil, existe?: false)
   end
   let(:repositorio_calificaciones) do
     instance_double('RepositorioCalificaciones', save: nil, calificada?: false)

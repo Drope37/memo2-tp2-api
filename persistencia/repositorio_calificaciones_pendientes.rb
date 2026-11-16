@@ -13,6 +13,8 @@ class RepositorioCalificacionesPendientes < AbstractRepository
     dataset.where(usuario_id:, imdb_id:).delete
   end
 
+  def existe?(usuario_id:, imdb_id:); end
+
   protected
 
   def load_object(fila)

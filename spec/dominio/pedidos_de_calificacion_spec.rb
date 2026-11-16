@@ -12,7 +12,7 @@ require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe PedidosDeCalificacion do
   let(:repositorio_calificaciones_pendientes) do
-    instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil)
+    instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil, existe?: false)
   end
   let(:repositorio_calificaciones) do
     instance_double('RepositorioCalificaciones', save: nil, calificada?: false)
@@ -75,6 +75,15 @@ describe PedidosDeCalificacion do
 
   it 'no deja pendiente la calificación de una película ya calificada' do
     allow(repositorio_calificaciones).to receive(:calificada?)
+      .with(usuario_id: 1, imdb_id: 'tt0133093').and_return(true)
+
+    pedidos.al_ver(juan, matrix)
+
+    expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
+  end
+
+  it 'no deja pendiente dos veces la calificación de la misma película' do
+    allow(repositorio_calificaciones_pendientes).to receive(:existe?)
       .with(usuario_id: 1, imdb_id: 'tt0133093').and_return(true)
 
     pedidos.al_ver(juan, matrix)
