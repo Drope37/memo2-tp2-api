@@ -7,15 +7,15 @@ require_relative 'usuario'
 require_relative '../errors/errors'
 require_relative 'padron_de_usuarios'
 require_relative 'visualizacion'
+require_relative 'repositorios'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
 
-  def initialize(repositorio_contenidos:, repositorio_usuarios:, repositorio_visualizaciones:,
-                 proveedor_de_fecha:, generos:)
-    @repositorio_contenidos = repositorio_contenidos
-    @repositorio_usuarios = repositorio_usuarios
-    @repositorio_visualizaciones = repositorio_visualizaciones
+  def initialize(repositorios:, proveedor_de_fecha:, generos:)
+    @repositorio_contenidos = repositorios.contenidos
+    @repositorio_usuarios = repositorios.usuarios
+    @repositorio_visualizaciones = repositorios.visualizaciones
     @proveedor_de_fecha = proveedor_de_fecha
     @generos = generos
   end

@@ -20,9 +20,12 @@ describe FiuFlix do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
   end
   let(:generos) { ['Acción', 'Ciencia ficción', 'Drama'] }
+  let(:repositorios) do
+    Repositorios.new(contenidos: repositorio_contenidos, usuarios: repositorio_usuarios,
+                     visualizaciones: repositorio_visualizaciones)
+  end
   let(:fiu_flix) do
-    described_class.new(repositorio_contenidos:, repositorio_usuarios:,
-                        repositorio_visualizaciones:, proveedor_de_fecha:, generos:)
+    described_class.new(repositorios:, proveedor_de_fecha:, generos:)
   end
   let(:data_de_matrix) do
     ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
