@@ -17,6 +17,8 @@ CODIGOS_DE_ERROR_DE_USUARIOS = { CuentaYaRegistradaError => 409,
                                  CuentaNoRegistradaError => 403 }.freeze
 CODIGOS_DE_ERROR_DE_VISUALIZACIONES = { MailNoRegistradoError => 403,
                                         ContenidoInexistenteError => 404 }.freeze
+CODIGOS_DE_ERROR_DE_CALIFICACIONES = { CuentaNoRegistradaError => 403,
+                                       PeliculaYaCalificadaError => 409 }.freeze
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -305,7 +307,7 @@ post '/calificaciones' do
   status 201
   json(calificacion_a_json(@json_body[:telegram_id], calificacion))
 rescue ErrorDeDominio => e
-  status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
+  status CODIGOS_DE_ERROR_DE_CALIFICACIONES.fetch(e.class, 400)
   json({ error: e.message })
 end
 

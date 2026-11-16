@@ -136,4 +136,9 @@ class MailNoRegistradoError < ErrorDeDominio
 end
 
 class PeliculaYaCalificadaError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La película ya fue calificada'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
 end

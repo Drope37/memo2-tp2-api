@@ -22,7 +22,7 @@ Característica: Calificar película vista
       Y la cuenta de Telegram "1001" no debería tener pendiente calificar "Matrix"
 
   Regla: La calificación no se puede cambiar
-    @wip
+
     Escenario: CP3 - Calificar de nuevo una película ya calificada
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que califiqué "Matrix" con 4 desde la cuenta de Telegram "1001"
