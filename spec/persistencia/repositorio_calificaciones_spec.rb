@@ -19,4 +19,41 @@ describe 'RepositorioCalificaciones', :integration do
 
     expect(repositorio.puntaje_de(usuario_id: juan.id, imdb_id: 'tt0133093')).to eq 4
   end
+  it 'sabe que un usuario ya calificó un contenido' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    RepositorioUsuarios.new.save(juan)
+    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                             anio: 1999, directores: ['Wachowski'])
+    matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
+    repositorio = RepositorioCalificaciones.new
+    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
+
+    expect(repositorio.calificada?(usuario_id: juan.id, imdb_id: 'tt0133093')).to be true
+  end
+
+  it 'sabe que un usuario no calificó un contenido aunque haya calificado otro' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    RepositorioUsuarios.new.save(juan)
+    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                             anio: 1999, directores: ['Wachowski'])
+    matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
+    repositorio = RepositorioCalificaciones.new
+    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
+
+    expect(repositorio.calificada?(usuario_id: juan.id, imdb_id: 'tt0095016')).to be false
+  end
+
+  it 'sabe que un usuario no calificó un contenido aunque otro usuario lo haya calificado' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    pedro = Usuario.new(telegram_id: 1002, email: 'pedro@mail.com')
+    RepositorioUsuarios.new.save(juan)
+    RepositorioUsuarios.new.save(pedro)
+    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                             anio: 1999, directores: ['Wachowski'])
+    matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
+    repositorio = RepositorioCalificaciones.new
+    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
+
+    expect(repositorio.calificada?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
+  end
 end

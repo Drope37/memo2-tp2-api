@@ -10,7 +10,9 @@ class RepositorioCalificaciones < AbstractRepository
     fila && fila[:puntaje]
   end
 
-  def calificada?(usuario_id:, imdb_id:); end
+  def calificada?(usuario_id:, imdb_id:)
+    !dataset.where(usuario_id:, imdb_id:).empty?
+  end
 
   protected
 
