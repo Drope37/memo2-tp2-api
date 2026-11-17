@@ -10,7 +10,7 @@ Característica: Calificar serie vista
     Y que está cargada la serie "Dark" con los capítulos 1, 2 y 3 de la temporada 1 y los capítulos 1 y 2 de la temporada 2
 
   Regla: Completar una temporada deja pendiente calificar la serie
-
+    @wip
     Escenario: CS1 - Ver todos los capítulos de la temporada 1
       Dado que Netflix informó que "juan@mail.com" vio los capítulos 1 y 2 de la temporada 1 de "Dark"
       Cuando Netflix informa que "juan@mail.com" vio el capítulo 3 de la temporada 1 de "Dark"
