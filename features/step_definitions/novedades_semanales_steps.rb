@@ -1,6 +1,7 @@
 MENSAJES_DE_USUARIO_NO_REGISTRADO = {
   '/novedades/semanales' => 'La cuenta de Telegram no está registrada',
-  '/visualizaciones' => 'El mail no está registrado'
+  '/visualizaciones' => 'El mail no está registrado',
+  '/recomendaciones' => 'La cuenta de Telegram no está registrada'
 }.freeze
 
 def cargar_pelicula_el(fecha, **pelicula)

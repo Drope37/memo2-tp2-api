@@ -92,7 +92,7 @@ Característica: Recomendación por género
       Entonces debería recibir un mensaje de error de género no configurado
 
   Regla: Solo usuarios registrados
-    @wip
+
     Escenario: RG9 - Usuario no registrado pide una recomendación
       Dado que la cuenta de Telegram "3003" no está registrada
       Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "3003"

@@ -394,4 +394,11 @@ describe FiuFlix do
     expect { fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Comedia') }
       .to raise_error(GeneroNoConfiguradoError)
   end
+
+  it 'no recomienda a una cuenta de Telegram no registrada' do
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(3003).and_return(nil)
+
+    expect { fiu_flix.recomendacion_por_genero(telegram_id: 3003, genero: 'Acción') }
+      .to raise_error(CuentaNoRegistradaError)
+  end
 end
