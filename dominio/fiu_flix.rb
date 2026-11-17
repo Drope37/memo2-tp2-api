@@ -12,6 +12,8 @@ require_relative 'pedidos_de_calificacion'
 require_relative 'escala_de_opiniones'
 require_relative 'opinion_sobre_contenido'
 require_relative 'catalogo_de_contenidos'
+require_relative 'recomendacion_por_genero'
+require_relative 'opiniones_de_la_comunidad'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
@@ -110,6 +112,12 @@ class FiuFlix
     opinion = EscalaDeOpiniones.new(puntajes).opinion_de(puntaje)
 
     OpinionSobreContenido.new(imdb_id:, opinion:)
+  end
+
+  def recomendacion_por_genero(genero)
+    opiniones = OpinionesDeLaComunidad.new(@repositorio_calificaciones.puntajes_por_usuario)
+    RecomendacionPorGenero.new(contenidos: @repositorio_contenidos.del_genero(genero),
+                               opiniones: opiniones.opiniones).contenidos_recomendados
   end
 
   private

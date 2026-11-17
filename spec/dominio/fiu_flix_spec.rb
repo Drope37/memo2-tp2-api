@@ -361,4 +361,13 @@ describe FiuFlix do
     expect(repositorio_calificaciones_pendientes)
       .to have_received(:save).with(have_attributes(imdb_id: serie.imdb_id))
   end
+
+  it 'recomienda los contenidos del género según las opiniones de los usuarios' do
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 1))
+    allow(repositorio_contenidos).to receive(:del_genero).with('Acción').and_return([matrix])
+    allow(repositorio_calificaciones).to receive(:puntajes_por_usuario)
+      .and_return({ 1 => { matrix.imdb_id => 5 } })
+
+    expect(fiu_flix.recomendacion_por_genero('Acción')).to eq [matrix]
+  end
 end
