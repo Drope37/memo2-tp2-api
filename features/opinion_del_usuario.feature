@@ -18,16 +18,18 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Y 2 debería ser Dislike
 
   Regla: Un puntaje que ya tiene una opinión más alta la conserva
-    @wip
+
     Escenario: OP2 - Un puntaje que cae en el tramo de Like y en el de Dislike
       Dado que Juan calificó diez contenidos con 5, 5, 4, 4, 3, 3, 3, 2, 1 y 1
-      Entonces para Juan, 5 debería ser Super Like
+      Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
+      Entonces 5 debería ser Super Like
       Y 4 y 3 deberían ser Like
       Y 2 y 1 deberían ser Dislike
-    @wip
+
     Escenario: OP3 - Un puntaje que cae en el tramo de Super Like y en el de Like
       Dado que Juan calificó diez contenidos con 5, 4, 4, 3, 3, 3, 2, 2, 1 y 1
-      Entonces para Juan, 5 y 4 deberían ser Super Like
+      Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
+      Entonces 5 y 4 deberían ser Super Like
       Y 3 debería ser Like
       Y 2 y 1 deberían ser Dislike
 

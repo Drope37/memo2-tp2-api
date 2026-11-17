@@ -42,3 +42,19 @@ Entonces(/^(\d+) debería ser (Super Like|Like|Dislike)$/) do |puntaje, opinion|
     )
   end
 end
+
+Entonces(/^(\d+) y (\d+) deberían ser (Super Like|Like|Dislike)$/) do |primer_puntaje, segundo_puntaje, opinion|
+  [primer_puntaje.to_i, segundo_puntaje.to_i].each do |puntaje|
+    respuestas = @respuestas.select { |respuesta| respuesta[:puntaje] == puntaje }
+    expect(respuestas).not_to be_empty
+
+    respuestas.each do |respuesta|
+      expect(respuesta[:status]).to eq 200
+      expect(JSON.parse(respuesta[:body])).to eq(
+        'email' => 'juan@mail.com',
+        'imdb_id' => respuesta[:imdb_id],
+        'opinion' => opinion
+      )
+    end
+  end
+end
