@@ -13,7 +13,9 @@ class RecomendacionPorGenero
   end
 
   def contenidos_recomendados
-    no_vistos.sort_by { |contenido| -puntaje_de(contenido) }.first(CANTIDAD_A_RECOMENDAR)
+    no_vistos.sort_by do |contenido|
+      [-puntaje_de(contenido), -contenido.fecha_alta.jd]
+    end.first(CANTIDAD_A_RECOMENDAR)
   end
 
   private

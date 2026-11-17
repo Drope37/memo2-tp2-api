@@ -5,10 +5,10 @@ require_relative '../../dominio/opinion_sobre_contenido'
 require_relative '../../dominio/pelicula'
 require_relative '../../dominio/contenido_data'
 
-def pelicula(titulo, imdb_id)
+def pelicula(titulo, imdb_id, fecha_alta = Date.new(2026, 11, 1))
   Pelicula.new(
     contenido_data: ContenidoData.new(imdb_id:, titulo:, generos: ['Acción'], anio: 1999,
-                                      directores: ['Alguien']), fecha_alta: Date.new(2026, 11, 1)
+                                      directores: ['Alguien']), fecha_alta:
   )
 end
 
@@ -26,7 +26,7 @@ end
 
 describe RecomendacionPorGenero do
   let(:matrix) { pelicula('Matrix', 'tt0133093') }
-  let(:duro_de_matar) { pelicula('Duro de Matar', 'tt0095016') }
+  let(:duro_de_matar) { pelicula('Duro de Matar', 'tt0095016', Date.new(2026, 11, 2)) }
   let(:gladiador) { pelicula('Gladiador', 'tt0172495') }
   let(:opiniones) { super_likes('tt0133093', 3) + super_likes('tt0095016', 1) }
 
@@ -66,5 +66,12 @@ describe RecomendacionPorGenero do
                                         opiniones: votos)
 
     expect(titulos(recomendacion)).to eq(['Duro de Matar', 'Gladiador'])
+  end
+
+  it 'ante un empate de puntaje recomienda primero el de fecha de alta mas reciente (RG7)' do
+    votos = super_likes('tt0133093', 1) + opiniones_iguales('tt0095016', Opinion::LIKE, 2)
+    recomendacion = described_class.new(contenidos: [matrix, duro_de_matar], opiniones: votos)
+
+    expect(titulos(recomendacion)).to eq(['Duro de Matar', 'Matrix'])
   end
 end
