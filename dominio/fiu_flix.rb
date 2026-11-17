@@ -9,6 +9,8 @@ require_relative 'padron_de_usuarios'
 require_relative 'visualizacion'
 require_relative 'repositorios'
 require_relative 'pedidos_de_calificacion'
+require_relative 'escala_de_opiniones'
+require_relative 'opinion_sobre_contenido'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
@@ -112,6 +114,15 @@ class FiuFlix
     pendiente = @repositorio_calificaciones_pendientes.find(id)
     pendiente.marcar_como_preguntada
     @repositorio_calificaciones_pendientes.save(pendiente)
+  end
+
+  def opinion_sobre_contenido(email:, imdb_id:)
+    usuario = @repositorio_usuarios.buscar_por_email(email)
+    puntajes = @repositorio_calificaciones.puntajes_de(usuario_id: usuario.id)
+    puntaje = @repositorio_calificaciones.puntaje_de(usuario_id: usuario.id, imdb_id:)
+    opinion = EscalaDeOpiniones.new(puntajes).opinion_de(puntaje)
+
+    OpinionSobreContenido.new(imdb_id:, opinion:)
   end
 
   private

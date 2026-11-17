@@ -299,4 +299,22 @@ describe FiuFlix do
 
     expect(preguntada_al_guardar).to be true
   end
+
+  it 'calcula la opinión de un usuario sobre un contenido con todas sus calificaciones' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
+    allow(repositorio_usuarios).to receive(:buscar_por_email)
+      .with('juan@mail.com').and_return(juan)
+    allow(repositorio_calificaciones).to receive(:puntajes_de)
+      .with(usuario_id: 7).and_return([5, 5, 4, 4, 4, 4, 3, 3, 2, 2])
+    allow(repositorio_calificaciones).to receive(:puntaje_de)
+      .with(usuario_id: 7, imdb_id: 'tt0133093').and_return(4)
+
+    resultado = fiu_flix.opinion_sobre_contenido(
+      email: 'juan@mail.com', imdb_id: 'tt0133093'
+    )
+
+    expect(resultado).to have_attributes(
+      imdb_id: 'tt0133093', opinion: Opinion::LIKE
+    )
+  end
 end

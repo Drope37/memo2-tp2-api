@@ -56,4 +56,24 @@ describe 'RepositorioCalificaciones', :integration do
 
     expect(repositorio.calificada?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
   end
+
+  it 'devuelve solamente los puntajes del usuario indicado' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    pedro = Usuario.new(telegram_id: 1002, email: 'pedro@mail.com')
+    usuarios = RepositorioUsuarios.new
+    usuarios.save(juan)
+    usuarios.save(pedro)
+
+    repositorio = RepositorioCalificaciones.new
+    [
+      [juan.id, 'tt0000001', 5],
+      [juan.id, 'tt0000002', 4],
+      [pedro.id, 'tt0000003', 1]
+    ].each do |usuario_id, imdb_id, puntaje|
+      contenido = instance_double(Pelicula, imdb_id:)
+      repositorio.save(Calificacion.new(usuario_id:, contenido:, puntaje:))
+    end
+
+    expect(repositorio.puntajes_de(usuario_id: juan.id)).to contain_exactly(5, 4)
+  end
 end
