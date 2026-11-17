@@ -24,10 +24,11 @@ class RepositorioCalificacionesPendientes < AbstractRepository
   def load_object(fila)
     usuario = RepositorioUsuarios.new.find(fila[:usuario_id])
     contenido = RepositorioContenidos.new.buscar_por_imdb_id(fila[:imdb_id])
-    CalificacionPendiente.new(usuario:, contenido:, id: fila[:id])
+    CalificacionPendiente.new(usuario:, contenido:, preguntada: fila[:preguntada], id: fila[:id])
   end
 
   def changeset(pendiente)
-    { usuario_id: pendiente.usuario.id, imdb_id: pendiente.imdb_id }
+    { usuario_id: pendiente.usuario.id, imdb_id: pendiente.imdb_id,
+      preguntada: pendiente.preguntada? }
   end
 end

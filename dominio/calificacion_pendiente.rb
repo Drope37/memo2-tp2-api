@@ -2,10 +2,10 @@ class CalificacionPendiente
   attr_reader :usuario, :contenido, :created_on, :updated_on
   attr_accessor :id
 
-  def initialize(usuario:, contenido:, id: nil)
+  def initialize(usuario:, contenido:, preguntada: false, id: nil)
     @usuario = usuario
     @contenido = contenido
-    @preguntada = false
+    @preguntada = preguntada
     @id = id
   end
 

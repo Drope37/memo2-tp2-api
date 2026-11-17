@@ -62,4 +62,16 @@ describe 'RepositorioCalificacionesPendientes', :integration do
 
     expect(repositorio.existe?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
   end
+
+  it 'recuerda que una calificacion pendiente fue preguntada' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    RepositorioUsuarios.new.save(juan)
+    repositorio = RepositorioCalificacionesPendientes.new
+    pendiente = repositorio.save(CalificacionPendiente.new(usuario: juan, contenido: matrix))
+
+    pendiente.marcar_como_preguntada
+    repositorio.save(pendiente)
+
+    expect(repositorio.find(pendiente.id).preguntada?).to be true
+  end
 end
