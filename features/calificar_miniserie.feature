@@ -18,7 +18,7 @@ Característica: Calificar miniserie vista
     Escenario: CM2 - Ver una parte de los capítulos
       Cuando Netflix informa que "juan@mail.com" vio los capítulos 1, 2, 3 y 4 de "Chernobyl"
       Entonces la cuenta de Telegram "1001" no debería tener pendiente calificar "Chernobyl"
-    @wip
+
     Escenario: CM3 - Ver un capítulo dos veces sin ver todos
       Dado que Netflix informó que "juan@mail.com" vio el capítulo 1 de "Chernobyl"
       Cuando Netflix informa que "juan@mail.com" vio los capítulos 1, 2, 3 y 4 de "Chernobyl"
