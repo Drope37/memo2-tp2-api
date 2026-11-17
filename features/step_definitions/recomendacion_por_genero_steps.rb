@@ -63,6 +63,10 @@ Dado('que {string} tiene {int} Super Like(s) y {int} Like(s)') do |titulo, super
   likes.times { dar_like(titulo) }
 end
 
+Dado('que {string} tiene {int} Like(s)') do |titulo, cantidad|
+  cantidad.times { dar_like(titulo) }
+end
+
 Dado('que {string} no tiene opiniones') do |_titulo|
   # No se guarda ninguna calificación de ese contenido
 end
