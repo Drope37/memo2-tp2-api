@@ -6,6 +6,7 @@ require_relative '../../dominio/capitulo'
 require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/capitulo_data'
 require_relative '../../dominio/usuario'
+require_relative '../../dominio/miniserie'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
 require_relative '../../persistencia/repositorio_calificaciones'
 require_relative '../../persistencia/repositorio_visualizaciones'
@@ -89,5 +90,20 @@ describe PedidosDeCalificacion do
     pedidos.al_ver(juan, matrix)
 
     expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
+  end
+
+  it 'deja pendiente la calificación cuando el usuario vio todos sus capitulos' do
+    capitulo2_data = CapituloData.new(imdb_id: 'tt8162429', titulo: 'Capitulo 2', anio: 2019,
+                                      directores: ['Johan Renck'])
+    capitulo2 = Capitulo.new(capitulo_data: capitulo2_data, numero: 2, fecha_alta:)
+    miniserie_data = ContenidoData.new(imdb_id: 'tt7366338', titulo: 'Chernobyl',
+                                       generos: ['Drama'], anio: 2019, directores: ['Johan Renck'])
+    miniserie = Miniserie.new(contenido_data: miniserie_data, capitulos: [capitulo, capitulo2],
+                              fecha_alta:)
+
+    pedidos.al_completar_miniserie(juan, miniserie)
+
+    expect(repositorio_calificaciones_pendientes).to have_received(:save)
+      .with(have_attributes(imdb_id: 'tt7366338'))
   end
 end
