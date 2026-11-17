@@ -52,7 +52,7 @@ Característica: Recomendación por género
       Entonces debería recibir "Duro de matar" y "Gladiador" en ese orden
 
   Regla: No se recomienda lo que el usuario ya vio
-    @wip
+
     Escenario: RG3 - Pedir una recomendación habiendo visto una película del género
       Dado que "Matrix" tiene 3 Super Likes
       Y que "Duro de matar" tiene 1 Super Like

@@ -363,11 +363,27 @@ describe FiuFlix do
   end
 
   it 'recomienda los contenidos del género según las opiniones de los usuarios' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
     matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 1))
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:del_genero).with('Acción').and_return([matrix])
     allow(repositorio_calificaciones).to receive(:puntajes_por_usuario)
-      .and_return({ 1 => { matrix.imdb_id => 5 } })
+      .and_return({ 2 => { matrix.imdb_id => 5 } })
+    allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([])
 
-    expect(fiu_flix.recomendacion_por_genero('Acción')).to eq [matrix]
+    expect(fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Acción')).to eq [matrix]
+  end
+
+  it 'no recomienda lo que el usuario ya vió' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 1))
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
+    allow(repositorio_contenidos).to receive(:del_genero).with('Acción').and_return([matrix])
+    allow(repositorio_calificaciones).to receive(:puntajes_por_usuario)
+      .and_return({})
+    allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).with(usuario_id: 1)
+                                                                   .and_return([matrix.imdb_id])
+
+    expect(fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Acción')).to be_empty
   end
 end

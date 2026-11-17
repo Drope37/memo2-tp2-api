@@ -114,10 +114,13 @@ class FiuFlix
     OpinionSobreContenido.new(imdb_id:, opinion:)
   end
 
-  def recomendacion_por_genero(genero)
+  def recomendacion_por_genero(telegram_id:, genero:)
+    usuario = usuario_de_telegram(telegram_id)
     opiniones = OpinionesDeLaComunidad.new(@repositorio_calificaciones.puntajes_por_usuario)
-    RecomendacionPorGenero.new(contenidos: @repositorio_contenidos.del_genero(genero),
-                               opiniones: opiniones.opiniones).contenidos_recomendados
+    RecomendacionPorGenero.new(
+      contenidos: @repositorio_contenidos.del_genero(genero), opiniones: opiniones.opiniones,
+      imdb_ids_vistos: @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
+    ).contenidos_recomendados
   end
 
   private

@@ -323,7 +323,8 @@ end
 
 get '/recomendaciones' do
   logger.debug("GET /recomendaciones: #{params}")
-  recomendados = fiu_flix.recomendacion_por_genero(params[:genero])
+  recomendados = fiu_flix.recomendacion_por_genero(telegram_id: params[:telegram_id].to_i,
+                                                   genero: params[:genero])
   json(recomendados.map { |contenido| novedad_a_json(contenido) })
 end
 
