@@ -56,6 +56,7 @@ class PedidosDeCalificacion
 
   def contenido_visto?(usuario, contenido)
     return vio_miniserie_completa?(usuario, contenido) if contenido.is_a?(Miniserie)
+    return vio_temporada_completa?(usuario, contenido) if contenido.is_a?(Serie)
 
     @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
   end

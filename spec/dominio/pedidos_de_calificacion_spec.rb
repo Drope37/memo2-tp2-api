@@ -149,7 +149,7 @@ describe PedidosDeCalificacion do
     expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
   end
 
-  describe 'al_completar_serie' do
+  describe 'serie' do
     let(:serie_dark) do
       datos = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Drama'],
                                 anio: 2017, directores: ['Baran bo Odar'])
@@ -209,6 +209,24 @@ describe PedidosDeCalificacion do
 
       expect(repositorio_calificaciones_pendientes).to have_received(:save)
         .with(have_attributes(imdb_id: serie_dark.imdb_id))
+    end
+
+    it 'califica la serie al completar una temporada y borra su pendiente' do
+      marcar_vistos([1, 1], [1, 2], [1, 3])
+
+      calificacion = pedidos.calificar(juan, serie_dark, 4)
+
+      expect(calificacion).to have_attributes(imdb_id: serie_dark.imdb_id, puntaje: 4)
+      expect(repositorio_calificaciones).to have_received(:save).with(calificacion)
+      expect(repositorio_calificaciones_pendientes)
+        .to have_received(:borrar).with(usuario_id: juan.id, imdb_id: serie_dark.imdb_id)
+    end
+
+    it 'no permite calificar la serie si no se completó una temporada' do
+      marcar_vistos([1, 1], [1, 2])
+
+      expect { pedidos.calificar(juan, serie_dark, 4) }.to raise_error(ContenidoNoVistoError)
+      expect(repositorio_calificaciones).not_to have_received(:save)
     end
   end
 end
