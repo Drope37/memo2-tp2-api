@@ -326,6 +326,9 @@ get '/recomendaciones' do
   recomendados = fiu_flix.recomendacion_por_genero(telegram_id: params[:telegram_id].to_i,
                                                    genero: params[:genero])
   json(recomendados.map { |contenido| novedad_a_json(contenido) })
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
+  json({ error: e.message })
 end
 
 get '/calificaciones/pendientes' do

@@ -86,7 +86,7 @@ Característica: Recomendación por género
       Entonces debería recibir "Duro de matar" y "Matrix" en ese orden
 
   Regla: El género tiene que estar configurado
-    @wip
+
     Escenario: RG8 - Pedir una recomendación de un género no configurado
       Cuando pido una recomendación del género "Comedia" desde la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de género no configurado

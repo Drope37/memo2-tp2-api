@@ -68,7 +68,7 @@ Entonces('debería recibir un mensaje de error de género no configurado') do
   expect(JSON.parse(last_response.body)['error']).to eq(
     'Uno o más géneros no están configurados en el sistema'
   )
-  expect(RepositorioContenidos.new.all).to be_empty
+  expect(RepositorioContenidos.new.all).to be_empty if last_request.post?
 end
 
 def preparar_serie_para_capitulos(titulo)

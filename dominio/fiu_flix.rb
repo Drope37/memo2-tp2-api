@@ -108,7 +108,10 @@ class FiuFlix
   end
 
   def recomendacion_por_genero(telegram_id:, genero:)
-    opiniones.recomendacion_por_genero(usuario_de_telegram(telegram_id), genero)
+    usuario = usuario_de_telegram(telegram_id)
+    raise GeneroNoConfiguradoError unless @generos.include?(genero)
+
+    opiniones.recomendacion_por_genero(usuario, genero)
   end
 
   private
