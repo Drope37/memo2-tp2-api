@@ -228,5 +228,23 @@ describe PedidosDeCalificacion do
       expect { pedidos.calificar(juan, serie_dark, 4) }.to raise_error(ContenidoNoVistoError)
       expect(repositorio_calificaciones).not_to have_received(:save)
     end
+
+    it 'no vuelve a dejar pendiente una serie al completar otra temporada si ya fue calificada' do
+      marcar_vistos([1, 1], [1, 2], [1, 3])
+      pedidos.al_completar_serie(juan, serie_dark)
+      calificacion = pedidos.calificar(juan, serie_dark, 4)
+
+      allow(repositorio_calificaciones).to receive(:calificada?)
+        .with(usuario_id: juan.id, imdb_id: serie_dark.imdb_id).and_return(true)
+
+      marcar_vistos([2, 1], [2, 2])
+      pedidos.al_completar_serie(juan, serie_dark)
+
+      expect(calificacion.puntaje).to eq 4
+      expect(repositorio_calificaciones_pendientes).to have_received(:save)
+        .with(have_attributes(imdb_id: serie_dark.imdb_id)).once
+      expect(repositorio_calificaciones_pendientes).to have_received(:borrar)
+        .with(usuario_id: juan.id, imdb_id: serie_dark.imdb_id)
+    end
   end
 end

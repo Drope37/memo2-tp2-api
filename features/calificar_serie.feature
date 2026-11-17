@@ -33,7 +33,7 @@ Característica: Calificar serie vista
       Y la cuenta de Telegram "1001" no debería tener pendiente calificar "Dark"
 
   Regla: La calificación no se cambia
-    @wip
+
     Escenario: CS5 - Completar otra temporada de una serie ya calificada
       Dado que Netflix informó que "juan@mail.com" vio los capítulos 1, 2 y 3 de la temporada 1 de "Dark"
       Y que califiqué "Dark" con 4 desde la cuenta de Telegram "1001"
