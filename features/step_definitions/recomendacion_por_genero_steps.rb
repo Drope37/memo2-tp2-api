@@ -56,3 +56,8 @@ Entonces('debería recibir {string} y {string} en ese orden') do |primero, segun
   titulos = JSON.parse(last_response.body).map { |contenido| contenido['titulo'] }
   expect(titulos).to eq [primero, segundo]
 end
+
+Entonces('no debería recibir {string}') do |titulo|
+  titulos = JSON.parse(last_response.body).map { |contenido| contenido['titulo'] }
+  expect(titulos).not_to include titulo
+end
