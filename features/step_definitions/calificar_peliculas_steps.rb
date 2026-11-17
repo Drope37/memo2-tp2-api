@@ -58,3 +58,29 @@ Entonces('debería recibir un mensaje de error de película no vista') do
   expect(last_response.status).to eq 403
   expect(JSON.parse(last_response.body)['error']).to eq 'Solo se pueden calificar películas vistas'
 end
+
+def pendiente_sin_preguntar(telegram_id, titulo)
+  get '/calificaciones/pendientes'
+  expect(last_response.status).to eq 200
+  JSON.parse(last_response.body).find do |pendiente|
+    pendiente['telegram_id'] == telegram_id.to_i && pendiente['imdb_id'] == imdb_ids.fetch(titulo)
+  end
+end
+
+Dado('que el bot ya le preguntó a la cuenta de Telegram {string} por {string}') do |telegram_id, titulo|
+  pendiente = pendiente_sin_preguntar(telegram_id, titulo)
+  expect(pendiente).not_to be_nil
+  patch "/calificaciones/pendientes/#{pendiente['id']}", { preguntada: true }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+  expect(last_response.status).to eq 200
+end
+
+Cuando('el bot consulta las calificaciones pendientes sin preguntar') do
+  get '/calificaciones/pendientes'
+end
+
+Entonces('no debería recibir {string} para la cuenta de Telegram {string}') do |titulo, telegram_id|
+  expect(last_response.status).to eq 200
+  recibidas = JSON.parse(last_response.body).map { |p| [p['telegram_id'], p['imdb_id']] }
+  expect(recibidas).not_to include([telegram_id.to_i, imdb_ids.fetch(titulo)])
+end
