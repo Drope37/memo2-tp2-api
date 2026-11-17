@@ -169,3 +169,16 @@ end
 Entonces('la opinión de Juan sobre {string} debería ser Super Like') do |titulo|
   verificar_opinion_de(titulo, 'Super Like')
 end
+
+Dado(/^que Juan calificó (tres|cinco) contenidos con (.*)$/) do |cantidad_texto, calificaciones|
+  cantidad = { 'tres' => 3, 'cinco' => 5 }.fetch(cantidad_texto)
+  puntajes = calificaciones.scan(/\d+/).map(&:to_i)
+  puntajes = Array.new(cantidad, puntajes.first) if puntajes.size == 1
+  expect(puntajes.size).to eq cantidad
+
+  @contenidos_calificados = puntajes.each_with_index.map do |puntaje, index|
+    numero = index + 1
+    calificar_pelicula_adicional(numero, puntaje)
+    { imdb_id: imdb_ids.fetch("Contenido #{numero}"), puntaje: }
+  end
+end

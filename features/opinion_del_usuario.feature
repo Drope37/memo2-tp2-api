@@ -68,14 +68,14 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Dado que Juan calificó "Matrix" con 4
       Cuando Netflix consulta la opinión de Juan sobre "Matrix"
       Entonces la opinión debería ser Super Like
-    @wip
+
     Escenario: OP9 - Cantidad de calificaciones que no da un número entero
       Dado que Juan calificó tres contenidos con 5, 3 y 1
       Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
       Entonces 5 debería ser Super Like
       Y 3 debería ser Like
       Y 1 debería ser Dislike
-    @wip
+
     Escenario: OP10 - Todas las calificaciones iguales
       Dado que Juan calificó cinco contenidos con 4
       Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
