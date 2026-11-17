@@ -1,6 +1,9 @@
 require_relative 'calificacion_pendiente'
 require_relative 'calificacion'
 require_relative 'miniserie'
+require_relative 'pelicula'
+require_relative 'capitulo'
+require_relative 'serie'
 require_relative '../errors/errors'
 
 class PedidosDeCalificacion
@@ -32,6 +35,10 @@ class PedidosDeCalificacion
     dejar_pendiente(usuario, miniserie) if vio_miniserie_completa?(usuario, miniserie)
   end
 
+  def al_completar_serie(usuario, serie)
+    dejar_pendiente(usuario, serie) if vio_temporada_completa?(usuario, serie)
+  end
+
   private
 
   def ya_calificada?(usuario, contenido)
@@ -58,6 +65,14 @@ class PedidosDeCalificacion
 
     miniserie.capitulos.all? do |capitulo|
       @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: capitulo.imdb_id)
+    end
+  end
+
+  def vio_temporada_completa?(usuario, serie)
+    serie.capitulos.group_by(&:temporada).values.any? do |capitulos_de_temporada|
+      capitulos_de_temporada.all? do |capitulo|
+        @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: capitulo.imdb_id)
+      end
     end
   end
 end

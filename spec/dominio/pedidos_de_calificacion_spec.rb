@@ -148,4 +148,67 @@ describe PedidosDeCalificacion do
 
     expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
   end
+
+  describe 'al_completar_serie' do
+    let(:serie_dark) do
+      datos = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Drama'], 
+                                anio: 2017, directores: ['Baran bo Odar'])
+      capitulos = [[1, 1], [1, 2], [1, 3], [2, 1],
+                   [2, 2]].map do |temporada, numero|
+        Capitulo.new(
+          capitulo_data: CapituloData.new(
+            imdb_id: format('tt%07d',
+                            8_162_427 + (temporada - 1) * 3 + numero),
+            titulo: "Capítulo #{numero}",
+            anio: 2017,
+            directores: ['Baran bo Odar']
+          ),
+          numero: numero,
+          temporada: temporada,
+          fecha_alta:
+        )
+      end
+      Serie.new(contenido_data: datos, capitulos:, fecha_alta:)
+    end
+
+    before do
+      allow(repositorio_visualizaciones).to receive(:vio?).and_return(false)
+    end
+
+    def marcar_vistos(*episodios)
+      episodios.each do |temporada, numero|
+        capitulo = serie_dark.capitulos.find do |c|
+          c.temporada == temporada && c.numero == numero
+        end
+        allow(repositorio_visualizaciones).to receive(:vio?)
+          .with(usuario_id: juan.id, imdb_id: capitulo.imdb_id).and_return(true)
+      end
+    end
+
+    it 'deja pendiente la serie al completar la temporada 1' do
+      marcar_vistos([1, 1], [1, 2], [1, 3])
+
+      pedidos.al_completar_serie(juan, serie_dark)
+
+      expect(repositorio_calificaciones_pendientes).to have_received(:save)
+        .with(have_attributes(imdb_id: serie_dark.imdb_id))
+    end
+
+    it 'no deja pendiente la serie si falta ver un capítulo de la temporada 1' do
+      marcar_vistos([1, 1], [1, 2])
+
+      pedidos.al_completar_serie(juan, serie_dark)
+
+      expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
+    end
+
+    it 'deja pendiente la serie al completar la temporada 2 sin ver la 1' do
+      marcar_vistos([2, 1], [2, 2])
+
+      pedidos.al_completar_serie(juan, serie_dark)
+
+      expect(repositorio_calificaciones_pendientes).to have_received(:save)
+        .with(have_attributes(imdb_id: serie_dark.imdb_id))
+    end
+  end
 end
