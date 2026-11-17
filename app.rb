@@ -332,3 +332,12 @@ patch '/calificaciones/pendientes/:id' do
   pendiente = fiu_flix.marcar_pendiente_como_preguntada(params[:id].to_i)
   json(calificacion_pendiente_a_json(pendiente))
 end
+
+get '/opiniones' do
+  logger.debug("GET /opiniones: #{params}")
+  resultado = fiu_flix.opinion_sobre_contenido(email: params[:email], imdb_id: params[:imdb_id])
+  json(opinion_sobre_contenido_a_json(params[:email], resultado))
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
+  json({ error: e.message })
+end

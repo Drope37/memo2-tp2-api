@@ -74,3 +74,7 @@ def calificacion_pendiente_a_json(pendiente)
   { id: pendiente.id, telegram_id: pendiente.usuario.telegram_id, imdb_id: pendiente.imdb_id,
     titulo: pendiente.contenido.titulo }
 end
+
+def opinion_sobre_contenido_a_json(email, resultado)
+  { email:, imdb_id: resultado.imdb_id, opinion: resultado.opinion }
+end

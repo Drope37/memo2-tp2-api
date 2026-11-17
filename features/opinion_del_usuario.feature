@@ -8,7 +8,7 @@ Característica: Opinión del usuario a partir de sus calificaciones
     Dado que la cuenta de Telegram "1001" está registrada con el mail "juan@mail.com"
 
   Regla: La opinión sale de los percentiles de las calificaciones del usuario
-    @wip
+
     Escenario: OP1 - Diez calificaciones divididas en Super Like, Like y Dislike
       Dado que Juan calificó diez contenidos con 5, 5, 4, 4, 4, 4, 3, 3, 2 y 2
       Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
