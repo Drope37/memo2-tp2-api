@@ -60,7 +60,7 @@ Característica: Recomendación por género
       Y que Netflix informó que "juan@mail.com" vio "Matrix"
       Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
       Entonces debería recibir "Duro de matar" y "Gladiador" en ese orden
-    @wip
+
     Escenario: RG4 - Pedir una recomendación habiendo visto todo el género
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que Netflix informó que "juan@mail.com" vio "Duro de matar"

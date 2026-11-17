@@ -98,3 +98,8 @@ Entonces('no debería recibir {string}') do |titulo|
   titulos = JSON.parse(last_response.body).map { |contenido| contenido['titulo'] }
   expect(titulos).not_to include titulo
 end
+
+Entonces('debería recibir una lista de recomendaciones vacía') do
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to be_empty
+end
