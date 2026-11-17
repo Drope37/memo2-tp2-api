@@ -38,6 +38,14 @@ class RepositorioContenidos < AbstractRepository
     load_collection dataset.where(Sequel[:fecha_alta] >= fecha).order(Sequel.desc(:fecha_alta))
   end
 
+  def buscar_miniserie_de_un_capitulo(imdb_id_capitulo)
+    capitulo = DB[:capitulos].first(imdb_id: imdb_id_capitulo)
+    return nil unless capitulo
+
+    fila = dataset.first(id: capitulo[:contenido_id], tipo: 'miniserie')
+    fila ? load_object(fila) : nil
+  end
+
   protected
 
   def load_object(fila)

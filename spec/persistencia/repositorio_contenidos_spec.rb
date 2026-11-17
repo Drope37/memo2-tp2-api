@@ -265,4 +265,19 @@ describe 'RepositorioContenidos', :integration do
 
     expect(repositorio.buscar_por_imdb_id('tt8162428').titulo).to eq '1:23:45'
   end
+
+  describe 'buscar_miniserie_de_un_capitulo' do
+    it 'busca la miniserie a la que pertenece un capítulo' do
+      repositorio.save(chernobyl_miniserie)
+      datos = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45',
+                               anio: 2019, directores: ['Johan Renck'])
+      capitulo = Capitulo.new(capitulo_data: datos, numero: 1, fecha_alta: Date.new(2026, 11, 10))
+      repositorio.guardar_capitulo(chernobyl_miniserie, capitulo)
+
+      encontrada = repositorio.buscar_miniserie_de_un_capitulo(capitulo.imdb_id)
+      expect(encontrada).to be_a(Miniserie)
+      expect(encontrada.id).to eq(chernobyl_miniserie.id)
+      expect(encontrada.capitulos.map(&:imdb_id)).to eq [capitulo.imdb_id]
+    end
+  end
 end
