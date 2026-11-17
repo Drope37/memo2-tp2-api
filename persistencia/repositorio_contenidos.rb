@@ -46,6 +46,14 @@ class RepositorioContenidos < AbstractRepository
     fila ? load_object(fila) : nil
   end
 
+  def buscar_serie_de_un_capitulo(imdb_id_capitulo)
+    capitulo = DB[:capitulos].first(imdb_id: imdb_id_capitulo)
+    return nil unless capitulo
+
+    fila = dataset.first(id: capitulo[:contenido_id], tipo: 'serie')
+    fila ? load_object(fila) : nil
+  end
+
   protected
 
   def load_object(fila)

@@ -280,4 +280,26 @@ describe 'RepositorioContenidos', :integration do
       expect(encontrada.capitulos.map(&:imdb_id)).to eq [capitulo.imdb_id]
     end
   end
+
+  describe 'buscar_serie_de_un_capitulo' do
+    it 'recupera la serie con sus capitulos a partir del imdb id de un capítulo' do
+      datos = ContenidoData.new(
+        imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
+        anio: 2017, directores: ['Baran bo Odar']
+      )
+      serie = Serie.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 10))
+      repositorio.save(serie)
+
+      capitulo_data = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45',
+                                       anio: 2019, directores: ['Johan Renck'])
+      capitulo = Capitulo.new(capitulo_data:, numero: 1, fecha_alta: Date.new(2026, 11, 10),
+                              temporada: 1)
+      repositorio.guardar_capitulo(serie, capitulo)
+
+      encontrada = repositorio.buscar_serie_de_un_capitulo(capitulo.imdb_id)
+      expect(encontrada).to be_a(Serie)
+      expect(encontrada.id).to eq(serie.id)
+      expect(encontrada.capitulos.map(&:imdb_id)).to eq [capitulo.imdb_id]
+    end
+  end
 end
