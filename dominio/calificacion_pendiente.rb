@@ -5,8 +5,15 @@ class CalificacionPendiente
   def initialize(usuario:, contenido:, id: nil)
     @usuario = usuario
     @contenido = contenido
+    @preguntada = false
     @id = id
   end
 
   def imdb_id = @contenido.imdb_id
+
+  def preguntada? = @preguntada
+
+  def marcar_como_preguntada
+    @preguntada = true
+  end
 end
