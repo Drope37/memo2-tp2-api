@@ -338,4 +338,27 @@ describe FiuFlix do
     expect(repositorio_calificaciones_pendientes)
       .to have_received(:save).with(have_attributes(imdb_id: miniserie.imdb_id))
   end
+
+  it 'deja pendiente calificar una serie al ver el único capítulo cargado de una temporada' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
+    datos_capitulo = CapituloData.new(imdb_id: 'tt5753856-01x01', titulo: 'Secretos', anio: 2017,
+                                      directores: ['Baran bo Odar'])
+    capitulo = Capitulo.new(capitulo_data: datos_capitulo, numero: 1, temporada: 1,
+                            fecha_alta: Date.new(2026, 11, 5))
+    serie = Serie.new(contenido_data: data_de_dark, fecha_alta: Date.new(2026, 11, 5),
+                      capitulos: [capitulo])
+
+    allow(repositorio_usuarios).to receive(:buscar_por_email).with(juan.email).and_return(juan)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with(capitulo.imdb_id).and_return(capitulo)
+    allow(repositorio_contenidos).to receive(:buscar_miniserie_de_un_capitulo)
+      .with(capitulo.imdb_id).and_return(nil)
+    allow(repositorio_contenidos).to receive(:buscar_serie_de_un_capitulo)
+      .with(capitulo.imdb_id).and_return(serie)
+
+    fiu_flix.registrar_visualizacion(email: juan.email, imdb_id: capitulo.imdb_id)
+
+    expect(repositorio_calificaciones_pendientes)
+      .to have_received(:save).with(have_attributes(imdb_id: serie.imdb_id))
+  end
 end

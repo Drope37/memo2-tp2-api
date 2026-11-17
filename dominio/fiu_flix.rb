@@ -96,7 +96,10 @@ class FiuFlix
     pedidos = pedidos_de_calificacion
     pedidos.al_ver(usuario, contenido)
 
-    pedir_calificacion_de_miniserie(usuario, imdb_id, pedidos) if contenido.is_a?(Capitulo)
+    if contenido.is_a?(Capitulo)
+      pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id,
+                                                    pedidos)
+    end
 
     visualizacion
   end
@@ -152,8 +155,11 @@ class FiuFlix
     )
   end
 
-  def pedir_calificacion_de_miniserie(usuario, imdb_id_capitulo, pedidos)
+  def pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id_capitulo, pedidos)
     miniserie = @repositorio_contenidos.buscar_miniserie_de_un_capitulo(imdb_id_capitulo)
-    pedidos.al_completar_miniserie(usuario, miniserie) unless miniserie.nil?
+    return pedidos.al_completar_miniserie(usuario, miniserie) if miniserie
+
+    serie = @repositorio_contenidos.buscar_serie_de_un_capitulo(imdb_id_capitulo)
+    pedidos.al_completar_serie(usuario, serie) if serie
   end
 end
