@@ -275,4 +275,13 @@ describe FiuFlix do
 
     expect(repositorio_calificaciones).to have_received(:save)
   end
+
+  it 'devuelve las calificaciones pendientes sin preguntar' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
+    pendiente = CalificacionPendiente.new(usuario: juan, contenido: matrix)
+    allow(repositorio_calificaciones_pendientes).to receive(:sin_preguntar).and_return([pendiente])
+
+    expect(fiu_flix.pendientes_sin_preguntar).to eq [pendiente]
+  end
 end

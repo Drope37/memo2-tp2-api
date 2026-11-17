@@ -104,6 +104,10 @@ class FiuFlix
     pedidos_de_calificacion.calificar(usuario, contenido, puntaje)
   end
 
+  def pendientes_sin_preguntar
+    @repositorio_calificaciones_pendientes.sin_preguntar
+  end
+
   private
 
   def cargar_capitulo(contenido, capitulo_data, numero:, temporada:)
