@@ -21,7 +21,7 @@ Característica: Recomendación por género
       Y que "Gladiador" no tiene opiniones
       Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
       Entonces debería recibir "Matrix" y "Duro de matar" en ese orden
-      
+
     Escenario: RG2 - Pedir una recomendación de drama
       Dado que "Matrix" tiene 3 Super Likes
       Y que "Chernobyl" tiene 2 Super Likes
@@ -29,7 +29,7 @@ Característica: Recomendación por género
       Cuando pido una recomendación del género "Drama" desde la cuenta de Telegram "1001"
       Entonces debería recibir "Chernobyl" y "Breaking Bad" en ese orden
       Pero no debería recibir "Matrix"
-    @wip
+
     Escenario: RG6 - Los Likes también suman puntaje
       Dado que "Matrix" tiene 2 Super Likes y 1 Like
       Y que "Duro de matar" tiene 2 Super Likes y 3 Likes
