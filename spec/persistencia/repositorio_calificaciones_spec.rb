@@ -76,4 +76,20 @@ describe 'RepositorioCalificaciones', :integration do
 
     expect(repositorio.puntajes_de(usuario_id: juan.id)).to contain_exactly(5, 4)
   end
+
+  it 'agrupa los puntajes por usuario' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com')
+    RepositorioUsuarios.new.save(juan)
+    RepositorioUsuarios.new.save(ana)
+    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                             anio: 1999, directores: ['Wachowski'])
+    matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
+    repositorio = RepositorioCalificaciones.new
+    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario_id: ana.id, contenido: matrix, puntaje: 5))
+
+    expect(repositorio.puntajes_por_usuario).to eq(juan.id => { 'tt0133093' => 4 },
+                                                   ana.id => { 'tt0133093' => 5 })
+  end
 end

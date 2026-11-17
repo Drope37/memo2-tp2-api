@@ -14,6 +14,15 @@ class RepositorioCalificaciones < AbstractRepository
     dataset.where(usuario_id:).map(:puntaje)
   end
 
+  def puntajes_por_usuario
+    dataset.select_map(%i[usuario_id imdb_id
+                          puntaje]).group_by(&:first).transform_values do |filas|
+      filas.to_h do |_, imdb_id, puntaje|
+        [imdb_id, puntaje]
+      end
+    end
+  end
+
   def calificada?(usuario_id:, imdb_id:)
     !dataset.where(usuario_id:, imdb_id:).empty?
   end
