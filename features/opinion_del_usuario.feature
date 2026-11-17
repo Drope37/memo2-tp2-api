@@ -12,9 +12,10 @@ Característica: Opinión del usuario a partir de sus calificaciones
     Escenario: OP1 - Diez calificaciones divididas en Super Like, Like y Dislike
       Dado que Juan calificó diez contenidos con 5, 5, 4, 4, 4, 4, 3, 3, 2 y 2
       Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
-      Entonces para Juan, 5 debería ser Super Like
+      Entonces 5 debería ser Super Like
       Y 4 debería ser Like
-      Y 3 y 2 deberían ser Dislike
+      Y 3 debería ser Dislike
+      Y 2 debería ser Dislike
 
   Regla: Un puntaje que ya tiene una opinión más alta la conserva
     @wip
