@@ -151,7 +151,7 @@ describe PedidosDeCalificacion do
 
   describe 'al_completar_serie' do
     let(:serie_dark) do
-      datos = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Drama'], 
+      datos = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Drama'],
                                 anio: 2017, directores: ['Baran bo Odar'])
       capitulos = [[1, 1], [1, 2], [1, 3], [2, 1],
                    [2, 2]].map do |temporada, numero|
