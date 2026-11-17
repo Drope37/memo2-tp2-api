@@ -321,6 +321,12 @@ rescue ErrorDeDominio => e
   json({ error: e.message })
 end
 
+get '/recomendaciones' do
+  logger.debug("GET /recomendaciones: #{params}")
+  recomendados = fiu_flix.recomendacion_por_genero(params[:genero])
+  json(recomendados.map { |contenido| novedad_a_json(contenido) })
+end
+
 get '/calificaciones/pendientes' do
   logger.debug('GET /calificaciones/pendientes')
   pendientes = fiu_flix.pendientes_sin_preguntar
