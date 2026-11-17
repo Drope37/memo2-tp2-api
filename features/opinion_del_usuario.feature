@@ -63,7 +63,7 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Entonces la opinión de Juan sobre "Matrix" debería ser Super Like
 
   Regla: Pocas calificaciones o todas iguales
-    @wip
+
     Escenario: OP8 - Una sola calificación
       Dado que Juan calificó "Matrix" con 4
       Cuando Netflix consulta la opinión de Juan sobre "Matrix"
