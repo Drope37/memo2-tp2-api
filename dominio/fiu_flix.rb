@@ -9,16 +9,14 @@ require_relative 'padron_de_usuarios'
 require_relative 'visualizacion'
 require_relative 'repositorios'
 require_relative 'pedidos_de_calificacion'
-require_relative 'escala_de_opiniones'
-require_relative 'opinion_sobre_contenido'
 require_relative 'catalogo_de_contenidos'
-require_relative 'recomendacion_por_genero'
-require_relative 'opiniones_de_la_comunidad'
+require_relative 'opiniones'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
 
   def initialize(repositorios:, proveedor_de_fecha:, generos:)
+    @repositorios = repositorios
     @repositorio_contenidos = repositorios.contenidos
     @repositorio_usuarios = repositorios.usuarios
     @repositorio_visualizaciones = repositorios.visualizaciones
@@ -106,21 +104,11 @@ class FiuFlix
   end
 
   def opinion_sobre_contenido(email:, imdb_id:)
-    usuario = @repositorio_usuarios.buscar_por_email(email)
-    puntajes = @repositorio_calificaciones.puntajes_de(usuario_id: usuario.id)
-    puntaje = @repositorio_calificaciones.puntaje_de(usuario_id: usuario.id, imdb_id:)
-    opinion = EscalaDeOpiniones.new(puntajes).opinion_de(puntaje)
-
-    OpinionSobreContenido.new(imdb_id:, opinion:)
+    opiniones.sobre_contenido(@repositorio_usuarios.buscar_por_email(email), imdb_id)
   end
 
   def recomendacion_por_genero(telegram_id:, genero:)
-    usuario = usuario_de_telegram(telegram_id)
-    opiniones = OpinionesDeLaComunidad.new(@repositorio_calificaciones.puntajes_por_usuario)
-    RecomendacionPorGenero.new(
-      contenidos: @repositorio_contenidos.del_genero(genero), opiniones: opiniones.opiniones,
-      imdb_ids_vistos: @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
-    ).contenidos_recomendados
+    opiniones.recomendacion_por_genero(usuario_de_telegram(telegram_id), genero)
   end
 
   private
@@ -136,6 +124,10 @@ class FiuFlix
       repositorio_calificaciones: @repositorio_calificaciones,
       repositorio_visualizaciones: @repositorio_visualizaciones
     )
+  end
+
+  def opiniones
+    Opiniones.new(@repositorios)
   end
 
   def pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id_capitulo, pedidos)
