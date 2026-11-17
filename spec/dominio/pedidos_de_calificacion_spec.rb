@@ -37,6 +37,18 @@ describe PedidosDeCalificacion do
                      directores: ['Johan Renck'])
   end
   let(:capitulo) { Capitulo.new(capitulo_data: data_del_capitulo, numero: 1, fecha_alta:) }
+  let(:data_de_chernobyl) do
+    ContenidoData.new(imdb_id: 'tt7366338', titulo: 'Chernobyl', generos: ['Drama'], anio: 2019,
+                      directores: ['Johan Renck'])
+  end
+  let(:capitulo2_data) do
+    CapituloData.new(imdb_id: 'tt8162429', titulo: 'Capitulo 2', anio: 2019,
+                     directores: ['Johan Renck'])
+  end
+  let(:capitulo2) { Capitulo.new(capitulo_data: capitulo2_data, numero: 2, fecha_alta:) }
+  let(:miniserie) do
+    Miniserie.new(contenido_data: data_de_chernobyl, capitulos: [capitulo, capitulo2], fecha_alta:)
+  end
 
   it 'deja pendiente la calificación de la película vista' do
     pedidos.al_ver(juan, matrix)
@@ -93,17 +105,18 @@ describe PedidosDeCalificacion do
   end
 
   it 'deja pendiente la calificación cuando el usuario vio todos sus capitulos' do
-    capitulo2_data = CapituloData.new(imdb_id: 'tt8162429', titulo: 'Capitulo 2', anio: 2019,
-                                      directores: ['Johan Renck'])
-    capitulo2 = Capitulo.new(capitulo_data: capitulo2_data, numero: 2, fecha_alta:)
-    miniserie_data = ContenidoData.new(imdb_id: 'tt7366338', titulo: 'Chernobyl',
-                                       generos: ['Drama'], anio: 2019, directores: ['Johan Renck'])
-    miniserie = Miniserie.new(contenido_data: miniserie_data, capitulos: [capitulo, capitulo2],
-                              fecha_alta:)
-
     pedidos.al_completar_miniserie(juan, miniserie)
 
     expect(repositorio_calificaciones_pendientes).to have_received(:save)
       .with(have_attributes(imdb_id: 'tt7366338'))
+  end
+
+  it 'no deja pendiente la miniserie si falta ver un capítulo' do
+    allow(repositorio_visualizaciones).to receive(:vio?)
+      .with(usuario_id: juan.id, imdb_id: capitulo2.imdb_id).and_return(false)
+
+    pedidos.al_completar_miniserie(juan, miniserie)
+
+    expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
   end
 end

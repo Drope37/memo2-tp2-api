@@ -14,7 +14,7 @@ Característica: Calificar miniserie vista
       Dado que Netflix informó que "juan@mail.com" vio los capítulos 1, 2, 3 y 4 de "Chernobyl"
       Cuando Netflix informa que "juan@mail.com" vio el capítulo 5 de "Chernobyl"
       Entonces la cuenta de Telegram "1001" debería tener pendiente calificar "Chernobyl"
-    @wip
+
     Escenario: CM2 - Ver una parte de los capítulos
       Cuando Netflix informa que "juan@mail.com" vio los capítulos 1, 2, 3 y 4 de "Chernobyl"
       Entonces la cuenta de Telegram "1001" no debería tener pendiente calificar "Chernobyl"
