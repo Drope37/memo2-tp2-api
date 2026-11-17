@@ -284,4 +284,19 @@ describe FiuFlix do
 
     expect(fiu_flix.pendientes_sin_preguntar).to eq [pendiente]
   end
+
+  it 'marca una calificación pendiente como preguntada' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
+    pendiente = CalificacionPendiente.new(usuario: juan, contenido: matrix, id: 7)
+    allow(repositorio_calificaciones_pendientes).to receive(:find).with(7).and_return(pendiente)
+    preguntada_al_guardar = nil
+    allow(repositorio_calificaciones_pendientes).to receive(:save) do |guardada|
+      preguntada_al_guardar = guardada.preguntada?
+    end
+
+    fiu_flix.marcar_pendiente_como_preguntada(7)
+
+    expect(preguntada_al_guardar).to be true
+  end
 end

@@ -108,6 +108,12 @@ class FiuFlix
     @repositorio_calificaciones_pendientes.sin_preguntar
   end
 
+  def marcar_pendiente_como_preguntada(id)
+    pendiente = @repositorio_calificaciones_pendientes.find(id)
+    pendiente.marcar_como_preguntada
+    @repositorio_calificaciones_pendientes.save(pendiente)
+  end
+
   private
 
   def cargar_capitulo(contenido, capitulo_data, numero:, temporada:)
