@@ -1,5 +1,4 @@
 # language: es
-@wip
 Característica: Opinión del usuario a partir de sus calificaciones
   Como Netflix
   Quiero saber la opinión de cada usuario sobre lo que calificó
@@ -9,50 +8,51 @@ Característica: Opinión del usuario a partir de sus calificaciones
     Dado que la cuenta de Telegram "1001" está registrada con el mail "juan@mail.com"
 
   Regla: La opinión sale de los percentiles de las calificaciones del usuario
-
+    @wip
     Escenario: OP1 - Diez calificaciones divididas en Super Like, Like y Dislike
-      Dado que Juan calificó diez contenidos con 5, 5, 4, 4, 4, 4, 3, 3, 3 y 2
+      Dado que Juan calificó diez contenidos con 5, 5, 4, 4, 4, 4, 3, 3, 2 y 2
+      Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
       Entonces para Juan, 5 debería ser Super Like
       Y 4 debería ser Like
       Y 3 y 2 deberían ser Dislike
 
   Regla: Un puntaje que ya tiene una opinión más alta la conserva
-
-    Escenario: OP3 - Un puntaje que cae en el tramo de Like y en el de Dislike
+    @wip
+    Escenario: OP2 - Un puntaje que cae en el tramo de Like y en el de Dislike
       Dado que Juan calificó diez contenidos con 5, 5, 4, 4, 3, 3, 3, 2, 1 y 1
       Entonces para Juan, 5 debería ser Super Like
       Y 4 y 3 deberían ser Like
       Y 2 y 1 deberían ser Dislike
-
-    Escenario: OP4 - Un puntaje que cae en el tramo de Super Like y en el de Like
+    @wip
+    Escenario: OP3 - Un puntaje que cae en el tramo de Super Like y en el de Like
       Dado que Juan calificó diez contenidos con 5, 4, 4, 3, 3, 3, 2, 2, 1 y 1
       Entonces para Juan, 5 y 4 deberían ser Super Like
       Y 3 debería ser Like
       Y 2 y 1 deberían ser Dislike
 
   Regla: Opinión sobre un contenido
-
-    Escenario: OP5 - Opinión sobre un contenido calificado
+    @wip
+    Escenario: OP4 - Opinión sobre un contenido calificado
       Dado que Juan calificó "Matrix" con 4
       Y que Juan calificó otros nueve contenidos con 5, 5, 4, 4, 4, 3, 3, 2 y 2
       Cuando Netflix consulta la opinión de Juan sobre "Matrix"
       Entonces la opinión debería ser Like
-
-    Escenario: OP6 - Opinión sobre un contenido que no calificó
+    @wip
+    Escenario: OP5 - Opinión sobre un contenido que no calificó
       Dado que Juan calificó "Matrix" con 4
       Y que Juan no calificó "Titanic"
       Cuando Netflix consulta la opinión de Juan sobre "Titanic"
       Entonces la opinión debería ser Sin definir
-
-    Escenario: OP7 - Misma regla para películas, series y miniseries
+    @wip
+    Escenario: OP6 - Misma regla para películas, series y miniseries
       Dado que Juan calificó la miniserie "Chernobyl" con 5
       Y que Juan calificó cuatro películas con 4, 3, 2 y 1
       Cuando Netflix consulta la opinión de Juan sobre "Chernobyl"
       Entonces la opinión debería ser Super Like
 
   Regla: La opinión se recalcula con cada calificación nueva
-
-    Escenario: OP8 - Una calificación nueva cambia una opinión anterior
+    @wip
+    Escenario: OP7 - Una calificación nueva cambia una opinión anterior
       Dado que Juan calificó "Matrix" con 4
       Y que Juan calificó otros cuatro contenidos con 5, 3, 2 y 1
       Y que la opinión de Juan sobre "Matrix" es Like
@@ -60,20 +60,20 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Entonces la opinión de Juan sobre "Matrix" debería ser Super Like
 
   Regla: Pocas calificaciones o todas iguales
-
-    Escenario: OP9 - Una sola calificación
+    @wip
+    Escenario: OP8 - Una sola calificación
       Dado que Juan calificó "Matrix" con 4
       Cuando Netflix consulta la opinión de Juan sobre "Matrix"
       Entonces la opinión debería ser Super Like
-
-    Escenario: OP10 - Cantidad de calificaciones que no da un número entero
+    @wip
+    Escenario: OP9 - Cantidad de calificaciones que no da un número entero
       Dado que Juan calificó tres contenidos con 5, 3 y 1
       Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
       Entonces 5 debería ser Super Like
       Y 3 debería ser Like
       Y 1 debería ser Dislike
-
-    Escenario: OP11 - Todas las calificaciones iguales
+    @wip
+    Escenario: OP10 - Todas las calificaciones iguales
       Dado que Juan calificó cinco contenidos con 4
       Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
       Entonces 4 debería ser Super Like
