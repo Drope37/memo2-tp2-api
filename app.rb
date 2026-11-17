@@ -320,3 +320,9 @@ rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
   json({ error: e.message })
 end
+
+get '/calificaciones/pendientes' do
+  logger.debug('GET /calificaciones/pendientes')
+  pendientes = fiu_flix.pendientes_sin_preguntar
+  json(pendientes.map { |pendiente| calificacion_pendiente_a_json(pendiente) })
+end

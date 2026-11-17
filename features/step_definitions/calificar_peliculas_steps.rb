@@ -62,9 +62,9 @@ end
 def pendiente_sin_preguntar(telegram_id, titulo)
   get '/calificaciones/pendientes'
   expect(last_response.status).to eq 200
-  JSON.parse(last_response.body).find do |pendiente|
-    pendiente['telegram_id'] == telegram_id.to_i && pendiente['imdb_id'] == imdb_ids.fetch(titulo)
-  end
+  buscada = { 'telegram_id' => telegram_id.to_i, 'imdb_id' => imdb_ids.fetch(titulo),
+              'titulo' => titulo }
+  JSON.parse(last_response.body).find { |pendiente| pendiente.slice(*buscada.keys) == buscada }
 end
 
 Dado('que el bot ya le preguntó a la cuenta de Telegram {string} por {string}') do |telegram_id, titulo|

@@ -69,3 +69,8 @@ def calificacion_a_json(telegram_id, calificacion)
   { telegram_id:, imdb_id: calificacion.imdb_id, puntaje: calificacion.puntaje,
     titulo: calificacion.titulo }
 end
+
+def calificacion_pendiente_a_json(pendiente)
+  { id: pendiente.id, telegram_id: pendiente.usuario.telegram_id, imdb_id: pendiente.imdb_id,
+    titulo: pendiente.contenido.titulo }
+end
