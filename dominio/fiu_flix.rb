@@ -92,7 +92,12 @@ class FiuFlix
 
     visualizacion = Visualizacion.new(usuario_id: usuario.id, imdb_id:)
     @repositorio_visualizaciones.save(visualizacion)
-    pedidos_de_calificacion.al_ver(usuario, contenido)
+
+    pedidos = pedidos_de_calificacion
+    pedidos.al_ver(usuario, contenido)
+
+    pedir_calificacion_de_miniserie(usuario, imdb_id, pedidos) if contenido.is_a?(Capitulo)
+
     visualizacion
   end
 
@@ -145,5 +150,10 @@ class FiuFlix
       repositorio_calificaciones: @repositorio_calificaciones,
       repositorio_visualizaciones: @repositorio_visualizaciones
     )
+  end
+
+  def pedir_calificacion_de_miniserie(usuario, imdb_id_capitulo, pedidos)
+    miniserie = @repositorio_contenidos.buscar_miniserie_de_un_capitulo(imdb_id_capitulo)
+    pedidos.al_completar_miniserie(usuario, miniserie) unless miniserie.nil?
   end
 end

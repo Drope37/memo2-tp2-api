@@ -317,4 +317,25 @@ describe FiuFlix do
       imdb_id: 'tt0133093', opinion: Opinion::LIKE
     )
   end
+
+  it 'pide calificar la miniserie al informar la visualización de todos sus capítulos' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
+    data_capitulo = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
+                                     directores: ['Johan Renck'])
+    capitulo = Capitulo.new(capitulo_data: data_capitulo, numero: 1,
+                            fecha_alta: Date.new(2026, 11, 5))
+    miniserie = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 11, 5),
+                              capitulos: [capitulo])
+
+    allow(repositorio_usuarios).to receive(:buscar_por_email).with(juan.email).and_return(juan)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with(capitulo.imdb_id).and_return(capitulo)
+    allow(repositorio_contenidos).to receive(:buscar_miniserie_de_un_capitulo)
+      .with(capitulo.imdb_id).and_return(miniserie)
+
+    fiu_flix.registrar_visualizacion(email: juan.email, imdb_id: capitulo.imdb_id)
+
+    expect(repositorio_calificaciones_pendientes)
+      .to have_received(:save).with(have_attributes(imdb_id: miniserie.imdb_id))
+  end
 end
