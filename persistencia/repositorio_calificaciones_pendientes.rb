@@ -19,6 +19,10 @@ class RepositorioCalificacionesPendientes < AbstractRepository
     !dataset.where(usuario_id:, imdb_id:).empty?
   end
 
+  def sin_preguntar
+    load_collection(dataset.where(preguntada: false))
+  end
+
   protected
 
   def load_object(fila)

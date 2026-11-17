@@ -6,6 +6,7 @@ require_relative '../../dominio/pelicula'
 require_relative '../../dominio/contenido_data'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
+require_relative '../../persistencia/repositorio_contenidos'
 
 describe 'RepositorioCalificacionesPendientes', :integration do
   let(:matrix) do
@@ -73,5 +74,24 @@ describe 'RepositorioCalificacionesPendientes', :integration do
     repositorio.save(pendiente)
 
     expect(repositorio.find(pendiente.id).preguntada?).to be true
+  end
+
+  it 'devuelve las calificaciones pendientes sin preguntar, con su usuario y su contenido' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    RepositorioUsuarios.new.save(juan)
+    RepositorioContenidos.new.save(matrix)
+    data = ContenidoData.new(imdb_id: 'tt0095016', titulo: 'Duro de matar', generos: ['Acción'],
+                             anio: 1988, directores: ['John McTiernan'])
+    duro_de_matar = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
+    repositorio = RepositorioCalificacionesPendientes.new
+    repositorio.save(CalificacionPendiente.new(usuario: juan, contenido: matrix))
+    repositorio.save(CalificacionPendiente.new(usuario: juan, contenido: duro_de_matar,
+                                               preguntada: true))
+
+    sin_preguntar = repositorio.sin_preguntar.map do |pendiente|
+      [pendiente.usuario.telegram_id, pendiente.imdb_id, pendiente.contenido.titulo]
+    end
+
+    expect(sin_preguntar).to eq [[1001, 'tt0133093', 'Matrix']]
   end
 end
