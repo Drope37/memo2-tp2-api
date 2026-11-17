@@ -77,7 +77,7 @@ Característica: Recomendación por género
       Pero no debería recibir "Dark"
 
   Regla: Los empates de puntaje se resuelven por fecha de alta más reciente
-    @wip
+
     Escenario: RG7 - Empate en puntaje
       Dado que "Matrix" tiene 1 Super Like
       Y que "Duro de matar" tiene 2 Likes
