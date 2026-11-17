@@ -27,8 +27,8 @@ Dado('que Netflix informó que {string} vio los capítulos 1, 2, 3 y 4 de {strin
   end
 end
 
-Cuando('Netflix informa que {string} vio el capítulo 5 de {string}') do |email, titulo|
-  informar_visualizacion(email, imdb_id_del_capitulo(5, titulo))
+Cuando('Netflix informa que {string} vio el capítulo {int} de {string}') do |email, numero, titulo|
+  informar_visualizacion(email, imdb_id_del_capitulo(numero, titulo))
   expect(last_response.status).to eq(201)
 end
 

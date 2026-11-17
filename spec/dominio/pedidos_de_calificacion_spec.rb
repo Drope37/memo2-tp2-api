@@ -139,4 +139,13 @@ describe PedidosDeCalificacion do
     expect { pedidos.calificar(juan, miniserie, 5) }.to raise_error(ContenidoNoVistoError)
     expect(repositorio_calificaciones).not_to have_received(:save)
   end
+
+  it 'no deja pendiente una miniserie completa que ya fue calificada' do
+    allow(repositorio_calificaciones).to receive(:calificada?)
+      .with(usuario_id: juan.id, imdb_id: miniserie.imdb_id).and_return(true)
+
+    pedidos.al_completar_miniserie(juan, miniserie)
+
+    expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
+  end
 end
