@@ -135,8 +135,8 @@ class MailNoRegistradoError < ErrorDeDominio
   end
 end
 
-class PeliculaYaCalificadaError < ErrorDeDominio
-  DEFAULT_MESSAGE = 'La película ya fue calificada'.freeze
+class ContenidoYaCalificadoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'El contenido ya fue calificado'.freeze
 
   def initialize(msg = DEFAULT_MESSAGE)
     super
@@ -151,8 +151,8 @@ class PuntajeInvalidoError < ErrorDeDominio
   end
 end
 
-class PeliculaNoVistaError < ErrorDeDominio
-  DEFAULT_MESSAGE = 'Solo se pueden calificar películas vistas'.freeze
+class ContenidoNoVistoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'Solo se pueden calificar contenidos vistos'.freeze
 
   def initialize(msg = DEFAULT_MESSAGE)
     super

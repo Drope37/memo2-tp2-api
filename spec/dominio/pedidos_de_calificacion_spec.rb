@@ -74,7 +74,7 @@ describe PedidosDeCalificacion do
     allow(repositorio_calificaciones).to receive(:calificada?)
       .with(usuario_id: 1, imdb_id: 'tt0133093').and_return(true)
 
-    expect { pedidos.calificar(juan, matrix, 2) }.to raise_error(PeliculaYaCalificadaError)
+    expect { pedidos.calificar(juan, matrix, 2) }.to raise_error(ContenidoYaCalificadoError)
     expect(repositorio_calificaciones).not_to have_received(:save)
   end
 
@@ -82,7 +82,7 @@ describe PedidosDeCalificacion do
     allow(repositorio_visualizaciones).to receive(:vio?)
       .with(usuario_id: 1, imdb_id: 'tt0133093').and_return(false)
 
-    expect { pedidos.calificar(juan, matrix, 4) }.to raise_error(PeliculaNoVistaError)
+    expect { pedidos.calificar(juan, matrix, 4) }.to raise_error(ContenidoNoVistoError)
     expect(repositorio_calificaciones).not_to have_received(:save)
   end
 
@@ -136,7 +136,7 @@ describe PedidosDeCalificacion do
     allow(repositorio_visualizaciones).to receive(:vio?)
       .with(usuario_id: juan.id, imdb_id: capitulo2.imdb_id).and_return(false)
 
-    expect { pedidos.calificar(juan, miniserie, 5) }.to raise_error(PeliculaNoVistaError)
+    expect { pedidos.calificar(juan, miniserie, 5) }.to raise_error(ContenidoNoVistoError)
     expect(repositorio_calificaciones).not_to have_received(:save)
   end
 end

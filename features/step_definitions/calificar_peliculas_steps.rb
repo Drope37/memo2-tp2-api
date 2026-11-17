@@ -46,7 +46,7 @@ end
 
 Entonces('debería recibir un mensaje de error de película ya calificada') do
   expect(last_response.status).to eq 409
-  expect(JSON.parse(last_response.body)['error']).to eq 'La película ya fue calificada'
+  expect(JSON.parse(last_response.body)['error']).to eq 'El contenido ya fue calificado'
 end
 
 Entonces('debería recibir un mensaje de error de puntaje inválido') do
@@ -56,7 +56,7 @@ end
 
 Entonces('debería recibir un mensaje de error de película no vista') do
   expect(last_response.status).to eq 403
-  expect(JSON.parse(last_response.body)['error']).to eq 'Solo se pueden calificar películas vistas'
+  expect(JSON.parse(last_response.body)['error']).to eq 'Solo se pueden calificar contenidos vistos'
 end
 
 def pendiente_sin_preguntar(telegram_id, titulo)

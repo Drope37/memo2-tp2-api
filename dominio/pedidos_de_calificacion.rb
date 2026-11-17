@@ -18,8 +18,8 @@ class PedidosDeCalificacion
   end
 
   def calificar(usuario, contenido, puntaje)
-    raise PeliculaYaCalificadaError if ya_calificada?(usuario, contenido)
-    raise PeliculaNoVistaError unless contenido_visto?(usuario, contenido)
+    raise ContenidoYaCalificadoError if ya_calificada?(usuario, contenido)
+    raise ContenidoNoVistoError unless contenido_visto?(usuario, contenido)
 
     calificacion = Calificacion.new(usuario_id: usuario.id, contenido:, puntaje:)
     @repositorio_calificaciones.save(calificacion)
@@ -29,7 +29,7 @@ class PedidosDeCalificacion
   end
 
   def al_completar_miniserie(usuario, miniserie)
-    dejar_pendiente(usuario, miniserie) if miniserie_completa?(usuario, miniserie)
+    dejar_pendiente(usuario, miniserie) if vio_miniserie_completa?(usuario, miniserie)
   end
 
   private
@@ -48,12 +48,12 @@ class PedidosDeCalificacion
   end
 
   def contenido_visto?(usuario, contenido)
-    return miniserie_completa?(usuario, contenido) if contenido.is_a?(Miniserie)
+    return vio_miniserie_completa?(usuario, contenido) if contenido.is_a?(Miniserie)
 
     @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
   end
 
-  def miniserie_completa?(usuario, miniserie)
+  def vio_miniserie_completa?(usuario, miniserie)
     return false if miniserie.capitulos.empty?
 
     miniserie.capitulos.all? do |capitulo|
