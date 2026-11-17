@@ -15,7 +15,7 @@ Característica: Calificar serie vista
       Dado que Netflix informó que "juan@mail.com" vio los capítulos 1 y 2 de la temporada 1 de "Dark"
       Cuando Netflix informa que "juan@mail.com" vio el capítulo 3 de la temporada 1 de "Dark"
       Entonces la cuenta de Telegram "1001" debería tener pendiente calificar "Dark"
-    @wip
+
     Escenario: CS2 - Ver una parte de la temporada 1
       Cuando Netflix informa que "juan@mail.com" vio los capítulos 1 y 2 de la temporada 1 de "Dark"
       Entonces la cuenta de Telegram "1001" no debería tener pendiente calificar "Dark"
