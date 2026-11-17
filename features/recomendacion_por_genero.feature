@@ -43,7 +43,7 @@ Característica: Recomendación por género
       Y que "Gladiador" no tiene opiniones
       Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
       Entonces debería recibir "Duro de matar" y "Matrix" en ese orden
-    @wip
+
     Escenario: RG11 - Los Dislikes restan puntaje
       Dado que "Matrix" tiene 1 Super Like y 3 Dislikes
       Y que "Duro de matar" tiene 1 Like

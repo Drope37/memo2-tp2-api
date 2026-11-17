@@ -35,9 +35,10 @@ def calificar_como_votante(votante, titulo, puntaje)
   RepositorioCalificaciones.new.save(calificacion)
 end
 
-def relleno
-  cargar_del_genero('película', 'Relleno', 'Romance', '2026-11-01') unless imdb_ids.key?('Relleno')
-  'Relleno'
+def relleno(numero = 1)
+  titulo = "Relleno #{numero}"
+  cargar_del_genero('película', titulo, 'Romance', '2026-11-01') unless imdb_ids.key?(titulo)
+  titulo
 end
 
 def dar_super_like(titulo)
@@ -48,6 +49,13 @@ def dar_like(titulo)
   votante = votante_nuevo
   calificar_como_votante(votante, relleno, 5)
   calificar_como_votante(votante, titulo, 3)
+end
+
+def dar_dislike(titulo)
+  votante = votante_nuevo
+  calificar_como_votante(votante, relleno(1), 5)
+  calificar_como_votante(votante, relleno(2), 5)
+  calificar_como_votante(votante, titulo, 1)
 end
 
 Dado('que está cargada la {word} {string} del género {string} con fecha de alta {string}') do |tipo, titulo, genero, fecha|
@@ -65,6 +73,11 @@ end
 
 Dado('que {string} tiene {int} Like(s)') do |titulo, cantidad|
   cantidad.times { dar_like(titulo) }
+end
+
+Dado('que {string} tiene {int} Super Like(s) y {int} Dislike(s)') do |titulo, super_likes, dislikes|
+  super_likes.times { dar_super_like(titulo) }
+  dislikes.times { dar_dislike(titulo) }
 end
 
 Dado('que {string} no tiene opiniones') do |_titulo|
