@@ -14,7 +14,7 @@ Característica: Recomendación por género
     Y que está cargada la serie "Breaking Bad" del género "Drama" con fecha de alta "2026-11-01"
     Y que está cargada la miniserie "Chernobyl" del género "Drama" con fecha de alta "2026-11-01"
 
-  Regla: Se recomiendan los dos contenidos del género con más Super Likes de los demás usuarios
+  Regla: Se recomiendan los dos contenidos del género con mayor puntaje (Super Like 2, Like 1, Dislike -1)
 
     Escenario: RG1 - Pedir una recomendación de acción
       Dado que "Matrix" tiene 3 Super Likes
@@ -30,6 +30,27 @@ Característica: Recomendación por género
       Cuando pido una recomendación del género "Drama" desde la cuenta de Telegram "1001"
       Entonces debería recibir "Chernobyl" y "Breaking Bad" en ese orden
       Pero no debería recibir "Matrix"
+
+    Escenario: RG6 - Los Likes también suman puntaje
+      Dado que "Matrix" tiene 2 Super Likes y 1 Like
+      Y que "Duro de matar" tiene 2 Super Likes y 3 Likes
+      Y que "Gladiador" no tiene opiniones
+      Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
+      Entonces debería recibir "Duro de matar" y "Matrix" en ese orden
+
+    Escenario: RG10 - Muchos Likes superan a pocos Super Likes
+      Dado que "Matrix" tiene 4 Super Likes
+      Y que "Duro de matar" tiene 9 Likes
+      Y que "Gladiador" no tiene opiniones
+      Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
+      Entonces debería recibir "Duro de matar" y "Matrix" en ese orden
+
+    Escenario: RG11 - Los Dislikes restan puntaje
+      Dado que "Matrix" tiene 1 Super Like y 3 Dislikes
+      Y que "Duro de matar" tiene 1 Like
+      Y que "Gladiador" no tiene opiniones
+      Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
+      Entonces debería recibir "Duro de matar" y "Gladiador" en ese orden
 
   Regla: No se recomienda lo que el usuario ya vio
 
@@ -56,18 +77,11 @@ Característica: Recomendación por género
       Entonces debería recibir "Interestelar"
       Pero no debería recibir "Dark"
 
-  Regla: Los empates se resuelven por Likes y después por fecha de alta más reciente
+  Regla: Los empates de puntaje se resuelven por fecha de alta más reciente
 
-    Escenario: RG6 - Empate en Super Likes con distintos Likes
-      Dado que "Matrix" tiene 2 Super Likes y 1 Like
-      Y que "Duro de matar" tiene 2 Super Likes y 3 Likes
-      Y que "Gladiador" no tiene opiniones
-      Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
-      Entonces debería recibir "Duro de matar" y "Matrix" en ese orden
-
-    Escenario: RG7 - Empate en Super Likes y en Likes
+    Escenario: RG7 - Empate en puntaje
       Dado que "Matrix" tiene 1 Super Like
-      Y que "Duro de matar" tiene 1 Super Like
+      Y que "Duro de matar" tiene 2 Likes
       Y que "Gladiador" no tiene opiniones
       Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
       Entonces debería recibir "Duro de matar" y "Matrix" en ese orden
@@ -84,3 +98,4 @@ Característica: Recomendación por género
       Dado que la cuenta de Telegram "3003" no está registrada
       Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "3003"
       Entonces debería recibir un mensaje de error de usuario no registrado
+      
