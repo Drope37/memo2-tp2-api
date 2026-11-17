@@ -97,11 +97,19 @@ Cuando('Netflix consulta la opinión de Juan sobre {string}') do |titulo|
   get '/opiniones', { email: 'juan@mail.com', imdb_id: @imdb_id_consultado }
 end
 
-Entonces(/^la opinión debería ser (Super Like|Like|Dislike)$/) do |opinion|
+Entonces(/^la opinión debería ser (Super Like|Like|Dislike|Sin definir)$/) do |opinion|
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq(
     'email' => 'juan@mail.com',
     'imdb_id' => @imdb_id_consultado,
     'opinion' => opinion
   )
+end
+
+Dado('que Juan no calificó {string}') do |titulo|
+  imdb_id = 'tt0120338'
+  cargar_pelicula(imdb_id:, titulo:, genero: 'Romance', anio: '1997',
+                  director: 'James Cameron')
+  expect(last_response.status).to eq 201
+  imdb_ids[titulo] = imdb_id
 end

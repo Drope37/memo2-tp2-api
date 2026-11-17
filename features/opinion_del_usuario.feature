@@ -40,7 +40,7 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Y que Juan calificó otros nueve contenidos con 5, 5, 4, 4, 4, 3, 3, 2 y 2
       Cuando Netflix consulta la opinión de Juan sobre "Matrix"
       Entonces la opinión debería ser Like
-    @wip
+
     Escenario: OP5 - Opinión sobre un contenido que no calificó
       Dado que Juan calificó "Matrix" con 4
       Y que Juan no calificó "Titanic"
