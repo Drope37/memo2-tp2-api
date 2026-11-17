@@ -31,3 +31,7 @@ end
 Cuando('Netflix informa que {string} vio los capítulos 1 y 2 de la temporada {int} de {string}') do |email, temporada, titulo|
   informar_capitulos_de_serie(email, titulo, temporada, 1..2)
 end
+
+Dado('que Netflix informó que {string} vio los capítulos 1, 2 y 3 de la temporada 1 de {string}') do |email, titulo|
+  informar_capitulos_de_serie(email, titulo, 1, 1..3)
+end
