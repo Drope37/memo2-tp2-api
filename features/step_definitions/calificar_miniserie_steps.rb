@@ -50,3 +50,17 @@ Dado('que Netflix informó que {string} vio los capítulos 1, 2, 3, 4 y 5 de {st
     expect(last_response.status).to eq 201
   end
 end
+
+Cuando('Netflix carga el capítulo {int} de {string}') do |numero, titulo|
+  capitulo = {
+    imdb_id: format('tt%07d', 8_162_427 + numero),
+    titulo: "Capítulo #{numero}",
+    numero: numero,
+    anio: 2019,
+    directores: ['Johan Renck']
+  }
+
+  post "/miniseries/#{imdb_ids.fetch(titulo)}/capitulos",
+       capitulo.to_json, { 'CONTENT_TYPE' => 'application/json' }
+  expect(last_response.status).to eq 201
+end
