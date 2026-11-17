@@ -113,3 +113,59 @@ Dado('que Juan no calificó {string}') do |titulo|
   expect(last_response.status).to eq 201
   imdb_ids[titulo] = imdb_id
 end
+
+def cargar_pelicula_adicional(numero)
+  imdb_id = format('tt%07d', numero)
+  titulo = "Contenido #{numero}"
+
+  cargar_pelicula(imdb_id:, titulo:)
+  expect(last_response.status).to eq 201
+  imdb_ids[titulo] = imdb_id
+
+  [titulo, imdb_id]
+end
+
+def calificar_pelicula_adicional(numero, puntaje)
+  titulo, imdb_id = cargar_pelicula_adicional(numero)
+
+  informar_visualizacion('juan@mail.com', imdb_id)
+  expect(last_response.status).to eq 201
+
+  calificar(titulo, puntaje, '1001')
+  expect(last_response.status).to eq 201
+end
+
+def verificar_opinion_de(titulo, opinion)
+  imdb_id = imdb_ids.fetch(titulo)
+  get '/opiniones', { email: 'juan@mail.com', imdb_id: }
+
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to eq(
+    'email' => 'juan@mail.com',
+    'imdb_id' => imdb_id,
+    'opinion' => opinion
+  )
+end
+
+Dado(/^que Juan calificó otros cuatro contenidos con (.*)$/) do |calificaciones|
+  puntajes = calificaciones.scan(/\d+/).map(&:to_i)
+  expect(puntajes.size).to eq 4
+
+  puntajes.each_with_index do |puntaje, index|
+    calificar_pelicula_adicional(index + 1, puntaje)
+  end
+end
+
+Dado('que la opinión de Juan sobre {string} es Like') do |titulo|
+  verificar_opinion_de(titulo, 'Like')
+end
+
+Cuando('Juan califica cinco contenidos más con {int}') do |puntaje|
+  (5..9).each do |numero|
+    calificar_pelicula_adicional(numero, puntaje)
+  end
+end
+
+Entonces('la opinión de Juan sobre {string} debería ser Super Like') do |titulo|
+  verificar_opinion_de(titulo, 'Super Like')
+end

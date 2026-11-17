@@ -54,7 +54,7 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Entonces la opinión debería ser Super Like
 
   Regla: La opinión se recalcula con cada calificación nueva
-    @wip
+
     Escenario: OP7 - Una calificación nueva cambia una opinión anterior
       Dado que Juan calificó "Matrix" con 4
       Y que Juan calificó otros cuatro contenidos con 5, 3, 2 y 1
