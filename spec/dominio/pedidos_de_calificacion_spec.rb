@@ -119,4 +119,24 @@ describe PedidosDeCalificacion do
 
     expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
   end
+
+  it 'califica la miniserie completa y borra su pendiente' do
+    allow(repositorio_visualizaciones).to receive(:vio?)
+      .with(usuario_id: juan.id, imdb_id: miniserie.imdb_id).and_return(false)
+
+    calificacion = pedidos.calificar(juan, miniserie, 5)
+
+    expect(calificacion).to have_attributes(imdb_id: miniserie.imdb_id, puntaje: 5)
+    expect(repositorio_calificaciones).to have_received(:save).with(calificacion)
+    expect(repositorio_calificaciones_pendientes)
+      .to have_received(:borrar).with(usuario_id: juan.id, imdb_id: miniserie.imdb_id)
+  end
+
+  it 'no califica la miniserie si no se vieron todos sus capítulos' do
+    allow(repositorio_visualizaciones).to receive(:vio?)
+      .with(usuario_id: juan.id, imdb_id: capitulo2.imdb_id).and_return(false)
+
+    expect { pedidos.calificar(juan, miniserie, 5) }.to raise_error(PeliculaNoVistaError)
+    expect(repositorio_calificaciones).not_to have_received(:save)
+  end
 end

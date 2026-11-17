@@ -25,7 +25,7 @@ Característica: Calificar miniserie vista
       Entonces la cuenta de Telegram "1001" no debería tener pendiente calificar "Chernobyl"
 
   Regla: Se califica la miniserie entera
-    @wip
+
     Escenario: CM4 - Calificar una miniserie vista completa
       Dado que Netflix informó que "juan@mail.com" vio los capítulos 1, 2, 3, 4 y 5 de "Chernobyl"
       Cuando califico "Chernobyl" con 5 desde la cuenta de Telegram "1001"

@@ -1,5 +1,6 @@
 require_relative 'calificacion_pendiente'
 require_relative 'calificacion'
+require_relative 'miniserie'
 require_relative '../errors/errors'
 
 class PedidosDeCalificacion
@@ -18,9 +19,7 @@ class PedidosDeCalificacion
 
   def calificar(usuario, contenido, puntaje)
     raise PeliculaYaCalificadaError if ya_calificada?(usuario, contenido)
-
-    vista = @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
-    raise PeliculaNoVistaError unless vista
+    raise PeliculaNoVistaError unless contenido_visto?(usuario, contenido)
 
     calificacion = Calificacion.new(usuario_id: usuario.id, contenido:, puntaje:)
     @repositorio_calificaciones.save(calificacion)
@@ -30,14 +29,7 @@ class PedidosDeCalificacion
   end
 
   def al_completar_miniserie(usuario, miniserie)
-    return if miniserie.capitulos.empty?
-
-    todos_vistos = miniserie.capitulos.all? do |capitulo|
-      @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: capitulo.imdb_id)
-    end
-    return unless todos_vistos
-
-    dejar_pendiente(usuario, miniserie)
+    dejar_pendiente(usuario, miniserie) if miniserie_completa?(usuario, miniserie)
   end
 
   private
@@ -53,5 +45,19 @@ class PedidosDeCalificacion
 
     pendiente = CalificacionPendiente.new(usuario:, contenido:)
     @repositorio_calificaciones_pendientes.save(pendiente)
+  end
+
+  def contenido_visto?(usuario, contenido)
+    return miniserie_completa?(usuario, contenido) if contenido.is_a?(Miniserie)
+
+    @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
+  end
+
+  def miniserie_completa?(usuario, miniserie)
+    return false if miniserie.capitulos.empty?
+
+    miniserie.capitulos.all? do |capitulo|
+      @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: capitulo.imdb_id)
+    end
   end
 end
