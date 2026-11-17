@@ -1,15 +1,24 @@
 require 'integration_helper'
+require 'date'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/calificacion_pendiente'
+require_relative '../../dominio/pelicula'
+require_relative '../../dominio/contenido_data'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
 
 describe 'RepositorioCalificacionesPendientes', :integration do
+  let(:matrix) do
+    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                             anio: 1999, directores: ['Wachowski'])
+    Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
+  end
+
   it 'cuenta las calificaciones pendientes de un usuario sobre un contenido' do
     juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
     RepositorioUsuarios.new.save(juan)
     repositorio = RepositorioCalificacionesPendientes.new
-    repositorio.save(CalificacionPendiente.new(usuario_id: juan.id, imdb_id: 'tt0133093'))
+    repositorio.save(CalificacionPendiente.new(usuario: juan, contenido: matrix))
 
     expect(repositorio.cantidad(usuario_id: juan.id, imdb_id: 'tt0133093')).to eq 1
   end
@@ -18,7 +27,7 @@ describe 'RepositorioCalificacionesPendientes', :integration do
     juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
     RepositorioUsuarios.new.save(juan)
     repositorio = RepositorioCalificacionesPendientes.new
-    repositorio.save(CalificacionPendiente.new(usuario_id: juan.id, imdb_id: 'tt0133093'))
+    repositorio.save(CalificacionPendiente.new(usuario: juan, contenido: matrix))
 
     repositorio.borrar(usuario_id: juan.id, imdb_id: 'tt0133093')
 
@@ -29,7 +38,7 @@ describe 'RepositorioCalificacionesPendientes', :integration do
     juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
     RepositorioUsuarios.new.save(juan)
     repositorio = RepositorioCalificacionesPendientes.new
-    repositorio.save(CalificacionPendiente.new(usuario_id: juan.id, imdb_id: 'tt0133093'))
+    repositorio.save(CalificacionPendiente.new(usuario: juan, contenido: matrix))
 
     expect(repositorio.existe?(usuario_id: juan.id, imdb_id: 'tt0133093')).to be true
   end
@@ -38,7 +47,7 @@ describe 'RepositorioCalificacionesPendientes', :integration do
     juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
     RepositorioUsuarios.new.save(juan)
     repositorio = RepositorioCalificacionesPendientes.new
-    repositorio.save(CalificacionPendiente.new(usuario_id: juan.id, imdb_id: 'tt0133093'))
+    repositorio.save(CalificacionPendiente.new(usuario: juan, contenido: matrix))
 
     expect(repositorio.existe?(usuario_id: juan.id, imdb_id: 'tt0095016')).to be false
   end
@@ -49,7 +58,7 @@ describe 'RepositorioCalificacionesPendientes', :integration do
     RepositorioUsuarios.new.save(juan)
     RepositorioUsuarios.new.save(pedro)
     repositorio = RepositorioCalificacionesPendientes.new
-    repositorio.save(CalificacionPendiente.new(usuario_id: juan.id, imdb_id: 'tt0133093'))
+    repositorio.save(CalificacionPendiente.new(usuario: juan, contenido: matrix))
 
     expect(repositorio.existe?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
   end

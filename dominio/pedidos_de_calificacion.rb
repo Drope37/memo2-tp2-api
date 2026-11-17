@@ -18,7 +18,7 @@ class PedidosDeCalificacion
                                                                   imdb_id: contenido.imdb_id)
     return if ya_pendiente
 
-    pendiente = CalificacionPendiente.new(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
+    pendiente = CalificacionPendiente.new(usuario:, contenido:)
     @repositorio_calificaciones_pendientes.save(pendiente)
   end
 

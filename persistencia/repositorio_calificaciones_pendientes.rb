@@ -1,5 +1,7 @@
 require_relative './abstract_repository'
 require_relative '../dominio/calificacion_pendiente'
+require_relative './repositorio_usuarios'
+require_relative './repositorio_contenidos'
 
 class RepositorioCalificacionesPendientes < AbstractRepository
   self.table_name = :calificaciones_pendientes
@@ -20,10 +22,12 @@ class RepositorioCalificacionesPendientes < AbstractRepository
   protected
 
   def load_object(fila)
-    CalificacionPendiente.new(usuario_id: fila[:usuario_id], imdb_id: fila[:imdb_id], id: fila[:id])
+    usuario = RepositorioUsuarios.new.find(fila[:usuario_id])
+    contenido = RepositorioContenidos.new.buscar_por_imdb_id(fila[:imdb_id])
+    CalificacionPendiente.new(usuario:, contenido:, id: fila[:id])
   end
 
   def changeset(pendiente)
-    { usuario_id: pendiente.usuario_id, imdb_id: pendiente.imdb_id }
+    { usuario_id: pendiente.usuario.id, imdb_id: pendiente.imdb_id }
   end
 end
