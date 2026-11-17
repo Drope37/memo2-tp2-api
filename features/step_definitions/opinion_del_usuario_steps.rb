@@ -147,7 +147,7 @@ def verificar_opinion_de(titulo, opinion)
   )
 end
 
-Dado(/^que Juan calificó otros cuatro contenidos con (.*)$/) do |calificaciones|
+Dado(/^que Juan calificó (?:otros cuatro contenidos|cuatro películas) con (.*)$/) do |calificaciones|
   puntajes = calificaciones.scan(/\d+/).map(&:to_i)
   expect(puntajes.size).to eq 4
 
@@ -181,4 +181,21 @@ Dado(/^que Juan calificó (tres|cinco) contenidos con (.*)$/) do |cantidad_texto
     calificar_pelicula_adicional(numero, puntaje)
     { imdb_id: imdb_ids.fetch("Contenido #{numero}"), puntaje: }
   end
+end
+
+Dado('que Juan calificó la miniserie {string} con {int}') do |titulo, puntaje|
+  imdb_id = 'tt7366338'
+  cargar_miniserie(imdb_id:, titulo:)
+  expect(last_response.status).to eq(201)
+  imdb_ids[titulo] = imdb_id
+
+  capitulo = datos_de_capitulo(1)
+  post "/miniseries/#{imdb_id}/capitulos", capitulo.to_json, { 'CONTENT_TYPE' => 'application/json' }
+  expect(last_response.status).to eq(201)
+
+  informar_visualizacion('juan@mail.com', capitulo.fetch(:imdb_id))
+  expect(last_response.status).to eq(201)
+
+  calificar(titulo, puntaje, '1001')
+  expect(last_response.status).to eq(201)
 end

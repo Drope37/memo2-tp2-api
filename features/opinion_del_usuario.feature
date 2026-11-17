@@ -46,7 +46,7 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Y que Juan no calificó "Titanic"
       Cuando Netflix consulta la opinión de Juan sobre "Titanic"
       Entonces la opinión debería ser Sin definir
-    @wip
+
     Escenario: OP6 - Misma regla para películas, series y miniseries
       Dado que Juan calificó la miniserie "Chernobyl" con 5
       Y que Juan calificó cuatro películas con 4, 3, 2 y 1
