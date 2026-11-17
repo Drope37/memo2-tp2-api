@@ -326,3 +326,9 @@ get '/calificaciones/pendientes' do
   pendientes = fiu_flix.pendientes_sin_preguntar
   json(pendientes.map { |pendiente| calificacion_pendiente_a_json(pendiente) })
 end
+
+patch '/calificaciones/pendientes/:id' do
+  logger.debug("PATCH /calificaciones/pendientes/#{params[:id]}")
+  pendiente = fiu_flix.marcar_pendiente_como_preguntada(params[:id].to_i)
+  json(calificacion_pendiente_a_json(pendiente))
+end

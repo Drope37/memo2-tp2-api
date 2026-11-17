@@ -67,7 +67,7 @@ Característica: Calificar película vista
       Y la cuenta de Telegram "1001" debería tener pendiente calificar "Matrix"
 
   Regla: El bot pregunta una sola vez
-    @wip
+  
     Escenario: CP9 - El bot no vuelve a preguntar por una pendiente
       Dado que Netflix informó que "juan@mail.com" vio "Matrix"
       Y que el bot ya le preguntó a la cuenta de Telegram "1001" por "Matrix"
