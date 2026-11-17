@@ -44,4 +44,13 @@ describe 'RepositorioVisualizaciones', :integration do
 
     expect(repositorio.vio?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
   end
+
+  it 'devuelve los imdb ids que vío un usuario, sin repetir' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    RepositorioUsuarios.new.save(juan)
+    repositorio = RepositorioVisualizaciones.new
+    2.times { repositorio.save(Visualizacion.new(usuario_id: juan.id, imdb_id: 'tt0133093')) }
+
+    expect(repositorio.imdb_ids_vistos(usuario_id: juan.id)).to eq ['tt0133093']
+  end
 end

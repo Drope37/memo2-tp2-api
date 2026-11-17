@@ -13,6 +13,10 @@ class RepositorioVisualizaciones < AbstractRepository
     !dataset.where(usuario_id:, imdb_id:).empty?
   end
 
+  def imdb_ids_vistos(usuario_id:)
+    dataset.where(usuario_id:).select_map(:imdb_id).uniq
+  end
+
   protected
 
   def load_object(fila)
