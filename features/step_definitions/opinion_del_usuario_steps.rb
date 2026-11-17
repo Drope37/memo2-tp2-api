@@ -58,3 +58,50 @@ Entonces(/^(\d+) y (\d+) deberían ser (Super Like|Like|Dislike)$/) do |primer_p
     end
   end
 end
+
+Dado('que Juan calificó {string} con {int}') do |titulo, puntaje|
+  imdb_id = 'tt0133093'
+  cargar_pelicula(imdb_id:, titulo:)
+  expect(last_response.status).to eq(201)
+
+  imdb_ids[titulo] = imdb_id
+  informar_visualizacion('juan@mail.com', imdb_id)
+  expect(last_response.status).to eq(201)
+
+  calificar(titulo, puntaje, '1001')
+  expect(last_response.status).to eq(201)
+end
+
+Dado(/^que Juan calificó otros nueve contenidos con (.*)$/) do |calificaciones|
+  puntajes = calificaciones.scan(/\d+/).map(&:to_i)
+  expect(puntajes.size).to eq(9)
+
+  puntajes.each_with_index do |puntaje, index|
+    imdb_id = format('tt%07d', index + 1)
+    titulo = "Contenido #{index + 1}"
+
+    cargar_pelicula(imdb_id:, titulo:)
+    expect(last_response.status).to eq(201)
+
+    imdb_ids[titulo] = imdb_id
+    informar_visualizacion('juan@mail.com', imdb_id)
+    expect(last_response.status).to eq(201)
+
+    calificar(titulo, puntaje, '1001')
+    expect(last_response.status).to eq(201)
+  end
+end
+
+Cuando('Netflix consulta la opinión de Juan sobre {string}') do |titulo|
+  @imdb_id_consultado = imdb_ids.fetch(titulo)
+  get '/opiniones', { email: 'juan@mail.com', imdb_id: @imdb_id_consultado }
+end
+
+Entonces(/^la opinión debería ser (Super Like|Like|Dislike)$/) do |opinion|
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to eq(
+    'email' => 'juan@mail.com',
+    'imdb_id' => @imdb_id_consultado,
+    'opinion' => opinion
+  )
+end

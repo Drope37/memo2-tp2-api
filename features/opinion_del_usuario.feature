@@ -34,7 +34,7 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Y 2 y 1 deberían ser Dislike
 
   Regla: Opinión sobre un contenido
-    @wip
+
     Escenario: OP4 - Opinión sobre un contenido calificado
       Dado que Juan calificó "Matrix" con 4
       Y que Juan calificó otros nueve contenidos con 5, 5, 4, 4, 4, 3, 3, 2 y 2
