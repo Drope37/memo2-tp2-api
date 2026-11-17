@@ -1,0 +1,68 @@
+require_relative 'pelicula'
+require_relative 'miniserie'
+require_relative 'serie'
+require_relative 'capitulo'
+require_relative '../errors/errors'
+
+class CatalogoDeContenidos
+  def initialize(repositorio_contenidos:, proveedor_de_fecha:, generos:)
+    @repositorio_contenidos = repositorio_contenidos
+    @proveedor_de_fecha = proveedor_de_fecha
+    @generos = generos
+  end
+
+  def cargar_pelicula(contenido_data)
+    validar_generos(contenido_data)
+    raise PeliculaYaRegistradaError if @repositorio_contenidos.existe_pelicula?(contenido_data)
+
+    guardar(Pelicula.new(contenido_data:, fecha_alta: hoy))
+  end
+
+  def cargar_miniserie(contenido_data)
+    validar_generos(contenido_data)
+    raise MiniserieYaRegistradaError if @repositorio_contenidos.existe_miniserie?(contenido_data)
+
+    guardar(Miniserie.new(contenido_data:, fecha_alta: hoy))
+  end
+
+  def cargar_serie(contenido_data)
+    validar_generos(contenido_data)
+    raise SerieYaRegistradaError if @repositorio_contenidos.existe_serie?(contenido_data)
+
+    guardar(Serie.new(contenido_data:, fecha_alta: hoy))
+  end
+
+  def cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
+    miniserie = @repositorio_contenidos.buscar_miniseries_por_imdb_id(miniserie_imdb_id).first
+    cargar_capitulo(miniserie, capitulo_data, numero:, temporada: 1)
+  end
+
+  def cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
+    serie = @repositorio_contenidos.buscar_series_por_imdb_id(serie_imdb_id).first
+    cargar_capitulo(serie, capitulo_data, numero:, temporada:)
+  end
+
+  private
+
+  def validar_generos(contenido_data)
+    raise GeneroNoConfiguradoError if (contenido_data.generos - @generos).any?
+  end
+
+  def hoy
+    @proveedor_de_fecha.fecha_actual
+  end
+
+  def guardar(contenido)
+    @repositorio_contenidos.save(contenido)
+    contenido
+  end
+
+  def cargar_capitulo(contenido, capitulo_data, numero:, temporada:)
+    raise ContenidoInexistenteError if contenido.nil?
+
+    capitulo = Capitulo.new(capitulo_data:, numero:, temporada:, fecha_alta: hoy)
+    contenido.agregar_capitulo(capitulo)
+    @repositorio_contenidos.guardar_capitulo(contenido, capitulo)
+    capitulo
+  end
+end

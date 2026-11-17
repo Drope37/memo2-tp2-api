@@ -11,6 +11,7 @@ require_relative 'repositorios'
 require_relative 'pedidos_de_calificacion'
 require_relative 'escala_de_opiniones'
 require_relative 'opinion_sobre_contenido'
+require_relative 'catalogo_de_contenidos'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
@@ -26,13 +27,7 @@ class FiuFlix
   end
 
   def cargar_pelicula(contenido_data)
-    raise GeneroNoConfiguradoError if (contenido_data.generos - @generos).any?
-    raise PeliculaYaRegistradaError if @repositorio_contenidos.existe_pelicula?(contenido_data)
-
-    pelicula = Pelicula.new(contenido_data: contenido_data,
-                            fecha_alta: @proveedor_de_fecha.fecha_actual)
-    @repositorio_contenidos.save(pelicula)
-    pelicula
+    catalogo.cargar_pelicula(contenido_data)
   end
 
   def registrar_usuario(telegram_id:, email:)
@@ -51,35 +46,19 @@ class FiuFlix
   end
 
   def cargar_miniserie(contenido_data)
-    raise GeneroNoConfiguradoError if (contenido_data.generos - @generos).any?
-    raise MiniserieYaRegistradaError if @repositorio_contenidos.existe_miniserie?(contenido_data)
-
-    miniserie = Miniserie.new(contenido_data: contenido_data,
-                              fecha_alta: @proveedor_de_fecha.fecha_actual)
-    @repositorio_contenidos.save(miniserie)
-    miniserie
+    catalogo.cargar_miniserie(contenido_data)
   end
 
   def cargar_serie(contenido_data)
-    raise GeneroNoConfiguradoError if (contenido_data.generos - @generos).any?
-    raise SerieYaRegistradaError if @repositorio_contenidos.existe_serie?(contenido_data)
-
-    serie = Serie.new(
-      contenido_data:,
-      fecha_alta: @proveedor_de_fecha.fecha_actual
-    )
-    @repositorio_contenidos.save(serie)
-    serie
+    catalogo.cargar_serie(contenido_data)
   end
 
   def cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
-    miniserie = @repositorio_contenidos.buscar_miniseries_por_imdb_id(miniserie_imdb_id).first
-    cargar_capitulo(miniserie, capitulo_data, numero:, temporada: 1)
+    catalogo.cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
   end
 
   def cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
-    serie = @repositorio_contenidos.buscar_series_por_imdb_id(serie_imdb_id).first
-    cargar_capitulo(serie, capitulo_data, numero:, temporada:)
+    catalogo.cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
   end
 
   def registrar_visualizacion(email:, imdb_id:)
@@ -135,16 +114,9 @@ class FiuFlix
 
   private
 
-  def cargar_capitulo(contenido, capitulo_data, numero:, temporada:)
-    raise ContenidoInexistenteError if contenido.nil?
-
-    capitulo = Capitulo.new(
-      capitulo_data:, numero:, temporada:,
-      fecha_alta: @proveedor_de_fecha.fecha_actual
-    )
-    contenido.agregar_capitulo(capitulo)
-    @repositorio_contenidos.guardar_capitulo(contenido, capitulo)
-    capitulo
+  def catalogo
+    CatalogoDeContenidos.new(repositorio_contenidos: @repositorio_contenidos,
+                             proveedor_de_fecha: @proveedor_de_fecha, generos: @generos)
   end
 
   def pedidos_de_calificacion
