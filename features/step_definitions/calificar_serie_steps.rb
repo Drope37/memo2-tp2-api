@@ -28,6 +28,6 @@ Cuando('Netflix informa que {string} vio el capítulo {int} de la temporada {int
   expect(last_response.status).to eq(201)
 end
 
-Cuando('Netflix informa que {string} vio los capítulos 1 y 2 de la temporada 1 de {string}') do |email, titulo|
-  informar_capitulos_de_serie(email, titulo, 1, 1..2)
+Cuando('Netflix informa que {string} vio los capítulos 1 y 2 de la temporada {int} de {string}') do |email, temporada, titulo|
+  informar_capitulos_de_serie(email, titulo, temporada, 1..2)
 end
