@@ -25,7 +25,7 @@ Característica: Calificar serie vista
       Entonces la cuenta de Telegram "1001" debería tener pendiente calificar "Dark"
 
   Regla: Se califica la serie entera
-    @wip
+
     Escenario: CS4 - Calificar una serie con una temporada completa
       Dado que Netflix informó que "juan@mail.com" vio los capítulos 1, 2 y 3 de la temporada 1 de "Dark"
       Cuando califico "Dark" con 4 desde la cuenta de Telegram "1001"
