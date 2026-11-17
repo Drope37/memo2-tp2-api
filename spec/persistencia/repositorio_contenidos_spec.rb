@@ -302,4 +302,11 @@ describe 'RepositorioContenidos', :integration do
       expect(encontrada.capitulos.map(&:imdb_id)).to eq [capitulo.imdb_id]
     end
   end
+
+  it 'devuelve los contenidos de un género' do
+    repositorio.save(matrix)
+    repositorio.save(chernobyl_miniserie)
+
+    expect(repositorio.del_genero('Acción').map(&:titulo)).to eq ['Matrix']
+  end
 end
