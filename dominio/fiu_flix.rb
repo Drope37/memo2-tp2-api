@@ -11,6 +11,7 @@ require_relative 'repositorios'
 require_relative 'pedidos_de_calificacion'
 require_relative 'catalogo_de_contenidos'
 require_relative 'opiniones'
+require_relative 'informacion_de_contenidos'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
@@ -113,10 +114,7 @@ class FiuFlix
   end
 
   def informacion_de_contenido(titulo:)
-    contenido = @repositorio_contenidos.buscar_por_titulo(titulo).first
-    raise ContenidoInexistenteError if contenido.nil?
-
-    @proveedor_de_informacion.informacion_de(contenido.imdb_id)
+    informacion_de_contenidos.de_titulo(titulo)
   end
 
   private
@@ -136,6 +134,10 @@ class FiuFlix
 
   def opiniones
     Opiniones.new(@repositorios)
+  end
+
+  def informacion_de_contenidos
+    InformacionDeContenidos.new(@repositorios, @proveedor_de_informacion)
   end
 
   def pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id_capitulo, pedidos)
