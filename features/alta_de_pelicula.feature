@@ -79,6 +79,11 @@ Característica: Alta de Película
       Cuando cargo una película con imdb id: "tt0155975", título: "Psicosis", género: "Drama", año: "1998" y director: "Gus Van Sant"
       Entonces deberian quedar registradas dos películas con el título "Psicosis"
 
+    Escenario: AP19 - Cargar una película con el imdb id ya registrado
+      Dado cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Wachowski"
+      Cuando cargo una película con imdb id: "tt0133093", título: "Matrix", género: "Acción", año: "1999" y director: "Lana Wachowski"
+      Entonces debería recibir un mensaje de error de imdb id ya registrado
+
   Regla: Géneros predefinidos
 
     Escenario: AP13 - Cargar una película con un género no configurado
