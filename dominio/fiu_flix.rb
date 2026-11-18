@@ -114,6 +114,8 @@ class FiuFlix
 
   def informacion_de_contenido(titulo:)
     contenido = @repositorio_contenidos.buscar_por_titulo(titulo).first
+    raise ContenidoInexistenteError if contenido.nil?
+
     @proveedor_de_informacion.informacion_de(contenido.imdb_id)
   end
 

@@ -441,4 +441,11 @@ describe FiuFlix do
 
     expect { fiu_flix.cargar_serie(data_de_dark) }.to raise_error(ImdbIdYaRegistradoError)
   end
+
+  it 'rechaza el pedido de información si no hay un contenido con ese título' do
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Gladiator').and_return([])
+
+    expect { fiu_flix.informacion_de_contenido(titulo: 'Gladiator') }
+      .to raise_error(ContenidoInexistenteError)
+  end
 end
