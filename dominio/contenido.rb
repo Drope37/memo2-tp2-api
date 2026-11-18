@@ -15,4 +15,8 @@ class Contenido
     @created_on = nil
     @updated_on = nil
   end
+
+  def imdb_ids
+    [imdb_id]
+  end
 end

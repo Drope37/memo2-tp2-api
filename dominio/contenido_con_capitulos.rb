@@ -10,6 +10,10 @@ class ContenidoConCapitulos < Contenido
 
   def visualizable? = false
 
+  def imdb_ids
+    [imdb_id] + @capitulos.map(&:imdb_id)
+  end
+
   def agregar_capitulo(capitulo)
     raise CapituloYaRegistradoError if duplicado?(capitulo)
     raise CapituloFueraDeOrdenError unless capitulo.numero == siguiente_numero_para(capitulo)

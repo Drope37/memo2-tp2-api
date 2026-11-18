@@ -110,4 +110,10 @@ describe Serie do
 
     expect(serie.capitulos).to eq [capitulo1_temp1, capitulo1_temp2]
   end
+
+  it 'conoce su imdb id y los de sus capitulos' do
+    serie.agregar_capitulo(construir_capitulo(1, 1, imdb_id: 'tt0000101'))
+
+    expect(serie.imdb_ids).to eq %w[tt5753856 tt0000101]
+  end
 end
