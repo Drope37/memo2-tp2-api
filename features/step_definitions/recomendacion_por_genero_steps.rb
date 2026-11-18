@@ -9,6 +9,7 @@ def cargar_contenido(tipo, imdb_id, titulo, genero)
   when 'película' then cargar_pelicula(imdb_id:, titulo:, genero:)
   when 'serie' then cargar_serie(imdb_id:, titulo:, genero:, anio: '2008', director: 'Alguien')
   when 'miniserie' then cargar_miniserie(imdb_id:, titulo:, genero:)
+  else raise ArgumentError, "Tipo de contenido desconocido: #{tipo}"
   end
 end
 
@@ -82,6 +83,23 @@ end
 
 Dado('que {string} no tiene opiniones') do |_titulo|
   # No se guarda ninguna calificación de ese contenido
+end
+
+Dado('que está cargada la serie {string} del género {string} con el capítulo {int} de la temporada {int}') do |titulo, genero, numero, temporada|
+  cargar_del_genero('serie', titulo, genero, '2026-11-01')
+  @serie_imdb_id = imdb_ids[titulo]
+  capitulo = datos_de_capitulo_de_serie(numero, temporada)
+  enviar_capitulos_de_serie(capitulo)
+  expect(last_response.status).to eq 201
+  imdb_ids[[titulo, temporada, numero]] = capitulo[:imdb_id]
+end
+
+Dado('que está cargada la película {string} del género {string}') do |titulo, genero|
+  cargar_del_genero('película', titulo, genero, '2026-11-01')
+end
+
+Dado('que Netflix informó que {string} vio el capítulo {int} de la temporada {int} de {string}') do |email, numero, temporada, titulo|
+  informar_capitulos_de_serie(email, titulo, temporada, [numero])
 end
 
 Cuando('pido una recomendación del género {string} desde la cuenta de Telegram {string}') do |genero, telegram_id|
