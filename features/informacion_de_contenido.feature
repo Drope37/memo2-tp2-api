@@ -17,7 +17,6 @@ Característica: Pedido de información sobre un contenido
       Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"
       Entonces debería recibir el título, el año, el director, los actores, la sinopsis y el puntaje de IMDb que OMDb tiene de "tt0133093"
 
-    @wip
     Escenario: IC2 - Pedir información de una miniserie
       Dado que OMDb tiene información de "tt7366338"
       Cuando pido información de "Chernobyl" desde la cuenta de Telegram "1001"

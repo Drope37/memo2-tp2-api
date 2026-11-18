@@ -10,6 +10,12 @@ INFORMACION_EN_OMDB = {
     actores: 'Bryan Cranston, Aaron Paul, Anna Gunn',
     sinopsis: 'A chemistry teacher diagnosed with cancer starts manufacturing methamphetamine.',
     puntaje_imdb: '9.5'
+  },
+  'tt7366338' => {
+    titulo: 'Chernobyl', anio: '2019', director: 'N/A',
+    actores: 'Jessie Buckley, Jared Harris, Stellan Skarsgård',
+    sinopsis: 'The story of the 1986 nuclear accident in the Soviet Union.',
+    puntaje_imdb: '9.3'
   }
 }.freeze
 
