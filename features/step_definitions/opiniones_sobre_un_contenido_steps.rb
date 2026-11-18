@@ -1,9 +1,23 @@
-Dado(/^que Juan calificó "([^"]*)" y para él es (Super Like)$/) do |titulo, opinion|
-  informar_visualizacion('juan@mail.com', imdb_ids.fetch(titulo))
+CUENTAS = { 'Juan' => ['1001', 'juan@mail.com'], 'Ana' => ['1002', 'ana@mail.com'] }.freeze
+# Con una sola calificación la opinión es Super Like; con 1, 5 y 5, el 1 es Dislike.
+PUNTAJES_PARA_LA_OPINION = { 'Super Like' => [5], 'Dislike' => [1, 5, 5] }.freeze
+
+Dado(/^que (Juan|Ana) calificó "([^"]*)" y para (?:él|ella) es (Super Like|Dislike)$/) do |nombre, titulo, opinion|
+  telegram_id, email = CUENTAS.fetch(nombre)
+  puntaje, *otros_puntajes = PUNTAJES_PARA_LA_OPINION.fetch(opinion)
+  calificar_desde(telegram_id, email, titulo, puntaje)
+  otros_puntajes.each_with_index do |otro_puntaje, indice|
+    otro_titulo, = cargar_pelicula_adicional((telegram_id.to_i * 10) + indice)
+    calificar_desde(telegram_id, email, otro_titulo, otro_puntaje)
+  end
+  verificar_opinion_de(titulo, opinion, email:)
+end
+
+def calificar_desde(telegram_id, email, titulo, puntaje)
+  informar_visualizacion(email, imdb_ids.fetch(titulo))
   expect(last_response.status).to eq 201
-  calificar(titulo, 5, '1001')
+  calificar(titulo, puntaje, telegram_id)
   expect(last_response.status).to eq 201
-  verificar_opinion_de(titulo, opinion)
 end
 
 Cuando('Netflix consulta las opiniones sobre {string}') do |titulo|
@@ -13,6 +27,11 @@ end
 Entonces('debería ver {string}') do |opinion|
   expect(last_response.status).to eq 200
   expect(opiniones_recibidas).to eq [opinion]
+end
+
+Entonces('debería ver {string} y {string}') do |una_opinion, otra_opinion|
+  expect(last_response.status).to eq 200
+  expect(opiniones_recibidas).to match_array [una_opinion, otra_opinion]
 end
 
 def opiniones_recibidas

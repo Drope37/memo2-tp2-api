@@ -135,13 +135,13 @@ def calificar_pelicula_adicional(numero, puntaje)
   expect(last_response.status).to eq 201
 end
 
-def verificar_opinion_de(titulo, opinion)
+def verificar_opinion_de(titulo, opinion, email: 'juan@mail.com')
   imdb_id = imdb_ids.fetch(titulo)
-  get '/opiniones', { email: 'juan@mail.com', imdb_id: }
+  get '/opiniones', { email:, imdb_id: }
 
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq(
-    'email' => 'juan@mail.com',
+    'email' => email,
     'imdb_id' => imdb_id,
     'opinion' => opinion
   )

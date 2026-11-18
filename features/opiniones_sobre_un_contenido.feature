@@ -16,7 +16,6 @@ Característica: Netflix consulta las opiniones de los usuarios
       Cuando Netflix consulta las opiniones sobre "Matrix"
       Entonces debería ver "juan@mail.com: Super Like"
 
-    @wip
     Escenario: CO2 - Varios usuarios calificaron el contenido
       Dado que la cuenta de Telegram "1002" está registrada con el mail "ana@mail.com"
       Y que Juan calificó "Matrix" y para él es Super Like
