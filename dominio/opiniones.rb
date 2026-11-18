@@ -2,10 +2,12 @@ require_relative 'escala_de_opiniones'
 require_relative 'opinion_sobre_contenido'
 require_relative 'opiniones_de_la_comunidad'
 require_relative 'recomendacion_por_genero'
+require_relative 'opinion_de_usuario'
 
 class Opiniones
   def initialize(repositorios)
     @repositorio_calificaciones = repositorios.calificaciones
+    @repositorio_usuarios = repositorios.usuarios
     @repositorio_contenidos = repositorios.contenidos
     @repositorio_visualizaciones = repositorios.visualizaciones
   end
@@ -15,6 +17,15 @@ class Opiniones
     puntaje = @repositorio_calificaciones.puntaje_de(usuario_id: usuario.id, imdb_id:)
     opinion = EscalaDeOpiniones.new(puntajes).opinion_de(puntaje)
     OpinionSobreContenido.new(imdb_id:, opinion:)
+  end
+
+  def de_los_usuarios_sobre(imdb_id)
+    @repositorio_calificaciones.puntajes_por_usuario.filter_map do |usuario_id, puntajes|
+      next unless puntajes.key?(imdb_id)
+
+      opinion = EscalaDeOpiniones.new(puntajes.values).opinion_de(puntajes[imdb_id])
+      OpinionDeUsuario.new(email: @repositorio_usuarios.find(usuario_id).email, opinion:)
+    end
   end
 
   def recomendacion_por_genero(usuario, genero)

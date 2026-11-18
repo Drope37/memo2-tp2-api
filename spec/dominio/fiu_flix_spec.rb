@@ -286,4 +286,15 @@ describe FiuFlix do
     expect(fiu_flix.informacion_de_contenido(titulo: 'Matrix', telegram_id: 1001))
       .to eq :informacion_de_matrix
   end
+
+  it 'da la opinión de cada usuario que calificó el contenido' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
+    allow(repositorio_calificaciones).to receive(:puntajes_por_usuario)
+      .and_return(7 => { 'tt0133093' => 5 }, 8 => { 'tt0120338' => 4 })
+    allow(repositorio_usuarios).to receive(:find).with(7).and_return(juan)
+
+    expect(fiu_flix.opiniones_de_los_usuarios_sobre('tt0133093')).to eq [
+      OpinionDeUsuario.new(email: 'juan@mail.com', opinion: Opinion::SUPER_LIKE)
+    ]
+  end
 end

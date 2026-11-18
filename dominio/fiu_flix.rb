@@ -79,6 +79,8 @@ class FiuFlix
                                 @repositorio_usuarios.buscar_por_email(email), imdb_id
                               )
 
+  def opiniones_de_los_usuarios_sobre(imdb_id) = opiniones.de_los_usuarios_sobre(imdb_id)
+
   def recomendacion_por_genero(telegram_id:, genero:)
     usuario = usuario_registrado_de_telegram(telegram_id)
 

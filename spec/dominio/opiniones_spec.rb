@@ -29,7 +29,8 @@ describe Opiniones do
   let(:repositorios) do
     instance_double(Repositorios, calificaciones: repositorio_calificaciones,
                                   contenidos: repositorio_contenidos,
-                                  visualizaciones: repositorio_visualizaciones)
+                                  visualizaciones: repositorio_visualizaciones,
+                                  usuarios: instance_double('RepositorioUsuarios'))
   end
   let(:opiniones) { described_class.new(repositorios) }
 
