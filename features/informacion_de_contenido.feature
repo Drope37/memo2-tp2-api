@@ -12,7 +12,6 @@ Característica: Pedido de información sobre un contenido
 
   Regla: Se informa sobre películas, series y miniseries con los datos de OMDb
 
-    @wip
     Escenario: IC1 - Pedir información de una película
       Dado que OMDb tiene información de "tt0133093"
       Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"

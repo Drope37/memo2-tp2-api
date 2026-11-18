@@ -78,3 +78,9 @@ end
 def opinion_sobre_contenido_a_json(email, resultado)
   { email:, imdb_id: resultado.imdb_id, opinion: resultado.opinion }
 end
+
+def informacion_de_contenido_a_json(informacion)
+  { titulo: informacion.titulo, anio: informacion.anio, director: informacion.director,
+    actores: informacion.actores, sinopsis: informacion.sinopsis,
+    puntaje_imdb: informacion.puntaje_imdb }
+end

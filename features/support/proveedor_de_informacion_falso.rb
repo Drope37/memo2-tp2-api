@@ -6,6 +6,10 @@ class ProveedorDeInformacionFalso
   def agregar(imdb_id, informacion)
     @informacion[imdb_id] = informacion
   end
+
+  def informacion_de(imdb_id)
+    InformacionDeContenido.new(**@informacion.fetch(imdb_id))
+  end
 end
 
 Before do
