@@ -401,4 +401,16 @@ describe FiuFlix do
     expect { fiu_flix.recomendacion_por_genero(telegram_id: 3003, genero: 'Acción') }
       .to raise_error(CuentaNoRegistradaError)
   end
+
+  it 'reconoce el género pedido sin importar mayúsculas' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
+    allow(repositorio_contenidos).to receive(:del_genero).and_return([])
+    allow(repositorio_calificaciones).to receive(:puntajes_por_usuario).and_return({})
+    allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([])
+
+    fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'ACCIÓN')
+
+    expect(repositorio_contenidos).to have_received(:del_genero).with('Acción')
+  end
 end
