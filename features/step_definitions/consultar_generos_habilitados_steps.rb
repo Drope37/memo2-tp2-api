@@ -1,5 +1,5 @@
 Cuando('consulto los géneros habilitados') do
-  get ('/generos')
+  get('/generos')
 end
 
 Entonces('debería recibir {string}, {string}, {string} y {string}') do |genero1, genero2, genero3, genero4|
