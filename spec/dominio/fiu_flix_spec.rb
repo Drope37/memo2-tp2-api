@@ -12,7 +12,8 @@ require_relative '../../adaptadores/proveedor_de_informacion_omdb'
 describe FiuFlix do
   let(:repositorio_contenidos) do
     matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
-    instance_double('RepositorioContenidos', save: nil, buscar_por_imdb_id: matrix)
+    instance_double('RepositorioContenidos', save: nil, buscar_por_imdb_id: matrix,
+                                             existe_imdb_id?: false)
   end
   let(:repositorio_usuarios) do
     instance_double('RepositorioUsuarios', save: nil, buscar_por_telegram_id: nil,
@@ -423,5 +424,21 @@ describe FiuFlix do
                                                                .and_return(:informacion_de_matrix)
 
     expect(fiu_flix.informacion_de_contenido(titulo: 'Matrix')).to eq :informacion_de_matrix
+  end
+
+  it 'rechaza una película con un imdb id ya registrado' do
+    allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(false)
+    allow(repositorio_contenidos).to receive(:existe_imdb_id?)
+      .with(data_de_matrix.imdb_id).and_return(true)
+
+    expect { fiu_flix.cargar_pelicula(data_de_matrix) }.to raise_error(ImdbIdYaRegistradoError)
+  end
+
+  it 'rechaza una serie con un imdb id ya registrado' do
+    allow(repositorio_contenidos).to receive(:existe_serie?).and_return(false)
+    allow(repositorio_contenidos).to receive(:existe_imdb_id?)
+      .with(data_de_dark.imdb_id).and_return(true)
+
+    expect { fiu_flix.cargar_serie(data_de_dark) }.to raise_error(ImdbIdYaRegistradoError)
   end
 end

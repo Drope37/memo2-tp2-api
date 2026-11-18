@@ -4,12 +4,18 @@ MENSAJES_DE_USUARIO_NO_REGISTRADO = {
   '/recomendaciones' => 'La cuenta de Telegram no está registrada'
 }.freeze
 
-def cargar_pelicula_el(fecha, **pelicula)
+def con_la_fecha(fecha)
   hoy = Sinatra::Application.settings.proveedor_de_fecha
   Sinatra::Application.set :proveedor_de_fecha, ProveedorDeFechaFija.new(Date.parse(fecha))
-  cargar_pelicula(**pelicula)
-  expect(last_response.status).to eq 201
+  yield
+ensure
   Sinatra::Application.set :proveedor_de_fecha, hoy
+end
+
+def cargar_pelicula_el(fecha, **pelicula)
+  imdb_id = imdb_ids[pelicula[:titulo]] ||= format('tt7%06d', imdb_ids.size + 1)
+  con_la_fecha(fecha) { cargar_pelicula(imdb_id:, **pelicula) }
+  expect(last_response.status).to eq 201
 end
 
 def titulos_de_las_novedades(respuesta = last_response)

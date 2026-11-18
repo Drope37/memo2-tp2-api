@@ -15,6 +15,7 @@ class CatalogoDeContenidos
     validar_generos(contenido_data)
     raise PeliculaYaRegistradaError if @repositorio_contenidos.existe_pelicula?(contenido_data)
 
+    validar_imdb_id_libre(contenido_data)
     guardar(Pelicula.new(contenido_data:, fecha_alta: hoy))
   end
 
@@ -22,6 +23,7 @@ class CatalogoDeContenidos
     validar_generos(contenido_data)
     raise MiniserieYaRegistradaError if @repositorio_contenidos.existe_miniserie?(contenido_data)
 
+    validar_imdb_id_libre(contenido_data)
     guardar(Miniserie.new(contenido_data:, fecha_alta: hoy))
   end
 
@@ -29,6 +31,7 @@ class CatalogoDeContenidos
     validar_generos(contenido_data)
     raise SerieYaRegistradaError if @repositorio_contenidos.existe_serie?(contenido_data)
 
+    validar_imdb_id_libre(contenido_data)
     guardar(Serie.new(contenido_data:, fecha_alta: hoy))
   end
 
@@ -64,5 +67,11 @@ class CatalogoDeContenidos
     contenido.agregar_capitulo(capitulo)
     @repositorio_contenidos.guardar_capitulo(contenido, capitulo)
     capitulo
+  end
+
+  def validar_imdb_id_libre(contenido_data)
+    return unless @repositorio_contenidos.existe_imdb_id?(contenido_data.imdb_id)
+
+    raise ImdbIdYaRegistradoError
   end
 end

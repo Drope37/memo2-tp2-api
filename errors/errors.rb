@@ -158,3 +158,11 @@ class ContenidoNoVistoError < ErrorDeDominio
     super
   end
 end
+
+class ImdbIdYaRegistradoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'Ya hay un contenido registrado con ese imdb id'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
