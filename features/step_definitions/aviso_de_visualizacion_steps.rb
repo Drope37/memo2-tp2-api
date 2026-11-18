@@ -18,6 +18,12 @@ Dado('que está cargada la miniserie {string} con imdb id {string} y su capítul
   imdb_ids["capítulo #{numero} de #{titulo}"] = imdb_id_capitulo
 end
 
+Dado('que está cargada la miniserie {string} con imdb id {string}') do |titulo, imdb_id|
+  cargar_miniserie(imdb_id:, titulo:)
+  expect(last_response.status).to eq 201
+  imdb_ids[titulo] = imdb_id
+end
+
 Dado('que está cargada la serie {string} con imdb id {string}') do |titulo, imdb_id|
   cargar_serie(imdb_id:, titulo:, genero: 'Drama', anio: '2008', director: 'Vince Gilligan')
   expect(last_response.status).to eq 201

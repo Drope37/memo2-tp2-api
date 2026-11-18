@@ -7,6 +7,7 @@ require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
 require_relative '../../persistencia/repositorio_calificaciones'
+require_relative '../../adaptadores/proveedor_de_informacion_omdb'
 
 describe FiuFlix do
   let(:repositorio_contenidos) do
@@ -36,8 +37,9 @@ describe FiuFlix do
                      calificaciones_pendientes: repositorio_calificaciones_pendientes,
                      calificaciones: repositorio_calificaciones)
   end
+  let(:proveedor_de_informacion) { instance_double('ProveedorDeInformacionOmdb') }
   let(:fiu_flix) do
-    described_class.new(repositorios:, proveedor_de_fecha:, generos:)
+    described_class.new(repositorios:, proveedor_de_fecha:, generos:, proveedor_de_informacion:)
   end
   let(:data_de_matrix) do
     ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
@@ -412,5 +414,14 @@ describe FiuFlix do
     fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'ACCIÓN')
 
     expect(repositorio_contenidos).to have_received(:del_genero).with('Acción')
+  end
+
+  it 'pide al proveedor la información del contenido que tiene el título pedido' do
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Matrix').and_return([matrix])
+    allow(proveedor_de_informacion).to receive(:informacion_de).with('tt0133093')
+                                                               .and_return(:informacion_de_matrix)
+
+    expect(fiu_flix.informacion_de_contenido(titulo: 'Matrix')).to eq :informacion_de_matrix
   end
 end

@@ -1,0 +1,26 @@
+INFORMACION_EN_OMDB = {
+  'tt0133093' => {
+    titulo: 'The Matrix', anio: '1999', director: 'Lana Wachowski, Lilly Wachowski',
+    actores: 'Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss',
+    sinopsis: 'A hacker discovers that the world he lives in is a simulation.',
+    puntaje_imdb: '8.7'
+  }
+}.freeze
+
+def proveedor_de_informacion
+  Sinatra::Application.settings.proveedor_de_informacion
+end
+
+Dado('que OMDb tiene información de {string}') do |imdb_id|
+  proveedor_de_informacion.agregar(imdb_id, INFORMACION_EN_OMDB.fetch(imdb_id))
+end
+
+Cuando('pido información de {string} desde la cuenta de Telegram {string}') do |titulo, telegram_id|
+  get '/contenidos/informacion', { titulo:, telegram_id: }
+end
+
+Entonces('debería recibir el título, el año, el director, los actores, la sinopsis y el puntaje de IMDb que OMDb tiene de {string}') do |imdb_id|
+  informacion = INFORMACION_EN_OMDB.fetch(imdb_id).transform_keys(&:to_s)
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body).slice(*informacion.keys)).to eq informacion
+end

@@ -15,7 +15,7 @@ require_relative 'opiniones'
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
 
-  def initialize(repositorios:, proveedor_de_fecha:, generos:)
+  def initialize(repositorios:, proveedor_de_fecha:, generos:, proveedor_de_informacion:)
     @repositorios = repositorios
     @repositorio_contenidos = repositorios.contenidos
     @repositorio_usuarios = repositorios.usuarios
@@ -24,6 +24,7 @@ class FiuFlix
     @repositorio_calificaciones = repositorios.calificaciones
     @proveedor_de_fecha = proveedor_de_fecha
     @generos = generos
+    @proveedor_de_informacion = proveedor_de_informacion
   end
 
   def cargar_pelicula(contenido_data)
@@ -115,6 +116,11 @@ class FiuFlix
     raise GeneroNoConfiguradoError if genero_configurado.nil?
 
     opiniones.recomendacion_por_genero(usuario, genero_configurado)
+  end
+
+  def informacion_de_contenido(titulo:)
+    contenido = @repositorio_contenidos.buscar_por_titulo(titulo).first
+    @proveedor_de_informacion.informacion_de(contenido.imdb_id)
   end
 
   private

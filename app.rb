@@ -8,6 +8,7 @@ require_relative './config/middleware'
 require_relative './lib/version'
 Dir[File.join(__dir__, 'dominio', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
+Dir[File.join(__dir__, 'adaptadores', '*.rb')].each { |file| require file }
 require_relative './presentacion/mapeadores_http'
 
 CARPETA_VISTAS = 'vistas'.freeze
@@ -33,6 +34,7 @@ configure do
   set :proveedor_de_fecha_base, proveedor_base
   set :proveedor_de_fecha, proveedor_base
   set :generos, ['Acción', 'Ciencia ficción', 'Drama', 'Romance']
+  set :proveedor_de_informacion, ProveedorDeInformacionOmdb.new
   use LogMiddleware
   customer_logger.info('Iniciando sistema...')
 end
@@ -61,7 +63,8 @@ def fiu_flix
     calificaciones: RepositorioCalificaciones.new
   )
   FiuFlix.new(repositorios:, proveedor_de_fecha: settings.proveedor_de_fecha,
-              generos: settings.generos)
+              generos: settings.generos,
+              proveedor_de_informacion: settings.proveedor_de_informacion)
 end
 
 def cargar_capitulo_desde(miniserie_imdb_id, capitulo_params)
