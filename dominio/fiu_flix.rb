@@ -36,7 +36,7 @@ class FiuFlix
   end
 
   def novedades_semanales(telegram_id)
-    raise CuentaNoRegistradaError if usuario_de_telegram(telegram_id).nil?
+    usuario_registrado_de_telegram(telegram_id)
 
     desde = @proveedor_de_fecha.fecha_actual - DIAS_DE_NOVEDADES
     @repositorio_contenidos.contenidos_cargados_desde(desde)
@@ -62,8 +62,7 @@ class FiuFlix
   end
 
   def calificar(telegram_id:, imdb_id:, puntaje:)
-    usuario = usuario_de_telegram(telegram_id)
-    raise CuentaNoRegistradaError if usuario.nil?
+    usuario = usuario_registrado_de_telegram(telegram_id)
 
     contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
     raise ContenidoInexistenteError if contenido.nil?
@@ -81,8 +80,7 @@ class FiuFlix
                               )
 
   def recomendacion_por_genero(telegram_id:, genero:)
-    usuario = usuario_de_telegram(telegram_id)
-    raise CuentaNoRegistradaError if usuario.nil?
+    usuario = usuario_registrado_de_telegram(telegram_id)
 
     genero_configurado = generos_habilitados.find do |configurado|
       configurado.casecmp?(genero.to_s)
@@ -99,6 +97,13 @@ class FiuFlix
   def generos_habilitados = @repositorio_generos.habilitados
 
   private
+
+  def usuario_registrado_de_telegram(telegram_id)
+    usuario = usuario_de_telegram(telegram_id)
+    raise CuentaNoRegistradaError if usuario.nil?
+
+    usuario
+  end
 
   def catalogo
     CatalogoDeContenidos.new(repositorio_contenidos: @repositorio_contenidos,

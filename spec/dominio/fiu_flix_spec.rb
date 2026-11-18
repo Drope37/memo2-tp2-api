@@ -92,6 +92,10 @@ describe FiuFlix do
     expect(fiu_flix.usuario_de_telegram(1001)).to eq juan
   end
 
+  it 'devuelve nil si la cuenta de Telegram no está registrada' do
+    expect(fiu_flix.usuario_de_telegram(3003)).to be_nil
+  end
+
   it 'guarda la miniserie cargada en el repositorio de contenidos' do
     miniserie = fiu_flix.cargar_miniserie(data_de_chernobyl)
     expect(repositorio_contenidos).to have_received(:save).with(miniserie)
@@ -188,6 +192,13 @@ describe FiuFlix do
     fiu_flix.calificar(telegram_id: 1001, imdb_id: 'tt0133093', puntaje: 4)
 
     expect(repositorio_calificaciones).to have_received(:save)
+  end
+
+  it 'rechaza calificar si la cuenta de Telegram no está registrada' do
+    expect { fiu_flix.calificar(telegram_id: 3003, imdb_id: 'tt0133093', puntaje: 4) }
+      .to raise_error(CuentaNoRegistradaError)
+    expect(repositorio_contenidos).not_to have_received(:buscar_por_imdb_id)
+    expect(repositorio_calificaciones).not_to have_received(:save)
   end
 
   it 'devuelve las calificaciones pendientes sin preguntar' do
