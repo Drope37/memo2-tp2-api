@@ -375,6 +375,12 @@ rescue ErrorDeDominio => e
   json({ error: e.message })
 end
 
+get '/contenidos/:imdb_id/opiniones' do
+  logger.debug("GET /contenidos/#{params[:imdb_id]}/opiniones")
+  opiniones = fiu_flix.opiniones_de_los_usuarios_sobre(params[:imdb_id])
+  json(opiniones.map { |opinion| opinion_de_usuario_a_json(opinion) })
+end
+
 get '/generos' do
   logger.debug('GET /generos')
   status 200

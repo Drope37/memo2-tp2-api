@@ -11,7 +11,6 @@ Característica: Netflix consulta las opiniones de los usuarios
 
   Regla: Se informa la opinión de cada usuario que calificó el contenido, no la calificación
 
-    @wip
     Escenario: CO1 - Un usuario calificó el contenido
       Dado que Juan calificó "Matrix" y para él es Super Like
       Cuando Netflix consulta las opiniones sobre "Matrix"
