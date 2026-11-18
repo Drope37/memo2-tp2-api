@@ -52,6 +52,13 @@ Entonces('debería recibir un error de contenido inexistente') do
   expect(JSON.parse(last_response.body)).to eq('error' => 'El contenido no existe')
 end
 
+Entonces('debería ver la opinión de {string} sobre la miniserie') do |email|
+  expect(last_response.status).to eq 200
+  opiniones = JSON.parse(last_response.body)
+  expect(opiniones.map { |opinion| opinion['email'] }).to eq [email]
+  expect(['Super Like', 'Like', 'Dislike']).to include(opiniones.first['opinion'])
+end
+
 def opiniones_recibidas
   JSON.parse(last_response.body).map { |opinion| "#{opinion['email']}: #{opinion['opinion']}" }
 end

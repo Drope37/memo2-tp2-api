@@ -183,7 +183,7 @@ Dado(/^que Juan calificó (tres|cinco) contenidos con (.*)$/) do |cantidad_texto
   end
 end
 
-Dado('que Juan calificó la miniserie {string} con {int}') do |titulo, puntaje|
+Dado(/^que Juan calificó la miniserie "([^"]*)"(?: con (\d+))?$/) do |titulo, puntaje|
   imdb_id = 'tt7366338'
   cargar_miniserie(imdb_id:, titulo:)
   expect(last_response.status).to eq(201)
@@ -196,6 +196,6 @@ Dado('que Juan calificó la miniserie {string} con {int}') do |titulo, puntaje|
   informar_visualizacion('juan@mail.com', capitulo.fetch(:imdb_id))
   expect(last_response.status).to eq(201)
 
-  calificar(titulo, puntaje, '1001')
+  calificar(titulo, (puntaje || 5).to_i, '1001')
   expect(last_response.status).to eq(201)
 end

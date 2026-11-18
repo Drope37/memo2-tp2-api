@@ -36,7 +36,6 @@ Característica: Netflix consulta las opiniones de los usuarios
 
   Regla: Vale para películas, series y miniseries
 
-    @wip
     Escenario: CO5 - Opiniones sobre una miniserie
       Dado que Juan calificó la miniserie "Chernobyl"
       Cuando Netflix consulta las opiniones sobre "Chernobyl"
