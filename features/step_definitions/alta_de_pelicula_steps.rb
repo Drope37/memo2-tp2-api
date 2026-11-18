@@ -140,6 +140,13 @@ Entonces('debería recibir un mensaje de error de película duplicada') do
   expect(peliculas.map(&:imdb_id).count('tt0133093')).to eq 1
 end
 
+Entonces('debería recibir un mensaje de error de imdb id ya registrado') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)['error']).to eq(
+    'Ya hay un contenido registrado con ese imdb id'
+  )
+end
+
 Entonces('deberian quedar registradas dos películas con el título {string}') do |titulo|
   expect(last_response.status).to eq 201
 
