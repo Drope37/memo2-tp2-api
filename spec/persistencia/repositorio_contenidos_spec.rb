@@ -309,4 +309,11 @@ describe 'RepositorioContenidos', :integration do
 
     expect(repositorio.del_genero('Acción').map(&:titulo)).to eq ['Matrix']
   end
+
+  it 'sabe si un imdb id ya está registrado' do
+    repositorio.save(matrix)
+
+    expect(repositorio.existe_imdb_id?('tt0133093')).to be true
+    expect(repositorio.existe_imdb_id?('tt9999999')).to be false
+  end
 end

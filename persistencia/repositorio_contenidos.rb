@@ -14,6 +14,10 @@ class RepositorioContenidos < AbstractRepository
   def existe_miniserie?(data) = dataset_de_contenido('miniserie', data).count.positive?
   def existe_serie?(data) = dataset_de_contenido('serie', data).count.positive?
 
+  def existe_imdb_id?(imdb_id)
+    !dataset.where(imdb_id:).empty? || !DB[:capitulos].where(imdb_id:).empty?
+  end
+
   def buscar_miniserie_por_data(contenido_data)
     fila = dataset_de_contenido('miniserie', contenido_data).first
     fila ? load_object(fila) : nil
