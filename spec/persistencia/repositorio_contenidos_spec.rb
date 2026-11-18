@@ -329,4 +329,10 @@ describe 'RepositorioContenidos', :integration do
 
     expect(repositorio.buscar_por_titulo('matrix').map(&:imdb_id)).to eq ['tt0133093']
   end
+
+  it 'no encuentra contenidos con un título incompleto' do
+    repositorio.save(matrix)
+
+    expect(repositorio.buscar_por_titulo('Matri')).to be_empty
+  end
 end
