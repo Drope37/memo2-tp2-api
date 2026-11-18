@@ -20,6 +20,10 @@ def calificar_desde(telegram_id, email, titulo, puntaje)
   expect(last_response.status).to eq 201
 end
 
+Dado('que nadie calificó {string}') do |_titulo|
+  # En los antecedentes no hay calificaciones: no hace falta preparar nada.
+end
+
 Cuando('Netflix consulta las opiniones sobre {string}') do |titulo|
   get "/contenidos/#{imdb_ids.fetch(titulo)}/opiniones"
 end
@@ -32,6 +36,11 @@ end
 Entonces('debería ver {string} y {string}') do |una_opinion, otra_opinion|
   expect(last_response.status).to eq 200
   expect(opiniones_recibidas).to match_array [una_opinion, otra_opinion]
+end
+
+Entonces('debería recibir una lista vacía') do
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to eq []
 end
 
 def opiniones_recibidas

@@ -23,7 +23,6 @@ Característica: Netflix consulta las opiniones de los usuarios
       Cuando Netflix consulta las opiniones sobre "Matrix"
       Entonces debería ver "juan@mail.com: Super Like" y "ana@mail.com: Dislike"
 
-    @wip
     Escenario: CO3 - Nadie calificó el contenido
       Dado que nadie calificó "Titanic"
       Cuando Netflix consulta las opiniones sobre "Titanic"
