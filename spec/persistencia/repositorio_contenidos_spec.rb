@@ -316,4 +316,11 @@ describe 'RepositorioContenidos', :integration do
     expect(repositorio.existe_imdb_id?('tt0133093')).to be true
     expect(repositorio.existe_imdb_id?('tt9999999')).to be false
   end
+
+  it 'busca los contenidos con el título pedido' do
+    repositorio.save(matrix)
+    repositorio.save(chernobyl_miniserie)
+
+    expect(repositorio.buscar_por_titulo('Matrix').map(&:imdb_id)).to eq ['tt0133093']
+  end
 end
