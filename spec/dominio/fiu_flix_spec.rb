@@ -423,12 +423,15 @@ describe FiuFlix do
   end
 
   it 'pide al proveedor la información del contenido que tiene el título pedido' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
     allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Matrix').and_return([matrix])
     allow(proveedor_de_informacion).to receive(:informacion_de).with('tt0133093')
                                                                .and_return(:informacion_de_matrix)
 
-    expect(fiu_flix.informacion_de_contenido(titulo: 'Matrix')).to eq :informacion_de_matrix
+    expect(fiu_flix.informacion_de_contenido(titulo: 'Matrix', telegram_id: 1001))
+      .to eq :informacion_de_matrix
   end
 
   it 'rechaza una película con un imdb id ya registrado' do
@@ -448,9 +451,16 @@ describe FiuFlix do
   end
 
   it 'rechaza el pedido de información si no hay un contenido con ese título' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Gladiator').and_return([])
 
-    expect { fiu_flix.informacion_de_contenido(titulo: 'Gladiator') }
+    expect { fiu_flix.informacion_de_contenido(titulo: 'Gladiator', telegram_id: 1001) }
       .to raise_error(ContenidoInexistenteError)
+  end
+
+  it 'rechaza el pedido de información de una cuenta de Telegram no registrada' do
+    expect { fiu_flix.informacion_de_contenido(titulo: 'Matrix', telegram_id: 3003) }
+      .to raise_error(CuentaNoRegistradaError)
   end
 end

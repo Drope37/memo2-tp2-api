@@ -113,8 +113,8 @@ class FiuFlix
     opiniones.recomendacion_por_genero(usuario, genero_configurado)
   end
 
-  def informacion_de_contenido(titulo:)
-    informacion_de_contenidos.de_titulo(titulo)
+  def informacion_de_contenido(titulo:, telegram_id:)
+    informacion_de_contenidos.de_titulo(titulo, telegram_id:)
   end
 
   def generos_habilitados = @repositorio_generos.habilitados
