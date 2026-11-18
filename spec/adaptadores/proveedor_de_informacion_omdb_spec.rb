@@ -19,4 +19,15 @@ describe ProveedorDeInformacionOmdb do
       puntaje_imdb: '8.7'
     )
   end
+
+  it 'loguea el imdb id y el código de respuesta, sin la API key' do
+    logger = instance_double('SemanticLogger::Logger')
+    stub_request(:get, 'https://omdb.test/').with(query: { i: 'tt0133093', apikey: 'clave' })
+                                            .to_return(status: 200, body: '{}')
+
+    expect(logger).to receive(:info).with('OMDb tt0133093: HTTP 200')
+
+    proveedor_con_log = described_class.new(url: 'https://omdb.test/', api_key: 'clave', logger:)
+    proveedor_con_log.informacion_de('tt0133093')
+  end
 end

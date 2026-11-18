@@ -1,16 +1,20 @@
 require 'json'
 require 'net/http'
+require 'semantic_logger'
 
 class ProveedorDeInformacionOmdb
-  def initialize(url:, api_key:)
+  def initialize(url:, api_key:, logger: SemanticLogger['ProveedorDeInformacionOmdb'])
     @url = url
     @api_key = api_key
+    @logger = logger
   end
 
   def informacion_de(imdb_id)
     uri = URI(@url)
     uri.query = URI.encode_www_form(i: imdb_id, apikey: @api_key)
-    datos = JSON.parse(Net::HTTP.get(uri))
+    respuesta = Net::HTTP.get_response(uri)
+    @logger.info("OMDb #{imdb_id}: HTTP #{respuesta.code}")
+    datos = JSON.parse(respuesta.body)
     InformacionDeContenido.new(titulo: datos['Title'], anio: datos['Year'],
                                director: datos['Director'], actores: datos['Actors'],
                                sinopsis: datos['Plot'], puntaje_imdb: datos['imdbRating'])
