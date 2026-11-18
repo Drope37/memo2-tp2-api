@@ -186,6 +186,26 @@
         "tags": ["Recomendaciones"]
       }
     },
+    "/contenidos/{imdb_id}/opiniones": {
+      "get": {
+        "summary": "Consultar las opiniones de los usuarios sobre un contenido",
+        "description": "Devuelve la opinión de cada usuario que calificó el contenido (película, serie o miniserie), no su calificación. La opinión sale de las calificaciones de cada usuario, por percentiles. Si nadie lo calificó, la lista viene vacía.",
+        "operationId": "Consultar opiniones sobre un contenido",
+        "parameters": [
+          { "name": "imdb_id", "in": "path", "required": true,
+            "description": "Imdb id del contenido",
+            "schema": { "type": "string", "example": "tt0133093" } }
+        ],
+        "responses": {
+          "200": { "description": "Una opinión por cada usuario que calificó el contenido.",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/OpinionDeUsuario" } } } } },
+          "404": { "description": "El contenido no existe",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "El contenido no existe" } } } }
+        },
+        "tags": ["Opiniones"]
+      }
+    },
     "/miniseries": {
       "post": {
         "tags": [
@@ -764,6 +784,13 @@
         "properties": {
           "email": { "type": "string", "example": "juan@mail.com" },
           "imdb_id": { "type": "string", "example": "tt0133093" }
+        }
+      },
+      "OpinionDeUsuario": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "example": "juan@mail.com" },
+          "opinion": { "type": "string", "enum": ["Super Like", "Like", "Dislike"], "example": "Super Like" }
         }
       },
       "Error": {
