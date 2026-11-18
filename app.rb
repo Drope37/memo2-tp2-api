@@ -21,6 +21,7 @@ CODIGOS_DE_ERROR_DE_VISUALIZACIONES = { MailNoRegistradoError => 403,
 CODIGOS_DE_ERROR_DE_CALIFICACIONES = { CuentaNoRegistradaError => 403,
                                        ContenidoYaCalificadoError => 409,
                                        ContenidoNoVistoError => 403 }.freeze
+CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404 }.freeze
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -340,6 +341,9 @@ get '/contenidos/informacion' do
   logger.debug("GET /contenidos/informacion: #{params}")
   informacion = fiu_flix.informacion_de_contenido(titulo: params[:titulo])
   json(informacion_de_contenido_a_json(informacion))
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_INFORMACION.fetch(e.class, 400)
+  json({ error: e.message })
 end
 
 get '/calificaciones/pendientes' do

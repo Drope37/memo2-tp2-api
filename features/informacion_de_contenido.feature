@@ -30,14 +30,12 @@ Característica: Pedido de información sobre un contenido
       Cuando pido información de "breaking bad" desde la cuenta de Telegram "1001"
       Entonces debería recibir el título, el año, el director, los actores, la sinopsis y el puntaje de IMDb que OMDb tiene de "tt0903747"
 
-    @wip
     Escenario: IC4 - Pedir información con un título incompleto
       Cuando pido información de "Matri" desde la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de contenido inexistente
 
   Regla: Solo se informa sobre contenidos cargados
 
-    @wip
     Escenario: IC5 - Pedir información de un contenido que no está cargado
       Cuando pido información de "Gladiator" desde la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de contenido inexistente
