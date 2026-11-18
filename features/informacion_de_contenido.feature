@@ -72,7 +72,6 @@ Característica: Pedido de información sobre un contenido
 
   Regla: Solo usuarios registrados
 
-    @wip
     Escenario: IC10 - Usuario no registrado pide información
       Dado que la cuenta de Telegram "3003" no está registrada
       Cuando pido información de "Matrix" desde la cuenta de Telegram "3003"

@@ -21,7 +21,8 @@ CODIGOS_DE_ERROR_DE_VISUALIZACIONES = { MailNoRegistradoError => 403,
 CODIGOS_DE_ERROR_DE_CALIFICACIONES = { CuentaNoRegistradaError => 403,
                                        ContenidoYaCalificadoError => 409,
                                        ContenidoNoVistoError => 403 }.freeze
-CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404 }.freeze
+CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404,
+                                    CuentaNoRegistradaError => 403 }.freeze
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock

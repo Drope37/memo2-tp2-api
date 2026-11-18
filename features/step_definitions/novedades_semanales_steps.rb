@@ -1,7 +1,8 @@
 MENSAJES_DE_USUARIO_NO_REGISTRADO = {
   '/novedades/semanales' => 'La cuenta de Telegram no está registrada',
   '/visualizaciones' => 'El mail no está registrado',
-  '/recomendaciones' => 'La cuenta de Telegram no está registrada'
+  '/recomendaciones' => 'La cuenta de Telegram no está registrada',
+  '/contenidos/informacion' => 'La cuenta de Telegram no está registrada'
 }.freeze
 
 def con_la_fecha(fecha)

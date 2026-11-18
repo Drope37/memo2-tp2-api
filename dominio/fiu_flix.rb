@@ -114,9 +114,9 @@ class FiuFlix
     opiniones.recomendacion_por_genero(usuario, genero_configurado)
   end
 
-  def informacion_de_contenido(titulo:, telegram_id:)
-    informacion_de_contenidos.de_titulo(titulo, telegram_id:)
-  end
+  def informacion_de_contenido(titulo:,
+                               telegram_id:) = informacion_de_contenidos.de_titulo(titulo,
+                                                                                   telegram_id:)
 
   def generos_habilitados = @repositorio_generos.habilitados
 
@@ -139,9 +139,8 @@ class FiuFlix
     Opiniones.new(@repositorios)
   end
 
-  def informacion_de_contenidos
-    InformacionDeContenidos.new(@repositorios, @proveedor_de_informacion)
-  end
+  def informacion_de_contenidos = InformacionDeContenidos.new(@repositorios,
+                                                              @proveedor_de_informacion)
 
   def pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id_capitulo, pedidos)
     miniserie = @repositorio_contenidos.buscar_miniserie_de_un_capitulo(imdb_id_capitulo)
