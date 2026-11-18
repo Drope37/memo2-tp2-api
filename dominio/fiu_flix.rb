@@ -94,15 +94,9 @@ class FiuFlix
     pedidos_de_calificacion.calificar(usuario, contenido, puntaje)
   end
 
-  def pendientes_sin_preguntar
-    @repositorio_calificaciones_pendientes.sin_preguntar
-  end
+  def pendientes_sin_preguntar = pedidos_de_calificacion.sin_preguntar
 
-  def marcar_pendiente_como_preguntada(id)
-    pendiente = @repositorio_calificaciones_pendientes.find(id)
-    pendiente.marcar_como_preguntada
-    @repositorio_calificaciones_pendientes.save(pendiente)
-  end
+  def marcar_pendiente_como_preguntada(id) = pedidos_de_calificacion.marcar_como_preguntada(id)
 
   def opinion_sobre_contenido(email:, imdb_id:)
     opiniones.sobre_contenido(@repositorio_usuarios.buscar_por_email(email), imdb_id)

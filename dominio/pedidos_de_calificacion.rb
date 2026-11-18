@@ -39,6 +39,16 @@ class PedidosDeCalificacion
     dejar_pendiente(usuario, serie) if vio_temporada_completa?(usuario, serie)
   end
 
+  def sin_preguntar
+    @repositorio_calificaciones_pendientes.sin_preguntar
+  end
+
+  def marcar_como_preguntada(id)
+    pendiente = @repositorio_calificaciones_pendientes.find(id)
+    pendiente.marcar_como_preguntada
+    @repositorio_calificaciones_pendientes.save(pendiente)
+  end
+
   private
 
   def ya_calificada?(usuario, contenido)
