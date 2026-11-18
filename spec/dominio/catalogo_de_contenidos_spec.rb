@@ -1,0 +1,170 @@
+require 'spec_helper'
+require 'date'
+require_relative '../../dominio/catalogo_de_contenidos'
+require_relative '../../dominio/contenido_data'
+require_relative '../../dominio/capitulo_data'
+require_relative '../../dominio/proveedor_de_fecha_real'
+require_relative '../../persistencia/repositorio_contenidos'
+
+describe CatalogoDeContenidos do
+  let(:repositorio_contenidos) do
+    instance_double(RepositorioContenidos, save: nil, guardar_capitulo: nil,
+                                           existe_pelicula?: false, existe_miniserie?: false,
+                                           existe_serie?: false, existe_imdb_id?: false)
+  end
+  let(:proveedor_de_fecha) do
+    instance_double(ProveedorDeFechaReal, fecha_actual: Date.new(2026, 11, 5))
+  end
+  let(:catalogo) do
+    described_class.new(repositorio_contenidos:, proveedor_de_fecha:,
+                        generos: ['Acción', 'Ciencia ficción', 'Drama'])
+  end
+  let(:data_de_matrix) do
+    ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                      anio: 1999, directores: ['Wachowski'])
+  end
+  let(:data_de_chernobyl) do
+    ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl', generos: ['Drama'], anio: 2019,
+                      directores: ['Johan Renck'])
+  end
+  let(:data_de_dark) do
+    ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
+                      anio: 2017, directores: ['Baran bo Odar'])
+  end
+
+  it 'guarda una película con la fecha actual' do
+    pelicula = catalogo.cargar_pelicula(data_de_matrix)
+
+    expect(pelicula).to be_a(Pelicula)
+    expect(pelicula.fecha_alta).to eq Date.new(2026, 11, 5)
+    expect(repositorio_contenidos).to have_received(:save).with(pelicula)
+  end
+
+  it 'rechaza una película ya registrada' do
+    allow(repositorio_contenidos).to receive(:existe_pelicula?)
+      .with(data_de_matrix).and_return(true)
+
+    expect { catalogo.cargar_pelicula(data_de_matrix) }.to raise_error(PeliculaYaRegistradaError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'rechaza una película con un género no habilitado' do
+    datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Comedia'],
+                              anio: 1999, directores: ['Wachowski'])
+
+    expect { catalogo.cargar_pelicula(datos) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'rechaza una película si uno de sus géneros no está habilitado' do
+    datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: %w[Acción Comedia],
+                              anio: 1999, directores: ['Wachowski'])
+
+    expect { catalogo.cargar_pelicula(datos) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'guarda una miniserie con sus datos' do
+    miniserie = catalogo.cargar_miniserie(data_de_chernobyl)
+
+    expect(miniserie).to be_a(Miniserie)
+    expect(miniserie.contenido_data).to eq data_de_chernobyl
+    expect(repositorio_contenidos).to have_received(:save).with(miniserie)
+  end
+
+  it 'rechaza una miniserie con un género no habilitado' do
+    datos = ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl', generos: ['Comedia'],
+                              anio: 2019, directores: ['Johan Renck'])
+
+    expect { catalogo.cargar_miniserie(datos) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'rechaza una miniserie ya registrada' do
+    allow(repositorio_contenidos).to receive(:existe_miniserie?)
+      .with(data_de_chernobyl).and_return(true)
+
+    expect { catalogo.cargar_miniserie(data_de_chernobyl) }
+      .to raise_error(MiniserieYaRegistradaError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'carga el primer capítulo de una miniserie existente' do
+    miniserie = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 11, 5))
+    datos = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
+                             directores: ['Johan Renck'])
+    allow(repositorio_contenidos).to receive(:buscar_miniseries_por_imdb_id)
+      .with(data_de_chernobyl.imdb_id).and_return([miniserie])
+
+    capitulo = catalogo.cargar_capitulo_de_miniserie(data_de_chernobyl.imdb_id, datos, numero: 1)
+
+    expect(capitulo).to have_attributes(numero: 1, fecha_alta: Date.new(2026, 11, 5))
+    expect(miniserie.capitulos).to include(capitulo)
+    expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(miniserie, capitulo)
+  end
+
+  it 'rechaza un capítulo si la miniserie no existe' do
+    datos = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
+                             directores: ['Johan Renck'])
+    allow(repositorio_contenidos).to receive(:buscar_miniseries_por_imdb_id)
+      .with(data_de_chernobyl.imdb_id).and_return([])
+
+    expect { catalogo.cargar_capitulo_de_miniserie(data_de_chernobyl.imdb_id, datos, numero: 1) }
+      .to raise_error(ContenidoInexistenteError)
+    expect(repositorio_contenidos).not_to have_received(:guardar_capitulo)
+  end
+
+  it 'guarda una serie con sus datos' do
+    serie = catalogo.cargar_serie(data_de_dark)
+
+    expect(serie).to be_a(Serie)
+    expect(serie.contenido_data).to eq data_de_dark
+    expect(repositorio_contenidos).to have_received(:save).with(serie)
+  end
+
+  it 'rechaza una serie con un género no habilitado' do
+    datos = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Comedia'],
+                              anio: 2017, directores: ['Baran bo Odar'])
+
+    expect { catalogo.cargar_serie(datos) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'rechaza una serie ya registrada' do
+    allow(repositorio_contenidos).to receive(:existe_serie?).with(data_de_dark).and_return(true)
+
+    expect { catalogo.cargar_serie(data_de_dark) }.to raise_error(SerieYaRegistradaError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'carga el primer capítulo de una serie en la temporada 1' do
+    serie = Serie.new(contenido_data: data_de_dark, fecha_alta: Date.new(2026, 11, 5))
+    datos = CapituloData.new(imdb_id: 'tt5753856-01x01', titulo: 'Secretos', anio: 2017,
+                             directores: ['Baran bo Odar'])
+    allow(repositorio_contenidos).to receive(:buscar_series_por_imdb_id)
+      .with(data_de_dark.imdb_id).and_return([serie])
+
+    capitulo = catalogo.cargar_capitulo_de_serie(data_de_dark.imdb_id, datos,
+                                                 numero: 1, temporada: 1)
+
+    expect(capitulo).to have_attributes(numero: 1, temporada: 1, fecha_alta: Date.new(2026, 11, 5))
+    expect(serie.capitulos).to include(capitulo)
+    expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(serie, capitulo)
+  end
+
+  it 'rechaza una película con un imdb id ya registrado' do
+    allow(repositorio_contenidos).to receive(:existe_imdb_id?)
+      .with(data_de_matrix.imdb_id).and_return(true)
+
+    expect { catalogo.cargar_pelicula(data_de_matrix) }.to raise_error(ImdbIdYaRegistradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'rechaza una serie con un imdb id ya registrado' do
+    allow(repositorio_contenidos).to receive(:existe_imdb_id?)
+      .with(data_de_dark.imdb_id).and_return(true)
+
+    expect { catalogo.cargar_serie(data_de_dark) }.to raise_error(ImdbIdYaRegistradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+end

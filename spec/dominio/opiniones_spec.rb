@@ -1,0 +1,59 @@
+require 'spec_helper'
+require 'date'
+require_relative '../../dominio/opiniones'
+require_relative '../../dominio/repositorios'
+require_relative '../../dominio/usuario'
+require_relative '../../dominio/pelicula'
+require_relative '../../dominio/contenido_data'
+require_relative '../../persistencia/repositorio_calificaciones'
+require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_visualizaciones'
+
+describe Opiniones do
+  let(:usuario) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1) }
+  let(:datos) do
+    ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                      anio: 1999, directores: ['Wachowski'])
+  end
+  let(:matrix) { Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 1)) }
+  let(:repositorio_calificaciones) do
+    instance_double(RepositorioCalificaciones,
+                    puntajes_por_usuario: {2 => {matrix.imdb_id => 5}})
+  end
+  let(:repositorio_contenidos) do
+    instance_double(RepositorioContenidos, del_genero: [matrix])
+  end
+  let(:repositorio_visualizaciones) do
+    instance_double(RepositorioVisualizaciones, imdb_ids_vistos: [])
+  end
+  let(:repositorios) do
+    instance_double(Repositorios, calificaciones: repositorio_calificaciones,
+                                  contenidos: repositorio_contenidos,
+                                  visualizaciones: repositorio_visualizaciones)
+  end
+  let(:opiniones) { described_class.new(repositorios) }
+
+  it 'calcula la opinión de un usuario a partir de todas sus calificaciones' do
+    allow(repositorio_calificaciones).to receive(:puntajes_de)
+      .with(usuario_id: 1).and_return([5, 5, 4, 4, 4, 4, 3, 3, 2, 2])
+    allow(repositorio_calificaciones).to receive(:puntaje_de)
+      .with(usuario_id: 1, imdb_id: matrix.imdb_id).and_return(4)
+
+    resultado = opiniones.sobre_contenido(usuario, matrix.imdb_id)
+
+    expect(resultado).to have_attributes(imdb_id: matrix.imdb_id, opinion: Opinion::LIKE)
+  end
+
+  it 'recomienda contenidos del género según las opiniones de la comunidad' do
+    expect(opiniones.recomendacion_por_genero(usuario, 'Acción')).to eq [matrix]
+    expect(repositorio_contenidos).to have_received(:del_genero).with('Acción')
+    expect(repositorio_visualizaciones).to have_received(:imdb_ids_vistos).with(usuario_id: 1)
+  end
+
+  it 'excluye contenidos que el usuario ya vio' do
+    allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos)
+      .with(usuario_id: 1).and_return([matrix.imdb_id])
+
+    expect(opiniones.recomendacion_por_genero(usuario, 'Acción')).to be_empty
+  end
+end

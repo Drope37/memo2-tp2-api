@@ -27,10 +27,6 @@ class FiuFlix
     @proveedor_de_informacion = proveedor_de_informacion
   end
 
-  def cargar_pelicula(contenido_data)
-    catalogo.cargar_pelicula(contenido_data)
-  end
-
   def registrar_usuario(telegram_id:, email:)
     PadronDeUsuarios.new(@repositorio_usuarios).registrar(Usuario.new(telegram_id:, email:))
   end
@@ -46,13 +42,11 @@ class FiuFlix
     @repositorio_contenidos.contenidos_cargados_desde(desde)
   end
 
-  def cargar_miniserie(contenido_data)
-    catalogo.cargar_miniserie(contenido_data)
-  end
+  def cargar_pelicula(contenido_data) = catalogo.cargar_pelicula(contenido_data)
 
-  def cargar_serie(contenido_data)
-    catalogo.cargar_serie(contenido_data)
-  end
+  def cargar_miniserie(contenido_data) = catalogo.cargar_miniserie(contenido_data)
+
+  def cargar_serie(contenido_data) = catalogo.cargar_serie(contenido_data)
 
   def cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
     catalogo.cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
@@ -81,9 +75,10 @@ class FiuFlix
 
   def marcar_pendiente_como_preguntada(id) = pedidos_de_calificacion.marcar_como_preguntada(id)
 
-  def opinion_sobre_contenido(email:, imdb_id:)
-    opiniones.sobre_contenido(@repositorio_usuarios.buscar_por_email(email), imdb_id)
-  end
+  def opinion_sobre_contenido(email:,
+                              imdb_id:) = opiniones.sobre_contenido(
+                                @repositorio_usuarios.buscar_por_email(email), imdb_id
+                              )
 
   def recomendacion_por_genero(telegram_id:, genero:)
     usuario = usuario_de_telegram(telegram_id)

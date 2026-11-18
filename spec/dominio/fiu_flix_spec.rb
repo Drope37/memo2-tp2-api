@@ -65,37 +65,10 @@ describe FiuFlix do
     expect(repositorio_contenidos).to have_received(:save).with(pelicula)
   end
 
-  it 'registra como fecha de alta la fecha actual' do
-    pelicula = fiu_flix.cargar_pelicula(data_de_matrix)
-    expect(pelicula.fecha_alta).to eq Date.new(2026, 11, 5)
-  end
-
   before do
     allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(false)
     allow(repositorio_contenidos).to receive(:existe_miniserie?).and_return(false)
     allow(repositorio_contenidos).to receive(:existe_serie?).and_return(false)
-  end
-
-  it 'rechaza el alta de una pelicula que ya existe en el sistema' do
-    allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(true)
-
-    expect { fiu_flix.cargar_pelicula(data_de_matrix) }.to raise_error(PeliculaYaRegistradaError)
-    expect(repositorio_contenidos).not_to have_received(:save)
-  end
-
-  it 'rechaza una pelicula con un género no configurado en el sistema' do
-    contenido_data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Comedia'],
-                                       anio: 1999, directores: ['Wachowski'])
-    expect { fiu_flix.cargar_pelicula(contenido_data) }.to raise_error(GeneroNoConfiguradoError)
-    expect(repositorio_contenidos).not_to have_received(:save)
-  end
-
-  it 'rechaza la pelicula si uno de sus generos no está configurado en el sistema' do
-    contenido_data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix',
-                                       generos: %w[Acción Comedia],
-                                       anio: 1999, directores: ['Wachowski'])
-    expect { fiu_flix.cargar_pelicula(contenido_data) }.to raise_error(GeneroNoConfiguradoError)
-    expect(repositorio_contenidos).not_to have_received(:save)
   end
 
   it 'rechaza una película si su género dejó de estar habilitado' do
@@ -124,24 +97,6 @@ describe FiuFlix do
     expect(repositorio_contenidos).to have_received(:save).with(miniserie)
   end
 
-  it 'rechaza una miniserie con un género no configurado en el sistema' do
-    contenido_data = ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl',
-                                       generos: ['Comedia'], anio: 2019,
-                                       directores: ['Johan Renck'])
-    expect { fiu_flix.cargar_miniserie(contenido_data) }.to raise_error(GeneroNoConfiguradoError)
-    expect(repositorio_contenidos).not_to have_received(:save)
-  end
-
-  it 'rechaza una miniserie ya registrada' do
-    allow(repositorio_contenidos)
-      .to receive(:existe_miniserie?).with(data_de_chernobyl).and_return(true)
-
-    expect do
-      fiu_flix.cargar_miniserie(data_de_chernobyl)
-    end.to raise_error(MiniserieYaRegistradaError)
-    expect(repositorio_contenidos).not_to have_received(:save)
-  end
-
   it 'carga el primer capitulo de una miniserie existente' do
     miniserie = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 11, 5))
     capitulo_data = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
@@ -158,22 +113,6 @@ describe FiuFlix do
     expect(capitulo.fecha_alta).to eq Date.new(2026, 11, 5)
     expect(miniserie.capitulos).to include(capitulo)
     expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(miniserie, capitulo)
-  end
-
-  it 'rechaza un capítulo si la miniserie no existe' do
-    capitulo_data = CapituloData.new(
-      imdb_id: 'tt8162428', titulo: '1:23:45',
-      anio: 2019, directores: ['Johan Renck']
-    )
-    allow(repositorio_contenidos).to receive(:buscar_miniseries_por_imdb_id)
-      .with(data_de_chernobyl.imdb_id).and_return([])
-    allow(repositorio_contenidos).to receive(:guardar_capitulo)
-
-    expect do
-      fiu_flix.cargar_capitulo_de_miniserie(data_de_chernobyl.imdb_id, capitulo_data, numero: 1)
-    end.to raise_error(ContenidoInexistenteError)
-
-    expect(repositorio_contenidos).not_to have_received(:guardar_capitulo)
   end
 
   it 'pide como novedades semanales los contenidos cargados desde hace 7 días' do
@@ -197,24 +136,6 @@ describe FiuFlix do
     expect(serie).to be_a(Serie)
     expect(serie.contenido_data).to eq data_de_dark
     expect(serie.fecha_alta).to eq Date.new(2026, 11, 5)
-  end
-
-  it 'rechaza una serie con un género no configurado' do
-    datos = ContenidoData.new(
-      imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Comedia'],
-      anio: 2017, directores: ['Baran bo Odar']
-    )
-
-    expect { fiu_flix.cargar_serie(datos) }.to raise_error(GeneroNoConfiguradoError)
-    expect(repositorio_contenidos).not_to have_received(:save)
-  end
-
-  it 'rechaza una serie ya registrada' do
-    allow(repositorio_contenidos).to receive(:existe_serie?)
-      .with(data_de_dark).and_return(true)
-
-    expect { fiu_flix.cargar_serie(data_de_dark) }.to raise_error(SerieYaRegistradaError)
-    expect(repositorio_contenidos).not_to have_received(:save)
   end
 
   it 'carga el primer capitulo de una serie en la temporada 1' do
@@ -293,22 +214,15 @@ describe FiuFlix do
     expect(preguntada_al_guardar).to be true
   end
 
-  it 'calcula la opinión de un usuario sobre un contenido con todas sus calificaciones' do
+  it 'consulta la opinión del usuario asociado al mail informado' do
     juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
-    allow(repositorio_usuarios).to receive(:buscar_por_email)
-      .with('juan@mail.com').and_return(juan)
-    allow(repositorio_calificaciones).to receive(:puntajes_de)
-      .with(usuario_id: 7).and_return([5, 5, 4, 4, 4, 4, 3, 3, 2, 2])
-    allow(repositorio_calificaciones).to receive(:puntaje_de)
-      .with(usuario_id: 7, imdb_id: 'tt0133093').and_return(4)
+    allow(repositorio_usuarios).to receive(:buscar_por_email).with(juan.email).and_return(juan)
+    consulta = instance_double(Opiniones, sobre_contenido: :opinion)
+    allow(Opiniones).to receive(:new).with(repositorios).and_return(consulta)
 
-    resultado = fiu_flix.opinion_sobre_contenido(
-      email: 'juan@mail.com', imdb_id: 'tt0133093'
-    )
-
-    expect(resultado).to have_attributes(
-      imdb_id: 'tt0133093', opinion: Opinion::LIKE
-    )
+    expect(fiu_flix.opinion_sobre_contenido(email: juan.email, imdb_id: 'tt0133093'))
+      .to eq :opinion
+    expect(consulta).to have_received(:sobre_contenido).with(juan, 'tt0133093')
   end
 
   it 'recomienda los contenidos del género según las opiniones de los usuarios' do
@@ -321,19 +235,6 @@ describe FiuFlix do
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([])
 
     expect(fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Acción')).to eq [matrix]
-  end
-
-  it 'no recomienda lo que el usuario ya vió' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
-    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 1))
-    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
-    allow(repositorio_contenidos).to receive(:del_genero).with('Acción').and_return([matrix])
-    allow(repositorio_calificaciones).to receive(:puntajes_por_usuario)
-      .and_return({})
-    allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).with(usuario_id: 1)
-                                                                   .and_return([matrix.imdb_id])
-
-    expect(fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Acción')).to be_empty
   end
 
   it 'no recomienda un género no configurado' do
@@ -373,35 +274,5 @@ describe FiuFlix do
 
     expect(fiu_flix.informacion_de_contenido(titulo: 'Matrix', telegram_id: 1001))
       .to eq :informacion_de_matrix
-  end
-
-  it 'rechaza una película con un imdb id ya registrado' do
-    allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(false)
-    allow(repositorio_contenidos).to receive(:existe_imdb_id?)
-      .with(data_de_matrix.imdb_id).and_return(true)
-
-    expect { fiu_flix.cargar_pelicula(data_de_matrix) }.to raise_error(ImdbIdYaRegistradoError)
-  end
-
-  it 'rechaza una serie con un imdb id ya registrado' do
-    allow(repositorio_contenidos).to receive(:existe_serie?).and_return(false)
-    allow(repositorio_contenidos).to receive(:existe_imdb_id?)
-      .with(data_de_dark.imdb_id).and_return(true)
-
-    expect { fiu_flix.cargar_serie(data_de_dark) }.to raise_error(ImdbIdYaRegistradoError)
-  end
-
-  it 'rechaza el pedido de información si no hay un contenido con ese título' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
-    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Gladiator').and_return([])
-
-    expect { fiu_flix.informacion_de_contenido(titulo: 'Gladiator', telegram_id: 1001) }
-      .to raise_error(ContenidoInexistenteError)
-  end
-
-  it 'rechaza el pedido de información de una cuenta de Telegram no registrada' do
-    expect { fiu_flix.informacion_de_contenido(titulo: 'Matrix', telegram_id: 3003) }
-      .to raise_error(CuentaNoRegistradaError)
   end
 end

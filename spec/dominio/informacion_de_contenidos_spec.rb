@@ -1,0 +1,56 @@
+require 'spec_helper'
+require 'date'
+require_relative '../../dominio/informacion_de_contenidos'
+require_relative '../../dominio/repositorios'
+require_relative '../../dominio/pelicula'
+require_relative '../../dominio/contenido_data'
+require_relative '../../dominio/usuario'
+require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_usuarios'
+require_relative '../../adaptadores/proveedor_de_informacion_omdb'
+
+describe InformacionDeContenidos do
+  let(:usuario) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com') }
+  let(:datos) do
+    ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                      anio: 1999, directores: ['Wachowski'])
+  end
+  let(:pelicula) { Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5)) }
+  let(:repositorio_usuarios) do
+    instance_double(RepositorioUsuarios, buscar_por_telegram_id: usuario)
+  end
+  let(:repositorio_contenidos) do
+    instance_double(RepositorioContenidos, buscar_por_titulo: [pelicula])
+  end
+  let(:repositorios) do
+    instance_double(Repositorios, usuarios: repositorio_usuarios,
+                                  contenidos: repositorio_contenidos)
+  end
+  let(:proveedor_de_informacion) do
+    instance_double(ProveedorDeInformacionOmdb, informacion_de: :informacion_de_matrix)
+  end
+  let(:informacion) { described_class.new(repositorios, proveedor_de_informacion) }
+
+  it 'pide al proveedor la información del contenido encontrado por título' do
+    expect(informacion.de_titulo('Matrix', telegram_id: 1001)).to eq :informacion_de_matrix
+    expect(repositorio_contenidos).to have_received(:buscar_por_titulo).with('Matrix')
+    expect(proveedor_de_informacion).to have_received(:informacion_de).with('tt0133093')
+  end
+
+  it 'rechaza el pedido si no hay un contenido con ese título' do
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Gladiator').and_return([])
+
+    expect { informacion.de_titulo('Gladiator', telegram_id: 1001) }
+      .to raise_error(ContenidoInexistenteError)
+    expect(proveedor_de_informacion).not_to have_received(:informacion_de)
+  end
+
+  it 'rechaza el pedido de una cuenta de Telegram no registrada' do
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(3003).and_return(nil)
+
+    expect { informacion.de_titulo('Matrix', telegram_id: 3003) }
+      .to raise_error(CuentaNoRegistradaError)
+    expect(repositorio_contenidos).not_to have_received(:buscar_por_titulo)
+    expect(proveedor_de_informacion).not_to have_received(:informacion_de)
+  end
+end
