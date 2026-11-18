@@ -26,6 +26,13 @@ configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
   DB.loggers << customer_logger
+
+  repositorio_generos = RepositorioGeneros.new
+  repositorio_generos.save('Acción')
+  repositorio_generos.save('Ciencia ficción')
+  repositorio_generos.save('Drama')
+  repositorio_generos.save('Romance')
+
   set :logger, customer_logger
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
@@ -63,7 +70,8 @@ def fiu_flix
     usuarios: RepositorioUsuarios.new,
     visualizaciones: RepositorioVisualizaciones.new,
     calificaciones_pendientes: RepositorioCalificacionesPendientes.new,
-    calificaciones: RepositorioCalificaciones.new
+    calificaciones: RepositorioCalificaciones.new,
+    generos: RepositorioGeneros.new
   )
   FiuFlix.new(repositorios:, proveedor_de_fecha: settings.proveedor_de_fecha,
               generos: settings.generos,
@@ -365,4 +373,10 @@ get '/opiniones' do
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
   json({ error: e.message })
+end
+
+get '/generos' do
+  logger.debug('GET /generos')
+  status 200
+  json(fiu_flix.generos_habilitados)
 end

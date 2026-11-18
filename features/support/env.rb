@@ -4,16 +4,16 @@ ENV['APP_MODE'] = 'test'
 require 'rack/test'
 require 'rspec/expectations'
 ENV['FECHA_AJUSTABLE'] = 'true'
-require_relative '../../app.rb'
+
+require_relative '../../config/configuration'
 require 'faraday'
 
-DB = Configuration.db
 Sequel.extension :migration
-logger = Configuration.logger
 db = Configuration.db
-db.loggers << logger
+db.loggers << Configuration.logger
 Sequel::Migrator.run(db, 'db/migrations')
 
+require_relative '../../app.rb'
 
 include Rack::Test::Methods
 def app

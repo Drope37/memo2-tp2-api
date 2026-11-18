@@ -8,6 +8,7 @@ require_relative '../../persistencia/repositorio_visualizaciones'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
 require_relative '../../persistencia/repositorio_calificaciones'
 require_relative '../../adaptadores/proveedor_de_informacion_omdb'
+require_relative '../../persistencia/repositorio_generos'
 
 describe FiuFlix do
   let(:repositorio_contenidos) do
@@ -28,6 +29,9 @@ describe FiuFlix do
   let(:repositorio_calificaciones) do
     instance_double('RepositorioCalificaciones', save: nil, calificada?: false)
   end
+  let(:repositorio_generos) do
+    instance_double(RepositorioGeneros, habilitados: generos)
+  end
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
   end
@@ -36,7 +40,8 @@ describe FiuFlix do
     Repositorios.new(contenidos: repositorio_contenidos, usuarios: repositorio_usuarios,
                      visualizaciones: repositorio_visualizaciones,
                      calificaciones_pendientes: repositorio_calificaciones_pendientes,
-                     calificaciones: repositorio_calificaciones)
+                     calificaciones: repositorio_calificaciones,
+                     generos: repositorio_generos)
   end
   let(:proveedor_de_informacion) { instance_double('ProveedorDeInformacionOmdb') }
   let(:fiu_flix) do

@@ -5,7 +5,7 @@ Característica: Consultar los géneros habilitados
   Para saber con cuáles puedo cargar contenido
 
   Regla: Se pueden consultar los géneros habilitados, que al empezar son los iniciales
-    @wip
+
     Escenario: GH1 - Consultar los géneros iniciales
       Cuando consulto los géneros habilitados
       Entonces debería recibir "Acción", "Ciencia ficción", "Drama" y "Romance"

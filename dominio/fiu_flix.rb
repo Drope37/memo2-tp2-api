@@ -23,6 +23,7 @@ class FiuFlix
     @repositorio_visualizaciones = repositorios.visualizaciones
     @repositorio_calificaciones_pendientes = repositorios.calificaciones_pendientes
     @repositorio_calificaciones = repositorios.calificaciones
+    @repositorio_generos = repositorios.generos
     @proveedor_de_fecha = proveedor_de_fecha
     @generos = generos
     @proveedor_de_informacion = proveedor_de_informacion
@@ -78,8 +79,7 @@ class FiuFlix
     pedidos.al_ver(usuario, contenido)
 
     if contenido.is_a?(Capitulo)
-      pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id,
-                                                    pedidos)
+      pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id, pedidos)
     end
 
     visualizacion
@@ -116,6 +116,8 @@ class FiuFlix
   def informacion_de_contenido(titulo:)
     informacion_de_contenidos.de_titulo(titulo)
   end
+
+  def generos_habilitados = @repositorio_generos.habilitados
 
   private
 
