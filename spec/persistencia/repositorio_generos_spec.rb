@@ -28,4 +28,19 @@ describe RepositorioGeneros, :integration do
     expect(repositorio.habilitados).to be_empty
     expect(DB[:generos].first(nombre: 'Drama')[:habilitado]).to eq false
   end
+
+  it 'no guarda un género repetido con otras mayúsculas' do
+    repositorio.save('Drama')
+
+    expect(repositorio.save('drama')).to be_nil
+    expect(DB[:generos].select_map(:nombre)).to eq ['Drama']
+  end
+
+  it 'encuentra un nombre existente sin distinguir mayúsculas' do
+    repositorio.save('Drama')
+
+    expect(repositorio.existe_nombre?('Drama')).to be true
+    expect(repositorio.existe_nombre?('drama')).to be true
+    expect(repositorio.existe_nombre?('Comedia')).to be false
+  end
 end

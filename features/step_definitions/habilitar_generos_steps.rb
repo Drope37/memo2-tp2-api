@@ -16,3 +16,23 @@ Entonces('{string} debería aparecer en los géneros habilitados') do |nombre|
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to include(nombre)
 end
+
+Cuando('habilito un género sin nombre') do
+  post '/generos', {}.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un error de nombre de género obligatorio') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq(
+    'error' => 'El nombre del género es obligatorio'
+  )
+end
+
+Entonces('debería recibir un error de género repetido') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq(
+    'error' => 'El género ya se encuentra registrado'
+  )
+  expect(RepositorioGeneros.new.habilitados)
+    .to contain_exactly('Acción', 'Ciencia ficción', 'Drama', 'Romance')
+end

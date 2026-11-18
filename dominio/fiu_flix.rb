@@ -99,6 +99,9 @@ class FiuFlix
   def generos_habilitados = @repositorio_generos.habilitados
 
   def habilitar_genero(nombre)
+    raise NombreDeGeneroObligatorioError if nombre.to_s.strip.empty?
+    raise GeneroYaRegistradoError if @repositorio_generos.existe_nombre?(nombre)
+
     @repositorio_generos.save(nombre)
     nombre
   end

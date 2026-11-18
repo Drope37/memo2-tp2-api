@@ -166,3 +166,15 @@ class ImdbIdYaRegistradoError < ErrorDeDominio
     super
   end
 end
+
+class NombreDeGeneroObligatorioError < ErrorDeDominio
+  def initialize
+    super('El nombre del género es obligatorio')
+  end
+end
+
+class GeneroYaRegistradoError < ErrorDeDominio
+  def initialize
+    super('El género ya se encuentra registrado')
+  end
+end

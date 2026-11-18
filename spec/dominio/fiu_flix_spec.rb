@@ -30,7 +30,7 @@ describe FiuFlix do
     instance_double('RepositorioCalificaciones', save: nil, calificada?: false)
   end
   let(:repositorio_generos) do
-    instance_double(RepositorioGeneros, habilitados: generos, save: nil)
+    instance_double(RepositorioGeneros, habilitados: generos, existe_nombre?: false, save: 1)
   end
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
@@ -301,5 +301,22 @@ describe FiuFlix do
   it 'habilita un género nuevo' do
     expect(fiu_flix.habilitar_genero('Comedia')).to eq 'Comedia'
     expect(repositorio_generos).to have_received(:save).with('Comedia')
+  end
+
+  it 'rechaza un género sin nombre' do
+    [nil, '', '   '].each do |nombre|
+      expect { fiu_flix.habilitar_genero(nombre) }
+        .to raise_error(NombreDeGeneroObligatorioError)
+    end
+
+    expect(repositorio_generos).not_to have_received(:save)
+  end
+
+  it 'rechaza un género que ya existe' do
+    allow(repositorio_generos).to receive(:existe_nombre?).with('Drama').and_return(true)
+
+    expect { fiu_flix.habilitar_genero('Drama') }
+      .to raise_error(GeneroYaRegistradoError)
+    expect(repositorio_generos).not_to have_received(:save)
   end
 end

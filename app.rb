@@ -391,4 +391,7 @@ post '/generos' do
   nombre = fiu_flix.habilitar_genero(@json_body[:nombre])
   status 201
   json({ nombre: nombre })
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
 end

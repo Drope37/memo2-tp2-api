@@ -14,17 +14,17 @@ Característica: Habilitar géneros
       Entonces "Comedia" debería aparecer en los géneros habilitados
 
   Regla: El nombre del género es obligatorio
-    @wip
+
     Escenario: HG2 - Habilitar un género sin nombre
       Cuando habilito un género sin nombre
       Entonces debería recibir un error de nombre de género obligatorio
 
   Regla: No puede haber dos géneros con el mismo nombre, sin distinguir mayúsculas
-    @wip
+
     Escenario: HG3 - Habilitar un género que ya existe
       Cuando habilito el género "Drama"
       Entonces debería recibir un error de género repetido
-    @wip
+
     Escenario: HG4 - Habilitar un género que ya existe, con otras mayúsculas
       Cuando habilito el género "drama"
       Entonces debería recibir un error de género repetido
