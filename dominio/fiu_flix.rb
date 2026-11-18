@@ -1,17 +1,16 @@
 require_relative 'pelicula'
 require_relative 'miniserie'
 require_relative 'serie'
-require_relative 'capitulo'
 require_relative 'contenido_data'
 require_relative 'usuario'
 require_relative '../errors/errors'
 require_relative 'padron_de_usuarios'
-require_relative 'visualizacion'
 require_relative 'repositorios'
 require_relative 'pedidos_de_calificacion'
 require_relative 'catalogo_de_contenidos'
 require_relative 'opiniones'
 require_relative 'informacion_de_contenidos'
+require_relative 'registro_de_visualizaciones'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
@@ -64,24 +63,8 @@ class FiuFlix
   end
 
   def registrar_visualizacion(email:, imdb_id:)
-    contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
-    raise ContenidoInexistenteError if contenido.nil?
-    raise ContenidoNoVisualizableError unless contenido.visualizable?
-
-    usuario = @repositorio_usuarios.buscar_por_email(email)
-    raise MailNoRegistradoError if usuario.nil?
-
-    visualizacion = Visualizacion.new(usuario_id: usuario.id, imdb_id:)
-    @repositorio_visualizaciones.save(visualizacion)
-
-    pedidos = pedidos_de_calificacion
-    pedidos.al_ver(usuario, contenido)
-
-    if contenido.is_a?(Capitulo)
-      pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id, pedidos)
-    end
-
-    visualizacion
+    registro = RegistroDeVisualizaciones.new(@repositorios, pedidos_de_calificacion)
+    registro.registrar(email:, imdb_id:)
   end
 
   def calificar(telegram_id:, imdb_id:, puntaje:)
@@ -139,14 +122,7 @@ class FiuFlix
     Opiniones.new(@repositorios)
   end
 
-  def informacion_de_contenidos = InformacionDeContenidos.new(@repositorios,
-                                                              @proveedor_de_informacion)
-
-  def pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id_capitulo, pedidos)
-    miniserie = @repositorio_contenidos.buscar_miniserie_de_un_capitulo(imdb_id_capitulo)
-    return pedidos.al_completar_miniserie(usuario, miniserie) if miniserie
-
-    serie = @repositorio_contenidos.buscar_serie_de_un_capitulo(imdb_id_capitulo)
-    pedidos.al_completar_serie(usuario, serie) if serie
+  def informacion_de_contenidos
+    InformacionDeContenidos.new(@repositorios, @proveedor_de_informacion)
   end
 end
