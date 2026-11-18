@@ -34,7 +34,9 @@ configure do
   set :proveedor_de_fecha_base, proveedor_base
   set :proveedor_de_fecha, proveedor_base
   set :generos, ['Acción', 'Ciencia ficción', 'Drama', 'Romance']
-  set :proveedor_de_informacion, ProveedorDeInformacionOmdb.new
+  omdb = ProveedorDeInformacionOmdb.new(url: ENV.fetch('OMDB_URL', nil),
+                                        api_key: ENV.fetch('OMDB_API_KEY', nil))
+  set :proveedor_de_informacion, omdb
   use LogMiddleware
   customer_logger.info('Iniciando sistema...')
 end
