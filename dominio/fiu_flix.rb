@@ -98,6 +98,11 @@ class FiuFlix
 
   def generos_habilitados = @repositorio_generos.habilitados
 
+  def habilitar_genero(nombre)
+    @repositorio_generos.save(nombre)
+    nombre
+  end
+
   private
 
   def usuario_registrado_de_telegram(telegram_id)

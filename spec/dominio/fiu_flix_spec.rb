@@ -30,7 +30,7 @@ describe FiuFlix do
     instance_double('RepositorioCalificaciones', save: nil, calificada?: false)
   end
   let(:repositorio_generos) do
-    instance_double(RepositorioGeneros, habilitados: generos)
+    instance_double(RepositorioGeneros, habilitados: generos, save: nil)
   end
   let(:proveedor_de_fecha) do
     instance_double('ProveedorDeFechaReal', fecha_actual: Date.new(2026, 11, 5))
@@ -296,5 +296,10 @@ describe FiuFlix do
     expect(fiu_flix.opiniones_de_los_usuarios_sobre('tt0133093')).to eq [
       OpinionDeUsuario.new(email: 'juan@mail.com', opinion: Opinion::SUPER_LIKE)
     ]
+  end
+
+  it 'habilita un género nuevo' do
+    expect(fiu_flix.habilitar_genero('Comedia')).to eq 'Comedia'
+    expect(repositorio_generos).to have_received(:save).with('Comedia')
   end
 end

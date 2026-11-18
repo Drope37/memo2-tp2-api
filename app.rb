@@ -380,3 +380,9 @@ get '/generos' do
   status 200
   json(fiu_flix.generos_habilitados)
 end
+
+post '/generos' do
+  nombre = fiu_flix.habilitar_genero(@json_body[:nombre])
+  status 201
+  json({ nombre: nombre })
+end

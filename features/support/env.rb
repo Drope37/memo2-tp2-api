@@ -20,6 +20,9 @@ def app
   Sinatra::Application
 end
 
+Before do
+  @generos_al_inicio = DB[:generos].select_map(:nombre)
+end
 
 After do |_scenario|
   Faraday.post('/reset')
@@ -28,6 +31,7 @@ After do |_scenario|
   RepositorioCalificacionesPendientes.new.delete_all
   RepositorioCalificaciones.new.delete_all
   RepositorioUsuarios.new.delete_all
+  DB[:generos].exclude(nombre: @generos_al_inicio).delete
   proveedor_de_fecha = ProveedorDeFechaReal.new
   Sinatra::Application.set :proveedor_de_fecha_base, proveedor_de_fecha
   Sinatra::Application.set :proveedor_de_fecha, proveedor_de_fecha
