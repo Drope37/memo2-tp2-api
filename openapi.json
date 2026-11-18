@@ -30,6 +30,27 @@
     }
   ],
   "paths": {
+    "/generos": {
+      "get": {
+        "summary": "Consultar los géneros habilitados",
+        "description": "Devuelve los géneros habilitados para cargar contenido.",
+        "responses": {
+          "200": {
+            "description": "Géneros habilitados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "example": ["Acción", "Ciencia ficción", "Drama", "Romance"]
+              }
+            }
+          }
+        },
+        "tags": ["Géneros"]
+      }
+    },
     "/usuarios": {
       "get": {
         "summary": "Buscar usuarios",
