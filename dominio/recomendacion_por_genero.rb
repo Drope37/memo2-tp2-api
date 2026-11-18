@@ -21,7 +21,7 @@ class RecomendacionPorGenero
   private
 
   def no_vistos
-    @contenidos.reject { |contenido| @imdb_ids_vistos.include?(contenido.imdb_id) }
+    @contenidos.reject { |contenido| contenido.imdb_ids.intersect?(@imdb_ids_vistos) }
   end
 
   def puntaje_de(contenido)

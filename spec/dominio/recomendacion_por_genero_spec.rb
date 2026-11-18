@@ -4,6 +4,7 @@ require_relative '../../dominio/recomendacion_por_genero'
 require_relative '../../dominio/opinion_sobre_contenido'
 require_relative '../../dominio/pelicula'
 require_relative '../../dominio/contenido_data'
+require_relative '../../dominio/serie'
 
 def pelicula(titulo, imdb_id, fecha_alta = Date.new(2026, 11, 1))
   Pelicula.new(
@@ -73,5 +74,16 @@ describe RecomendacionPorGenero do
     recomendacion = described_class.new(contenidos: [matrix, duro_de_matar], opiniones: votos)
 
     expect(titulos(recomendacion)).to eq(['Duro de Matar', 'Matrix'])
+  end
+
+  it 'no recomienda una serie de la que se vió un capitulo (RG5)' do
+    data = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Acción'], anio: 2017,
+                             directores: ['Baran do Odar'])
+    dark = Serie.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 1))
+    allow(dark).to receive(:imdb_ids).and_return(%w[tt5753856 tt0000101])
+    recomendacion = described_class.new(contenidos: [dark, matrix], opiniones: [],
+                                        imdb_ids_vistos: ['tt0000101'])
+
+    expect(titulos(recomendacion)).to eq ['Matrix']
   end
 end

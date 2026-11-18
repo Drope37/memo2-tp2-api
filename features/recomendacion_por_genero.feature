@@ -67,7 +67,7 @@ Característica: Recomendación por género
       Y que Netflix informó que "juan@mail.com" vio "Gladiador"
       Cuando pido una recomendación del género "Acción" desde la cuenta de Telegram "1001"
       Entonces debería recibir una lista de recomendaciones vacía
-    @wip
+
     Escenario: RG5 - Pedir una recomendación habiendo visto un capítulo de una serie del género
       Dado que está cargada la serie "Dark" del género "Ciencia ficción" con el capítulo 1 de la temporada 1
       Y que está cargada la película "Interestelar" del género "Ciencia ficción"
