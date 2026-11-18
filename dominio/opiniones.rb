@@ -20,6 +20,8 @@ class Opiniones
   end
 
   def de_los_usuarios_sobre(imdb_id)
+    raise ContenidoInexistenteError if @repositorio_contenidos.buscar_por_imdb_id(imdb_id).nil?
+
     @repositorio_calificaciones.puntajes_por_usuario.filter_map do |usuario_id, puntajes|
       next unless puntajes.key?(imdb_id)
 

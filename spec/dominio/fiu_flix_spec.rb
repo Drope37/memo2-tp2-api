@@ -298,6 +298,14 @@ describe FiuFlix do
     ]
   end
 
+  it 'rechaza las opiniones sobre un contenido inexistente' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt9999999').and_return(nil)
+    allow(repositorio_calificaciones).to receive(:puntajes_por_usuario).and_return({})
+
+    expect { fiu_flix.opiniones_de_los_usuarios_sobre('tt9999999') }
+      .to raise_error(ContenidoInexistenteError)
+  end
+
   it 'habilita un género nuevo' do
     expect(fiu_flix.habilitar_genero('Comedia')).to eq 'Comedia'
     expect(repositorio_generos).to have_received(:save).with('Comedia')

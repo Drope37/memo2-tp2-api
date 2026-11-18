@@ -23,6 +23,7 @@ CODIGOS_DE_ERROR_DE_CALIFICACIONES = { CuentaNoRegistradaError => 403,
                                        ContenidoNoVistoError => 403 }.freeze
 CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404,
                                     CuentaNoRegistradaError => 403 }.freeze
+CODIGOS_DE_ERROR_DE_OPINIONES = { ContenidoInexistenteError => 404 }.freeze
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -379,6 +380,9 @@ get '/contenidos/:imdb_id/opiniones' do
   logger.debug("GET /contenidos/#{params[:imdb_id]}/opiniones")
   opiniones = fiu_flix.opiniones_de_los_usuarios_sobre(params[:imdb_id])
   json(opiniones.map { |opinion| opinion_de_usuario_a_json(opinion) })
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_OPINIONES.fetch(e.class, 400)
+  json({ error: e.message })
 end
 
 get '/generos' do

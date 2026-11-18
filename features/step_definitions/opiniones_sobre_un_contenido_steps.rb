@@ -28,6 +28,10 @@ Cuando('Netflix consulta las opiniones sobre {string}') do |titulo|
   get "/contenidos/#{imdb_ids.fetch(titulo)}/opiniones"
 end
 
+Cuando('Netflix consulta las opiniones sobre un contenido que no existe') do
+  get '/contenidos/tt9999999/opiniones'
+end
+
 Entonces('debería ver {string}') do |opinion|
   expect(last_response.status).to eq 200
   expect(opiniones_recibidas).to eq [opinion]
@@ -41,6 +45,11 @@ end
 Entonces('debería recibir una lista vacía') do
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq []
+end
+
+Entonces('debería recibir un error de contenido inexistente') do
+  expect(last_response.status).to eq 404
+  expect(JSON.parse(last_response.body)).to eq('error' => 'El contenido no existe')
 end
 
 def opiniones_recibidas

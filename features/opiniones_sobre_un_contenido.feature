@@ -30,7 +30,6 @@ Característica: Netflix consulta las opiniones de los usuarios
 
   Regla: Contenido inexistente
 
-    @wip
     Escenario: CO4 - Consultar un contenido que no existe
       Cuando Netflix consulta las opiniones sobre un contenido que no existe
       Entonces debería recibir un error de contenido inexistente
