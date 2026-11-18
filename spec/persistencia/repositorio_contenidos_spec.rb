@@ -323,4 +323,10 @@ describe 'RepositorioContenidos', :integration do
 
     expect(repositorio.buscar_por_titulo('Matrix').map(&:imdb_id)).to eq ['tt0133093']
   end
+
+  it 'busca los contenidos por título sin distinguir mayúsculas' do
+    repositorio.save(matrix)
+
+    expect(repositorio.buscar_por_titulo('matrix').map(&:imdb_id)).to eq ['tt0133093']
+  end
 end

@@ -29,7 +29,10 @@ class RepositorioContenidos < AbstractRepository
   def buscar_series_por_imdb_id(imdb_id) = load_collection(dataset.where(tipo: 'serie',
                                                                          imdb_id:).all)
 
-  def buscar_por_titulo(titulo) = load_collection(dataset.where(titulo:).all)
+  def buscar_por_titulo(titulo)
+    mismo_titulo = { Sequel.function(:lower, :titulo) => Sequel.function(:lower, titulo) }
+    load_collection(dataset.where(mismo_titulo).all)
+  end
 
   def buscar_por_imdb_id(imdb_id)
     fila = dataset.first(imdb_id:)

@@ -4,6 +4,12 @@ INFORMACION_EN_OMDB = {
     actores: 'Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss',
     sinopsis: 'A hacker discovers that the world he lives in is a simulation.',
     puntaje_imdb: '8.7'
+  },
+  'tt0903747' => {
+    titulo: 'Breaking Bad', anio: '2008–2013', director: 'N/A',
+    actores: 'Bryan Cranston, Aaron Paul, Anna Gunn',
+    sinopsis: 'A chemistry teacher diagnosed with cancer starts manufacturing methamphetamine.',
+    puntaje_imdb: '9.5'
   }
 }.freeze
 

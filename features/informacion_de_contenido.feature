@@ -25,7 +25,6 @@ Característica: Pedido de información sobre un contenido
 
   Regla: El título se reconoce completo y sin importar mayúsculas
 
-    @wip
     Escenario: IC3 - Pedir información de una serie en minúsculas
       Dado que OMDb tiene información de "tt0903747"
       Cuando pido información de "breaking bad" desde la cuenta de Telegram "1001"
