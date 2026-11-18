@@ -6,3 +6,4 @@ data:
   APP_MODE: production
   LOG_LEVEL: info
   PORT: "3000"
+  OMDB_URL: https://www.omdbapi.com/
