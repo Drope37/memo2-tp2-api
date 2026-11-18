@@ -30,7 +30,7 @@ Característica: Habilitar géneros
       Entonces debería recibir un error de género repetido
 
   Regla: Un género recién habilitado se puede usar al cargar contenido
-    @wip
+
     Escenario: HG5 - Cargar una película de un género recién habilitado
       Dado que habilité el género "Comedia"
       Cuando cargo una película con género: "Comedia"

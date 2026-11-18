@@ -36,3 +36,8 @@ Entonces('debería recibir un error de género repetido') do
   expect(RepositorioGeneros.new.habilitados)
     .to contain_exactly('Acción', 'Ciencia ficción', 'Drama', 'Romance')
 end
+
+Dado('que habilité el género {string}') do |nombre|
+  post '/generos', { nombre: nombre }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+  expect(last_response.status).to eq 201
+end
