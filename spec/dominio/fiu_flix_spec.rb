@@ -45,7 +45,7 @@ describe FiuFlix do
   end
   let(:proveedor_de_informacion) { instance_double('ProveedorDeInformacionOmdb') }
   let(:fiu_flix) do
-    described_class.new(repositorios:, proveedor_de_fecha:, generos:, proveedor_de_informacion:)
+    described_class.new(repositorios:, proveedor_de_fecha:, proveedor_de_informacion:)
   end
   let(:data_de_matrix) do
     ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
@@ -95,6 +95,14 @@ describe FiuFlix do
                                        generos: %w[Acción Comedia],
                                        anio: 1999, directores: ['Wachowski'])
     expect { fiu_flix.cargar_pelicula(contenido_data) }.to raise_error(GeneroNoConfiguradoError)
+    expect(repositorio_contenidos).not_to have_received(:save)
+  end
+
+  it 'rechaza una película si su género dejó de estar habilitado' do
+    allow(repositorio_generos).to receive(:habilitados).and_return(['Acción'])
+
+    expect { fiu_flix.cargar_pelicula(data_de_chernobyl) }
+      .to raise_error(GeneroNoConfiguradoError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
 

@@ -1,5 +1,7 @@
 Dado('que los géneros configurados son {string}, {string}, {string} y {string}') do |*generos|
-  Sinatra::Application.set :generos, generos
+  DB[:generos].delete
+  repositorio = RepositorioGeneros.new
+  generos.each { |genero| repositorio.save(genero) }
 end
 
 Dado('que hoy es {string}') do |fecha|

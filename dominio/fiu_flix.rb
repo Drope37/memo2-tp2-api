@@ -16,7 +16,7 @@ require_relative 'informacion_de_contenidos'
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
 
-  def initialize(repositorios:, proveedor_de_fecha:, generos:, proveedor_de_informacion:)
+  def initialize(repositorios:, proveedor_de_fecha:, proveedor_de_informacion:)
     @repositorios = repositorios
     @repositorio_contenidos = repositorios.contenidos
     @repositorio_usuarios = repositorios.usuarios
@@ -25,7 +25,6 @@ class FiuFlix
     @repositorio_calificaciones = repositorios.calificaciones
     @repositorio_generos = repositorios.generos
     @proveedor_de_fecha = proveedor_de_fecha
-    @generos = generos
     @proveedor_de_informacion = proveedor_de_informacion
   end
 
@@ -107,7 +106,9 @@ class FiuFlix
     usuario = usuario_de_telegram(telegram_id)
     raise CuentaNoRegistradaError if usuario.nil?
 
-    genero_configurado = @generos.find { |configurado| configurado.casecmp?(genero.to_s) }
+    genero_configurado = generos_habilitados.find do |configurado|
+      configurado.casecmp?(genero.to_s)
+    end
     raise GeneroNoConfiguradoError if genero_configurado.nil?
 
     opiniones.recomendacion_por_genero(usuario, genero_configurado)
@@ -123,7 +124,7 @@ class FiuFlix
 
   def catalogo
     CatalogoDeContenidos.new(repositorio_contenidos: @repositorio_contenidos,
-                             proveedor_de_fecha: @proveedor_de_fecha, generos: @generos)
+                             proveedor_de_fecha: @proveedor_de_fecha, generos: generos_habilitados)
   end
 
   def pedidos_de_calificacion

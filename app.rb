@@ -41,7 +41,6 @@ configure do
   proveedor_base = ProveedorDeFechaReal.new
   set :proveedor_de_fecha_base, proveedor_base
   set :proveedor_de_fecha, proveedor_base
-  set :generos, ['Acción', 'Ciencia ficción', 'Drama', 'Romance']
   omdb = ProveedorDeInformacionOmdb.new(url: ENV.fetch('OMDB_URL', nil),
                                         api_key: ENV.fetch('OMDB_API_KEY', nil))
   set :proveedor_de_informacion, omdb
@@ -74,7 +73,6 @@ def fiu_flix
     generos: RepositorioGeneros.new
   )
   FiuFlix.new(repositorios:, proveedor_de_fecha: settings.proveedor_de_fecha,
-              generos: settings.generos,
               proveedor_de_informacion: settings.proveedor_de_informacion)
 end
 
