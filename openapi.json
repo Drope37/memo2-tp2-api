@@ -30,6 +30,45 @@
     }
   ],
   "paths": {
+    "/health": {
+      "get": {
+        "summary": "Consultar el estado de la API",
+        "description": "Hace una consulta a la base (SELECT 1). Lo usa UptimeRobot para verificar que la API y la base estén disponibles y mantener la base despierta. No escribe logs salvo que la base no responda.",
+        "responses": {
+          "200": {
+            "description": "La API y la base están disponibles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "estado": { "type": "string" }
+                  }
+                },
+                "example": { "estado": "ok" }
+              }
+            }
+          },
+          "503": {
+            "description": "La base no responde",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "estado": { "type": "string" }
+                  }
+                },
+                "example": { "estado": "error" }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Infraestructura"
+        ]
+      }
+    },
     "/generos": {
       "get": {
         "summary": "Consultar los géneros habilitados",
