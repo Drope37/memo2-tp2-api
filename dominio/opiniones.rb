@@ -22,9 +22,8 @@ class Opiniones
   def de_los_usuarios_sobre(imdb_id)
     raise ContenidoInexistenteError if @repositorio_contenidos.buscar_por_imdb_id(imdb_id).nil?
 
-    @repositorio_calificaciones.puntajes_por_usuario.filter_map do |usuario_id, puntajes|
-      next unless puntajes.key?(imdb_id)
-
+    calificaciones = @repositorio_calificaciones.puntajes_de_quienes_calificaron([imdb_id])
+    calificaciones.map do |usuario_id, puntajes|
       opinion = EscalaDeOpiniones.new(puntajes.values).opinion_de(puntajes[imdb_id])
       OpinionDeUsuario.new(email: @repositorio_usuarios.find(usuario_id).email, opinion:)
     end
