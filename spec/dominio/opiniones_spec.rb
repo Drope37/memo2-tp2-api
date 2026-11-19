@@ -18,7 +18,7 @@ describe Opiniones do
   let(:matrix) { Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 1)) }
   let(:repositorio_calificaciones) do
     instance_double(RepositorioCalificaciones,
-                    puntajes_por_usuario: {2 => {matrix.imdb_id => 5}})
+                    puntajes_de_quienes_calificaron: {2 => {matrix.imdb_id => 5}})
   end
   let(:repositorio_contenidos) do
     instance_double(RepositorioContenidos, del_genero: [matrix])
@@ -49,6 +49,8 @@ describe Opiniones do
     expect(opiniones.recomendacion_por_genero(usuario, 'Acción')).to eq [matrix]
     expect(repositorio_contenidos).to have_received(:del_genero).with('Acción')
     expect(repositorio_visualizaciones).to have_received(:imdb_ids_vistos).with(usuario_id: 1)
+    expect(repositorio_calificaciones).to have_received(:puntajes_de_quienes_calificaron)
+      .with([matrix.imdb_id])
   end
 
   it 'excluye contenidos que el usuario ya vio' do
