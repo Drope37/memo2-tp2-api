@@ -133,7 +133,6 @@ options '*' do
 end
 
 get '/version' do
-  logger.debug("version requested #{Thread.current[:cid]}")
   json({ version: Version.current, equipo: 'atuel' })
 end
 
