@@ -136,6 +136,16 @@ get '/version' do
   json({ version: Version.current, equipo: 'atuel' })
 end
 
+get '/health' do
+  if EstadoDeLaBase.new.disponible?
+    json({ estado: 'ok' })
+  else
+    logger.error('GET /health: la base no responde')
+    status 503
+    json({ estado: 'error' })
+  end
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
