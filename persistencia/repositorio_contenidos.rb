@@ -51,21 +51,9 @@ class RepositorioContenidos < AbstractRepository
     load_collection dataset.where(Sequel.lit('? = ANY(generos)', genero))
   end
 
-  def buscar_miniserie_de_un_capitulo(imdb_id_capitulo)
-    capitulo = DB[:capitulos].first(imdb_id: imdb_id_capitulo)
-    return nil unless capitulo
+  def buscar_miniserie_de_un_capitulo(imdb_id) = de_un_capitulo('miniserie', imdb_id)
 
-    fila = dataset.first(id: capitulo[:contenido_id], tipo: 'miniserie')
-    fila ? load_object(fila) : nil
-  end
-
-  def buscar_serie_de_un_capitulo(imdb_id_capitulo)
-    capitulo = DB[:capitulos].first(imdb_id: imdb_id_capitulo)
-    return nil unless capitulo
-
-    fila = dataset.first(id: capitulo[:contenido_id], tipo: 'serie')
-    fila ? load_object(fila) : nil
-  end
+  def buscar_serie_de_un_capitulo(imdb_id) = de_un_capitulo('serie', imdb_id)
 
   protected
 
@@ -127,5 +115,13 @@ class RepositorioContenidos < AbstractRepository
     when Serie then 'serie'
     else raise ArgumentError, 'Tipo de contenido desconocido'
     end
+  end
+
+  private
+
+  def de_un_capitulo(tipo, imdb_id_capitulo)
+    capitulo = DB[:capitulos].first(imdb_id: imdb_id_capitulo)
+    fila = capitulo && dataset.first(id: capitulo[:contenido_id], tipo:)
+    fila && load_object(fila)
   end
 end
