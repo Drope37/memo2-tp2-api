@@ -14,13 +14,11 @@ class RepositorioCalificaciones < AbstractRepository
     dataset.where(usuario_id:).map(:puntaje)
   end
 
-  def puntajes_por_usuario
-    dataset.select_map(%i[usuario_id imdb_id
-                          puntaje]).group_by(&:first).transform_values do |filas|
-      filas.to_h do |_, imdb_id, puntaje|
-        [imdb_id, puntaje]
-      end
-    end
+  def puntajes_por_usuario = agrupar_por_usuario(dataset)
+
+  def puntajes_de_quienes_calificaron(imdb_ids)
+    usuarios = dataset.where(imdb_id: imdb_ids).select(:usuario_id)
+    agrupar_por_usuario(dataset.where(usuario_id: usuarios))
   end
 
   def calificada?(usuario_id:, imdb_id:)
@@ -32,5 +30,14 @@ class RepositorioCalificaciones < AbstractRepository
   def changeset(calificacion)
     { usuario_id: calificacion.usuario_id, imdb_id: calificacion.imdb_id,
       puntaje: calificacion.puntaje }
+  end
+
+  private
+
+  def agrupar_por_usuario(calificaciones)
+    calificaciones.select_map(%i[usuario_id imdb_id puntaje]).group_by(&:first)
+                  .transform_values do |filas|
+      filas.to_h { |_, imdb_id, puntaje| [imdb_id, puntaje] }
+    end
   end
 end
