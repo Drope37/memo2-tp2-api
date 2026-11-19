@@ -23,6 +23,12 @@ class RepositorioCapitulos
                   .map { |fila| capitulo_desde(fila) }
   end
 
+  def de_contenidos(contenido_ids)
+    DB[:capitulos].where(contenido_id: contenido_ids).order(:temporada, :numero).all
+                  .group_by { |fila| fila[:contenido_id] }
+                  .transform_values { |filas| filas.map { |fila| capitulo_desde(fila) } }
+  end
+
   def buscar_por_imdb_id(imdb_id)
     fila = DB[:capitulos].first(imdb_id:)
     fila ? capitulo_desde(fila) : nil
