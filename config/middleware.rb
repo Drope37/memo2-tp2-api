@@ -1,5 +1,5 @@
 class LogMiddleware
-  RUTAS_SIN_LOG = ['/version'].freeze
+  RUTAS_SIN_LOG = ['/version', '/health'].freeze
 
   def initialize(app, logger: SemanticLogger['restapi'])
     @app = app

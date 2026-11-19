@@ -33,6 +33,14 @@ describe LogMiddleware do
     expect(logger).not_to have_received(:info)
   end
 
+  it 'no loguea los pedidos a /health' do
+    logger = instance_double(SemanticLogger::Logger, info: nil)
+
+    described_class.new(app, logger:).call(pedido.merge('PATH_INFO' => '/health'))
+
+    expect(logger).not_to have_received(:info)
+  end
+
   it 'loguea el pedido y la respuesta del resto de las rutas' do
     logger = instance_double(SemanticLogger::Logger, info: nil)
 
