@@ -57,7 +57,13 @@ class RepositorioContenidos < AbstractRepository
 
   protected
 
-  def load_object(fila)
+  def load_collection(filas)
+    filas = filas.to_a
+    capitulos = RepositorioCapitulos.new.de_contenidos(filas.map { |fila| fila[:id] })
+    filas.map { |fila| load_object(fila, capitulos.fetch(fila[:id], [])) }
+  end
+
+  def load_object(fila, capitulos = nil)
     contenido_data = reconstruir_contenido_data(fila)
     atributos = { fecha_alta: fila[:fecha_alta], id: fila[:id] }
 
@@ -65,9 +71,9 @@ class RepositorioContenidos < AbstractRepository
     when 'pelicula'
       Pelicula.new(contenido_data:, **atributos)
     when 'miniserie'
-      Miniserie.new(contenido_data:, capitulos: capitulos_de(fila), **atributos)
+      Miniserie.new(contenido_data:, capitulos: capitulos || capitulos_de(fila), **atributos)
     when 'serie'
-      Serie.new(contenido_data:, capitulos: capitulos_de(fila), **atributos)
+      Serie.new(contenido_data:, capitulos: capitulos || capitulos_de(fila), **atributos)
     else
       raise "Tipo de contenido desconocido: #{fila[:tipo]}"
     end
