@@ -24,4 +24,20 @@ describe LogMiddleware do
 
     expect(Thread.current[:cid]).to be_nil
   end
+
+  it 'no loguea los pedidos a /version' do
+    logger = instance_double(SemanticLogger::Logger, info: nil)
+
+    described_class.new(app, logger:).call(pedido)
+
+    expect(logger).not_to have_received(:info)
+  end
+
+  it 'loguea el pedido y la respuesta del resto de las rutas' do
+    logger = instance_double(SemanticLogger::Logger, info: nil)
+
+    described_class.new(app, logger:).call(pedido.merge('PATH_INFO' => '/contenidos'))
+
+    expect(logger).to have_received(:info).twice
+  end
 end
