@@ -14,8 +14,6 @@ class RepositorioCalificaciones < AbstractRepository
     dataset.where(usuario_id:).map(:puntaje)
   end
 
-  def puntajes_por_usuario = agrupar_por_usuario(dataset)
-
   def puntajes_de_quienes_calificaron(imdb_ids)
     usuarios = dataset.where(imdb_id: imdb_ids).select(:usuario_id)
     agrupar_por_usuario(dataset.where(usuario_id: usuarios))
