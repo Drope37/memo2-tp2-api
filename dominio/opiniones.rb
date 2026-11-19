@@ -23,9 +23,10 @@ class Opiniones
     raise ContenidoInexistenteError if @repositorio_contenidos.buscar_por_imdb_id(imdb_id).nil?
 
     calificaciones = @repositorio_calificaciones.puntajes_de_quienes_calificaron([imdb_id])
+    emails = @repositorio_usuarios.emails_por_id(calificaciones.keys)
     calificaciones.map do |usuario_id, puntajes|
       opinion = EscalaDeOpiniones.new(puntajes.values).opinion_de(puntajes[imdb_id])
-      OpinionDeUsuario.new(email: @repositorio_usuarios.find(usuario_id).email, opinion:)
+      OpinionDeUsuario.new(email: emails[usuario_id], opinion:)
     end
   end
 

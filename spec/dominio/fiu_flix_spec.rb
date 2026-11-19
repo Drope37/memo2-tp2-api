@@ -288,10 +288,10 @@ describe FiuFlix do
   end
 
   it 'da la opinión de cada usuario que calificó el contenido' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
     allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
       .with(['tt0133093']).and_return(7 => { 'tt0133093' => 5 })
-    allow(repositorio_usuarios).to receive(:find).with(7).and_return(juan)
+    allow(repositorio_usuarios).to receive(:emails_por_id).with([7])
+                                                          .and_return(7 => 'juan@mail.com')
 
     expect(fiu_flix.opiniones_de_los_usuarios_sobre('tt0133093')).to eq [
       OpinionDeUsuario.new(email: 'juan@mail.com', opinion: Opinion::SUPER_LIKE)
