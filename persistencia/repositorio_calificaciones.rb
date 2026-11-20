@@ -26,6 +26,8 @@ class RepositorioCalificaciones < AbstractRepository
     armar_calificaciones(dataset.where(usuario_id: usuarios).all)
   end
 
+  def de_usuario(usuario) = armar_calificaciones(dataset.where(usuario_id: usuario.id).all)
+
   def calificada?(usuario_id:, imdb_id:)
     !dataset.where(usuario_id:, imdb_id:).empty?
   end
