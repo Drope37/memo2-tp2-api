@@ -12,10 +12,9 @@ require_relative 'opiniones'
 require_relative 'informacion_de_contenidos'
 require_relative 'registro_de_visualizaciones'
 require_relative 'generos'
+require_relative 'novedades_semanales'
 
 class FiuFlix
-  DIAS_DE_NOVEDADES = 7
-
   def initialize(repositorios:, proveedor_de_fecha:, proveedor_de_informacion:)
     @repositorios = repositorios
     @repositorio_contenidos = repositorios.contenidos
@@ -38,9 +37,7 @@ class FiuFlix
 
   def novedades_semanales(telegram_id)
     padron.registrado_de_telegram(telegram_id)
-
-    desde = @proveedor_de_fecha.fecha_actual - DIAS_DE_NOVEDADES
-    @repositorio_contenidos.contenidos_cargados_desde(desde)
+    NovedadesSemanales.new(@repositorio_contenidos, @proveedor_de_fecha).contenidos
   end
 
   def cargar_pelicula(contenido_data) = catalogo.cargar_pelicula(contenido_data)
