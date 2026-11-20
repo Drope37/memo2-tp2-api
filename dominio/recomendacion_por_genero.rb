@@ -1,10 +1,5 @@
-require_relative 'opinion'
-
 class RecomendacionPorGenero
   CANTIDAD_A_RECOMENDAR = 2
-  PUNTOS_POR_OPINION = {
-    Opinion::SUPER_LIKE => 2, Opinion::LIKE => 1, Opinion::DISLIKE => -1
-  }.freeze
 
   def initialize(contenidos:, opiniones:, imdb_ids_vistos: [])
     @contenidos = contenidos
@@ -25,7 +20,7 @@ class RecomendacionPorGenero
   end
 
   def puntaje_de(contenido)
-    opiniones_de(contenido).sum { |opinion| PUNTOS_POR_OPINION.fetch(opinion.opinion, 0) }
+    opiniones_de(contenido).sum { |opinion_sobre_contenido| opinion_sobre_contenido.opinion.puntos }
   end
 
   def opiniones_de(contenido)

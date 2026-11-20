@@ -5,6 +5,7 @@ require_relative '../../dominio/opinion_sobre_contenido'
 require_relative '../../dominio/pelicula'
 require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/serie'
+require_relative '../../dominio/opinion'
 
 def pelicula(titulo, imdb_id, fecha_alta = Date.new(2026, 11, 1))
   Pelicula.new(
