@@ -194,6 +194,15 @@ describe 'RepositorioContenidos', :integration do
 
       expect(repositorio.buscar_por_imdb_id('tt8162428').titulo).to eq '1:23:45'
     end
+
+    it 'busca varios contenidos por su imdb ids' do
+      repositorio.save(matrix)
+      repositorio.save(chernobyl)
+
+      encontrados = repositorio.buscar_por_imdb_ids(%w[tt0133093 tt1234567 tt9999999])
+
+      expect(encontrados.map(&:titulo)).to contain_exactly('Matrix', 'Chernobyl')
+    end
   end
 
   describe 'buscar_miniserie_de_un_capitulo' do

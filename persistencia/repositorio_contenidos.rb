@@ -34,6 +34,8 @@ class RepositorioContenidos < AbstractRepository
     fila ? load_object(fila) : RepositorioCapitulos.new.buscar_por_imdb_id(imdb_id)
   end
 
+  def buscar_por_imdb_ids(imdb_ids) = load_collection(dataset.where(imdb_id: imdb_ids).all)
+
   def guardar_capitulo(contenido_con_capitulos, capitulo)
     RepositorioCapitulos.new.guardar(contenido_con_capitulos, capitulo)
   end
