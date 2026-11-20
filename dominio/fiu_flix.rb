@@ -11,6 +11,7 @@ require_relative 'catalogo_de_contenidos'
 require_relative 'opiniones'
 require_relative 'informacion_de_contenidos'
 require_relative 'registro_de_visualizaciones'
+require_relative 'generos'
 
 class FiuFlix
   DIAS_DE_NOVEDADES = 7
@@ -98,13 +99,7 @@ class FiuFlix
 
   def generos_habilitados = @repositorio_generos.habilitados
 
-  def habilitar_genero(nombre)
-    raise NombreDeGeneroObligatorioError if nombre.to_s.strip.empty?
-    raise GeneroYaRegistradoError if @repositorio_generos.existe_nombre?(nombre)
-
-    @repositorio_generos.save(nombre)
-    nombre
-  end
+  def habilitar_genero(nombre) = generos.habilitar(nombre)
 
   private
 
@@ -118,6 +113,10 @@ class FiuFlix
   def catalogo
     CatalogoDeContenidos.new(repositorio_contenidos: @repositorio_contenidos,
                              proveedor_de_fecha: @proveedor_de_fecha, generos: generos_habilitados)
+  end
+
+  def generos
+    Generos.new(@repositorio_generos)
   end
 
   def pedidos_de_calificacion
