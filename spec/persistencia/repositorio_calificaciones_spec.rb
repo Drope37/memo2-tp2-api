@@ -6,6 +6,7 @@ require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/calificacion'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_calificaciones'
+require_relative '../../persistencia/repositorio_contenidos'
 
 describe 'RepositorioCalificaciones', :integration do
   let(:repositorio) { RepositorioCalificaciones.new }
@@ -62,5 +63,16 @@ describe 'RepositorioCalificaciones', :integration do
 
     expect(repositorio.puntajes_de_quienes_calificaron(['tt0133093']))
       .to eq(juan.id => { 'tt0133093' => 4, 'tt0120338' => 3 })
+  end
+
+  it 'recupera una calificación con su usuario y su contenido' do
+    RepositorioContenidos.new.save(matrix)
+    calificacion = Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4)
+    repositorio.save(calificacion)
+
+    recuperada = repositorio.find(calificacion.id)
+
+    expect(recuperada.usuario.email).to eq 'juan@mail.com'
+    expect(recuperada).to have_attributes(titulo: 'Matrix', puntaje: 4)
   end
 end

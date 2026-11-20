@@ -1,4 +1,6 @@
 require_relative './abstract_repository'
+require_relative './repositorio_usuarios'
+require_relative './repositorio_contenidos'
 require_relative '../dominio/calificacion'
 
 class RepositorioCalificaciones < AbstractRepository
@@ -24,6 +26,12 @@ class RepositorioCalificaciones < AbstractRepository
   end
 
   protected
+
+  def load_object(fila)
+    Calificacion.new(usuario: RepositorioUsuarios.new.find(fila[:usuario_id]),
+                     contenido: RepositorioContenidos.new.buscar_por_imdb_id(fila[:imdb_id]),
+                     puntaje: fila[:puntaje], id: fila[:id])
+  end
 
   def changeset(calificacion)
     { usuario_id: calificacion.usuario.id, imdb_id: calificacion.imdb_id,
