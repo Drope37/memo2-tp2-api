@@ -47,7 +47,7 @@ describe RegistroDeVisualizaciones do
   it 'guarda la visualización de una película y avisa que fue vista' do
     visualizacion = registro.registrar(email: usuario.email, imdb_id: pelicula.imdb_id)
 
-    expect(visualizacion).to have_attributes(usuario_id: usuario.id, imdb_id: pelicula.imdb_id)
+    expect(visualizacion).to have_attributes(usuario:, contenido: pelicula)
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
     expect(pedidos).to have_received(:al_ver).with(usuario, pelicula)
   end

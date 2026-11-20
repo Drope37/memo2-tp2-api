@@ -18,7 +18,7 @@ class RegistroDeVisualizaciones
     usuario = @repositorio_usuarios.buscar_por_email(email)
     raise MailNoRegistradoError if usuario.nil?
 
-    visualizacion = Visualizacion.new(usuario_id: usuario.id, imdb_id:)
+    visualizacion = Visualizacion.new(usuario:, contenido:)
     @repositorio_visualizaciones.save(visualizacion)
 
     @pedidos_de_calificacion.al_ver(usuario, contenido)

@@ -175,7 +175,7 @@ describe FiuFlix do
     visualizacion = fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt0133093')
 
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
-    expect([visualizacion.usuario_id, visualizacion.imdb_id]).to eq [7, 'tt0133093']
+    expect([visualizacion.usuario.id, visualizacion.imdb_id]).to eq [7, 'tt0133093']
   end
 
   it 'deja pendiente la calificación al registrar la visualización de una película' do

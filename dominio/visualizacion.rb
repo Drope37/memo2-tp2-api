@@ -1,10 +1,12 @@
 class Visualizacion
-  attr_reader :usuario_id, :imdb_id, :created_on, :updated_on
+  attr_reader :usuario, :contenido, :created_on, :updated_on
   attr_accessor :id
 
-  def initialize(usuario_id:, imdb_id:, id: nil)
-    @usuario_id = usuario_id
-    @imdb_id = imdb_id
+  def initialize(usuario:, contenido:, id: nil)
+    @usuario = usuario
+    @contenido = contenido
     @id = id
   end
+
+  def imdb_id = @contenido.imdb_id
 end

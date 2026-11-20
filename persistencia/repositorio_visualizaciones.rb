@@ -1,4 +1,6 @@
 require_relative './abstract_repository'
+require_relative './repositorio_usuarios'
+require_relative './repositorio_contenidos'
 require_relative '../dominio/visualizacion'
 
 class RepositorioVisualizaciones < AbstractRepository
@@ -20,13 +22,12 @@ class RepositorioVisualizaciones < AbstractRepository
   protected
 
   def load_object(fila)
-    Visualizacion.new(usuario_id: fila[:usuario_id], imdb_id: fila[:imdb_id], id: fila[:id])
+    Visualizacion.new(usuario: RepositorioUsuarios.new.find(fila[:usuario_id]),
+                      contenido: RepositorioContenidos.new.buscar_por_imdb_id(fila[:imdb_id]),
+                      id: fila[:id])
   end
 
   def changeset(visualizacion)
-    {
-      usuario_id: visualizacion.usuario_id,
-      imdb_id: visualizacion.imdb_id
-    }
+    { usuario_id: visualizacion.usuario.id, imdb_id: visualizacion.imdb_id }
   end
 end
