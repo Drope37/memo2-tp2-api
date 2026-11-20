@@ -17,12 +17,6 @@ require_relative 'novedades_semanales'
 class FiuFlix
   def initialize(repositorios:, proveedor_de_fecha:, proveedor_de_informacion:)
     @repositorios = repositorios
-    @repositorio_contenidos = repositorios.contenidos
-    @repositorio_usuarios = repositorios.usuarios
-    @repositorio_visualizaciones = repositorios.visualizaciones
-    @repositorio_calificaciones_pendientes = repositorios.calificaciones_pendientes
-    @repositorio_calificaciones = repositorios.calificaciones
-    @repositorio_generos = repositorios.generos
     @proveedor_de_fecha = proveedor_de_fecha
     @proveedor_de_informacion = proveedor_de_informacion
   end
@@ -32,12 +26,12 @@ class FiuFlix
   end
 
   def usuario_de_telegram(telegram_id)
-    @repositorio_usuarios.buscar_por_telegram_id(telegram_id)
+    @repositorios.usuarios.buscar_por_telegram_id(telegram_id)
   end
 
   def novedades_semanales(telegram_id)
     padron.registrado_de_telegram(telegram_id)
-    NovedadesSemanales.new(@repositorio_contenidos, @proveedor_de_fecha).contenidos
+    NovedadesSemanales.new(@repositorios.contenidos, @proveedor_de_fecha).contenidos
   end
 
   def cargar_pelicula(contenido_data) = catalogo.cargar_pelicula(contenido_data)
@@ -70,7 +64,7 @@ class FiuFlix
 
   def opinion_sobre_contenido(email:,
                               imdb_id:) = opiniones.sobre_contenido(
-                                @repositorio_usuarios.buscar_por_email(email), imdb_id
+                                @repositorios.usuarios.buscar_por_email(email), imdb_id
                               )
 
   def opiniones_de_los_usuarios_sobre(imdb_id) = opiniones.de_los_usuarios_sobre(imdb_id)
@@ -91,19 +85,19 @@ class FiuFlix
   private
 
   def catalogo
-    CatalogoDeContenidos.new(repositorio_contenidos: @repositorio_contenidos,
+    CatalogoDeContenidos.new(repositorio_contenidos: @repositorios.contenidos,
                              proveedor_de_fecha: @proveedor_de_fecha, generos: generos_habilitados)
   end
 
   def generos
-    Generos.new(@repositorio_generos)
+    Generos.new(@repositorios.generos)
   end
 
   def pedidos_de_calificacion
     PedidosDeCalificacion.new(
-      repositorio_calificaciones_pendientes: @repositorio_calificaciones_pendientes,
-      repositorio_calificaciones: @repositorio_calificaciones,
-      repositorio_visualizaciones: @repositorio_visualizaciones
+      repositorio_calificaciones_pendientes: @repositorios.calificaciones_pendientes,
+      repositorio_calificaciones: @repositorios.calificaciones,
+      repositorio_visualizaciones: @repositorios.visualizaciones
     )
   end
 
@@ -116,6 +110,6 @@ class FiuFlix
   end
 
   def padron
-    PadronDeUsuarios.new(@repositorio_usuarios)
+    PadronDeUsuarios.new(@repositorios.usuarios)
   end
 end
