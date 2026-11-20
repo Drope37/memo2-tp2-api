@@ -32,7 +32,7 @@ end
 
 def calificar_como_votante(votante, titulo, puntaje)
   contenido = RepositorioContenidos.new.buscar_por_imdb_id(imdb_ids.fetch(titulo))
-  calificacion = Calificacion.new(usuario_id: votante.id, contenido:, puntaje:)
+  calificacion = Calificacion.new(usuario: votante, contenido:, puntaje:)
   RepositorioCalificaciones.new.save(calificacion)
 end
 

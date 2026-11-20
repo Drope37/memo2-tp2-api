@@ -26,7 +26,7 @@ class RepositorioCalificaciones < AbstractRepository
   protected
 
   def changeset(calificacion)
-    { usuario_id: calificacion.usuario_id, imdb_id: calificacion.imdb_id,
+    { usuario_id: calificacion.usuario.id, imdb_id: calificacion.imdb_id,
       puntaje: calificacion.puntaje }
   end
 

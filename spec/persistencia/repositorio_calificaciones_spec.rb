@@ -15,7 +15,7 @@ describe 'RepositorioCalificaciones', :integration do
                              anio: 1999, directores: ['Wachowski'])
     matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
     repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
 
     expect(repositorio.puntaje_de(usuario_id: juan.id, imdb_id: 'tt0133093')).to eq 4
   end
@@ -26,7 +26,7 @@ describe 'RepositorioCalificaciones', :integration do
                              anio: 1999, directores: ['Wachowski'])
     matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
     repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
 
     expect(repositorio.calificada?(usuario_id: juan.id, imdb_id: 'tt0133093')).to be true
   end
@@ -38,7 +38,7 @@ describe 'RepositorioCalificaciones', :integration do
                              anio: 1999, directores: ['Wachowski'])
     matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
     repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
 
     expect(repositorio.calificada?(usuario_id: juan.id, imdb_id: 'tt0095016')).to be false
   end
@@ -52,7 +52,7 @@ describe 'RepositorioCalificaciones', :integration do
                              anio: 1999, directores: ['Wachowski'])
     matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
     repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
 
     expect(repositorio.calificada?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
   end
@@ -66,12 +66,12 @@ describe 'RepositorioCalificaciones', :integration do
 
     repositorio = RepositorioCalificaciones.new
     [
-      [juan.id, 'tt0000001', 5],
-      [juan.id, 'tt0000002', 4],
-      [pedro.id, 'tt0000003', 1]
-    ].each do |usuario_id, imdb_id, puntaje|
+      [juan, 'tt0000001', 5],
+      [juan, 'tt0000002', 4],
+      [pedro, 'tt0000003', 1]
+    ].each do |usuario, imdb_id, puntaje|
       contenido = instance_double(Pelicula, imdb_id:)
-      repositorio.save(Calificacion.new(usuario_id:, contenido:, puntaje:))
+      repositorio.save(Calificacion.new(usuario:, contenido:, puntaje:))
     end
 
     expect(repositorio.puntajes_de(usuario_id: juan.id)).to contain_exactly(5, 4)
@@ -85,9 +85,9 @@ describe 'RepositorioCalificaciones', :integration do
     matrix = pelicula('tt0133093', 'Matrix')
     titanic = pelicula('tt0120338', 'Titanic')
     repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: matrix, puntaje: 4))
-    repositorio.save(Calificacion.new(usuario_id: juan.id, contenido: titanic, puntaje: 3))
-    repositorio.save(Calificacion.new(usuario_id: ana.id, contenido: titanic, puntaje: 5))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: titanic, puntaje: 3))
+    repositorio.save(Calificacion.new(usuario: ana, contenido: titanic, puntaje: 5))
 
     expect(repositorio.puntajes_de_quienes_calificaron(['tt0133093']))
       .to eq(juan.id => { 'tt0133093' => 4, 'tt0120338' => 3 })

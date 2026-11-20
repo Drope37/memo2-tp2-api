@@ -23,7 +23,7 @@ class PedidosDeCalificacion
     raise ContenidoYaCalificadoError if ya_calificada?(usuario, contenido)
     raise ContenidoNoVistoError unless contenido_visto?(usuario, contenido)
 
-    calificacion = Calificacion.new(usuario_id: usuario.id, contenido:, puntaje:)
+    calificacion = Calificacion.new(usuario: usuario, contenido:, puntaje:)
     @repositorio_calificaciones.save(calificacion)
     @repositorio_calificaciones_pendientes.borrar(usuario_id: usuario.id,
                                                   imdb_id: contenido.imdb_id)
