@@ -1,7 +1,7 @@
 require 'spec_helper'
 require 'date'
 require_relative '../../dominio/novedades_semanales'
-require_relative '../../dominio/proveedor_de_fecha_fija'
+require_relative '../../adaptadores/proveedor_de_fecha_fija'
 require_relative '../../persistencia/repositorio_contenidos'
 
 describe NovedadesSemanales do

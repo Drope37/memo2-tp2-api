@@ -1,6 +1,6 @@
 require 'spec_helper'
 require 'date'
-require_relative '../../dominio/proveedor_de_fecha_real'
+require_relative '../../adaptadores/proveedor_de_fecha_real'
 
 describe ProveedorDeFechaReal do
   it 'devuelve la fecha del sistema como fecha actual' do

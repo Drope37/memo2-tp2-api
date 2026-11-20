@@ -3,7 +3,7 @@ require 'date'
 require_relative '../../dominio/catalogo_de_contenidos'
 require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/capitulo_data'
-require_relative '../../dominio/proveedor_de_fecha_real'
+require_relative '../../adaptadores/proveedor_de_fecha_real'
 require_relative '../../persistencia/repositorio_contenidos'
 
 describe CatalogoDeContenidos do
