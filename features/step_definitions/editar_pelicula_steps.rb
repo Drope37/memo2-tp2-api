@@ -39,3 +39,41 @@ Entonces('debería conservar su año, sus géneros, sus directores y su fecha de
     fecha_alta: Date.parse(@pelicula_original.fetch('fecha_alta'))
   )
 end
+
+Cuando('corrijo los datos de {string} con título {string}, año {string}, géneros {string} y {string}, y directores {string} y {string}') do |titulo_original, titulo_nuevo, anio, genero1, genero2, director1, director2|
+  expect(@pelicula_original.fetch('titulo')).to eq titulo_original
+
+  cambios = {
+    titulo: titulo_nuevo,
+    anio: anio.to_i,
+    generos: [genero1, genero2],
+    directores: [director1, director2]
+  }
+  patch "/peliculas/#{@pelicula_original.fetch('imdb_id')}",
+        cambios.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la película con imdb id {string} debería quedar con título {string}, año {string}, géneros {string} y {string}, y directores {string} y {string}') do |imdb_id, titulo, anio, genero1, genero2, director1, director2|
+  expect(last_response.status).to eq 200
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta).to include(
+    'id' => @pelicula_original.fetch('id'),
+    'imdb_id' => imdb_id,
+    'titulo' => titulo,
+    'anio' => anio.to_i,
+    'generos' => [genero1, genero2],
+    'directores' => [director1, director2],
+    'fecha_alta' => @pelicula_original.fetch('fecha_alta')
+  )
+
+  guardada = RepositorioContenidos.new.buscar_por_imdb_id(imdb_id)
+  expect(guardada).to have_attributes(
+    id: @pelicula_original.fetch('id'),
+    titulo:,
+    anio: anio.to_i,
+    generos: [genero1, genero2],
+    directores: [director1, director2],
+    fecha_alta: Date.parse(@pelicula_original.fetch('fecha_alta'))
+  )
+end
