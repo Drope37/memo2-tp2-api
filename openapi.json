@@ -88,6 +88,84 @@
           }
         },
         "tags": ["Géneros"]
+      },
+      "post": {
+        "tags": ["Géneros"],
+        "summary": "Habilitar uno o varios géneros",
+        "description": "Recibe un género (objeto) o varios (array). El nombre es obligatorio y no puede repetirse, sin distinguir mayúsculas. En un lote se procesan los elementos en orden: se habilitan los válidos y se devuelve un resultado por posición para los que fallan.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  { "$ref": "#/components/schemas/Genero" },
+                  { "type": "array", "items": { "$ref": "#/components/schemas/GeneroEnLote" } }
+                ]
+              },
+              "examples": {
+                "individual": { "summary": "Un género", "value": { "nombre": "Comedia" } },
+                "lote": { "summary": "Varios géneros", "value": [{ "nombre": "Comedia" }, { "nombre": "Terror" }] },
+                "lote_parcial": { "summary": "Lote con un nombre faltante", "value": [{ "nombre": "Comedia" }, {}, { "nombre": "Terror" }] }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Género individual habilitado o lote completo sin errores",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/Genero" },
+                    { "type": "array", "items": { "$ref": "#/components/schemas/Genero" } }
+                  ]
+                },
+                "examples": {
+                  "individual": { "value": { "nombre": "Comedia" } },
+                  "lote": { "value": [{ "nombre": "Comedia" }, { "nombre": "Terror" }] }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Lote con al menos un género inválido: se habilitan los válidos y se devuelve un resultado por posición",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      { "$ref": "#/components/schemas/Genero" },
+                      { "$ref": "#/components/schemas/Error" }
+                    ]
+                  }
+                },
+                "examples": {
+                  "nombre_faltante": {
+                    "value": [{ "nombre": "Comedia" }, { "error": "El nombre del género es obligatorio" }, { "nombre": "Terror" }]
+                  },
+                  "repetido": {
+                    "value": [{ "nombre": "Comedia" }, { "error": "El género ya se encuentra registrado" }]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Género individual sin nombre o ya registrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "examples": {
+                  "nombre_faltante": { "value": { "error": "El nombre del género es obligatorio" } },
+                  "repetido": { "value": { "error": "El género ya se encuentra registrado" } }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/usuarios": {
@@ -622,6 +700,25 @@
   },
   "components": {
     "schemas": {
+      "Genero": {
+        "type": "object",
+        "required": ["nombre"],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "minLength": 1,
+            "description": "No puede estar vacío ni contener solo espacios.",
+            "example": "Comedia"
+          }
+        }
+      },
+      "GeneroEnLote": {
+        "type": "object",
+        "description": "Si falta el nombre, este elemento recibe un error en su posición sin detener el resto del lote.",
+        "properties": {
+          "nombre": { "type": "string", "example": "Comedia" }
+        }
+      },
       "RequestRegistrarUsuario": {
         "type": "object",
         "properties": {
