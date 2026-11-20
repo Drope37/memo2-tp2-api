@@ -181,4 +181,21 @@ describe CatalogoDeContenidos do
 
     expect { catalogo.buscar('tt9999999') }.to raise_error(ContenidoInexistenteError)
   end
+
+  it 'edita el titulo de una película y conserva los demás datos' do
+    datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrx', generos: ['Acción'],
+                              anio: 1999, directores: ['Wachowski'])
+    original = Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with('tt0133093').and_return(original)
+
+    expect(repositorio_contenidos).to receive(:actualizar_pelicula) do |editada|
+      expect(editada).to have_attributes(imdb_id: 'tt0133093', titulo: 'Matrix',
+                                         anio: 1999, generos: ['Acción'],
+                                         directores: ['Wachowski'],
+                                         fecha_alta: Date.new(2026, 11, 5))
+    end
+
+    catalogo.editar_pelicula('tt0133093', { titulo: 'Matrix' })
+  end
 end

@@ -52,7 +52,7 @@ end
 
 def habilitar_cors(response)
   response.headers['Access-Control-Allow-Origin'] = '*'
-  response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS'
+  response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS, PATCH'
   response.headers['Access-Control-Allow-Headers'] = 'Origin, Content-Type, Accept, Authorization'
 end
 
@@ -218,6 +218,20 @@ post '/peliculas' do
     status 201
     json(contenido_a_json(pelicula))
   end
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
+end
+
+patch '/peliculas/:imdb_id' do
+  logger.debug("PATCH /peliculas/#{params[:imdb_id]}: #{@json_body}")
+
+  pelicula_editada = fiu_flix.editar_pelicula(params[:imdb_id], @json_body)
+  status 200
+  json(contenido_a_json(pelicula_editada))
+rescue ContenidoInexistenteError => e
+  status 404
+  json({ error: e.message })
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })

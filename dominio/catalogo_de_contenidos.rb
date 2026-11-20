@@ -19,6 +19,26 @@ class CatalogoDeContenidos
     guardar(Pelicula.new(contenido_data:, fecha_alta: hoy))
   end
 
+  def editar_pelicula(imdb_id, cambios)
+    pelicula_original = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
+    raise ContenidoInexistenteError unless pelicula_original.is_a?(Pelicula)
+
+    datos = ContenidoData.new(
+      imdb_id: pelicula_original.imdb_id,
+      titulo: cambios.fetch(:titulo, pelicula_original.titulo),
+      generos: pelicula_original.generos,
+      anio: pelicula_original.anio,
+      directores: pelicula_original.directores
+    )
+    pelicula_editada = Pelicula.new(
+      contenido_data: datos,
+      fecha_alta: pelicula_original.fecha_alta,
+      id: pelicula_original.id
+    )
+    @repositorio_contenidos.actualizar_pelicula(pelicula_editada)
+    pelicula_editada
+  end
+
   def cargar_miniserie(contenido_data)
     validar_generos(contenido_data)
     raise MiniserieYaRegistradaError if @repositorio_contenidos.existe_miniserie?(contenido_data)

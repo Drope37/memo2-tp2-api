@@ -10,7 +10,7 @@ Característica: Edición de película
 
   Regla: Solo se modifican los campos que se envían, y la fecha de alta no cambia
 
-    @wip
+
     Escenario: EP1 - Corregir el título
       Cuando corrijo el título de "Matrx" a "Matrix"
       Entonces la película con imdb id "tt0133093" debería llamarse "Matrix"

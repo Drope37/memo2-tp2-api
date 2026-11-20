@@ -30,6 +30,8 @@ class FiuFlix
 
   def cargar_pelicula(contenido_data) = catalogo.cargar_pelicula(contenido_data)
 
+  def editar_pelicula(imdb_id, cambios) = catalogo.editar_pelicula(imdb_id, cambios)
+
   def cargar_miniserie(contenido_data) = catalogo.cargar_miniserie(contenido_data)
 
   def cargar_serie(contenido_data) = catalogo.cargar_serie(contenido_data)
