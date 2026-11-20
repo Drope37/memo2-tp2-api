@@ -27,12 +27,17 @@ describe Generos do
   end
 
   it 'rechaza habilitar un género sin nombre' do
-    expect { generos.habilitar(' ') }.to raise_error(NombreDeGeneroObligatorioError)
+    [nil, '', '   '].each do |nombre|
+      expect { generos.habilitar(nombre) }.to raise_error(NombreDeGeneroObligatorioError)
+    end
+
+    expect(repositorio_generos).not_to have_received(:save)
   end
 
   it 'rechaza habilitar un género ya registrado' do
     allow(repositorio_generos).to receive(:existe_nombre?).with('Drama').and_return(true)
 
     expect { generos.habilitar('Drama') }.to raise_error(GeneroYaRegistradoError)
+    expect(repositorio_generos).not_to have_received(:save)
   end
 end
