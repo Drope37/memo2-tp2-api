@@ -21,6 +21,11 @@ class RepositorioCalificaciones < AbstractRepository
     agrupar_por_usuario(dataset.where(usuario_id: usuarios))
   end
 
+  def de_quienes_calificaron(imdb_ids)
+    usuarios = dataset.where(imdb_id: imdb_ids).select(:usuario_id)
+    armar_calificaciones(dataset.where(usuario_id: usuarios).all)
+  end
+
   def calificada?(usuario_id:, imdb_id:)
     !dataset.where(usuario_id:, imdb_id:).empty?
   end
@@ -45,5 +50,25 @@ class RepositorioCalificaciones < AbstractRepository
                   .transform_values do |filas|
       filas.to_h { |_, imdb_id, puntaje| [imdb_id, puntaje] }
     end
+  end
+
+  def armar_calificaciones(filas)
+    usuarios = usuarios_de(filas)
+    contenidos = contenidos_de(filas)
+    filas.map do |fila|
+      Calificacion.new(usuario: usuarios[fila[:usuario_id]], contenido: contenidos[fila[:imdb_id]],
+                       puntaje: fila[:puntaje], id: fila[:id])
+    end
+  end
+
+  def usuarios_de(filas)
+    ids = filas.map { |fila| fila[:usuario_id] }.uniq
+    RepositorioUsuarios.new.buscar_por_ids(ids).to_h { |usuario| [usuario.id, usuario] }
+  end
+
+  def contenidos_de(filas)
+    imdb_ids = filas.map { |fila| fila[:imdb_id] }.uniq
+    contenidos = RepositorioContenidos.new.buscar_por_imdb_ids(imdb_ids)
+    contenidos.to_h { |contenido| [contenido.imdb_id, contenido] }
   end
 end

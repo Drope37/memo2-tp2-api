@@ -65,6 +65,22 @@ describe 'RepositorioCalificaciones', :integration do
       .to eq(juan.id => { 'tt0133093' => 4, 'tt0120338' => 3 })
   end
 
+  it 'trae las calificaciones completas de quienes calificaron alguno de los contenidos pedidos' do
+    [matrix, titanic].each { |pelicula| RepositorioContenidos.new.save(pelicula) }
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: titanic, puntaje: 3))
+    repositorio.save(Calificacion.new(usuario: pedro, contenido: titanic, puntaje: 5))
+
+    calificaciones = repositorio.de_quienes_calificaron(['tt0133093'])
+
+    resumen = calificaciones.map do |calificacion|
+      [calificacion.usuario.email, calificacion.titulo, calificacion.puntaje]
+    end
+
+    expect(resumen).to contain_exactly(['juan@mail.com', 'Matrix', 4],
+                                       ['juan@mail.com', 'Titanic', 3])
+  end
+
   it 'recupera una calificación con su usuario y su contenido' do
     RepositorioContenidos.new.save(matrix)
     calificacion = Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4)
