@@ -97,7 +97,7 @@ class FiuFlix
                                telegram_id:) = informacion_de_contenidos.de_titulo(titulo,
                                                                                    telegram_id:)
 
-  def generos_habilitados = @repositorio_generos.habilitados
+  def generos_habilitados = generos.habilitados
 
   def habilitar_genero(nombre) = generos.habilitar(nombre)
 
