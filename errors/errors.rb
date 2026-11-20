@@ -186,3 +186,12 @@ class DatosFaltantesVisualizacionError < ErrorDeDominio
     super
   end
 end
+
+class ComparacionDeCapitulosNoDefinidaError < StandardError
+  DEFAULT_MESSAGE = 'Cada tipo de contenido con capítulos tiene que definir qué capítulos ' \
+                    'compara'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

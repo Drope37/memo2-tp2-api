@@ -1,4 +1,5 @@
 require_relative 'contenido'
+require_relative '../errors/errors'
 
 class ContenidoConCapitulos < Contenido
   attr_reader :capitulos
@@ -24,7 +25,7 @@ class ContenidoConCapitulos < Contenido
   private
 
   def capitulos_comparables(_capitulo)
-    raise NotImplementedError, "#{self.class} debe implementar #{__method__}"
+    raise ComparacionDeCapitulosNoDefinidaError
   end
 
   def duplicado?(capitulo)
