@@ -88,23 +88,15 @@ class FiuFlix
                              proveedor_de_fecha: @proveedor_de_fecha, generos: generos_habilitados)
   end
 
-  def generos
-    Generos.new(@repositorios.generos)
-  end
+  def generos = Generos.new(@repositorios.generos)
 
-  def pedidos_de_calificacion
-    PedidosDeCalificacion.new(@repositorios)
-  end
+  def pedidos_de_calificacion = PedidosDeCalificacion.new(@repositorios)
 
-  def opiniones
-    Opiniones.new(@repositorios)
-  end
+  def opiniones = Opiniones.new(@repositorios)
 
   def informacion_de_contenidos
     InformacionDeContenidos.new(@repositorios, @proveedor_de_informacion)
   end
 
-  def padron
-    PadronDeUsuarios.new(@repositorios.usuarios)
-  end
+  def padron = PadronDeUsuarios.new(@repositorios.usuarios)
 end
