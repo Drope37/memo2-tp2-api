@@ -53,8 +53,13 @@ class RepositorioContenidos < AbstractRepository
   def buscar_serie_de_un_capitulo(imdb_id) = de_un_capitulo('serie', imdb_id)
 
   def actualizar_pelicula(pelicula)
-    campos = changeset(pelicula).slice(:titulo, :anio, :generos, :directores)
-    dataset.where(id: pelicula.id, tipo: 'pelicula').update(campos.merge(updated_on: Date.today))
+    DB.transaction do
+      fila = dataset.where(id: pelicula.id, tipo: 'pelicula')
+      imdb_id_anterior = fila.get(:imdb_id)
+      campos = changeset(pelicula).slice(:imdb_id, :titulo, :anio, :generos, :directores)
+      fila.update(campos.merge(updated_on: Date.today))
+      actualizar_referencias(imdb_id_anterior, pelicula.imdb_id) if imdb_id_anterior != pelicula.imdb_id
+    end
     pelicula
   end
 
@@ -132,5 +137,11 @@ class RepositorioContenidos < AbstractRepository
     capitulo = DB[:capitulos].first(imdb_id: imdb_id_capitulo)
     fila = capitulo && dataset.first(id: capitulo[:contenido_id], tipo:)
     fila && load_object(fila)
+  end
+
+  def actualizar_referencias(imdb_id_anterior, imdb_id_nuevo)
+    %i[visualizaciones calificaciones calificaciones_pendientes].each do |tabla|
+      DB[tabla].where(imdb_id: imdb_id_anterior).update(imdb_id: imdb_id_nuevo)
+    end
   end
 end

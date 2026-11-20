@@ -132,6 +132,64 @@ describe 'RepositorioContenidos', :integration do
     )
   end
 
+  def pelicula_con_imdb_id(original, imdb_id)
+    datos = ContenidoData.new(
+      imdb_id:, titulo: original.titulo, generos: original.generos,
+      anio: original.anio, directores: original.directores
+    )
+    Pelicula.new(contenido_data: datos, fecha_alta: original.fecha_alta, id: original.id)
+  end
+
+  it 'corrige el imdb id sin cambiar la identidad, los demás datos ni las fechas' do
+    repositorio.save(matrix)
+    fecha_creacion = DB[:contenidos].where(id: matrix.id).get(:created_on)
+
+    repositorio.actualizar_pelicula(pelicula_con_imdb_id(matrix, 'tt9999999'))
+
+    expect(repositorio.find(matrix.id)).to have_attributes(
+      id: matrix.id, imdb_id: 'tt9999999', titulo: matrix.titulo,
+      generos: matrix.generos, anio: matrix.anio,
+      directores: matrix.directores, fecha_alta: matrix.fecha_alta
+    )
+    expect(repositorio.buscar_por_imdb_id('tt0133093')).to be_nil
+    expect(DB[:contenidos].where(id: matrix.id).get(:created_on)).to eq fecha_creacion
+  end
+
+  it 'traslada las visualizaciones y calificaciones al nuevo imdb id' do
+    repositorio.save(matrix)
+    repositorio.save(chernobyl)
+    juan_id = DB[:usuarios].insert(telegram_id: 1001, email: 'juan@ep3.test')
+    pedro_id = DB[:usuarios].insert(telegram_id: 1002, email: 'pedro@ep3.test')
+    fecha_creacion = Date.new(2026, 11, 1)
+    original = matrix.imdb_id
+
+    referencias = {
+      visualizaciones: DB[:visualizaciones].insert(
+        usuario_id: juan_id, imdb_id: original, created_on: fecha_creacion
+      ),
+      calificaciones: DB[:calificaciones].insert(
+        usuario_id: pedro_id, imdb_id: original, puntaje: 4, created_on: fecha_creacion
+      ),
+      calificaciones_pendientes: DB[:calificaciones_pendientes].insert(
+        usuario_id: juan_id, imdb_id: original, created_on: fecha_creacion
+      )
+    }
+    otra_visualizacion = DB[:visualizaciones].insert(
+      usuario_id: juan_id, imdb_id: chernobyl.imdb_id
+    )
+
+    repositorio.actualizar_pelicula(pelicula_con_imdb_id(matrix, 'tt9999999'))
+
+    referencias.each do |tabla, id|
+      expect(DB[tabla].first(id:)).to include(
+        imdb_id: 'tt9999999', created_on: fecha_creacion
+      )
+      expect(DB[tabla].where(imdb_id: original).count).to eq 0
+    end
+    expect(DB[:visualizaciones].where(id: otra_visualizacion).get(:imdb_id))
+      .to eq chernobyl.imdb_id
+  end
+
   describe 'existe_pelicula?' do
     it 'devuelve true si la película ya existe en el repositorio' do
       repositorio.save(matrix)

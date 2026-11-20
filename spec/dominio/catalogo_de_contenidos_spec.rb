@@ -199,7 +199,7 @@ describe CatalogoDeContenidos do
     catalogo.editar_pelicula('tt0133093', { titulo: 'Matrix' })
   end
 
-  it 'edita vaios campos de una película y conserva los demás datos' do
+  it 'edita varios campos de una película y conserva los demás datos' do
     datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrx', generos: ['Acción'],
                               anio: 1998, directores: ['Wachowski'])
     original = Pelicula.new(id: 7, contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
@@ -221,5 +221,20 @@ describe CatalogoDeContenidos do
       generos: ['Acción', 'Ciencia ficción'],
       directores: ['Lana Wachowski', 'Lilly Wachowski']
     )
+  end
+
+  it 'edita el imdb id de una película y conserva los demás datos' do
+    original = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with('tt0133093').and_return(original)
+
+    expect(repositorio_contenidos).to receive(:actualizar_pelicula).with(
+      have_attributes(
+        imdb_id: 'tt9999999', titulo: 'Matrix', anio: 1999, generos: ['Acción'], directores: ['Wachowski'],
+        fecha_alta: Date.new(2026, 11, 5)
+      )
+    )
+
+    catalogo.editar_pelicula('tt0133093', { imdb_id: 'tt9999999' })
   end
 end

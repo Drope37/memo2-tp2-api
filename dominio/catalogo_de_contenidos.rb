@@ -97,7 +97,7 @@ class CatalogoDeContenidos
 
   def datos_pelicula_editada(original, cambios)
     ContenidoData.new(
-      imdb_id: original.imdb_id,
+      imdb_id: cambios.fetch(:imdb_id, original.imdb_id),
       titulo: cambios.fetch(:titulo, original.titulo),
       generos: cambios.fetch(:generos, original.generos),
       anio: cambios.fetch(:anio, original.anio),
