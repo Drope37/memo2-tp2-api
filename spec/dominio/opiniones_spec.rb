@@ -12,11 +12,11 @@ require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe Opiniones do
   let(:usuario) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1) }
-  let(:datos) do
-    ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
-                      anio: 1999, directores: ['Wachowski'])
+  let(:matrix) do
+    datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                              anio: 1999, directores: ['Wachowski'])
+    Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 1))
   end
-  let(:matrix) { Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 1)) }
   let(:repositorio_calificaciones) do
     ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com', id: 2)
     calificacion = Calificacion.new(usuario: ana, contenido: matrix, puntaje: 5)
