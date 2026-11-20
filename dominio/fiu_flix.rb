@@ -62,10 +62,9 @@ class FiuFlix
 
   def marcar_pendiente_como_preguntada(id) = pedidos_de_calificacion.marcar_como_preguntada(id)
 
-  def opinion_sobre_contenido(email:,
-                              imdb_id:) = opiniones.sobre_contenido(
-                                @repositorios.usuarios.buscar_por_email(email), imdb_id
-                              )
+  def opinion_sobre_contenido(email:, imdb_id:)
+    opiniones.sobre_contenido(@repositorios.usuarios.buscar_por_email(email), imdb_id)
+  end
 
   def opiniones_de_los_usuarios_sobre(imdb_id) = opiniones.de_los_usuarios_sobre(imdb_id)
 
@@ -74,9 +73,9 @@ class FiuFlix
     opiniones.recomendacion_por_genero(usuario, generos.configurado(genero))
   end
 
-  def informacion_de_contenido(titulo:,
-                               telegram_id:) = informacion_de_contenidos.de_titulo(titulo,
-                                                                                   telegram_id:)
+  def informacion_de_contenido(titulo:, telegram_id:)
+    informacion_de_contenidos.de_titulo(titulo, telegram_id:)
+  end
 
   def generos_habilitados = generos.habilitados
 
