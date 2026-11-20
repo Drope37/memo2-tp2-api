@@ -1,14 +1,15 @@
 require_relative '../errors/errors'
+require_relative 'padron_de_usuarios'
 
 class InformacionDeContenidos
   def initialize(repositorios, proveedor_de_informacion)
     @repositorio_contenidos = repositorios.contenidos
-    @repositorio_usuarios = repositorios.usuarios
+    @padron = PadronDeUsuarios.new(repositorios.usuarios)
     @proveedor_de_informacion = proveedor_de_informacion
   end
 
   def de_titulo(titulo, telegram_id:)
-    raise CuentaNoRegistradaError if @repositorio_usuarios.buscar_por_telegram_id(telegram_id).nil?
+    @padron.registrado_de_telegram(telegram_id)
 
     contenido = @repositorio_contenidos.buscar_por_titulo(titulo).first
     raise ContenidoInexistenteError if contenido.nil?
