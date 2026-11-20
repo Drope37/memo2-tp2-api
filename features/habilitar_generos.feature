@@ -56,8 +56,9 @@ Característica: Habilitar géneros
       Y solo "Comedia" debería agregarse a los géneros habilitados
 
   Regla: Dos géneros iguales dentro del mismo lote, sin distinguir mayúsculas, cuentan como repetidos
-    @wip
+    
     Escenario: HG9 - Habilitar a la vez el mismo género con otras mayúsculas
       Cuando habilito a la vez los géneros "Comedia" y "comedia"
-      Entonces "Comedia" debería aparecer en los géneros habilitados
+      Entonces debería recibir la confirmación de "Comedia" para el primero
       Y debería recibir un error de género repetido para el segundo
+      Y solo "Comedia" debería agregarse a los géneros habilitados
