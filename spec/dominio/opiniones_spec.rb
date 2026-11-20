@@ -36,10 +36,13 @@ describe Opiniones do
   let(:opiniones) { described_class.new(repositorios) }
 
   it 'calcula la opinión de un usuario a partir de todas sus calificaciones' do
-    allow(repositorio_calificaciones).to receive(:puntajes_de)
-      .with(usuario_id: 1).and_return([5, 5, 4, 4, 4, 4, 3, 3, 2, 2])
-    allow(repositorio_calificaciones).to receive(:puntaje_de)
-      .with(usuario_id: 1, imdb_id: matrix.imdb_id).and_return(4)
+    otras = [5, 5, 4, 4, 4, 3, 3, 2, 2].each_with_index.map do |puntaje, indice|
+      Calificacion.new(usuario:, contenido: instance_double(Pelicula, imdb_id: "tt#{indice}"),
+                       puntaje:)
+    end
+    allow(repositorio_calificaciones).to receive(:de_usuario).with(usuario).and_return(otras + [Calificacion.new(
+      usuario:, contenido: matrix, puntaje: 4
+    )])
 
     resultado = opiniones.sobre_contenido(usuario, matrix.imdb_id)
 

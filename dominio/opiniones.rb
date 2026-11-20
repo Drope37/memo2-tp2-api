@@ -11,10 +11,10 @@ class Opiniones
   end
 
   def sobre_contenido(usuario, imdb_id)
-    puntajes = @repositorio_calificaciones.puntajes_de(usuario_id: usuario.id)
-    puntaje = @repositorio_calificaciones.puntaje_de(usuario_id: usuario.id, imdb_id:)
-    opinion = EscalaDeOpiniones.new(puntajes).opinion_de(puntaje)
-    OpinionSobreContenido.new(imdb_id:, opinion:)
+    calificaciones = @repositorio_calificaciones.de_usuario(usuario)
+    calificacion = calificaciones.find { |una| una.imdb_id == imdb_id }
+    escala = EscalaDeOpiniones.new(calificaciones.map(&:puntaje))
+    OpinionSobreContenido.new(imdb_id:, opinion: escala.opinion_de(calificacion&.puntaje))
   end
 
   def de_los_usuarios_sobre(imdb_id)
