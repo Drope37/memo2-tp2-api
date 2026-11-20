@@ -8,94 +8,59 @@ require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_calificaciones'
 
 describe 'RepositorioCalificaciones', :integration do
-  it 'devuelve el puntaje que un usuario le dio a un contenido' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    RepositorioUsuarios.new.save(juan)
-    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
-                             anio: 1999, directores: ['Wachowski'])
-    matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
-    repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
+  let(:repositorio) { RepositorioCalificaciones.new }
+  let(:juan) { usuario(1001, 'juan@mail.com') }
+  let(:pedro) { usuario(1002, 'pedro@mail.com') }
+  let(:matrix) { pelicula('tt0133093', 'Matrix') }
+  let(:titanic) { pelicula('tt0120338', 'Titanic') }
 
-    expect(repositorio.puntaje_de(usuario_id: juan.id, imdb_id: 'tt0133093')).to eq 4
-  end
-  it 'sabe que un usuario ya calificó un contenido' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    RepositorioUsuarios.new.save(juan)
-    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
-                             anio: 1999, directores: ['Wachowski'])
-    matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
-    repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
-
-    expect(repositorio.calificada?(usuario_id: juan.id, imdb_id: 'tt0133093')).to be true
-  end
-
-  it 'sabe que un usuario no calificó un contenido aunque haya calificado otro' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    RepositorioUsuarios.new.save(juan)
-    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
-                             anio: 1999, directores: ['Wachowski'])
-    matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
-    repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
-
-    expect(repositorio.calificada?(usuario_id: juan.id, imdb_id: 'tt0095016')).to be false
-  end
-
-  it 'sabe que un usuario no calificó un contenido aunque otro usuario lo haya calificado' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    pedro = Usuario.new(telegram_id: 1002, email: 'pedro@mail.com')
-    RepositorioUsuarios.new.save(juan)
-    RepositorioUsuarios.new.save(pedro)
-    data = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
-                             anio: 1999, directores: ['Wachowski'])
-    matrix = Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
-    repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
-
-    expect(repositorio.calificada?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
-  end
-
-  it 'devuelve solamente los puntajes del usuario indicado' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    pedro = Usuario.new(telegram_id: 1002, email: 'pedro@mail.com')
-    usuarios = RepositorioUsuarios.new
-    usuarios.save(juan)
-    usuarios.save(pedro)
-
-    repositorio = RepositorioCalificaciones.new
-    [
-      [juan, 'tt0000001', 5],
-      [juan, 'tt0000002', 4],
-      [pedro, 'tt0000003', 1]
-    ].each do |usuario, imdb_id, puntaje|
-      contenido = instance_double(Pelicula, imdb_id:)
-      repositorio.save(Calificacion.new(usuario:, contenido:, puntaje:))
-    end
-
-    expect(repositorio.puntajes_de(usuario_id: juan.id)).to contain_exactly(5, 4)
-  end
-
-  it 'trae todos los puntajes solo de quienes calificaron alguno de los contenidos pedidos' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com')
-    RepositorioUsuarios.new.save(juan)
-    RepositorioUsuarios.new.save(ana)
-    matrix = pelicula('tt0133093', 'Matrix')
-    titanic = pelicula('tt0120338', 'Titanic')
-    repositorio = RepositorioCalificaciones.new
-    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
-    repositorio.save(Calificacion.new(usuario: juan, contenido: titanic, puntaje: 3))
-    repositorio.save(Calificacion.new(usuario: ana, contenido: titanic, puntaje: 5))
-
-    expect(repositorio.puntajes_de_quienes_calificaron(['tt0133093']))
-      .to eq(juan.id => { 'tt0133093' => 4, 'tt0120338' => 3 })
+  def usuario(telegram_id, email)
+    RepositorioUsuarios.new.save(Usuario.new(telegram_id:, email:))
   end
 
   def pelicula(imdb_id, titulo)
     data = ContenidoData.new(imdb_id:, titulo:, generos: ['Acción'], anio: 1999,
                              directores: ['Wachowski'])
     Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
+  end
+
+  it 'devuelve el puntaje que un usuario le dio a un contenido' do
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
+
+    expect(repositorio.puntaje_de(usuario_id: juan.id, imdb_id: 'tt0133093')).to eq 4
+  end
+  it 'sabe que un usuario ya calificó un contenido' do
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
+
+    expect(repositorio.calificada?(usuario_id: juan.id, imdb_id: 'tt0133093')).to be true
+  end
+
+  it 'sabe que un usuario no calificó un contenido aunque haya calificado otro' do
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
+
+    expect(repositorio.calificada?(usuario_id: juan.id, imdb_id: 'tt0095016')).to be false
+  end
+
+  it 'sabe que un usuario no calificó un contenido aunque otro usuario lo haya calificado' do
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
+
+    expect(repositorio.calificada?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
+  end
+
+  it 'devuelve solamente los puntajes del usuario indicado' do
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 5))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: titanic, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario: pedro, contenido: matrix, puntaje: 1))
+
+    expect(repositorio.puntajes_de(usuario_id: juan.id)).to contain_exactly(5, 4)
+  end
+
+  it 'trae todos los puntajes solo de quienes calificaron alguno de los contenidos pedidos' do
+    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
+    repositorio.save(Calificacion.new(usuario: juan, contenido: titanic, puntaje: 3))
+    repositorio.save(Calificacion.new(usuario: pedro, contenido: titanic, puntaje: 5))
+
+    expect(repositorio.puntajes_de_quienes_calificaron(['tt0133093']))
+      .to eq(juan.id => { 'tt0133093' => 4, 'tt0120338' => 3 })
   end
 end
