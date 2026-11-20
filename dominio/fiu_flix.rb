@@ -93,11 +93,7 @@ class FiuFlix
   end
 
   def pedidos_de_calificacion
-    PedidosDeCalificacion.new(
-      repositorio_calificaciones_pendientes: @repositorios.calificaciones_pendientes,
-      repositorio_calificaciones: @repositorios.calificaciones,
-      repositorio_visualizaciones: @repositorios.visualizaciones
-    )
+    PedidosDeCalificacion.new(@repositorios)
   end
 
   def opiniones

@@ -10,6 +10,7 @@ require_relative '../../dominio/miniserie'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
 require_relative '../../persistencia/repositorio_calificaciones'
 require_relative '../../persistencia/repositorio_visualizaciones'
+require_relative '../../dominio/repositorios'
 
 describe PedidosDeCalificacion do
   let(:repositorio_calificaciones_pendientes) do
@@ -22,8 +23,11 @@ describe PedidosDeCalificacion do
     instance_double('RepositorioVisualizaciones', vio?: true)
   end
   let(:pedidos) do
-    described_class.new(repositorio_calificaciones_pendientes:, repositorio_calificaciones:,
-                        repositorio_visualizaciones:)
+    repositorios = instance_double(Repositorios,
+                                   calificaciones_pendientes: repositorio_calificaciones_pendientes,
+                                   calificaciones: repositorio_calificaciones,
+                                   visualizaciones: repositorio_visualizaciones)
+    described_class.new(repositorios)
   end
   let(:juan) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1) }
   let(:fecha_alta) { Date.new(2026, 11, 5) }
