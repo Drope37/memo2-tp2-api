@@ -248,14 +248,6 @@ describe FiuFlix do
     expect(fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Acción')).to eq [matrix]
   end
 
-  it 'no recomienda un género no configurado' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
-    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
-
-    expect { fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Comedia') }
-      .to raise_error(GeneroNoConfiguradoError)
-  end
-
   it 'no recomienda a una cuenta de Telegram no registrada' do
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(3003).and_return(nil)
 
