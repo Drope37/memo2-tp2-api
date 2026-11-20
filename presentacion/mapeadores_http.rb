@@ -76,7 +76,7 @@ def calificacion_pendiente_a_json(pendiente)
 end
 
 def opinion_sobre_contenido_a_json(email, resultado)
-  { email:, imdb_id: resultado.imdb_id, opinion: resultado.opinion }
+  { email:, imdb_id: resultado.imdb_id, opinion: resultado.opinion.nombre }
 end
 
 def informacion_de_contenido_a_json(informacion)
@@ -86,5 +86,5 @@ def informacion_de_contenido_a_json(informacion)
 end
 
 def opinion_de_usuario_a_json(opinion)
-  { email: opinion.email, opinion: opinion.opinion }
+  { email: opinion.email, opinion: opinion.opinion.nombre }
 end
