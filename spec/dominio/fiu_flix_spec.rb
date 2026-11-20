@@ -2,13 +2,15 @@ require 'spec_helper'
 require 'date'
 require_relative '../../dominio/fiu_flix'
 require_relative '../../dominio/contenido_data'
+require_relative '../../dominio/repositorios'
+require_relative '../../dominio/usuario'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
 require_relative '../../persistencia/repositorio_calificaciones_pendientes'
 require_relative '../../persistencia/repositorio_calificaciones'
-require_relative '../../adaptadores/proveedor_de_informacion_omdb'
 require_relative '../../persistencia/repositorio_generos'
+require_relative '../../adaptadores/proveedor_de_informacion_omdb'
 
 describe FiuFlix do
   let(:repositorio_contenidos) do
