@@ -4,6 +4,7 @@ require_relative '../../dominio/fiu_flix'
 require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/repositorios'
 require_relative '../../dominio/usuario'
+require_relative '../../dominio/calificacion'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
@@ -240,11 +241,12 @@ describe FiuFlix do
 
   it 'recomienda los contenidos del género según las opiniones de los usuarios' do
     juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
+    ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com', id: 2)
     matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 1))
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:del_genero).with('Acción').and_return([matrix])
-    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
-      .and_return({ 2 => { matrix.imdb_id => 5 } })
+    allow(repositorio_calificaciones).to receive(:de_quienes_calificaron)
+      .and_return([Calificacion.new(usuario: ana, contenido: matrix, puntaje: 5)])
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([])
 
     expect(fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Acción')).to eq [matrix]
@@ -261,7 +263,7 @@ describe FiuFlix do
     juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:del_genero).and_return([])
-    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron).and_return({})
+    allow(repositorio_calificaciones).to receive(:de_quienes_calificaron).and_return([])
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([])
 
     fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'ACCIÓN')

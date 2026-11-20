@@ -33,9 +33,9 @@ class Opiniones
   def recomendacion_por_genero(usuario, genero)
     contenidos = @repositorio_contenidos.del_genero(genero)
     imdb_ids = contenidos.map(&:imdb_id)
-    puntajes = @repositorio_calificaciones.puntajes_de_quienes_calificaron(imdb_ids)
+    calificaciones = @repositorio_calificaciones.de_quienes_calificaron(imdb_ids)
     RecomendacionPorGenero.new(
-      contenidos:, opiniones: OpinionesDeLaComunidad.new(puntajes).opiniones,
+      contenidos:, opiniones: OpinionesDeLaComunidad.new(calificaciones).opiniones,
       imdb_ids_vistos: @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
     ).contenidos_recomendados
   end

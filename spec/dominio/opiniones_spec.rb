@@ -5,6 +5,7 @@ require_relative '../../dominio/repositorios'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/pelicula'
 require_relative '../../dominio/contenido_data'
+require_relative '../../dominio/calificacion'
 require_relative '../../persistencia/repositorio_calificaciones'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_visualizaciones'
@@ -17,8 +18,9 @@ describe Opiniones do
   end
   let(:matrix) { Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 1)) }
   let(:repositorio_calificaciones) do
-    instance_double(RepositorioCalificaciones,
-                    puntajes_de_quienes_calificaron: {2 => {matrix.imdb_id => 5}})
+    ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com', id: 2)
+    calificacion = Calificacion.new(usuario: ana, contenido: matrix, puntaje: 5)
+    instance_double(RepositorioCalificaciones, de_quienes_calificaron: [calificacion])
   end
   let(:repositorio_contenidos) do
     instance_double(RepositorioContenidos, del_genero: [matrix])
@@ -49,7 +51,7 @@ describe Opiniones do
     expect(opiniones.recomendacion_por_genero(usuario, 'Acción')).to eq [matrix]
     expect(repositorio_contenidos).to have_received(:del_genero).with('Acción')
     expect(repositorio_visualizaciones).to have_received(:imdb_ids_vistos).with(usuario_id: 1)
-    expect(repositorio_calificaciones).to have_received(:puntajes_de_quienes_calificaron)
+    expect(repositorio_calificaciones).to have_received(:de_quienes_calificaron)
       .with([matrix.imdb_id])
   end
 
