@@ -1,0 +1,38 @@
+require 'spec_helper'
+require_relative '../../dominio/generos'
+require_relative '../../persistencia/repositorio_generos'
+
+describe Generos do
+  let(:repositorio_generos) do
+    instance_double(RepositorioGeneros, habilitados: %w[Acción Drama], save: nil,
+                                        existe_nombre?: false)
+  end
+  let(:generos) { described_class.new(repositorio_generos) }
+
+  it 'devuelve los géneros habilitados' do
+    expect(generos.habilitados).to eq %w[Acción Drama]
+  end
+
+  it 'reconoce un género habilitado sin importar mayúsculas' do
+    expect(generos.configurado('ACCIÓN')).to eq 'Acción'
+  end
+
+  it 'rechaza un género que no está habilitado' do
+    expect { generos.configurado('Comedia') }.to raise_error(GeneroNoConfiguradoError)
+  end
+
+  it 'habilita un género nuevo' do
+    expect(generos.habilitar('Comedia')).to eq 'Comedia'
+    expect(repositorio_generos).to have_received(:save).with('Comedia')
+  end
+
+  it 'rechaza habilitar un género sin nombre' do
+    expect { generos.habilitar(' ') }.to raise_error(NombreDeGeneroObligatorioError)
+  end
+
+  it 'rechaza habilitar un género ya registrado' do
+    allow(repositorio_generos).to receive(:existe_nombre?).with('Drama').and_return(true)
+
+    expect { generos.habilitar('Drama') }.to raise_error(GeneroYaRegistradoError)
+  end
+end
