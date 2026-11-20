@@ -18,11 +18,6 @@ class RepositorioContenidos < AbstractRepository
     !dataset.where(imdb_id:).empty? || !DB[:capitulos].where(imdb_id:).empty?
   end
 
-  def buscar_miniserie_por_data(contenido_data)
-    fila = dataset_de_contenido('miniserie', contenido_data).first
-    fila ? load_object(fila) : nil
-  end
-
   def buscar_miniseries_por_imdb_id(imdb_id) = load_collection(dataset.where(tipo: 'miniserie',
                                                                              imdb_id:).all)
 
