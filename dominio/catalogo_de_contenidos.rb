@@ -45,6 +45,13 @@ class CatalogoDeContenidos
     cargar_capitulo(serie, capitulo_data, numero:, temporada:)
   end
 
+  def buscar(imdb_id)
+    contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
+    raise ContenidoInexistenteError if contenido.nil?
+
+    contenido
+  end
+
   private
 
   def validar_generos(contenido_data)

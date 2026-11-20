@@ -167,4 +167,18 @@ describe CatalogoDeContenidos do
     expect { catalogo.cargar_serie(data_de_dark) }.to raise_error(ImdbIdYaRegistradoError)
     expect(repositorio_contenidos).not_to have_received(:save)
   end
+
+  it 'busca un contenido por su imdb id' do
+    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt0133093')
+                                                                 .and_return(matrix)
+
+    expect(catalogo.buscar('tt0133093')).to eq matrix
+  end
+
+  it 'rechaza buscar un contenido que no está cargado' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt9999999').and_return(nil)
+
+    expect { catalogo.buscar('tt9999999') }.to raise_error(ContenidoInexistenteError)
+  end
 end
