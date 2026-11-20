@@ -178,3 +178,11 @@ class GeneroYaRegistradoError < ErrorDeDominio
     super('El género ya se encuentra registrado')
   end
 end
+
+class DatosFaltantesVisualizacionError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La visualización necesita un usuario y un contenido'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
