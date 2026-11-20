@@ -23,7 +23,7 @@ describe Opiniones do
     instance_double(RepositorioCalificaciones, de_quienes_calificaron: [calificacion])
   end
   let(:repositorio_contenidos) do
-    instance_double(RepositorioContenidos, del_genero: [matrix])
+    instance_double(RepositorioContenidos, del_genero: [matrix], buscar_por_imdb_id: matrix)
   end
   let(:repositorio_visualizaciones) do
     instance_double(RepositorioVisualizaciones, imdb_ids_vistos: [])
@@ -31,8 +31,7 @@ describe Opiniones do
   let(:repositorios) do
     instance_double(Repositorios, calificaciones: repositorio_calificaciones,
                                   contenidos: repositorio_contenidos,
-                                  visualizaciones: repositorio_visualizaciones,
-                                  usuarios: instance_double('RepositorioUsuarios'))
+                                  visualizaciones: repositorio_visualizaciones)
   end
   let(:opiniones) { described_class.new(repositorios) }
 
@@ -60,5 +59,20 @@ describe Opiniones do
       .with(usuario_id: 1).and_return([matrix.imdb_id])
 
     expect(opiniones.recomendacion_por_genero(usuario, 'Acción')).to be_empty
+  end
+
+  it 'da la opinión de cada usuario que calificó un contenido' do
+    expect(opiniones.de_los_usuarios_sobre(matrix.imdb_id)).to eq [
+      OpinionDeUsuario.new(email: 'ana@mail.com', opinion: Opinion::SUPER_LIKE)
+    ]
+    expect(repositorio_calificaciones).to have_received(:de_quienes_calificaron)
+      .with([matrix.imdb_id])
+  end
+
+  it 'rechaza las opiniones sobre un contenido inexistente' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt9999999').and_return(nil)
+
+    expect { opiniones.de_los_usuarios_sobre('tt9999999') }
+      .to raise_error(ContenidoInexistenteError)
   end
 end

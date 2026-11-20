@@ -272,22 +272,12 @@ describe FiuFlix do
       .to eq :informacion_de_matrix
   end
 
-  it 'da la opinión de cada usuario que calificó el contenido' do
-    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
-      .with(['tt0133093']).and_return(7 => { 'tt0133093' => 5 })
-    allow(repositorio_usuarios).to receive(:emails_por_id).with([7])
-                                                          .and_return(7 => 'juan@mail.com')
+  it 'pide a Opiniones las opiniones de los usuarios sobre un contenido' do
+    consulta = instance_double(Opiniones, de_los_usuarios_sobre: :opiniones)
+    allow(Opiniones).to receive(:new).with(repositorios).and_return(consulta)
 
-    expect(fiu_flix.opiniones_de_los_usuarios_sobre('tt0133093')).to eq [
-      OpinionDeUsuario.new(email: 'juan@mail.com', opinion: Opinion::SUPER_LIKE)
-    ]
-  end
-
-  it 'rechaza las opiniones sobre un contenido inexistente' do
-    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt9999999').and_return(nil)
-
-    expect { fiu_flix.opiniones_de_los_usuarios_sobre('tt9999999') }
-      .to raise_error(ContenidoInexistenteError)
+    expect(fiu_flix.opiniones_de_los_usuarios_sobre('tt0133093')).to eq :opiniones
+    expect(consulta).to have_received(:de_los_usuarios_sobre).with('tt0133093')
   end
 
   it 'habilita un género nuevo' do

@@ -2,12 +2,10 @@ require_relative 'escala_de_opiniones'
 require_relative 'opinion_sobre_contenido'
 require_relative 'opiniones_de_la_comunidad'
 require_relative 'recomendacion_por_genero'
-require_relative 'opinion_de_usuario'
 
 class Opiniones
   def initialize(repositorios)
     @repositorio_calificaciones = repositorios.calificaciones
-    @repositorio_usuarios = repositorios.usuarios
     @repositorio_contenidos = repositorios.contenidos
     @repositorio_visualizaciones = repositorios.visualizaciones
   end
@@ -22,12 +20,8 @@ class Opiniones
   def de_los_usuarios_sobre(imdb_id)
     raise ContenidoInexistenteError if @repositorio_contenidos.buscar_por_imdb_id(imdb_id).nil?
 
-    calificaciones = @repositorio_calificaciones.puntajes_de_quienes_calificaron([imdb_id])
-    emails = @repositorio_usuarios.emails_por_id(calificaciones.keys)
-    calificaciones.map do |usuario_id, puntajes|
-      opinion = EscalaDeOpiniones.new(puntajes.values).opinion_de(puntajes[imdb_id])
-      OpinionDeUsuario.new(email: emails[usuario_id], opinion:)
-    end
+    calificaciones = @repositorio_calificaciones.de_quienes_calificaron([imdb_id])
+    OpinionesDeLaComunidad.new(calificaciones).de_los_usuarios_sobre(imdb_id)
   end
 
   def recomendacion_por_genero(usuario, genero)
