@@ -29,7 +29,7 @@ class FiuFlix
   end
 
   def registrar_usuario(telegram_id:, email:)
-    PadronDeUsuarios.new(@repositorio_usuarios).registrar(Usuario.new(telegram_id:, email:))
+    padron.registrar(Usuario.new(telegram_id:, email:))
   end
 
   def usuario_de_telegram(telegram_id)
@@ -37,7 +37,7 @@ class FiuFlix
   end
 
   def novedades_semanales(telegram_id)
-    usuario_registrado_de_telegram(telegram_id)
+    padron.registrado_de_telegram(telegram_id)
 
     desde = @proveedor_de_fecha.fecha_actual - DIAS_DE_NOVEDADES
     @repositorio_contenidos.contenidos_cargados_desde(desde)
@@ -63,7 +63,7 @@ class FiuFlix
   end
 
   def calificar(telegram_id:, imdb_id:, puntaje:)
-    usuario = usuario_registrado_de_telegram(telegram_id)
+    usuario = padron.registrado_de_telegram(telegram_id)
 
     contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
     raise ContenidoInexistenteError if contenido.nil?
@@ -83,7 +83,7 @@ class FiuFlix
   def opiniones_de_los_usuarios_sobre(imdb_id) = opiniones.de_los_usuarios_sobre(imdb_id)
 
   def recomendacion_por_genero(telegram_id:, genero:)
-    usuario = usuario_registrado_de_telegram(telegram_id)
+    usuario = padron.registrado_de_telegram(telegram_id)
     opiniones.recomendacion_por_genero(usuario, generos.configurado(genero))
   end
 
@@ -96,13 +96,6 @@ class FiuFlix
   def habilitar_genero(nombre) = generos.habilitar(nombre)
 
   private
-
-  def usuario_registrado_de_telegram(telegram_id)
-    usuario = usuario_de_telegram(telegram_id)
-    raise CuentaNoRegistradaError if usuario.nil?
-
-    usuario
-  end
 
   def catalogo
     CatalogoDeContenidos.new(repositorio_contenidos: @repositorio_contenidos,
@@ -127,5 +120,9 @@ class FiuFlix
 
   def informacion_de_contenidos
     InformacionDeContenidos.new(@repositorios, @proveedor_de_informacion)
+  end
+
+  def padron
+    PadronDeUsuarios.new(@repositorio_usuarios)
   end
 end
