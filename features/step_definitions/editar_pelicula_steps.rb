@@ -77,3 +77,35 @@ Entonces('la película con imdb id {string} debería quedar con título {string}
     fecha_alta: Date.parse(@pelicula_original.fetch('fecha_alta'))
   )
 end
+
+Cuando('corrijo el imdb id de {string} a {string}') do |titulo_original, imdb_id_nuevo|
+  expect(@pelicula_original.fetch('titulo')).to eq titulo_original
+
+  patch "/peliculas/#{@pelicula_original.fetch('imdb_id')}",
+        { imdb_id: imdb_id_nuevo }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la película {string} debería tener el imdb id {string}') do |titulo, imdb_id|
+  expect(last_response.status).to eq 200
+  expect(@pelicula_original.fetch('titulo')).to eq titulo
+
+  respuesta = JSON.parse(last_response.body)
+  %w[id titulo anio generos directores fecha_alta].each do |campo|
+    expect(respuesta.fetch(campo)).to eq @pelicula_original.fetch(campo)
+  end
+  expect(respuesta.fetch('imdb_id')).to eq imdb_id
+
+  repositorio = RepositorioContenidos.new
+  guardada = repositorio.buscar_por_imdb_id(imdb_id)
+  expect(guardada).to have_attributes(
+    id: @pelicula_original.fetch('id'),
+    imdb_id:,
+    titulo:,
+    anio: @pelicula_original.fetch('anio'),
+    generos: @pelicula_original.fetch('generos'),
+    directores: @pelicula_original.fetch('directores'),
+    fecha_alta: Date.parse(@pelicula_original.fetch('fecha_alta'))
+  )
+  expect(repositorio.buscar_por_imdb_id(@pelicula_original.fetch('imdb_id'))).to be_nil
+end
