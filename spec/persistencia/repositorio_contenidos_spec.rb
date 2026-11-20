@@ -174,9 +174,8 @@ describe 'RepositorioContenidos', :integration do
         usuario_id: juan_id, imdb_id: original, created_on: fecha_creacion
       )
     }
-    otra_visualizacion = DB[:visualizaciones].insert(
-      usuario_id: juan_id, imdb_id: chernobyl.imdb_id
-    )
+    otra_visualizacion = DB[:visualizaciones].insert(usuario_id: juan_id,
+                                                     imdb_id: chernobyl.imdb_id)
 
     repositorio.actualizar_pelicula(pelicula_con_imdb_id(matrix, 'tt9999999'))
 

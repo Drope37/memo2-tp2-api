@@ -58,7 +58,10 @@ class RepositorioContenidos < AbstractRepository
       imdb_id_anterior = fila.get(:imdb_id)
       campos = changeset(pelicula).slice(:imdb_id, :titulo, :anio, :generos, :directores)
       fila.update(campos.merge(updated_on: Date.today))
-      actualizar_referencias(imdb_id_anterior, pelicula.imdb_id) if imdb_id_anterior != pelicula.imdb_id
+      if imdb_id_anterior != pelicula.imdb_id
+        actualizar_referencias(imdb_id_anterior,
+                               pelicula.imdb_id)
+      end
     end
     pelicula
   end

@@ -230,8 +230,8 @@ describe CatalogoDeContenidos do
 
     expect(repositorio_contenidos).to receive(:actualizar_pelicula).with(
       have_attributes(
-        imdb_id: 'tt9999999', titulo: 'Matrix', anio: 1999, generos: ['Acción'], directores: ['Wachowski'],
-        fecha_alta: Date.new(2026, 11, 5)
+        imdb_id: 'tt9999999', titulo: 'Matrix', anio: 1999, generos: ['Acción'],
+        directores: ['Wachowski'], fecha_alta: Date.new(2026, 11, 5)
       )
     )
 
