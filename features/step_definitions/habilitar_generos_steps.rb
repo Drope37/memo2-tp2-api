@@ -60,3 +60,23 @@ Entonces('{string} y {string} deberían aparecer en los géneros habilitados') d
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to include(primero, segundo)
 end
+
+Cuando('habilito a la vez {string}, un género sin nombre y {string}') do |primero, tercero|
+  post '/generos', [{ nombre: primero }, {}, { nombre: tercero }].to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+  @respuesta_habilitacion = last_response
+end
+
+Entonces('debería recibir la confirmación de {string} y {string} en las posiciones primera y tercera') do |primero, tercero|
+  expect(@respuesta_habilitacion.status).to eq 200
+  resultados = JSON.parse(@respuesta_habilitacion.body)
+  expect(resultados.size).to eq 3
+  expect(resultados[0]).to eq('nombre' => primero)
+  expect(resultados[2]).to eq('nombre' => tercero)
+end
+
+Entonces('debería recibir un error de nombre de género obligatorio para el segundo') do
+  expect(JSON.parse(@respuesta_habilitacion.body)[1]).to eq(
+    'error' => 'El nombre del género es obligatorio'
+  )
+end

@@ -42,11 +42,12 @@ Característica: Habilitar géneros
       Cuando habilito a la vez los géneros "Comedia" y "Terror"
       Entonces debería recibir la confirmación de "Comedia" y "Terror" en ese orden
       Y "Comedia" y "Terror" deberían aparecer en los géneros habilitados
-    @wip
+
     Escenario: HG7 - Habilitar a la vez géneros válidos y uno sin nombre
       Cuando habilito a la vez "Comedia", un género sin nombre y "Terror"
-      Entonces "Comedia" y "Terror" deberían aparecer en los géneros habilitados
+      Entonces debería recibir la confirmación de "Comedia" y "Terror" en las posiciones primera y tercera
       Y debería recibir un error de nombre de género obligatorio para el segundo
+      Y "Comedia" y "Terror" deberían aparecer en los géneros habilitados
     @wip
     Escenario: HG8 - Habilitar a la vez un género nuevo y uno que ya existe
       Cuando habilito a la vez los géneros "Comedia" y "Drama"
