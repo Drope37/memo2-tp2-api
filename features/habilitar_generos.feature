@@ -48,11 +48,12 @@ Característica: Habilitar géneros
       Entonces debería recibir la confirmación de "Comedia" y "Terror" en las posiciones primera y tercera
       Y debería recibir un error de nombre de género obligatorio para el segundo
       Y "Comedia" y "Terror" deberían aparecer en los géneros habilitados
-    @wip
+
     Escenario: HG8 - Habilitar a la vez un género nuevo y uno que ya existe
       Cuando habilito a la vez los géneros "Comedia" y "Drama"
-      Entonces "Comedia" debería aparecer en los géneros habilitados
-      Y debería recibir un error de género repetido para "Drama"
+      Entonces debería recibir la confirmación de "Comedia" para el primero
+      Y debería recibir un error de género repetido para el segundo
+      Y solo "Comedia" debería agregarse a los géneros habilitados
 
   Regla: Dos géneros iguales dentro del mismo lote, sin distinguir mayúsculas, cuentan como repetidos
     @wip

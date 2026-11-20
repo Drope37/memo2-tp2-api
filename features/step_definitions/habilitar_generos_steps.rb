@@ -80,3 +80,24 @@ Entonces('debería recibir un error de nombre de género obligatorio para el seg
     'error' => 'El nombre del género es obligatorio'
   )
 end
+
+Entonces('debería recibir la confirmación de {string} para el primero') do |nombre|
+  expect(@respuesta_habilitacion.status).to eq 200
+  resultados = JSON.parse(@respuesta_habilitacion.body)
+  expect(resultados.size).to eq 2
+  expect(resultados[0]).to eq('nombre' => nombre)
+end
+
+Entonces('debería recibir un error de género repetido para el segundo') do
+  expect(JSON.parse(@respuesta_habilitacion.body)[1]).to eq(
+    'error' => 'El género ya se encuentra registrado'
+  )
+end
+
+Entonces('solo {string} debería agregarse a los géneros habilitados') do |nombre|
+  get '/generos'
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to contain_exactly(
+    'Acción', 'Ciencia ficción', 'Drama', 'Romance', nombre
+  )
+end
