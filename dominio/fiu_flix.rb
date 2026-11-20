@@ -61,11 +61,7 @@ class FiuFlix
 
   def calificar(telegram_id:, imdb_id:, puntaje:)
     usuario = padron.registrado_de_telegram(telegram_id)
-
-    contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
-    raise ContenidoInexistenteError if contenido.nil?
-
-    pedidos_de_calificacion.calificar(usuario, contenido, puntaje)
+    pedidos_de_calificacion.calificar(usuario, catalogo.buscar(imdb_id), puntaje)
   end
 
   def pendientes_sin_preguntar = pedidos_de_calificacion.sin_preguntar
