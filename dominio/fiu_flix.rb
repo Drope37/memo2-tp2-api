@@ -84,13 +84,7 @@ class FiuFlix
 
   def recomendacion_por_genero(telegram_id:, genero:)
     usuario = usuario_registrado_de_telegram(telegram_id)
-
-    genero_configurado = generos_habilitados.find do |configurado|
-      configurado.casecmp?(genero.to_s)
-    end
-    raise GeneroNoConfiguradoError if genero_configurado.nil?
-
-    opiniones.recomendacion_por_genero(usuario, genero_configurado)
+    opiniones.recomendacion_por_genero(usuario, generos.configurado(genero))
   end
 
   def informacion_de_contenido(titulo:,
