@@ -14,6 +14,8 @@ class RepositorioUsuarios < AbstractRepository
     fila && load_object(fila)
   end
 
+  def buscar_por_ids(ids) = load_collection(dataset.where(id: ids).all)
+
   def emails_por_id(ids)
     dataset.where(id: ids).select_map(%i[id email]).to_h
   end

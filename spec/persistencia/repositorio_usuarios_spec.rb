@@ -48,4 +48,12 @@ describe 'RepositorioUsuarios', :integration do
     expect(repositorio.emails_por_id([juan.id, beto.id]))
       .to eq(juan.id => 'juan@mail.com', beto.id => 'beto@mail.com')
   end
+
+  it 'busca varios usuarios por sus ids' do
+    ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com')
+    [juan, ana].each { |usuario| repositorio.save(usuario) }
+
+    expect(repositorio.buscar_por_ids([juan.id, ana.id]).map(&:email))
+      .to contain_exactly('juan@mail.com', 'ana@mail.com')
+  end
 end
