@@ -53,8 +53,8 @@ class RepositorioContenidos < AbstractRepository
   def buscar_serie_de_un_capitulo(imdb_id) = de_un_capitulo('serie', imdb_id)
 
   def actualizar_pelicula(pelicula)
-    dataset.where(id: pelicula.id, tipo: 'pelicula').update(titulo: pelicula.titulo,
-                                                            updated_on: Date.today)
+    campos = changeset(pelicula).slice(:titulo, :anio, :generos, :directores)
+    dataset.where(id: pelicula.id, tipo: 'pelicula').update(campos.merge(updated_on: Date.today))
     pelicula
   end
 

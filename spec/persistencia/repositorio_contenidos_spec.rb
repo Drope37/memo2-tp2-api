@@ -113,6 +113,25 @@ describe 'RepositorioContenidos', :integration do
     expect(actualizada.titulo).to eq 'Matrix corregida'
   end
 
+  it 'actualiza varios datos sin cambiar el id ni la fecha de alta' do
+    repositorio.save(matrix)
+
+    datos_corregidos = ContenidoData.new(
+      imdb_id: matrix.imdb_id, titulo: 'Matrix corregida',
+      generos: %w[Drama Acción], anio: 2000, directores: ['Lana Wachowski']
+    )
+    editada = Pelicula.new(
+      contenido_data: datos_corregidos, fecha_alta: matrix.fecha_alta, id: matrix.id
+    )
+
+    repositorio.actualizar_pelicula(editada)
+    expect(repositorio.find(matrix.id)).to have_attributes(
+      id: matrix.id, imdb_id: matrix.imdb_id, titulo: 'Matrix corregida',
+      generos: %w[Drama Acción], anio: 2000, directores: ['Lana Wachowski'],
+      fecha_alta: matrix.fecha_alta
+    )
+  end
+
   describe 'existe_pelicula?' do
     it 'devuelve true si la película ya existe en el repositorio' do
       repositorio.save(matrix)

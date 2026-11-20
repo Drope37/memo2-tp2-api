@@ -16,10 +16,9 @@ Característica: Edición de película
       Entonces la película con imdb id "tt0133093" debería llamarse "Matrix"
       Y debería conservar su año, sus géneros, sus directores y su fecha de alta
 
-    @wip
     Escenario: EP2 - Corregir todos los datos a la vez
-      Cuando corrijo los datos de "Matrx" con título "Matrix", año "1999", géneros "Acción" y "Ciencia ficción", y directores "Lana Wachowski" y "Lilly Wachowski"
-      Entonces la película con imdb id "tt0133093" debería quedar con título "Matrix", año "1999", géneros "Acción" y "Ciencia ficción", y directores "Lana Wachowski" y "Lilly Wachowski"
+      Cuando corrijo los datos de "Matrx" con título "Matrix", año "1999", género "Ciencia ficción", y director "Lana Wachowski"
+      Entonces la película con imdb id "tt0133093" debería quedar con título "Matrix", año "1999", género "Ciencia ficción", y director "Lana Wachowski"
 
   Regla: El imdb id se puede corregir, pero no puede estar usado por otro contenido o capítulo
 

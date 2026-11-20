@@ -23,15 +23,8 @@ class CatalogoDeContenidos
     pelicula_original = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
     raise ContenidoInexistenteError unless pelicula_original.is_a?(Pelicula)
 
-    datos = ContenidoData.new(
-      imdb_id: pelicula_original.imdb_id,
-      titulo: cambios.fetch(:titulo, pelicula_original.titulo),
-      generos: pelicula_original.generos,
-      anio: pelicula_original.anio,
-      directores: pelicula_original.directores
-    )
     pelicula_editada = Pelicula.new(
-      contenido_data: datos,
+      contenido_data: datos_pelicula_editada(pelicula_original, cambios),
       fecha_alta: pelicula_original.fecha_alta,
       id: pelicula_original.id
     )
@@ -100,5 +93,15 @@ class CatalogoDeContenidos
     return unless @repositorio_contenidos.existe_imdb_id?(contenido_data.imdb_id)
 
     raise ImdbIdYaRegistradoError
+  end
+
+  def datos_pelicula_editada(original, cambios)
+    ContenidoData.new(
+      imdb_id: original.imdb_id,
+      titulo: cambios.fetch(:titulo, original.titulo),
+      generos: cambios.fetch(:generos, original.generos),
+      anio: cambios.fetch(:anio, original.anio),
+      directores: cambios.fetch(:directores, original.directores)
+    )
   end
 end

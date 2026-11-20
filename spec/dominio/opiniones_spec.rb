@@ -40,9 +40,11 @@ describe Opiniones do
       Calificacion.new(usuario:, contenido: instance_double(Pelicula, imdb_id: "tt#{indice}"),
                        puntaje:)
     end
-    allow(repositorio_calificaciones).to receive(:de_usuario).with(usuario).and_return(otras + [Calificacion.new(
-      usuario:, contenido: matrix, puntaje: 4
-    )])
+    allow(repositorio_calificaciones).to receive(:de_usuario).with(usuario)
+                                                             .and_return(otras + [Calificacion.new(
+                                                               usuario:, contenido: matrix,
+                                                               puntaje: 4
+                                                             )])
 
     resultado = opiniones.sobre_contenido(usuario, matrix.imdb_id)
 
