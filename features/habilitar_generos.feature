@@ -37,7 +37,7 @@ Característica: Habilitar géneros
       Entonces la película debería quedar registrada
 
   Regla: Se pueden habilitar varios géneros a la vez: se habilitan los válidos y se informan los que fallan
-    @wip
+
     Escenario: HG6 - Habilitar varios géneros a la vez
       Cuando habilito a la vez los géneros "Comedia" y "Terror"
       Entonces debería recibir la confirmación de "Comedia" y "Terror" en ese orden

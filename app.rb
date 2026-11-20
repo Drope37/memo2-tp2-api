@@ -401,9 +401,15 @@ get '/generos' do
 end
 
 post '/generos' do
-  nombre = fiu_flix.habilitar_genero(@json_body[:nombre])
-  status 201
-  json({ nombre: nombre })
+  if @json_body.is_a?(Array)
+    responder_alta_en_lote(@json_body) do |param|
+      { nombre: fiu_flix.habilitar_genero(param[:nombre]) }
+    end
+  else
+    nombre = fiu_flix.habilitar_genero(@json_body[:nombre])
+    status 201
+    json({ nombre: nombre })
+  end
 rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })
