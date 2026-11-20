@@ -41,3 +41,22 @@ Dado('que habilité el género {string}') do |nombre|
   post '/generos', { nombre: nombre }.to_json, { 'CONTENT_TYPE' => 'application/json' }
   expect(last_response.status).to eq 201
 end
+
+Cuando('habilito a la vez los géneros {string} y {string}') do |primero, segundo|
+  post '/generos', [{ nombre: primero }, { nombre: segundo }].to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+  @respuesta_habilitacion = last_response
+end
+
+Entonces('debería recibir la confirmación de {string} y {string} en ese orden') do |primero, segundo|
+  expect(@respuesta_habilitacion.status).to eq 201
+  expect(JSON.parse(@respuesta_habilitacion.body)).to eq(
+    [{ 'nombre' => primero }, { 'nombre' => segundo }]
+  )
+end
+
+Entonces('{string} y {string} deberían aparecer en los géneros habilitados') do |primero, segundo|
+  get '/generos'
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to include(primero, segundo)
+end

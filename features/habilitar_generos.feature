@@ -40,7 +40,8 @@ Característica: Habilitar géneros
     @wip
     Escenario: HG6 - Habilitar varios géneros a la vez
       Cuando habilito a la vez los géneros "Comedia" y "Terror"
-      Entonces "Comedia" y "Terror" deberían aparecer en los géneros habilitados
+      Entonces debería recibir la confirmación de "Comedia" y "Terror" en ese orden
+      Y "Comedia" y "Terror" deberían aparecer en los géneros habilitados
     @wip
     Escenario: HG7 - Habilitar a la vez géneros válidos y uno sin nombre
       Cuando habilito a la vez "Comedia", un género sin nombre y "Terror"
