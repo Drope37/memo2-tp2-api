@@ -5,6 +5,8 @@ require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/repositorios'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/calificacion'
+require_relative '../../dominio/calificacion_pendiente'
+require_relative '../../dominio/capitulo_data'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
@@ -14,8 +16,9 @@ require_relative '../../persistencia/repositorio_generos'
 require_relative '../../adaptadores/proveedor_de_informacion_omdb'
 
 describe FiuFlix do
+  let(:juan) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1) }
+  let(:matrix) { Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5)) }
   let(:repositorio_contenidos) do
-    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
     instance_double('RepositorioContenidos', save: nil, buscar_por_imdb_id: matrix,
                                              existe_imdb_id?: false)
   end
@@ -63,15 +66,16 @@ describe FiuFlix do
                       anio: 2017, directores: ['Baran bo Odar'])
   end
 
-  it 'guarda la película cargada en el repositorio de contenidos' do
-    pelicula = fiu_flix.cargar_pelicula(data_de_matrix)
-    expect(repositorio_contenidos).to have_received(:save).with(pelicula)
-  end
-
   before do
     allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(false)
     allow(repositorio_contenidos).to receive(:existe_miniserie?).and_return(false)
     allow(repositorio_contenidos).to receive(:existe_serie?).and_return(false)
+  end
+
+  it 'guarda la película cargada en el repositorio de contenidos' do
+    pelicula = fiu_flix.cargar_pelicula(data_de_matrix)
+
+    expect(repositorio_contenidos).to have_received(:save).with(pelicula)
   end
 
   it 'rechaza una película si su género dejó de estar habilitado' do
@@ -89,7 +93,6 @@ describe FiuFlix do
   end
 
   it 'busca al usuario por su cuenta de Telegram en el repositorio de usuarios' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
 
     expect(fiu_flix.usuario_de_telegram(1001)).to eq juan
@@ -101,6 +104,7 @@ describe FiuFlix do
 
   it 'guarda la miniserie cargada en el repositorio de contenidos' do
     miniserie = fiu_flix.cargar_miniserie(data_de_chernobyl)
+
     expect(repositorio_contenidos).to have_received(:save).with(miniserie)
   end
 
@@ -123,9 +127,7 @@ describe FiuFlix do
   end
 
   it 'pide como novedades semanales los contenidos cargados desde hace 7 días' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
-    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 10, 29))
     allow(repositorio_contenidos).to receive(:contenidos_cargados_desde)
       .with(Date.new(2026, 10, 29)).and_return([matrix])
 
@@ -153,8 +155,8 @@ describe FiuFlix do
       .with(data_de_dark.imdb_id).and_return([serie])
     allow(repositorio_contenidos).to receive(:guardar_capitulo)
 
-    capitulo = fiu_flix.cargar_capitulo_de_serie(data_de_dark.imdb_id, capitulo_data, numero: 1,
-                                                                                      temporada: 1)
+    capitulo = fiu_flix.cargar_capitulo_de_serie(data_de_dark.imdb_id, capitulo_data,
+                                                 numero: 1, temporada: 1)
 
     expect(capitulo).to have_attributes(
       imdb_id: 'tt5753856-01x01',
@@ -170,17 +172,15 @@ describe FiuFlix do
   end
 
   it 'registra la visualización del usuario con el mail informado' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
     allow(repositorio_usuarios).to receive(:buscar_por_email).with('juan@mail.com').and_return(juan)
 
     visualizacion = fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt0133093')
 
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
-    expect([visualizacion.usuario.id, visualizacion.imdb_id]).to eq [7, 'tt0133093']
+    expect(visualizacion).to have_attributes(usuario: juan, imdb_id: 'tt0133093')
   end
 
   it 'deja pendiente la calificación al registrar la visualización de una película' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
     allow(repositorio_usuarios).to receive(:buscar_por_email).with('juan@mail.com').and_return(juan)
 
     fiu_flix.registrar_visualizacion(email: 'juan@mail.com', imdb_id: 'tt0133093')
@@ -189,7 +189,6 @@ describe FiuFlix do
   end
 
   it 'registra la calificación de una película' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
 
     fiu_flix.calificar(telegram_id: 1001, imdb_id: 'tt0133093', puntaje: 4)
@@ -205,8 +204,6 @@ describe FiuFlix do
   end
 
   it 'devuelve las calificaciones pendientes sin preguntar' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
-    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
     pendiente = CalificacionPendiente.new(usuario: juan, contenido: matrix)
     allow(repositorio_calificaciones_pendientes).to receive(:sin_preguntar).and_return([pendiente])
 
@@ -214,8 +211,6 @@ describe FiuFlix do
   end
 
   it 'marca una calificación pendiente como preguntada' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
-    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
     pendiente = CalificacionPendiente.new(usuario: juan, contenido: matrix, id: 7)
     allow(repositorio_calificaciones_pendientes).to receive(:find).with(7).and_return(pendiente)
     preguntada_al_guardar = nil
@@ -229,7 +224,6 @@ describe FiuFlix do
   end
 
   it 'consulta la opinión del usuario asociado al mail informado' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7)
     allow(repositorio_usuarios).to receive(:buscar_por_email).with(juan.email).and_return(juan)
     consulta = instance_double(Opiniones, sobre_contenido: :opinion)
     allow(Opiniones).to receive(:new).with(repositorios).and_return(consulta)
@@ -240,9 +234,7 @@ describe FiuFlix do
   end
 
   it 'recomienda los contenidos del género según las opiniones de los usuarios' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
     ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com', id: 2)
-    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 1))
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:del_genero).with('Acción').and_return([matrix])
     allow(repositorio_calificaciones).to receive(:de_quienes_calificaron)
@@ -260,7 +252,6 @@ describe FiuFlix do
   end
 
   it 'reconoce el género pedido sin importar mayúsculas' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:del_genero).and_return([])
     allow(repositorio_calificaciones).to receive(:de_quienes_calificaron).and_return([])
@@ -272,9 +263,7 @@ describe FiuFlix do
   end
 
   it 'pide al proveedor la información del contenido que tiene el título pedido' do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
-    matrix = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
     allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Matrix').and_return([matrix])
     allow(proveedor_de_informacion).to receive(:informacion_de).with('tt0133093')
                                                                .and_return(:informacion_de_matrix)
