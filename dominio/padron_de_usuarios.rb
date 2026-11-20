@@ -14,4 +14,11 @@ class PadronDeUsuarios
     @repositorio_usuarios.save(usuario)
     usuario
   end
+
+  def registrado_de_telegram(telegram_id)
+    usuario = @repositorio_usuarios.buscar_por_telegram_id(telegram_id)
+    raise CuentaNoRegistradaError if usuario.nil?
+
+    usuario
+  end
 end

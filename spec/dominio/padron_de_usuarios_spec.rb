@@ -38,4 +38,15 @@ describe PadronDeUsuarios do
     end.to raise_error(MailYaRegistradoError)
     expect(repositorio_usuarios).not_to have_received(:save)
   end
+
+  it 'devuelve el usuario registrado de una cuenta de Telegram' do
+    usuario = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(usuario)
+
+    expect(padron.registrado_de_telegram(1001)).to eq usuario
+  end
+
+  it 'rechaza una cuenta de Telegram que no está registrada' do
+    expect { padron.registrado_de_telegram(3003) }.to raise_error(CuentaNoRegistradaError)
+  end
 end
