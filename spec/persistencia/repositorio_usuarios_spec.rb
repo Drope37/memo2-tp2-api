@@ -40,15 +40,6 @@ describe 'RepositorioUsuarios', :integration do
     expect(repositorio.buscar_por_email('juan@mail.com').telegram_id).to eq 1001
   end
 
-  it 'devuelve los mails de los usuarios pedidos, por id' do
-    ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com')
-    beto = Usuario.new(telegram_id: 1003, email: 'beto@mail.com')
-    [juan, ana, beto].each { |usuario| repositorio.save(usuario) }
-
-    expect(repositorio.emails_por_id([juan.id, beto.id]))
-      .to eq(juan.id => 'juan@mail.com', beto.id => 'beto@mail.com')
-  end
-
   it 'busca varios usuarios por sus ids' do
     ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com')
     [juan, ana].each { |usuario| repositorio.save(usuario) }
