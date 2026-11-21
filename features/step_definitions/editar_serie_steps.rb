@@ -48,3 +48,28 @@ end
 def atributos_persistidos_de_edicion(datos)
   datos.transform_keys(&:to_sym).merge(fecha_alta: Date.iso8601(datos.fetch('fecha_alta')))
 end
+
+Cuando('corrijo estos datos de la serie {string}:') do |titulo, tabla|
+  expect(@serie_original.fetch('titulo')).to eq titulo
+  datos = tabla.rows_hash
+
+  @cambios_serie = {
+    titulo: datos.fetch('titulo'),
+    anio: datos.fetch('anio').to_i,
+    generos: datos.fetch('generos').split(';').map(&:strip),
+    directores: datos.fetch('directores').split(';').map(&:strip)
+  }
+
+  patch "/series/#{@serie_original.fetch('imdb_id')}",
+        @cambios_serie.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la serie debería tener los datos corregidos') do
+  expect(last_response.status).to eq 200
+
+  esperado = @serie_original.except('capitulos').merge(@cambios_serie.transform_keys(&:to_s))
+  expect(JSON.parse(last_response.body).except('capitulos')).to eq esperado
+
+  guardada = RepositorioContenidos.new.find(@serie_original.fetch('id'))
+  expect(guardada).to have_attributes(atributos_persistidos_de_edicion(esperado))
+end

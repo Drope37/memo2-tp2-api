@@ -16,10 +16,13 @@ Característica: Edición de serie
       Entonces la serie debería llamarse "Dark" y conservar sus demás datos
       Y debería conservar el capítulo 1 de la temporada 1
 
-    @wip
-    Escenario: ES2 - Corregir todos los datos de la serie a la vez
-      Cuando corrijo los datos de "Drak" con título "Dark", año "2017", géneros "Ciencia ficción" y "Drama", y directores "Baran bo Odar" y "Jantje Friese"
-      Entonces la serie debería quedar con título "Dark", año "2017", géneros "Ciencia ficción" y "Drama", y directores "Baran bo Odar" y "Jantje Friese"
+    Escenario: ES2 - Corregir varios datos de la serie a la vez
+      Cuando corrijo estos datos de la serie "Drak":
+        | titulo     | Dark                        |
+        | anio       | 2017                        |
+        | generos    | Ciencia ficción; Drama      |
+        | directores | Baran bo Odar; Jantje Friese |
+      Entonces la serie debería tener los datos corregidos
       Y debería conservar el capítulo 1 de la temporada 1
 
     @wip
