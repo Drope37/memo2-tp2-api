@@ -191,6 +191,36 @@ Cuando('corrijo el imdb id de la miniserie {string} a {string}') do |titulo, nue
         { 'CONTENT_TYPE' => 'application/json' }
 end
 
+Dado('que {string} vio el único capítulo de esa miniserie') do |email|
+  informar_visualizacion(email, @capitulo_original.fetch('imdb_id'))
+  expect(last_response.status).to eq 201
+
+  usuario = RepositorioUsuarios.new.buscar_por_email(email)
+  pendientes = RepositorioCalificacionesPendientes.new
+  expect(pendientes.existe?(usuario_id: usuario.id, imdb_id: @miniserie_original.fetch('imdb_id')))
+    .to be true
+end
+
+Entonces('la miniserie debería tener el imdb id {string}') do |imdb_id|
+  expect(last_response.status).to eq 200
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.except('capitulos')).to eq(@miniserie_original.except('capitulos')
+                                                              .merge('imdb_id' => imdb_id))
+
+  repositorio = RepositorioContenidos.new
+  expect(repositorio.find(@miniserie_original.fetch('id')).imdb_id).to eq imdb_id
+  expect(repositorio.buscar_por_imdb_id(@miniserie_original.fetch('imdb_id'))).to be_nil
+end
+
+Entonces('la calificación pendiente de {string} debería quedar asociada al nuevo imdb id') do |email|
+  usuario = RepositorioUsuarios.new.buscar_por_email(email)
+  pendientes = RepositorioCalificacionesPendientes.new
+  imdb_id_nuevo = JSON.parse(last_response.body).fetch('imdb_id')
+  expect(pendientes.existe?(usuario_id: usuario.id, imdb_id: imdb_id_nuevo)).to be true
+  expect(pendientes.existe?(usuario_id: usuario.id, imdb_id: @miniserie_original.fetch('imdb_id')))
+    .to be false
+end
+
 Cuando('corrijo el título de una miniserie que no existe') do
   imdb_id_inexistente = 'tt9999999'
   repositorio = RepositorioContenidos.new
