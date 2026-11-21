@@ -76,3 +76,34 @@ Característica: Pedido de información sobre un contenido
       Dado que la cuenta de Telegram "3003" no está registrada
       Cuando pido información de "Matrix" desde la cuenta de Telegram "3003"
       Entonces debería recibir un mensaje de error de usuario no registrado
+
+  Regla: La información incluye el póster que tiene OMDb
+
+    @wip
+    Escenario: IC11 - Pedir información de un contenido con póster
+      Dado que OMDb tiene información de "tt0133093" con póster
+      Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"
+      Entonces debería recibir el póster que OMDb tiene de "tt0133093"
+      Y debería recibir el título, el año, el director, los actores, la sinopsis y el puntaje de IMDb que OMDb tiene de "tt0133093"
+
+    @wip
+    Escenario: IC12 - Pedir información de un contenido sin póster
+      Dado que OMDb tiene información de "tt0133093" sin póster
+      Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"
+      Entonces debería recibir el título, el año, el director, los actores, la sinopsis y el puntaje de IMDb que OMDb tiene de "tt0133093"
+      Y no debería recibir un póster
+
+  Regla: La sinopsis se muestra en español
+
+    @wip
+    Escenario: IC13 - La sinopsis se muestra traducida
+      Dado que OMDb tiene información de "tt0133093" con la sinopsis en inglés
+      Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"
+      Entonces debería recibir la sinopsis traducida al español
+
+    @wip
+    Escenario: IC14 - Si la traducción falla, la sinopsis se muestra en inglés
+      Dado que OMDb tiene información de "tt0133093" con la sinopsis en inglés
+      Y que el servicio de traducción no responde
+      Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"
+      Entonces debería recibir la sinopsis en inglés, como la tiene OMDb
