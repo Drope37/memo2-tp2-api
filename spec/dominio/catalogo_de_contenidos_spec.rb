@@ -381,4 +381,32 @@ describe CatalogoDeContenidos do
       catalogo.editar_miniserie('tt9999999', { titulo: 'Nuevo título' })
     end.to raise_error(ContenidoInexistenteError)
   end
+
+  it 'corrige el título de una serie y conserva sus demas datos y capítulos' do
+    fecha_alta = Date.new(2026, 11, 5)
+    datos_capitulo = CapituloData.new(imdb_id: 'tt5753903', titulo: 'Capítulo 1', anio: 2016,
+                                      directores: ['Baran Odar'])
+    capitulo = Capitulo.new(capitulo_data: datos_capitulo, numero: 1, temporada: 1,
+                            fecha_alta:, id: 11)
+    serie_original = Serie.new(contenido_data: data_de_dark, fecha_alta:,
+                               capitulos: [capitulo], id: 7)
+
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with(serie_original.imdb_id).and_return(serie_original)
+
+    expect(repositorio_contenidos).to receive(:actualizar_contenido).with(
+      have_attributes(
+        id: 7, imdb_id: serie_original.imdb_id, titulo: 'Dark corregida',
+        anio: serie_original.anio, generos: serie_original.generos,
+        directores: serie_original.directores, fecha_alta: serie_original.fecha_alta,
+        capitulos: [capitulo]
+      ),
+      campos: [:titulo]
+    ) { |editada, **| editada }
+
+    serie_editada = catalogo.editar_serie(serie_original.imdb_id,
+                                          { titulo: 'Dark corregida' })
+    expect(serie_editada.titulo).to eq 'Dark corregida'
+    expect(serie_editada.capitulos).to eq [capitulo]
+  end
 end

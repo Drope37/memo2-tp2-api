@@ -47,6 +47,10 @@ class CatalogoDeContenidos
     guardar(Serie.new(contenido_data:, fecha_alta: hoy))
   end
 
+  def editar_serie(imdb_id, cambios)
+    editar_contenido(imdb_id, cambios, tipo: Serie)
+  end
+
   def cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
     miniserie = @repositorio_contenidos.buscar_miniseries_por_imdb_id(miniserie_imdb_id).first
     cargar_capitulo(miniserie, capitulo_data, numero:, temporada: 1)

@@ -11,7 +11,6 @@ Característica: Edición de serie
 
   Regla: Se pueden corregir los datos de la serie, sin perder sus capítulos
 
-    @wip
     Escenario: ES1 - Corregir el título de la serie
       Cuando corrijo el título de la serie "Drak" a "Dark"
       Entonces la serie debería llamarse "Dark" y conservar sus demás datos

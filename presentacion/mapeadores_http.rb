@@ -17,7 +17,9 @@ def miniserie_a_json(miniserie)
 end
 
 def serie_a_json(serie)
-  contenido_a_json(serie).merge(capitulos: serie.capitulos)
+  contenido_a_json(serie).merge(
+    capitulos: serie.capitulos.map { |capitulo| capitulo_de_serie_a_json(capitulo) }
+  )
 end
 
 def usuario_a_json(usuario)
