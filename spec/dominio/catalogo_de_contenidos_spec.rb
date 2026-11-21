@@ -237,4 +237,16 @@ describe CatalogoDeContenidos do
 
     catalogo.editar_pelicula('tt0133093', { imdb_id: 'tt9999999' })
   end
+
+  it 'rechaza cambiar el imdb id de una película a uno ya registrado' do
+    original = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5),
+                            id: 7)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with('tt0133093').and_return(original)
+    allow(repositorio_contenidos).to receive(:existe_imdb_id?)
+      .with('tt9999999').and_return(true)
+
+    expect { catalogo.editar_pelicula('tt0133093', { imdb_id: 'tt9999999' }) }
+      .to raise_error(ImdbIdYaRegistradoError)
+  end
 end

@@ -25,12 +25,12 @@ Característica: Edición de película
     Escenario: EP3 - Corregir el imdb id
       Cuando corrijo el imdb id de "Matrx" a "tt9999999"
       Entonces la película "Matrx" debería tener el imdb id "tt9999999"
-
     @wip
     Escenario: EP4 - Usar el imdb id de otro contenido
       Dado que está cargada la película "Duro de matar" con imdb id "tt0095016"
       Cuando corrijo el imdb id de "Matrx" a "tt0095016"
       Entonces debería recibir un mensaje de error de imdb id ya registrado
+      Y el catálogo debería quedar igual que antes de editar
 
   Regla: Los géneros tienen que estar habilitados
 

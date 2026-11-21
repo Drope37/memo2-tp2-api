@@ -28,6 +28,11 @@ class CatalogoDeContenidos
       fecha_alta: pelicula_original.fecha_alta,
       id: pelicula_original.id
     )
+
+    if pelicula_editada.imdb_id != pelicula_original.imdb_id
+      validar_imdb_id_libre(pelicula_editada.contenido_data)
+    end
+
     @repositorio_contenidos.actualizar_pelicula(pelicula_editada)
     pelicula_editada
   end

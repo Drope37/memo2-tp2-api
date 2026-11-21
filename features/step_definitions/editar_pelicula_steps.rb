@@ -80,6 +80,7 @@ end
 
 Cuando('corrijo el imdb id de {string} a {string}') do |titulo_original, imdb_id_nuevo|
   expect(@pelicula_original.fetch('titulo')).to eq titulo_original
+  @contenidos_antes = DB[:contenidos].order(:id).all
 
   patch "/peliculas/#{@pelicula_original.fetch('imdb_id')}",
         { imdb_id: imdb_id_nuevo }.to_json,
@@ -108,4 +109,8 @@ Entonces('la película {string} debería tener el imdb id {string}') do |titulo,
     fecha_alta: Date.parse(@pelicula_original.fetch('fecha_alta'))
   )
   expect(repositorio.buscar_por_imdb_id(@pelicula_original.fetch('imdb_id'))).to be_nil
+end
+
+Entonces('el catálogo debería quedar igual que antes de editar') do
+  expect(DB[:contenidos].order(:id).all).to eq @contenidos_antes
 end
