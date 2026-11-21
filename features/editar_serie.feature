@@ -61,7 +61,6 @@ Característica: Edición de serie
 
   Regla: Los imdb ids no pueden estar usados por otro contenido o capítulo
 
-    @wip
     Escenario: ES9 - Usar en un capítulo el imdb id de otro contenido
       Dado que está cargada la película "Duro de matar" con imdb id "tt0095016"
       Cuando corrijo el imdb id del capítulo 1 de la temporada 1 de "Drak" a "tt0095016"
