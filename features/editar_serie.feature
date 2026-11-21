@@ -32,10 +32,10 @@ Característica: Edición de serie
 
   Regla: Los géneros tienen que estar habilitados
 
-    @wip
     Escenario: ES4 - Usar un género no habilitado
-      Cuando cambio los géneros de "Drak" a "Comedia"
+      Cuando cambio los géneros de la serie "Drak" a "Comedia"
       Entonces debería recibir un mensaje de error de género no configurado
+      Y la serie y su capítulo deberían permanecer sin cambios
 
   Regla: De un capítulo se pueden corregir el título, el año, los directores y el imdb id
 

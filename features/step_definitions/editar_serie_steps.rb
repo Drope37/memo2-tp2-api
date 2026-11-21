@@ -92,3 +92,20 @@ Entonces('la serie {string} debería tener el imdb id {string}') do |titulo, imd
     .to have_attributes(atributos_persistidos_de_edicion(esperado))
   expect(repositorio.buscar_por_imdb_id(@serie_original.fetch('imdb_id'))).to be_nil
 end
+
+Cuando('cambio los géneros de la serie {string} a {string}') do |titulo, genero|
+  expect(@serie_original.fetch('titulo')).to eq titulo
+
+  patch "/series/#{@serie_original.fetch('imdb_id')}",
+        { generos: [genero] }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la serie y su capítulo deberían permanecer sin cambios') do
+  guardada = RepositorioContenidos.new.find(@serie_original.fetch('id'))
+
+  atributos_serie = atributos_persistidos_de_edicion(@serie_original.except('capitulos'))
+  atributos_capitulo = atributos_persistidos_de_edicion(@capitulo_original)
+
+  expect(guardada).to have_attributes(atributos_serie)
+  expect(guardada.capitulos).to contain_exactly(have_attributes(atributos_capitulo))
+end
