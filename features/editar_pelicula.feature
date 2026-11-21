@@ -51,7 +51,6 @@ Característica: Edición de película
 
   Regla: Solo se pueden editar películas cargadas
 
-    @wip
     Escenario: EP8 - Editar una película que no existe
       Cuando corrijo el título de una película que no existe
       Entonces debería recibir un mensaje de error de contenido inexistente

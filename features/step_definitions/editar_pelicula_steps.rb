@@ -168,3 +168,13 @@ Entonces('debería recibir un mensaje de error de campo vacío') do
     'error' => 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
   )
 end
+
+Cuando('corrijo el título de una película que no existe') do
+  imdb_id_inexistente = 'tt9999999'
+  expect(RepositorioContenidos.new.buscar_por_imdb_id(imdb_id_inexistente)).to be_nil
+  @contenidos_antes = DB[:contenidos].order(:id).all
+
+  patch "/peliculas/#{imdb_id_inexistente}",
+        { titulo: 'Nuevo título' }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
