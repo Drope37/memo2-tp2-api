@@ -112,9 +112,12 @@ end
 
 Cuando('corrijo el título del capítulo {int} de la temporada {int} de {string} a {string}') do |numero, temporada, serie, titulo|
   expect(@serie_original.fetch('titulo')).to eq serie
-  expect(@capitulo_original).to include('numero' => numero, 'temporada' => temporada)
 
-  patch ruta_edicion_capitulo_de_serie,
+  guardada = RepositorioContenidos.new.find(@serie_original.fetch('id'))
+  capitulo = guardada.capitulos.find { |actual| actual.numero == numero && actual.temporada == temporada }
+  imdb_id_capitulo = capitulo&.imdb_id || 'tt9999999'
+
+  patch ruta_edicion_capitulo_de_serie(imdb_id_capitulo),
         { titulo: titulo }.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
 
@@ -131,9 +134,8 @@ Entonces('el capítulo {int} de la temporada {int} de {string} debería llamarse
     .to contain_exactly(have_attributes(atributos_persistidos_de_edicion(esperado)))
 end
 
-def ruta_edicion_capitulo_de_serie
+def ruta_edicion_capitulo_de_serie(capitulo_imdb_id = @capitulo_original.fetch('imdb_id'))
   serie_imdb_id = @serie_original.fetch('imdb_id')
-  capitulo_imdb_id = @capitulo_original.fetch('imdb_id')
   "/series/#{serie_imdb_id}/capitulos/#{capitulo_imdb_id}"
 end
 
@@ -180,4 +182,17 @@ Entonces('debería recibir un mensaje de error de temporada no editable') do
   expect(last_response.status).to eq 400
   expect(JSON.parse(last_response.body))
     .to eq('error' => 'La temporada del capítulo no se puede editar')
+end
+
+Cuando('corrijo el título de una serie que no existe') do
+  imdb_id_inexistente = 'tt0000000'
+  expect(RepositorioContenidos.new.buscar_por_imdb_id(imdb_id_inexistente)).to be_nil
+
+  patch "/series/#{imdb_id_inexistente}",
+        { titulo: 'Nuevo título' }.to_json, { 'CONTENT_TYPE' => 'application/json' } 
+end
+
+Entonces('debería recibir un mensaje de error de capítulo inexistente') do
+  expect(last_response.status).to eq 404
+  expect(JSON.parse(last_response.body)).to eq('error' => 'El capítulo no existe')
 end

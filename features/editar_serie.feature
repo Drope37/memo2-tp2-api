@@ -68,12 +68,12 @@ Característica: Edición de serie
 
   Regla: Solo se pueden editar series y capítulos cargados
 
-    @wip
     Escenario: ES10 - Editar una serie que no existe
       Cuando corrijo el título de una serie que no existe
       Entonces debería recibir un mensaje de error de contenido inexistente
+      Y la serie y su capítulo deberían permanecer sin cambios
 
-    @wip
     Escenario: ES11 - Editar un capítulo que no existe
       Cuando corrijo el título del capítulo 5 de la temporada 1 de "Drak" a "Otro"
       Entonces debería recibir un mensaje de error de capítulo inexistente
+      Y la serie y su capítulo deberían permanecer sin cambios
