@@ -353,4 +353,18 @@ describe CatalogoDeContenidos do
       expect(capitulo_original.numero).to eq 1
     end
   end
+
+  it 'rechaza editar una miniserie con un imdb id ya registrado' do
+    original = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 11, 5),
+                             id: 7)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with(original.imdb_id).and_return(original)
+    allow(repositorio_contenidos).to receive(:existe_imdb_id?)
+      .with('tt9999999').and_return(true)
+    expect(repositorio_contenidos).not_to receive(:actualizar_miniserie)
+
+    expect do
+      catalogo.editar_miniserie(original.imdb_id, { imdb_id: 'tt9999999' })
+    end.to raise_error(ImdbIdYaRegistradoError)
+  end
 end

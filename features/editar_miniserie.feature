@@ -46,7 +46,6 @@ Característica: Edición de miniserie
 
   Regla: Los imdb ids no pueden estar usados por otro contenido o capítulo
 
-    @wip
     Escenario: EM6 - Usar el imdb id de otro contenido
       Dado que está cargada la película "Duro de matar" con imdb id "tt0095016"
       Cuando corrijo el imdb id de la miniserie "Chernobil" a "tt0095016"

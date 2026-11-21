@@ -59,6 +59,7 @@ class CatalogoDeContenidos
     )
 
     validar_generos(editada.contenido_data) if cambios.key?(:generos)
+    validar_imdb_id_libre(editada.contenido_data) if editada.imdb_id != miniserie_original.imdb_id
     @repositorio_contenidos.actualizar_miniserie(editada)
     editada
   end
