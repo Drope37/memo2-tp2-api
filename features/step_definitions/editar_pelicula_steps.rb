@@ -164,6 +164,7 @@ end
 
 Entonces('debería recibir un mensaje de error de campo vacío') do
   expect(last_response.status).to eq 400
-  expect(JSON.parse(last_response.body)).to
-  include('error' => 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios')
+  expect(JSON.parse(last_response.body)).to include(
+    'error' => 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios'
+  )
 end
