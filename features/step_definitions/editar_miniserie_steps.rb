@@ -91,3 +91,30 @@ Entonces('la miniserie debería tener los datos corregidos') do
     )
   )
 end
+
+def estado_de_miniserie(imdb_id)
+  miniserie = RepositorioContenidos.new.buscar_por_imdb_id(imdb_id)
+  campos = %i[id imdb_id titulo generos anio directores fecha_alta]
+  campos_capitulo = %i[id imdb_id numero temporada titulo anio directores fecha_alta]
+
+  estado = campos.to_h { |campo| [campo, miniserie.public_send(campo)] }
+  estado[:capitulos] = miniserie.capitulos.map do |capitulo|
+    campos_capitulo.to_h { |campo| [campo, capitulo.public_send(campo)] }
+  end
+  estado
+end
+
+Cuando('cambio los géneros de la miniserie {string} a {string}') do |titulo, genero|
+  expect(@miniserie_original.fetch('titulo')).to eq titulo
+  imdb_id = @miniserie_original.fetch('imdb_id')
+  @estado_miniserie_antes = estado_de_miniserie(imdb_id)
+
+  patch "/miniseries/#{imdb_id}",
+        { generos: [genero] }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la miniserie y su capítulo deberían permanecer sin cambios') do
+  imdb_id = @miniserie_original.fetch('imdb_id')
+  expect(estado_de_miniserie(imdb_id)).to eq @estado_miniserie_antes
+end
