@@ -179,3 +179,14 @@ Entonces('debería recibir un mensaje de error de dato no editable') do
   expect(JSON.parse(last_response.body))
     .to eq('error' => 'El número del capítulo no se puede editar')
 end
+
+Cuando('corrijo el imdb id de la miniserie {string} a {string}') do |titulo, nuevo|
+  expect(@miniserie_original.fetch('titulo')).to eq titulo
+
+  imdb_id = @miniserie_original.fetch('imdb_id')
+  @estado_miniserie_antes = estado_de_miniserie(imdb_id)
+
+  patch "/miniseries/#{@miniserie_original.fetch('imdb_id')}",
+        { imdb_id: nuevo }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end

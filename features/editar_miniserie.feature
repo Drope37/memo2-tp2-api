@@ -49,8 +49,9 @@ Característica: Edición de miniserie
     @wip
     Escenario: EM6 - Usar el imdb id de otro contenido
       Dado que está cargada la película "Duro de matar" con imdb id "tt0095016"
-      Cuando corrijo el imdb id de "Chernobil" a "tt0095016"
+      Cuando corrijo el imdb id de la miniserie "Chernobil" a "tt0095016"
       Entonces debería recibir un mensaje de error de imdb id ya registrado
+      Y la miniserie y su capítulo deberían permanecer sin cambios
 
   Regla: Solo se pueden editar miniseries cargadas
 
