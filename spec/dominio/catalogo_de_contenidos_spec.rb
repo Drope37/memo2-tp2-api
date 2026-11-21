@@ -298,4 +298,34 @@ describe CatalogoDeContenidos do
       catalogo.editar_miniserie(original.imdb_id, { generos: %w[Drama Comedia] })
     end.to raise_error(GeneroNoConfiguradoError)
   end
+
+  it 'corrige el título de un capítulo de una miniserie y conserva sus demás datos' do
+    fecha_alta = Date.new(2026, 11, 5)
+    datos_capitulo = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
+                                      directores: ['Johan Renck'])
+    capitulo_original = Capitulo.new(capitulo_data: datos_capitulo, numero: 1, temporada: 1,
+                                     fecha_alta:, id: 11)
+    miniserie_original = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta:,
+                                       capitulos: [capitulo_original], id: 7)
+
+    allow(repositorio_contenidos).to receive(:buscar_miniseries_por_imdb_id)
+      .with(miniserie_original.imdb_id).and_return([miniserie_original])
+
+    expect(repositorio_contenidos).to receive(:actualizar_capitulo_de_miniserie).with(
+      miniserie_original,
+      have_attributes(
+        id: 11, imdb_id: capitulo_original.imdb_id, titulo: '1:23:45 corregido',
+        numero: capitulo_original.numero, temporada: capitulo_original.temporada,
+        anio: capitulo_original.anio, directores: capitulo_original.directores,
+        fecha_alta: capitulo_original.fecha_alta
+      )
+    )
+
+    editado = catalogo.editar_capitulo_de_miniserie(
+      miniserie_original.imdb_id,
+      capitulo_original.imdb_id,
+      { titulo: '1:23:45 corregido' }
+    )
+    expect(editado.titulo).to eq '1:23:45 corregido'
+  end
 end

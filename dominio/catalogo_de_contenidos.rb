@@ -63,6 +63,28 @@ class CatalogoDeContenidos
     editada
   end
 
+  def editar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_imdb_id, cambios)
+    miniserie = @repositorio_contenidos.buscar_miniseries_por_imdb_id(miniserie_imdb_id).first
+    raise ContenidoInexistenteError if miniserie.nil?
+
+    original = miniserie.capitulos.find { |capitulo| capitulo.imdb_id == capitulo_imdb_id }
+    raise ContenidoInexistenteError if original.nil?
+
+    datos = CapituloData.new(
+      imdb_id: original.imdb_id,
+      titulo: cambios.fetch(:titulo, original.titulo),
+      anio: original.anio,
+      directores: original.directores
+    )
+    editado = Capitulo.new(
+      capitulo_data: datos, numero: original.numero, temporada: original.temporada,
+      fecha_alta: original.fecha_alta, id: original.id
+    )
+
+    @repositorio_contenidos.actualizar_capitulo_de_miniserie(miniserie, editado)
+    editado
+  end
+
   def cargar_serie(contenido_data)
     validar_generos(contenido_data)
     raise SerieYaRegistradaError if @repositorio_contenidos.existe_serie?(contenido_data)

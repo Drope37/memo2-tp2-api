@@ -32,7 +32,6 @@ Característica: Edición de miniserie
 
   Regla: De un capítulo se pueden corregir el título, el año, los directores y el imdb id
 
-    @wip
     Escenario: EM4 - Corregir el título de un capítulo
       Cuando corrijo el título del capítulo 1 de "Chernobil" a "1:23:45"
       Entonces el capítulo 1 de "Chernobil" debería llamarse "1:23:45"

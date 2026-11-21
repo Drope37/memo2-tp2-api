@@ -73,6 +73,10 @@ class RepositorioContenidos < AbstractRepository
     miniserie
   end
 
+  def actualizar_capitulo_de_miniserie(miniserie, capitulo)
+    RepositorioCapitulos.new.actualizar(miniserie, capitulo)
+  end
+
   protected
 
   def load_collection(filas)

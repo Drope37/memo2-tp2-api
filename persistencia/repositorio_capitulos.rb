@@ -34,6 +34,20 @@ class RepositorioCapitulos
     fila ? capitulo_desde(fila) : nil
   end
 
+  def actualizar(contenido_con_capitulos, capitulo)
+    DB[:capitulos].where(id: capitulo.id, contenido_id: contenido_con_capitulos.id)
+                  .update(
+                    imdb_id: capitulo.imdb_id,
+                    temporada: capitulo.temporada,
+                    numero: capitulo.numero,
+                    titulo: capitulo.titulo,
+                    anio: capitulo.anio,
+                    directores: Sequel.pg_array(capitulo.directores, :text),
+                    updated_on: Date.today
+                  )
+    capitulo
+  end
+
   private
 
   def capitulo_desde(fila)
