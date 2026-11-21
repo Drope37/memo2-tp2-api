@@ -39,7 +39,6 @@ Característica: Edición de serie
 
   Regla: De un capítulo se pueden corregir el título, el año, los directores y el imdb id
 
-    @wip
     Escenario: ES5 - Corregir el título de un capítulo
       Cuando corrijo el título del capítulo 1 de la temporada 1 de "Drak" a "Secretos"
       Entonces el capítulo 1 de la temporada 1 de "Drak" debería llamarse "Secretos" y conservar sus demás datos

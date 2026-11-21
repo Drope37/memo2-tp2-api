@@ -409,4 +409,40 @@ describe CatalogoDeContenidos do
     expect(serie_editada.titulo).to eq 'Dark corregida'
     expect(serie_editada.capitulos).to eq [capitulo]
   end
+
+  context 'al editar un capítulo de una serie' do
+    let(:fecha_alta) { Date.new(2026, 11, 5) }
+
+    let(:capitulo_original) do
+      datos = CapituloData.new(
+        imdb_id: 'tt5753903', titulo: 'Capítulo 1', anio: 2017,
+        directores: ['Baran bo Odar']
+      )
+      Capitulo.new(capitulo_data: datos, numero: 1, temporada: 2, fecha_alta:, id: 11)
+    end
+
+    let(:serie_original) do
+      Serie.new(contenido_data: data_de_dark, fecha_alta:, id: 7, capitulos: [capitulo_original])
+    end
+
+    before do
+      allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+        .with(serie_original.imdb_id).and_return(serie_original)
+    end
+
+    it 'corrige el título y conserva la identidad y la temporada del capítulo' do
+      expect(repositorio_contenidos).to receive(:actualizar_capitulo).with(
+        serie_original,
+        have_attributes(
+          id: 11, imdb_id: 'tt5753903', titulo: 'Secretos', numero: 1,
+          temporada: 2, anio: 2017, directores: ['Baran bo Odar'], fecha_alta:
+        )
+      ) { |_, editado| editado }
+
+      editado = catalogo.editar_capitulo_de_serie(
+        serie_original.imdb_id, capitulo_original.imdb_id, { titulo: 'Secretos' }
+      )
+      expect(editado.titulo).to eq 'Secretos'
+    end
+  end
 end

@@ -39,6 +39,10 @@ class CatalogoDeContenidos
     editar_capitulo(miniserie_imdb_id, capitulo_imdb_id, cambios, tipo_padre: Miniserie)
   end
 
+  def editar_capitulo_de_serie(serie_imdb_id, capitulo_imdb_id, cambios)
+    editar_capitulo(serie_imdb_id, capitulo_imdb_id, cambios, tipo_padre: Serie)
+  end
+
   def cargar_serie(contenido_data)
     validar_generos(contenido_data.generos)
     raise SerieYaRegistradaError if @repositorio_contenidos.existe_serie?(contenido_data)

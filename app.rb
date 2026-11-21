@@ -322,6 +322,20 @@ rescue ErrorDeDominio => e
   json({ error: e.message })
 end
 
+patch '/series/:imdb_id/capitulos/:imdb_id_capitulo' do
+  capitulo = fiu_flix.editar_capitulo_de_serie(
+    params[:imdb_id], params[:imdb_id_capitulo], @json_body
+  )
+  status 200
+  json(capitulo_de_serie_a_json(capitulo))
+rescue ContenidoInexistenteError => e
+  status 404
+  json({ error: e.message })
+rescue ErrorDeDominio => e
+  status 400
+  json({ error: e.message })
+end
+
 post '/miniseries/:miniserie_id/capitulos' do
   logger.debug("POST /miniseries/#{params[:miniserie_id]}/capitulos: #{@json_body}")
 
