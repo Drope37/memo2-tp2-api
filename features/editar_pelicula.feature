@@ -44,10 +44,10 @@ Característica: Edición de película
 
   Regla: Los campos que se envían no pueden quedar vacíos
 
-    @wip
     Escenario: EP7 - Dejar el título vacío
       Cuando dejo vacío el título de "Matrx"
       Entonces debería recibir un mensaje de error de campo vacío
+      Y el catálogo debería quedar igual que antes de editar
 
   Regla: Solo se pueden editar películas cargadas
 

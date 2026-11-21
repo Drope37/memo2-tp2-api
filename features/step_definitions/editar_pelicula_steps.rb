@@ -152,3 +152,18 @@ Cuando('cambio los géneros de {string} a {string}') do |titulo, genero|
         { generos: [genero] }.to_json,
         { 'CONTENT_TYPE' => 'application/json' }
 end
+
+Cuando('dejo vacío el título de {string}') do |titulo|
+  expect(@pelicula_original.fetch('titulo')).to eq titulo
+  @contenidos_antes = DB[:contenidos].order(:id).all
+
+  patch "/peliculas/#{@pelicula_original.fetch('imdb_id')}",
+        { titulo: '' }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de campo vacío') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to
+  include('error' => 'Los campos imdb_id, titulo, generos, anio y directores son obligatorios')
+end
