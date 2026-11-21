@@ -16,11 +16,14 @@ Característica: Edición de miniserie
       Entonces la miniserie debería llamarse "Chernobyl"
       Y debería conservar el capítulo 1
 
-    @wip
     Escenario: EM2 - Corregir todos los datos de la miniserie a la vez
-      Cuando corrijo los datos de "Chernobil" con título "Chernobyl", año "2019", géneros "Drama" y "Ciencia ficción", y directores "Johan Renck" y "Craig Mazin"
-      Entonces la miniserie debería quedar con título "Chernobyl", año "2019", géneros "Drama" y "Ciencia ficción", y directores "Johan Renck" y "Craig Mazin"
-      Y debería conservar el capítulo 1
+        Cuando corrijo estos datos de la miniserie "Chernobil":
+            | titulo     | Chernobyl                      |
+            | anio       | 2019                           |
+            | generos    | Drama; Ciencia ficción         |
+            | directores | Johan Renck; Craig Mazin       |
+        Entonces la miniserie debería tener los datos corregidos
+        Y debería conservar el capítulo 1
 
     @wip
     Escenario: EM3 - Usar un género no habilitado

@@ -54,3 +54,40 @@ Entonces('debería conservar el capítulo {int}') do |numero|
     fecha_alta: Date.parse(@capitulo_original.fetch('fecha_alta'))
   )
 end
+
+Cuando('corrijo estos datos de la miniserie {string}:') do |original, tabla|
+  expect(@miniserie_original.fetch('titulo')).to eq original
+  datos = tabla.rows_hash
+
+  @cambios_miniserie = {
+    titulo: datos.fetch('titulo'),
+    anio: datos.fetch('anio').to_i,
+    generos: datos.fetch('generos').split(';').map(&:strip),
+    directores: datos.fetch('directores').split(';').map(&:strip)
+  }
+
+  patch "/miniseries/#{@miniserie_original.fetch('imdb_id')}",
+        @cambios_miniserie.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la miniserie debería tener los datos corregidos') do
+  expect(last_response.status).to eq 200
+  respuesta = JSON.parse(last_response.body)
+
+  @cambios_miniserie.each do |campo, valor|
+    expect(respuesta.fetch(campo.to_s)).to eq valor
+  end
+  %w[id imdb_id fecha_alta].each do |campo|
+    expect(respuesta.fetch(campo)).to eq @miniserie_original.fetch(campo)
+  end
+
+  guardada = RepositorioContenidos.new.find(@miniserie_original.fetch('id'))
+  expect(guardada).to have_attributes(
+    @cambios_miniserie.merge(
+      id: @miniserie_original.fetch('id'),
+      imdb_id: @miniserie_original.fetch('imdb_id'),
+      fecha_alta: Date.parse(@miniserie_original.fetch('fecha_alta'))
+    )
+  )
+end
