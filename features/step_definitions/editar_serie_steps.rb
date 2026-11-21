@@ -73,3 +73,22 @@ Entonces('la serie debería tener los datos corregidos') do
   guardada = RepositorioContenidos.new.find(@serie_original.fetch('id'))
   expect(guardada).to have_attributes(atributos_persistidos_de_edicion(esperado))
 end
+
+Cuando('corrijo el imdb id de la serie {string} a {string}') do |titulo, nuevo_imdb_id|
+  expect(@serie_original.fetch('titulo')).to eq titulo
+
+  patch "/series/#{@serie_original.fetch('imdb_id')}",
+        { imdb_id: nuevo_imdb_id }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la serie {string} debería tener el imdb id {string}') do |titulo, imdb_id|
+  expect(last_response.status).to eq 200
+
+  esperado = @serie_original.except('capitulos').merge('imdb_id' => imdb_id, 'titulo' => titulo)
+  expect(JSON.parse(last_response.body).except('capitulos')).to eq esperado
+
+  repositorio = RepositorioContenidos.new
+  expect(repositorio.buscar_por_imdb_id(imdb_id))
+    .to have_attributes(atributos_persistidos_de_edicion(esperado))
+  expect(repositorio.buscar_por_imdb_id(@serie_original.fetch('imdb_id'))).to be_nil
+end
