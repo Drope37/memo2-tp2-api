@@ -69,6 +69,7 @@ class CatalogoDeContenidos
 
     original = miniserie.capitulos.find { |capitulo| capitulo.imdb_id == capitulo_imdb_id }
     raise ContenidoInexistenteError if original.nil?
+    raise NumeroDeCapituloNoEditableError if cambios.key?(:numero)
 
     datos = CapituloData.new(
       imdb_id: original.imdb_id,

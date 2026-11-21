@@ -39,10 +39,10 @@ Característica: Edición de miniserie
 
   Regla: El número de un capítulo no se edita
 
-    @wip
     Escenario: EM5 - Cambiar el número de un capítulo
       Cuando intento cambiar el número del capítulo 1 de "Chernobil" a 2
       Entonces debería recibir un mensaje de error de dato no editable
+      Y la miniserie y su capítulo deberían permanecer sin cambios
 
   Regla: Los imdb ids no pueden estar usados por otro contenido o capítulo
 

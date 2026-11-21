@@ -161,3 +161,21 @@ Entonces('el capítulo editado debería conservar sus demás datos') do
     fecha_alta: Date.parse(@capitulo_original.fetch('fecha_alta'))
   )
 end
+
+Cuando('intento cambiar el número del capítulo {int} de {string} a {int}') do |numero, titulo, nuevo|
+  expect(@miniserie_original.fetch('titulo')).to eq titulo
+  expect(@capitulo_original.fetch('numero')).to eq numero
+
+  imdb_id = @miniserie_original.fetch('imdb_id')
+  @estado_miniserie_antes = estado_de_miniserie(imdb_id)
+
+  patch "/miniseries/#{imdb_id}/capitulos/#{@capitulo_original.fetch('imdb_id')}",
+        { numero: nuevo }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de dato no editable') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'El número del capítulo no se puede editar')
+end

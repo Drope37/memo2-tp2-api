@@ -195,3 +195,9 @@ class ComparacionDeCapitulosNoDefinidaError < StandardError
     super
   end
 end
+
+class NumeroDeCapituloNoEditableError < ErrorDeDominio
+  def initialize
+    super('El número del capítulo no se puede editar')
+  end
+end
