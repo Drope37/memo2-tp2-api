@@ -159,3 +159,11 @@ Entonces('el capítulo {int} de la temporada {int} de {string} debería tener el
     .to contain_exactly(have_attributes(atributos_persistidos_de_edicion(esperado)))
   expect(repositorio.buscar_por_imdb_id(@capitulo_original.fetch('imdb_id'))).to be_nil
 end
+
+Cuando('intento cambiar el número del capítulo {int} de la temporada {int} de {string} a {int}') do |numero, temporada, serie, nuevo_numero|
+  expect(@serie_original.fetch('titulo')).to eq serie
+  expect(@capitulo_original).to include('numero' => numero, 'temporada' => temporada)
+
+  patch ruta_edicion_capitulo_de_serie,
+        { numero: nuevo_numero }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end

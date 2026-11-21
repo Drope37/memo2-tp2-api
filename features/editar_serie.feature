@@ -49,10 +49,10 @@ Característica: Edición de serie
 
   Regla: El número y la temporada de un capítulo no se editan
 
-    @wip
     Escenario: ES7 - Cambiar el número de un capítulo
       Cuando intento cambiar el número del capítulo 1 de la temporada 1 de "Drak" a 2
       Entonces debería recibir un mensaje de error de dato no editable
+      Y la serie y su capítulo deberían permanecer sin cambios
 
     @wip
     Escenario: ES8 - Cambiar la temporada de un capítulo
