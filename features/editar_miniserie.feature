@@ -54,7 +54,7 @@ Característica: Edición de miniserie
 
   Regla: Solo se pueden editar miniseries cargadas
 
-    @wip
     Escenario: EM7 - Editar una miniserie que no existe
       Cuando corrijo el título de una miniserie que no existe
       Entonces debería recibir un mensaje de error de contenido inexistente
+      Y la miniserie y su capítulo deberían permanecer sin cambios

@@ -190,3 +190,15 @@ Cuando('corrijo el imdb id de la miniserie {string} a {string}') do |titulo, nue
         { imdb_id: nuevo }.to_json,
         { 'CONTENT_TYPE' => 'application/json' }
 end
+
+Cuando('corrijo el título de una miniserie que no existe') do
+  imdb_id_inexistente = 'tt9999999'
+  repositorio = RepositorioContenidos.new
+  expect(repositorio.buscar_por_imdb_id(imdb_id_inexistente)).to be_nil
+
+  @estado_miniserie_antes = estado_de_miniserie(@miniserie_original.fetch('imdb_id'))
+
+  patch "/miniseries/#{imdb_id_inexistente}",
+        { titulo: 'Nuevo título' }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end

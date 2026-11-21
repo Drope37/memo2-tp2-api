@@ -367,4 +367,14 @@ describe CatalogoDeContenidos do
       catalogo.editar_miniserie(original.imdb_id, { imdb_id: 'tt9999999' })
     end.to raise_error(ImdbIdYaRegistradoError)
   end
+
+  it 'rechaza editar una miniserie inexistente sin guardar cambios' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with('tt9999999').and_return(nil)
+    expect(repositorio_contenidos).not_to receive(:actualizar_miniserie)
+
+    expect do
+      catalogo.editar_miniserie('tt9999999', { titulo: 'Nuevo título' })
+    end.to raise_error(ContenidoInexistenteError)
+  end
 end
