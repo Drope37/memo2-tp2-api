@@ -25,7 +25,6 @@ Característica: Edición de serie
       Entonces la serie debería tener los datos corregidos
       Y debería conservar el capítulo 1 de la temporada 1
 
-    @wip
     Escenario: ES3 - Corregir el imdb id de la serie
       Cuando corrijo el imdb id de la serie "Drak" a "tt5753856"
       Entonces la serie "Drak" debería tener el imdb id "tt5753856"
