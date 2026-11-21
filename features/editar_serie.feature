@@ -57,7 +57,8 @@ Característica: Edición de serie
     @wip
     Escenario: ES8 - Cambiar la temporada de un capítulo
       Cuando intento cambiar la temporada del capítulo 1 de la temporada 1 de "Drak" a 2
-      Entonces debería recibir un mensaje de error de dato no editable
+      Entonces debería recibir un mensaje de error de temporada no editable
+      Y la serie y su capítulo deberían permanecer sin cambios
 
   Regla: Los imdb ids no pueden estar usados por otro contenido o capítulo
 

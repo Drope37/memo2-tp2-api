@@ -167,3 +167,17 @@ Cuando('intento cambiar el número del capítulo {int} de la temporada {int} de 
   patch ruta_edicion_capitulo_de_serie,
         { numero: nuevo_numero }.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
+
+Cuando('intento cambiar la temporada del capítulo {int} de la temporada {int} de {string} a {int}') do |numero, temporada, serie, nueva_temporada|
+  expect(@serie_original.fetch('titulo')).to eq serie
+  expect(@capitulo_original).to include('numero' => numero, 'temporada' => temporada)
+
+  patch ruta_edicion_capitulo_de_serie,
+        { temporada: nueva_temporada }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de temporada no editable') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'La temporada del capítulo no se puede editar')
+end
