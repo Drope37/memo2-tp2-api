@@ -136,3 +136,26 @@ def ruta_edicion_capitulo_de_serie
   capitulo_imdb_id = @capitulo_original.fetch('imdb_id')
   "/series/#{serie_imdb_id}/capitulos/#{capitulo_imdb_id}"
 end
+
+Cuando('corrijo el imdb id del capítulo {int} de la temporada {int} de {string} a {string}') do |numero, temporada, serie, imdb_id_nuevo|
+  expect(@serie_original.fetch('titulo')).to eq serie
+  expect(@capitulo_original).to include('numero' => numero, 'temporada' => temporada)
+
+  patch ruta_edicion_capitulo_de_serie,
+        { imdb_id: imdb_id_nuevo }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('el capítulo {int} de la temporada {int} de {string} debería tener el imdb id {string}') do |numero, temporada, serie, imdb_id|
+  expect(last_response.status).to eq 200
+
+  esperado = @capitulo_original.merge('imdb_id' => imdb_id, 'numero' => numero,
+                                      'temporada' => temporada)
+  expect(JSON.parse(last_response.body)).to eq esperado
+
+  repositorio = RepositorioContenidos.new
+  guardada = repositorio.find(@serie_original.fetch('id'))
+  expect(guardada.titulo).to eq serie
+  expect(guardada.capitulos)
+    .to contain_exactly(have_attributes(atributos_persistidos_de_edicion(esperado)))
+  expect(repositorio.buscar_por_imdb_id(@capitulo_original.fetch('imdb_id'))).to be_nil
+end

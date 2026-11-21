@@ -288,6 +288,22 @@ describe 'RepositorioContenidos', :integration do
     end
   end
 
+  it 'traslada la visualización al cambiar el imdb id de un capítulo de serie' do
+    repositorio.save(dark)
+    original = repositorio.guardar_capitulo(dark, primer_capitulo)
+    usuario_id = DB[:usuarios].insert(telegram_id: 1001, email: 'ana@test.com')
+    visualizacion_id = DB[:visualizaciones].insert(usuario_id:, imdb_id: original.imdb_id,
+                                                   created_on: fecha_alta)
+    imdb_nuevo = 'tt9999999'
+    editado = original.con_cambios(imdb_id: imdb_nuevo)
+
+    repositorio.actualizar_capitulo(dark, editado)
+
+    expect(DB[:capitulos].first(id: original.id)).to include(imdb_id: imdb_nuevo)
+    expect(DB[:visualizaciones].first(id: visualizacion_id)).to include(imdb_id: imdb_nuevo)
+    expect(DB[:visualizaciones].where(imdb_id: original.imdb_id)).to be_empty
+  end
+
   describe 'existe_pelicula?' do
     it 'devuelve true si la película ya existe en el repositorio' do
       repositorio.save(matrix)

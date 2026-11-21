@@ -475,6 +475,24 @@ describe CatalogoDeContenidos do
         expect(repositorio_contenidos).to have_received(:actualizar_capitulo)
           .with(contenido_original, editado).once
       end
+
+      it 'corrige el imdb_id y conserva el id y la temporada del capítulo' do
+        imdb_id_nuevo = 'tt5753904'
+        allow(repositorio_contenidos).to receive(:existe_imdb_id?)
+          .with(imdb_id_nuevo).and_return(false)
+
+        editado = catalogo.editar_capitulo_de_serie(
+          contenido_original.imdb_id, capitulo_original.imdb_id, { imdb_id: imdb_id_nuevo }
+        )
+
+        expect(editado).to have_attributes(
+          id: 11, imdb_id: imdb_id_nuevo, titulo: 'Capítulo 1', numero: 1, temporada: 2,
+          anio: 2017, directores: ['Baran bo Odar'], fecha_alta:
+        )
+        expect(repositorio_contenidos).to have_received(:existe_imdb_id?).with(imdb_id_nuevo)
+        expect(repositorio_contenidos).to have_received(:actualizar_capitulo)
+          .with(contenido_original, editado).once
+      end
     end
   end
 end

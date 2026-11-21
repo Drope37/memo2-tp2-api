@@ -13,8 +13,12 @@ class CapituloData
   end
 
   def con_cambios(cambios)
-    self.class.new(imdb_id: imdb_id, titulo: cambios.fetch(:titulo, titulo),
-                   anio: anio, directores: directores)
+    self.class.new(
+      imdb_id: cambios.fetch(:imdb_id, imdb_id),
+      titulo: cambios.fetch(:titulo, titulo),
+      anio: cambios.fetch(:anio, anio),
+      directores: cambios.fetch(:directores, directores)
+    )
   end
 
   private

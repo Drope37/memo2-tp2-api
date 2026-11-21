@@ -88,7 +88,9 @@ class CatalogoDeContenidos
     original = padre.buscar_capitulo_por_imdb_id(imdb_id_capitulo)
     raise ContenidoInexistenteError if original.nil?
 
-    @repositorio_contenidos.actualizar_capitulo(padre, original.con_cambios(cambios))
+    editado = original.con_cambios(cambios)
+    validar_imdb_id_libre(editado.imdb_id) if editado.imdb_id != original.imdb_id
+    @repositorio_contenidos.actualizar_capitulo(padre, editado)
   end
 
   def buscar_contenido(imdb_id, tipo)

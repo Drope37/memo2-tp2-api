@@ -65,7 +65,17 @@ class RepositorioContenidos < AbstractRepository
   end
 
   def actualizar_capitulo(padre, capitulo)
-    RepositorioCapitulos.new.actualizar(padre, capitulo)
+    DB.transaction do
+      fila = DB[:capitulos].where(id: capitulo.id, contenido_id: padre.id)
+      imdb_id_anterior = fila.for_update.get(:imdb_id)
+      raise ContenidoInexistenteError if imdb_id_anterior.nil?
+
+      actualizado = RepositorioCapitulos.new.actualizar(padre, capitulo)
+      if imdb_id_anterior != actualizado.imdb_id
+        actualizar_referencias(imdb_id_anterior, actualizado.imdb_id)
+      end
+      actualizado
+    end
   end
 
   protected
