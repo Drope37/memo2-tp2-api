@@ -118,3 +118,46 @@ Entonces('la miniserie y su capítulo deberían permanecer sin cambios') do
   imdb_id = @miniserie_original.fetch('imdb_id')
   expect(estado_de_miniserie(imdb_id)).to eq @estado_miniserie_antes
 end
+
+Cuando('corrijo el título del capítulo {int} de {string} a {string}') do |numero, miniserie, titulo|
+  expect(@miniserie_original.fetch('titulo')).to eq miniserie
+  expect(@capitulo_original.fetch('numero')).to eq numero
+
+  patch "/miniseries/#{@miniserie_original.fetch('imdb_id')}/capitulos/" \
+        "#{@capitulo_original.fetch('imdb_id')}",
+        { titulo: titulo }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('el capítulo {int} de {string} debería llamarse {string}') do |numero, miniserie, titulo|
+  expect(last_response.status).to eq 200
+  @capitulo_editado = JSON.parse(last_response.body)
+  expect(@capitulo_editado).to include('numero' => numero, 'titulo' => titulo)
+
+  guardada = RepositorioContenidos.new.buscar_por_imdb_id(
+    @miniserie_original.fetch('imdb_id')
+  )
+  expect(guardada.titulo).to eq miniserie
+  capitulo = guardada.capitulos.find { |actual| actual.id == @capitulo_original.fetch('id') }
+  expect(capitulo.titulo).to eq titulo
+end
+
+Entonces('el capítulo editado debería conservar sus demás datos') do
+  %w[id imdb_id numero anio directores fecha_alta].each do |campo|
+    expect(@capitulo_editado.fetch(campo)).to eq @capitulo_original.fetch(campo)
+  end
+  expect(@capitulo_editado).not_to have_key('temporada')
+
+  miniserie = RepositorioContenidos.new.buscar_por_imdb_id(
+    @miniserie_original.fetch('imdb_id')
+  )
+  capitulo = miniserie.capitulos.find { |actual| actual.id == @capitulo_original.fetch('id') }
+  expect(capitulo).to have_attributes(
+    imdb_id: @capitulo_original.fetch('imdb_id'),
+    numero: @capitulo_original.fetch('numero'),
+    temporada: 1,
+    anio: @capitulo_original.fetch('anio'),
+    directores: @capitulo_original.fetch('directores'),
+    fecha_alta: Date.parse(@capitulo_original.fetch('fecha_alta'))
+  )
+end

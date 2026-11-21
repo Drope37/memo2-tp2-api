@@ -36,6 +36,7 @@ Característica: Edición de miniserie
     Escenario: EM4 - Corregir el título de un capítulo
       Cuando corrijo el título del capítulo 1 de "Chernobil" a "1:23:45"
       Entonces el capítulo 1 de "Chernobil" debería llamarse "1:23:45"
+      Y el capítulo editado debería conservar sus demás datos
 
   Regla: El número de un capítulo no se edita
 
