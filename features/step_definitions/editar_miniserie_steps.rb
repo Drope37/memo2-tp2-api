@@ -1,0 +1,56 @@
+Dado('que está cargada la miniserie {string} con imdb id {string}, género {string}, año {string} y director {string}') do |titulo, imdb_id, genero, anio, director|
+  cargar_miniserie(imdb_id:, titulo:, genero:, anio:, director:)
+  expect(last_response.status).to eq 201
+  @miniserie_original = JSON.parse(last_response.body)
+end
+
+Dado('que esa miniserie tiene el capítulo {int} con imdb id {string}') do |numero, imdb_id|
+  capitulo = {
+    imdb_id:, numero:, titulo: "Capítulo #{numero}",
+    anio: @miniserie_original.fetch('anio'),
+    directores: @miniserie_original.fetch('directores')
+  }
+
+  post "/miniseries/#{@miniserie_original.fetch('imdb_id')}/capitulos",
+       capitulo.to_json, { 'CONTENT_TYPE' => 'application/json' }
+
+  expect(last_response.status).to eq 201
+  @capitulo_original = JSON.parse(last_response.body)
+end
+
+Cuando('corrijo el título de la miniserie {string} a {string}') do |original, nuevo|
+  expect(@miniserie_original.fetch('titulo')).to eq original
+
+  patch "/miniseries/#{@miniserie_original.fetch('imdb_id')}",
+        { titulo: nuevo }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la miniserie debería llamarse {string}') do |titulo|
+  expect(last_response.status).to eq 200
+  respuesta = JSON.parse(last_response.body)
+
+  expect(respuesta.fetch('titulo')).to eq titulo
+  %w[id imdb_id anio generos directores fecha_alta].each do |campo|
+    expect(respuesta.fetch(campo)).to eq @miniserie_original.fetch(campo)
+  end
+
+  guardada = RepositorioContenidos.new.find(@miniserie_original.fetch('id'))
+  expect(guardada.titulo).to eq titulo
+end
+
+Entonces('debería conservar el capítulo {int}') do |numero|
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.fetch('capitulos')).to eq [@capitulo_original]
+
+  guardada = RepositorioContenidos.new.find(@miniserie_original.fetch('id'))
+  expect(guardada.capitulos.size).to eq 1
+  expect(guardada.capitulos.first).to have_attributes(
+    id: @capitulo_original.fetch('id'),
+    imdb_id: @capitulo_original.fetch('imdb_id'),
+    numero:,
+    titulo: @capitulo_original.fetch('titulo'),
+    temporada: 1,
+    fecha_alta: Date.parse(@capitulo_original.fetch('fecha_alta'))
+  )
+end
