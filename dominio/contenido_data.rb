@@ -13,6 +13,16 @@ class ContenidoData
     @directores = directores
   end
 
+  def con_cambios(cambios)
+    self.class.new(
+      imdb_id: cambios.fetch(:imdb_id, imdb_id),
+      titulo: cambios.fetch(:titulo, titulo),
+      generos: cambios.fetch(:generos, generos),
+      anio: cambios.fetch(:anio, anio),
+      directores: cambios.fetch(:directores, directores)
+    )
+  end
+
   private
 
   def validar_campos(imdb_id, titulo, generos, anio, directores)

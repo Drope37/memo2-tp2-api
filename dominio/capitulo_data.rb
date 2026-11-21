@@ -12,6 +12,11 @@ class CapituloData
     @directores = directores
   end
 
+  def con_cambios(cambios)
+    self.class.new(imdb_id: imdb_id, titulo: cambios.fetch(:titulo, titulo),
+                   anio: anio, directores: directores)
+  end
+
   private
 
   def validar_campos(imdb_id, titulo, anio, directores)

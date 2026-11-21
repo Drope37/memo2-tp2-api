@@ -19,4 +19,14 @@ class Contenido
   def imdb_ids
     [imdb_id]
   end
+
+  def con_cambios(cambios)
+    self.class.new(contenido_data: contenido_data.con_cambios(cambios), **atributos_para_edicion)
+  end
+
+  private
+
+  def atributos_para_edicion
+    { id: id, fecha_alta: fecha_alta }
+  end
 end

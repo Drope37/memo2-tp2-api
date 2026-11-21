@@ -25,4 +25,11 @@ class Capitulo
   def visualizable? = true
 
   def pide_calificacion_al_verse? = false
+
+  def con_cambios(cambios)
+    raise NumeroDeCapituloNoEditableError if cambios.key?(:numero)
+
+    self.class.new(capitulo_data: capitulo_data.con_cambios(cambios), numero: numero,
+                   temporada: temporada, fecha_alta: fecha_alta, id: id)
+  end
 end

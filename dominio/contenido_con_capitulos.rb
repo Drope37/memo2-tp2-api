@@ -22,7 +22,15 @@ class ContenidoConCapitulos < Contenido
     @capitulos << capitulo
   end
 
+  def buscar_capitulo_por_imdb_id(imdb_id)
+    @capitulos.find { |capitulo| capitulo.imdb_id == imdb_id }
+  end
+
   private
+
+  def atributos_para_edicion
+    super.merge(capitulos: @capitulos.dup)
+  end
 
   def capitulos_comparables(_capitulo)
     raise ComparacionDeCapitulosNoDefinidaError
