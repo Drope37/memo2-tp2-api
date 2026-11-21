@@ -109,3 +109,30 @@ Entonces('la serie y su capítulo deberían permanecer sin cambios') do
   expect(guardada).to have_attributes(atributos_serie)
   expect(guardada.capitulos).to contain_exactly(have_attributes(atributos_capitulo))
 end
+
+Cuando('corrijo el título del capítulo {int} de la temporada {int} de {string} a {string}') do |numero, temporada, serie, titulo|
+  expect(@serie_original.fetch('titulo')).to eq serie
+  expect(@capitulo_original).to include('numero' => numero, 'temporada' => temporada)
+
+  patch ruta_edicion_capitulo_de_serie,
+        { titulo: titulo }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('el capítulo {int} de la temporada {int} de {string} debería llamarse {string} y conservar sus demás datos') do |numero, temporada, serie, titulo|
+  expect(last_response.status).to eq 200
+
+  esperado = @capitulo_original.merge('titulo' => titulo, 'numero' => numero,
+                                      'temporada' => temporada)
+  expect(JSON.parse(last_response.body)).to eq esperado
+
+  guardada = RepositorioContenidos.new.find(@serie_original.fetch('id'))
+  expect(guardada.titulo).to eq serie
+  expect(guardada.capitulos)
+    .to contain_exactly(have_attributes(atributos_persistidos_de_edicion(esperado)))
+end
+
+def ruta_edicion_capitulo_de_serie
+  serie_imdb_id = @serie_original.fetch('imdb_id')
+  capitulo_imdb_id = @capitulo_original.fetch('imdb_id')
+  "/series/#{serie_imdb_id}/capitulos/#{capitulo_imdb_id}"
+end
