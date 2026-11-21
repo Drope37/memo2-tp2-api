@@ -51,13 +51,13 @@ describe Capitulo do
         capitulo.con_cambios(numero: 2)
       end.to raise_error(NumeroDeCapituloNoEditableError)
     end
-  end
 
-  it 'rechaza cambiar la temporada de un capítulo' do
-    capitulo = described_class.new(capitulo_data:, numero: 1, fecha_alta: Date.new(2026, 11, 10))
+    it 'rechaza cambiar la temporada de un capítulo' do
+      capitulo = described_class.new(capitulo_data:, numero: 1, fecha_alta: Date.new(2026, 11, 10))
 
-    expect do
-      capitulo.con_cambios(temporada: 2)
-    end.to raise_error(TemporadaDeCapituloNoEditableError)
+      expect do
+        capitulo.con_cambios(temporada: 2)
+      end.to raise_error(TemporadaDeCapituloNoEditableError)
+    end
   end
 end
