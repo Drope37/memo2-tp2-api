@@ -4,6 +4,7 @@ require_relative '../dominio/pelicula'
 require_relative '../dominio/miniserie'
 require_relative '../dominio/capitulo'
 require_relative '../dominio/serie'
+require_relative '../errors/errors'
 require_relative './repositorio_capitulos'
 
 class RepositorioContenidos < AbstractRepository
@@ -52,29 +53,19 @@ class RepositorioContenidos < AbstractRepository
 
   def buscar_serie_de_un_capitulo(imdb_id) = de_un_capitulo('serie', imdb_id)
 
-  def actualizar_pelicula(pelicula)
+  def actualizar_contenido(contenido, campos:)
     DB.transaction do
-      fila = dataset.where(id: pelicula.id, tipo: 'pelicula')
-      imdb_id_anterior = fila.get(:imdb_id)
-      campos = changeset(pelicula).slice(:imdb_id, :titulo, :anio, :generos, :directores)
-      fila.update(campos.merge(updated_on: Date.today))
-      if imdb_id_anterior != pelicula.imdb_id
-        actualizar_referencias(imdb_id_anterior,
-                               pelicula.imdb_id)
-      end
+      fila = dataset.where(id: contenido.id, tipo: tipo_de_contenido(contenido))
+      registro = fila.for_update.first
+      raise ContenidoInexistenteError if registro.nil?
+
+      actualizar_datos(fila, contenido, campos, registro[:imdb_id])
+      load_object(fila.first)
     end
-    pelicula
   end
 
-  def actualizar_miniserie(miniserie)
-    fila = dataset.where(id: miniserie.id, tipo: 'miniserie')
-    campos = changeset(miniserie).slice(:imdb_id, :titulo, :anio, :generos, :directores)
-    fila.update(campos.merge(updated_on: Date.today))
-    miniserie
-  end
-
-  def actualizar_capitulo_de_miniserie(miniserie, capitulo)
-    RepositorioCapitulos.new.actualizar(miniserie, capitulo)
+  def actualizar_capitulo(padre, capitulo)
+    RepositorioCapitulos.new.actualizar(padre, capitulo)
   end
 
   protected
@@ -146,6 +137,14 @@ class RepositorioContenidos < AbstractRepository
   end
 
   private
+
+  def actualizar_datos(fila, contenido, campos, imdb_id_anterior)
+    editables = changeset(contenido).slice(:imdb_id, :titulo, :anio, :generos, :directores)
+    cambios = editables.slice(*campos)
+    fila.update(cambios.merge(updated_on: Date.today))
+    imdb_id_nuevo = cambios.fetch(:imdb_id, imdb_id_anterior)
+    actualizar_referencias(imdb_id_anterior, imdb_id_nuevo) if imdb_id_nuevo != imdb_id_anterior
+  end
 
   def de_un_capitulo(tipo, imdb_id_capitulo)
     capitulo = DB[:capitulos].first(imdb_id: imdb_id_capitulo)

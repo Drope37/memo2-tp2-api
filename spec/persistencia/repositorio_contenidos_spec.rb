@@ -102,7 +102,7 @@ describe 'RepositorioContenidos', :integration do
       contenido_data: datos_corregidos, fecha_alta: matrix.fecha_alta, id: matrix.id
     )
 
-    repositorio.actualizar_pelicula(corregida)
+    repositorio.actualizar_contenido(corregida, campos: [:titulo])
     expect(repositorio.find(matrix.id)).to have_attributes(
       id: matrix.id, imdb_id: matrix.imdb_id, titulo: 'Matrix corregida',
       generos: matrix.generos, anio: matrix.anio, directores: matrix.directores,
@@ -124,12 +124,25 @@ describe 'RepositorioContenidos', :integration do
       contenido_data: datos_corregidos, fecha_alta: matrix.fecha_alta, id: matrix.id
     )
 
-    repositorio.actualizar_pelicula(editada)
+    repositorio.actualizar_contenido(editada, campos: %i[titulo generos anio directores])
     expect(repositorio.find(matrix.id)).to have_attributes(
       id: matrix.id, imdb_id: matrix.imdb_id, titulo: 'Matrix corregida',
       generos: %w[Drama Acción], anio: 2000, directores: ['Lana Wachowski'],
       fecha_alta: matrix.fecha_alta
     )
+  end
+
+  it 'conserva los cambios guardados por otro pedido sobre campos distintos' do
+    repositorio.save(matrix)
+    primera_copia = repositorio.find(matrix.id)
+    segunda_copia = repositorio.find(matrix.id)
+
+    corregida = primera_copia.con_cambios(titulo: 'Matrix corregida')
+    editada = segunda_copia.con_cambios(anio: 2000)
+    repositorio.actualizar_contenido(corregida, campos: [:titulo])
+    recuperada = repositorio.actualizar_contenido(editada, campos: [:anio])
+
+    expect(recuperada).to have_attributes(titulo: 'Matrix corregida', anio: 2000)
   end
 
   def pelicula_con_imdb_id(original, imdb_id)
@@ -144,7 +157,7 @@ describe 'RepositorioContenidos', :integration do
     repositorio.save(matrix)
     fecha_creacion = DB[:contenidos].where(id: matrix.id).get(:created_on)
 
-    repositorio.actualizar_pelicula(pelicula_con_imdb_id(matrix, 'tt9999999'))
+    repositorio.actualizar_contenido(pelicula_con_imdb_id(matrix, 'tt9999999'), campos: [:imdb_id])
 
     expect(repositorio.find(matrix.id)).to have_attributes(
       id: matrix.id, imdb_id: 'tt9999999', titulo: matrix.titulo,
@@ -176,7 +189,7 @@ describe 'RepositorioContenidos', :integration do
     }
     otra_id = DB[:visualizaciones].insert(usuario_id: juan_id, imdb_id: chernobyl.imdb_id)
 
-    repositorio.actualizar_pelicula(pelicula_con_imdb_id(matrix, 'tt9999999'))
+    repositorio.actualizar_contenido(pelicula_con_imdb_id(matrix, 'tt9999999'), campos: [:imdb_id])
 
     referencias.each do |tabla, id|
       expect(DB[tabla].first(id:)).to include(imdb_id: 'tt9999999', created_on: fecha_creacion)
@@ -201,7 +214,7 @@ describe 'RepositorioContenidos', :integration do
       id: chernobyl.id, capitulos: [primer_capitulo]
     )
 
-    repositorio.actualizar_miniserie(editada)
+    repositorio.actualizar_contenido(editada, campos: [:titulo])
 
     recuperada = repositorio.find(chernobyl.id)
     expect(recuperada).to have_attributes(
@@ -211,6 +224,68 @@ describe 'RepositorioContenidos', :integration do
     )
     expect(recuperada.capitulos.map(&:id)).to eq [primer_capitulo.id]
     expect(DB[:capitulos].first(id: primer_capitulo.id)).to eq capitulo_antes
+  end
+
+  def registrar_referencias(imdb_id)
+    usuario_id = DB[:usuarios].insert(telegram_id: 1001, email: 'ana@em8.test')
+    pedro_id = DB[:usuarios].insert(telegram_id: 1002, email: 'pedro@em8.test')
+    {
+      visualizaciones: DB[:visualizaciones].insert(usuario_id:, imdb_id:, created_on: fecha_alta),
+      calificaciones: DB[:calificaciones].insert(
+        usuario_id: pedro_id, imdb_id:, puntaje: 4, created_on: fecha_alta
+      ),
+      calificaciones_pendientes: DB[:calificaciones_pendientes].insert(
+        usuario_id:, imdb_id:, created_on: fecha_alta
+      )
+    }
+  end
+
+  def miniserie_con_imdb_corregido
+    datos = ContenidoData.new(
+      imdb_id: 'tt9999999', titulo: chernobyl.titulo, generos: chernobyl.generos,
+      anio: chernobyl.anio, directores: chernobyl.directores
+    )
+    Miniserie.new(contenido_data: datos, fecha_alta: chernobyl.fecha_alta, id: chernobyl.id)
+  end
+
+  it 'traslada el historial al nuevo imdb id de una miniserie y conserva sus capítulos' do
+    repositorio.save(chernobyl)
+    repositorio.guardar_capitulo(chernobyl, primer_capitulo)
+    referencias = registrar_referencias(chernobyl.imdb_id)
+    fila_antes = DB[:contenidos].first(id: chernobyl.id)
+    capitulo_antes = DB[:capitulos].first(id: primer_capitulo.id)
+
+    recuperada = repositorio.actualizar_contenido(miniserie_con_imdb_corregido, campos: [:imdb_id])
+
+    expect(recuperada).to have_attributes(
+      id: chernobyl.id, imdb_id: 'tt9999999', fecha_alta: chernobyl.fecha_alta
+    )
+    expect(recuperada.capitulos.map(&:id)).to eq [primer_capitulo.id]
+    expect(DB[:capitulos].first(id: primer_capitulo.id)).to eq capitulo_antes
+    expect(DB[:contenidos].first(id: chernobyl.id)).to include(created_on: fila_antes[:created_on])
+    referencias.each do |tabla, id|
+      expect(DB[tabla].first(id:)).to include(imdb_id: 'tt9999999', created_on: fecha_alta)
+      expect(DB[tabla].where(imdb_id: chernobyl.imdb_id)).to be_empty
+    end
+  end
+
+  it 'revierte la edición de la miniserie si falla el traslado de referencias' do
+    repositorio.save(chernobyl)
+    referencias = registrar_referencias(chernobyl.imdb_id)
+    fila_antes = DB[:contenidos].first(id: chernobyl.id)
+    allow(repositorio).to receive(:actualizar_referencias).and_wrap_original do |metodo, *args|
+      metodo.call(*args)
+      raise 'Falló el traslado'
+    end
+
+    expect { repositorio.actualizar_contenido(miniserie_con_imdb_corregido, campos: [:imdb_id]) }
+      .to raise_error(RuntimeError, 'Falló el traslado')
+
+    expect(DB[:contenidos].first(id: chernobyl.id)).to eq fila_antes
+    referencias.each do |tabla, id|
+      expect(DB[tabla].first(id:)).to include(imdb_id: chernobyl.imdb_id)
+      expect(DB[tabla].where(imdb_id: 'tt9999999')).to be_empty
+    end
   end
 
   describe 'existe_pelicula?' do

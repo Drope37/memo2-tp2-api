@@ -61,7 +61,6 @@ Característica: Edición de miniserie
 
   Regla: Corregir el imdb id de una miniserie conserva su historial
 
-    @wip
     Escenario: EM8 - Corregir el imdb id y conservar la calificación pendiente
       Dado que la cuenta de Telegram "1001" está registrada con el mail "ana@ejemplo.com"
       Y que "ana@ejemplo.com" vio el único capítulo de esa miniserie

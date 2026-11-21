@@ -189,7 +189,8 @@ describe CatalogoDeContenidos do
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
       .with('tt0133093').and_return(original)
 
-    expect(repositorio_contenidos).to receive(:actualizar_pelicula) do |editada|
+    expect(repositorio_contenidos).to receive(:actualizar_contenido) do |editada, campos:|
+      expect(campos).to eq [:titulo]
       expect(editada).to have_attributes(imdb_id: 'tt0133093', titulo: 'Matrix',
                                          anio: 1999, generos: ['Acción'],
                                          directores: ['Wachowski'],
@@ -206,13 +207,14 @@ describe CatalogoDeContenidos do
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
       .with('tt0133093').and_return(original)
 
-    expect(repositorio_contenidos).to receive(:actualizar_pelicula).with(
+    expect(repositorio_contenidos).to receive(:actualizar_contenido).with(
       have_attributes(
         id: 7, imdb_id: 'tt0133093', titulo: 'Matrix', anio: 1999,
         generos: ['Acción', 'Ciencia ficción'],
         directores: ['Lana Wachowski', 'Lilly Wachowski'],
         fecha_alta: Date.new(2026, 11, 5)
-      )
+      ),
+      campos: %i[titulo anio generos directores]
     )
 
     catalogo.editar_pelicula(
@@ -228,11 +230,12 @@ describe CatalogoDeContenidos do
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
       .with('tt0133093').and_return(original)
 
-    expect(repositorio_contenidos).to receive(:actualizar_pelicula).with(
+    expect(repositorio_contenidos).to receive(:actualizar_contenido).with(
       have_attributes(
         imdb_id: 'tt9999999', titulo: 'Matrix', anio: 1999, generos: ['Acción'],
         directores: ['Wachowski'], fecha_alta: Date.new(2026, 11, 5)
-      )
+      ),
+      campos: [:imdb_id]
     )
 
     catalogo.editar_pelicula('tt0133093', { imdb_id: 'tt9999999' })
@@ -254,7 +257,7 @@ describe CatalogoDeContenidos do
     original = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
       .with('tt0133093').and_return(original)
-    expect(repositorio_contenidos).not_to receive(:actualizar_pelicula)
+    expect(repositorio_contenidos).not_to receive(:actualizar_contenido)
 
     expect { catalogo.editar_pelicula('tt0133093', { generos: %w[Acción Comedia] }) }
       .to raise_error(GeneroNoConfiguradoError)
@@ -272,14 +275,15 @@ describe CatalogoDeContenidos do
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
       .with(miniserie_original.imdb_id).and_return(miniserie_original)
 
-    expect(repositorio_contenidos).to receive(:actualizar_miniserie).with(
+    expect(repositorio_contenidos).to receive(:actualizar_contenido).with(
       have_attributes(
         id: 7, imdb_id: miniserie_original.imdb_id, titulo: 'Chernobyl corregida',
         anio: miniserie_original.anio, generos: miniserie_original.generos,
         directores: miniserie_original.directores, fecha_alta: miniserie_original.fecha_alta,
         capitulos: [capitulo]
-      )
-    )
+      ),
+      campos: [:titulo]
+    ) { |editada, **| editada }
 
     miniserie_editada = catalogo.editar_miniserie(miniserie_original.imdb_id,
                                                   { titulo: 'Chernobyl corregida' })
@@ -292,7 +296,7 @@ describe CatalogoDeContenidos do
                              id: 7)
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
       .with(original.imdb_id).and_return(original)
-    expect(repositorio_contenidos).not_to receive(:actualizar_miniserie)
+    expect(repositorio_contenidos).not_to receive(:actualizar_contenido)
 
     expect do
       catalogo.editar_miniserie(original.imdb_id, { generos: %w[Drama Comedia] })
@@ -317,12 +321,12 @@ describe CatalogoDeContenidos do
     end
 
     before do
-      allow(repositorio_contenidos).to receive(:buscar_miniseries_por_imdb_id)
-        .with(miniserie_original.imdb_id).and_return([miniserie_original])
+      allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+        .with(miniserie_original.imdb_id).and_return(miniserie_original)
     end
 
     it 'corrige el título y conserva los demás datos' do
-      expect(repositorio_contenidos).to receive(:actualizar_capitulo_de_miniserie).with(
+      expect(repositorio_contenidos).to receive(:actualizar_capitulo).with(
         miniserie_original,
         have_attributes(
           id: 11, imdb_id: capitulo_original.imdb_id, titulo: '1:23:45 corregido',
@@ -330,7 +334,7 @@ describe CatalogoDeContenidos do
           anio: capitulo_original.anio, directores: capitulo_original.directores,
           fecha_alta: capitulo_original.fecha_alta
         )
-      )
+      ) { |_, editado| editado }
 
       editado = catalogo.editar_capitulo_de_miniserie(
         miniserie_original.imdb_id,
@@ -342,7 +346,7 @@ describe CatalogoDeContenidos do
     end
 
     it 'rechaza cambiar el número y no guarda el capítulo' do
-      expect(repositorio_contenidos).not_to receive(:actualizar_capitulo_de_miniserie)
+      expect(repositorio_contenidos).not_to receive(:actualizar_capitulo)
 
       expect do
         catalogo.editar_capitulo_de_miniserie(
@@ -361,7 +365,7 @@ describe CatalogoDeContenidos do
       .with(original.imdb_id).and_return(original)
     allow(repositorio_contenidos).to receive(:existe_imdb_id?)
       .with('tt9999999').and_return(true)
-    expect(repositorio_contenidos).not_to receive(:actualizar_miniserie)
+    expect(repositorio_contenidos).not_to receive(:actualizar_contenido)
 
     expect do
       catalogo.editar_miniserie(original.imdb_id, { imdb_id: 'tt9999999' })
@@ -371,7 +375,7 @@ describe CatalogoDeContenidos do
   it 'rechaza editar una miniserie inexistente sin guardar cambios' do
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
       .with('tt9999999').and_return(nil)
-    expect(repositorio_contenidos).not_to receive(:actualizar_miniserie)
+    expect(repositorio_contenidos).not_to receive(:actualizar_contenido)
 
     expect do
       catalogo.editar_miniserie('tt9999999', { titulo: 'Nuevo título' })
