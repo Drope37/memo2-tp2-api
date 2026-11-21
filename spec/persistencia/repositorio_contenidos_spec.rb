@@ -174,19 +174,15 @@ describe 'RepositorioContenidos', :integration do
         usuario_id: juan_id, imdb_id: original, created_on: fecha_creacion
       )
     }
-    otra_visualizacion = DB[:visualizaciones].insert(usuario_id: juan_id,
-                                                     imdb_id: chernobyl.imdb_id)
+    otra_id = DB[:visualizaciones].insert(usuario_id: juan_id, imdb_id: chernobyl.imdb_id)
 
     repositorio.actualizar_pelicula(pelicula_con_imdb_id(matrix, 'tt9999999'))
 
     referencias.each do |tabla, id|
-      expect(DB[tabla].first(id:)).to include(
-        imdb_id: 'tt9999999', created_on: fecha_creacion
-      )
+      expect(DB[tabla].first(id:)).to include(imdb_id: 'tt9999999', created_on: fecha_creacion)
       expect(DB[tabla].where(imdb_id: original).count).to eq 0
     end
-    expect(DB[:visualizaciones].where(id: otra_visualizacion).get(:imdb_id))
-      .to eq chernobyl.imdb_id
+    expect(DB[:visualizaciones].where(id: otra_id).get(:imdb_id)).to eq chernobyl.imdb_id
   end
 
   describe 'existe_pelicula?' do

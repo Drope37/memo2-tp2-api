@@ -22,7 +22,6 @@ Característica: Edición de película
 
   Regla: El imdb id se puede corregir, pero no puede estar usado por otro contenido o capítulo
 
-    @wip
     Escenario: EP3 - Corregir el imdb id
       Cuando corrijo el imdb id de "Matrx" a "tt9999999"
       Entonces la película "Matrx" debería tener el imdb id "tt9999999"
