@@ -201,3 +201,9 @@ class NumeroDeCapituloNoEditableError < ErrorDeDominio
     super('El número del capítulo no se puede editar')
   end
 end
+
+class TemporadaDeCapituloNoEditableError < ErrorDeDominio
+  def initialize
+    super('La temporada del capítulo no se puede editar')
+  end
+end

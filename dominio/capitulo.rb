@@ -1,5 +1,6 @@
 require 'forwardable'
 require_relative 'capitulo_data'
+require_relative '../errors/errors'
 
 class Capitulo
   extend Forwardable
@@ -28,6 +29,7 @@ class Capitulo
 
   def con_cambios(cambios)
     raise NumeroDeCapituloNoEditableError if cambios.key?(:numero)
+    raise TemporadaDeCapituloNoEditableError if cambios.key?(:temporada)
 
     self.class.new(capitulo_data: capitulo_data.con_cambios(cambios), numero: numero,
                    temporada: temporada, fecha_alta: fecha_alta, id: id)
