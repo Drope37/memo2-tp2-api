@@ -24,7 +24,7 @@ class CatalogoDeContenidos
     raise ContenidoInexistenteError unless pelicula_original.is_a?(Pelicula)
 
     pelicula_editada = Pelicula.new(
-      contenido_data: datos_pelicula_editada(pelicula_original, cambios),
+      contenido_data: datos_contenido_editado(pelicula_original, cambios),
       fecha_alta: pelicula_original.fecha_alta,
       id: pelicula_original.id
     )
@@ -45,6 +45,20 @@ class CatalogoDeContenidos
 
     validar_imdb_id_libre(contenido_data)
     guardar(Miniserie.new(contenido_data:, fecha_alta: hoy))
+  end
+
+  def editar_miniserie(imdb_id, cambios)
+    miniserie_original = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
+    raise ContenidoInexistenteError unless miniserie_original.is_a?(Miniserie)
+
+    editada = Miniserie.new(
+      contenido_data: datos_contenido_editado(miniserie_original, cambios),
+      fecha_alta: miniserie_original.fecha_alta,
+      id: miniserie_original.id,
+      capitulos: miniserie_original.capitulos
+    )
+    @repositorio_contenidos.actualizar_miniserie(editada)
+    editada
   end
 
   def cargar_serie(contenido_data)
@@ -102,7 +116,7 @@ class CatalogoDeContenidos
     raise ImdbIdYaRegistradoError
   end
 
-  def datos_pelicula_editada(original, cambios)
+  def datos_contenido_editado(original, cambios)
     ContenidoData.new(
       imdb_id: cambios.fetch(:imdb_id, original.imdb_id),
       titulo: cambios.fetch(:titulo, original.titulo),

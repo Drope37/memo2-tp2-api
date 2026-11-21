@@ -66,6 +66,13 @@ class RepositorioContenidos < AbstractRepository
     pelicula
   end
 
+  def actualizar_miniserie(miniserie)
+    fila = dataset.where(id: miniserie.id, tipo: 'miniserie')
+    campos = changeset(miniserie).slice(:imdb_id, :titulo, :anio, :generos, :directores)
+    fila.update(campos.merge(updated_on: Date.today))
+    miniserie
+  end
+
   protected
 
   def load_collection(filas)

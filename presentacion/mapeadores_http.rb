@@ -11,7 +11,9 @@ def contenido_a_json(contenido)
 end
 
 def miniserie_a_json(miniserie)
-  contenido_a_json(miniserie).merge(capitulos: miniserie.capitulos)
+  contenido_a_json(miniserie).merge(
+    capitulos: miniserie.capitulos.map { |capitulo| capitulo_a_json(capitulo) }
+  )
 end
 
 def serie_a_json(serie)

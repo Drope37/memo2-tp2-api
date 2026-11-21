@@ -11,9 +11,8 @@ Característica: Edición de miniserie
 
   Regla: Se pueden corregir los datos de la miniserie, sin perder sus capítulos
 
-    @wip
     Escenario: EM1 - Corregir el título de la miniserie
-      Cuando corrijo el título de "Chernobil" a "Chernobyl"
+      Cuando corrijo el título de la miniserie "Chernobil" a "Chernobyl"
       Entonces la miniserie debería llamarse "Chernobyl"
       Y debería conservar el capítulo 1
 

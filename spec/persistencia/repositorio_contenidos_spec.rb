@@ -185,6 +185,34 @@ describe 'RepositorioContenidos', :integration do
     expect(DB[:visualizaciones].where(id: otra_id).get(:imdb_id)).to eq chernobyl.imdb_id
   end
 
+  it 'actualiza el título de una miniserie sin alterar su id ni sus capítulos' do
+    repositorio.save(chernobyl)
+    repositorio.guardar_capitulo(chernobyl, primer_capitulo)
+
+    capitulo_antes = DB[:capitulos].first(id: primer_capitulo.id)
+
+    datos = ContenidoData.new(
+      imdb_id: chernobyl.imdb_id, titulo: 'Chernobyl corregida',
+      generos: chernobyl.generos, anio: chernobyl.anio,
+      directores: chernobyl.directores
+    )
+    editada = Miniserie.new(
+      contenido_data: datos, fecha_alta: chernobyl.fecha_alta,
+      id: chernobyl.id, capitulos: [primer_capitulo]
+    )
+
+    repositorio.actualizar_miniserie(editada)
+
+    recuperada = repositorio.find(chernobyl.id)
+    expect(recuperada).to have_attributes(
+      id: chernobyl.id, imdb_id: chernobyl.imdb_id, titulo: 'Chernobyl corregida',
+      generos: chernobyl.generos, anio: chernobyl.anio, directores: chernobyl.directores,
+      fecha_alta: chernobyl.fecha_alta
+    )
+    expect(recuperada.capitulos.map(&:id)).to eq [primer_capitulo.id]
+    expect(DB[:capitulos].first(id: primer_capitulo.id)).to eq capitulo_antes
+  end
+
   describe 'existe_pelicula?' do
     it 'devuelve true si la película ya existe en el repositorio' do
       repositorio.save(matrix)
