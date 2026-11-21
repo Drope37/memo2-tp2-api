@@ -16,7 +16,7 @@
   ],
   "info": {
     "description": "Especificación de la API REST de FiuFlix",
-    "version": "0.0.8",
+    "version": "0.20.0",
     "title": "API FiuFlix - Equipo Atuel",
     "termsOfService": "",
     "contact": {
@@ -411,6 +411,100 @@
         }
       }
     },
+    "/miniseries/{imdb_id}": {
+      "patch": {
+        "tags": ["Miniseries"],
+        "summary": "Editar una miniserie",
+        "description": "Edita una miniserie por su IMDb ID. Solo se modifican los campos enviados; el ID interno, la fecha de alta y los capítulos se conservan. La respuesta incluye los capítulos. Si se cambia el IMDb ID, las solicitudes posteriores deben usar el nuevo valor en la URL.",
+        "parameters": [
+          {
+            "name": "imdb_id",
+            "in": "path",
+            "required": true,
+            "description": "IMDb ID actual de la miniserie",
+            "schema": { "type": "string", "example": "tt7366338" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MiniserieEdicion" },
+              "examples": {
+                "titulo": {
+                  "summary": "Corregir solo el título",
+                  "value": { "titulo": "Chernobyl" }
+                },
+                "varios_campos": {
+                  "summary": "Corregir varios datos a la vez",
+                  "value": {
+                    "titulo": "Chernobyl",
+                    "anio": 2019,
+                    "generos": ["Drama", "Ciencia ficción"],
+                    "directores": ["Johan Renck", "Craig Mazin"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Miniserie actualizada con sus capítulos",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Miniserie" },
+                "example": {
+                  "id": 1,
+                  "imdb_id": "tt7366338",
+                  "titulo": "Chernobyl",
+                  "generos": ["Drama"],
+                  "anio": 2019,
+                  "directores": ["Johan Renck"],
+                  "fecha_alta": "2026-11-10",
+                  "capitulos": [
+                    {
+                      "id": 2,
+                      "imdb_id": "tt8162428",
+                      "numero": 1,
+                      "titulo": "1:23:45",
+                      "anio": 2019,
+                      "directores": ["Johan Renck"],
+                      "fecha_alta": "2026-11-10"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Un género no está habilitado, un campo enviado está vacío o el nuevo IMDb ID ya está registrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "examples": {
+                  "genero_no_configurado": {
+                    "value": { "error": "Uno o más géneros no están configurados en el sistema" }
+                  },
+                  "imdb_id_ocupado": {
+                    "value": { "error": "Ya hay un contenido registrado con ese imdb id" }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "El IMDb ID de la URL no corresponde a una miniserie",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": "El contenido no existe" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/miniseries/{miniserie_id}/capitulos": {
       "post": {
         "tags": ["Miniseries"],
@@ -530,6 +624,82 @@
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/miniseries/{imdb_id}/capitulos/{imdb_id_capitulo}": {
+      "patch": {
+        "tags": ["Miniseries"],
+        "summary": "Editar un capítulo de una miniserie",
+        "description": "Corrige el título de un capítulo identificado por su IMDb ID, dentro de la miniserie indicada. Conserva el ID interno, el IMDb ID, el número, la temporada, la fecha de alta y los demás datos del capítulo. El número no se puede editar.",
+        "parameters": [
+          {
+            "name": "imdb_id",
+            "in": "path",
+            "required": true,
+            "description": "IMDb ID de la miniserie a la que pertenece el capítulo",
+            "schema": { "type": "string", "example": "tt7366338" }
+          },
+          {
+            "name": "imdb_id_capitulo",
+            "in": "path",
+            "required": true,
+            "description": "IMDb ID actual del capítulo",
+            "schema": { "type": "string", "example": "tt8162428" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CapituloMiniserieEdicion" },
+              "example": { "titulo": "1:23:45" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Capítulo actualizado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Capitulo" },
+                "example": {
+                  "id": 2,
+                  "imdb_id": "tt8162428",
+                  "numero": 1,
+                  "titulo": "1:23:45",
+                  "anio": 2019,
+                  "directores": ["Johan Renck"],
+                  "fecha_alta": "2026-11-10"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Se intentó editar el número o se envió un título vacío",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "examples": {
+                  "numero_no_editable": {
+                    "value": { "error": "El número del capítulo no se puede editar" }
+                  },
+                  "titulo_vacio": {
+                    "value": { "error": "Los campos imdb_id, titulo, anio y directores son obligatorios" }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "La miniserie no existe o el capítulo no pertenece a ella",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": "El contenido no existe" }
               }
             }
           }
@@ -780,6 +950,27 @@
           }
         }
       },
+      "MiniserieEdicion": {
+        "type": "object",
+        "description": "Campos editables de una miniserie. Los campos omitidos conservan su valor actual.",
+        "properties": {
+          "imdb_id": { "type": "string", "minLength": 1, "example": "tt7366338" },
+          "titulo": { "type": "string", "minLength": 1, "example": "Chernobyl" },
+          "anio": { "type": "integer", "example": 2019 },
+          "generos": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 },
+            "example": ["Drama", "Ciencia ficción"]
+          },
+          "directores": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" },
+            "example": ["Johan Renck"]
+          }
+        }
+      },
       "Miniserie": {
         "allOf": [
           {
@@ -801,9 +992,7 @@
               "capitulos": {
                 "type": "array",
                 "description": "En el alta inicial se devuelve una lista vacía.",
-                "items": {
-                  "type": "object"
-                },
+                "items": { "$ref": "#/components/schemas/Capitulo" },
                 "example": []
               }
             }
@@ -823,6 +1012,13 @@
             "items": { "type": "string" },
             "example": ["Johan Renck"]
           }
+        }
+      },
+      "CapituloMiniserieEdicion": {
+        "type": "object",
+        "description": "Título corregido del capítulo. El número no se puede editar.",
+        "properties": {
+          "titulo": { "type": "string", "minLength": 1, "example": "1:23:45" }
         }
       },
       "Capitulo": {
