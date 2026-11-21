@@ -1,0 +1,50 @@
+require 'date'
+
+Dado('que está cargada la serie {string} con imdb id {string}, género {string}, año {string} y director {string}') do |titulo, imdb_id, genero, anio, director|
+  cargar_serie(imdb_id:, titulo:, genero:, anio:, director:)
+  expect(last_response.status).to eq 201
+  @serie_original = JSON.parse(last_response.body)
+end
+
+Dado('que esa serie tiene el capítulo {int} de la temporada {int} con imdb id {string}') do |numero, temporada, imdb_id|
+  capitulo = {
+    imdb_id:, numero:, temporada:, titulo: "Capítulo #{numero}",
+    anio: @serie_original.fetch('anio'),
+    directores: @serie_original.fetch('directores')
+  }
+
+  post "/series/#{@serie_original.fetch('imdb_id')}/capitulos",
+       capitulo.to_json, { 'CONTENT_TYPE' => 'application/json' }
+
+  expect(last_response.status).to eq 201
+  @capitulo_original = JSON.parse(last_response.body)
+end
+
+Cuando('corrijo el título de la serie {string} a {string}') do |original, nuevo|
+  expect(@serie_original.fetch('titulo')).to eq original
+
+  patch "/series/#{@serie_original.fetch('imdb_id')}",
+        { titulo: nuevo }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la serie debería llamarse {string} y conservar sus demás datos') do |titulo|
+  expect(last_response.status).to eq 200
+
+  esperado = @serie_original.except('capitulos').merge('titulo' => titulo)
+  expect(JSON.parse(last_response.body).except('capitulos')).to eq esperado
+
+  guardada = RepositorioContenidos.new.find(@serie_original.fetch('id'))
+  expect(guardada).to have_attributes(atributos_persistidos_de_edicion(esperado))
+end
+
+Entonces('debería conservar el capítulo {int} de la temporada {int}') do |numero, temporada|
+  expect(JSON.parse(last_response.body).fetch('capitulos')).to eq [@capitulo_original]
+
+  guardada = RepositorioContenidos.new.find(@serie_original.fetch('id'))
+  atributos = atributos_persistidos_de_edicion(@capitulo_original).merge(numero:, temporada:)
+  expect(guardada.capitulos).to contain_exactly(have_attributes(atributos))
+end
+
+def atributos_persistidos_de_edicion(datos)
+  datos.transform_keys(&:to_sym).merge(fecha_alta: Date.iso8601(datos.fetch('fecha_alta')))
+end

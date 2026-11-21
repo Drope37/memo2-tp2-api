@@ -6,14 +6,15 @@ Característica: Edición de serie
 
   Antecedentes:
     Dado que los géneros configurados son "Acción", "Ciencia ficción", "Drama" y "Romance"
-    Y que cargué la serie "Drak" del género "Ciencia ficción", del año "2016", dirigida por "Baran Odar", con el capítulo 1 de la temporada 1
+    Y que está cargada la serie "Drak" con imdb id "tt5753855", género "Ciencia ficción", año "2016" y director "Baran Odar"
+    Y que esa serie tiene el capítulo 1 de la temporada 1 con imdb id "tt5753903"
 
   Regla: Se pueden corregir los datos de la serie, sin perder sus capítulos
 
     @wip
     Escenario: ES1 - Corregir el título de la serie
-      Cuando corrijo el título de "Drak" a "Dark"
-      Entonces la serie debería llamarse "Dark"
+      Cuando corrijo el título de la serie "Drak" a "Dark"
+      Entonces la serie debería llamarse "Dark" y conservar sus demás datos
       Y debería conservar el capítulo 1 de la temporada 1
 
     @wip
