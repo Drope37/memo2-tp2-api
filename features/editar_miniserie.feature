@@ -58,3 +58,14 @@ Característica: Edición de miniserie
       Cuando corrijo el título de una miniserie que no existe
       Entonces debería recibir un mensaje de error de contenido inexistente
       Y la miniserie y su capítulo deberían permanecer sin cambios
+
+  Regla: Corregir el imdb id de una miniserie conserva su historial
+
+    @wip
+    Escenario: EM8 - Corregir el imdb id y conservar la calificación pendiente
+      Dado que la cuenta de Telegram "1001" está registrada con el mail "ana@ejemplo.com"
+      Y que "ana@ejemplo.com" vio el único capítulo de esa miniserie
+      Cuando corrijo el imdb id de la miniserie "Chernobil" a "tt9999999"
+      Entonces la miniserie debería tener el imdb id "tt9999999"
+      Y debería conservar el capítulo 1
+      Y la calificación pendiente de "ana@ejemplo.com" debería quedar asociada al nuevo imdb id
