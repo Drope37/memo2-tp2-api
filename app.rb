@@ -328,7 +328,7 @@ patch '/series/:imdb_id/capitulos/:imdb_id_capitulo' do
   )
   status 200
   json(capitulo_de_serie_a_json(capitulo))
-rescue ContenidoInexistenteError => e
+rescue ContenidoInexistenteError, CapituloInexistenteError => e
   status 404
   json({ error: e.message })
 rescue ErrorDeDominio => e

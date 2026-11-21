@@ -493,6 +493,16 @@ describe CatalogoDeContenidos do
         expect(repositorio_contenidos).to have_received(:actualizar_capitulo)
           .with(contenido_original, editado).once
       end
+
+      it 'rechaza editar un capitulo que no pertenece a la serie' do
+        expect do
+          catalogo.editar_capitulo_de_serie(
+            contenido_original.imdb_id, 'tt9999999', { titulo: 'Nuevo título' }
+          )
+        end.to raise_error(CapituloInexistenteError)
+
+        expect(repositorio_contenidos).not_to have_received(:actualizar_capitulo)
+      end
     end
   end
 end

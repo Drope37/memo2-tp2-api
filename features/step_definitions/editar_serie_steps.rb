@@ -114,7 +114,9 @@ Cuando('corrijo el título del capítulo {int} de la temporada {int} de {string}
   expect(@serie_original.fetch('titulo')).to eq serie
 
   guardada = RepositorioContenidos.new.find(@serie_original.fetch('id'))
-  capitulo = guardada.capitulos.find { |actual| actual.numero == numero && actual.temporada == temporada }
+  capitulo = guardada.capitulos.find do |actual|
+    actual.numero == numero && actual.temporada == temporada
+  end
   imdb_id_capitulo = capitulo&.imdb_id || 'tt9999999'
 
   patch ruta_edicion_capitulo_de_serie(imdb_id_capitulo),
@@ -189,7 +191,7 @@ Cuando('corrijo el título de una serie que no existe') do
   expect(RepositorioContenidos.new.buscar_por_imdb_id(imdb_id_inexistente)).to be_nil
 
   patch "/series/#{imdb_id_inexistente}",
-        { titulo: 'Nuevo título' }.to_json, { 'CONTENT_TYPE' => 'application/json' } 
+        { titulo: 'Nuevo título' }.to_json, { 'CONTENT_TYPE' => 'application/json' }
 end
 
 Entonces('debería recibir un mensaje de error de capítulo inexistente') do

@@ -86,7 +86,7 @@ class CatalogoDeContenidos
   def editar_capitulo(imdb_id_padre, imdb_id_capitulo, cambios, tipo_padre:)
     padre = buscar_contenido(imdb_id_padre, tipo_padre)
     original = padre.buscar_capitulo_por_imdb_id(imdb_id_capitulo)
-    raise ContenidoInexistenteError if original.nil?
+    raise CapituloInexistenteError if original.nil?
 
     editado = original.con_cambios(cambios)
     validar_imdb_id_libre(editado.imdb_id) if editado.imdb_id != original.imdb_id
