@@ -29,6 +29,8 @@ class CatalogoDeContenidos
       id: pelicula_original.id
     )
 
+    validar_generos(pelicula_editada.contenido_data) if cambios.key?(:generos)
+
     if pelicula_editada.imdb_id != pelicula_original.imdb_id
       validar_imdb_id_libre(pelicula_editada.contenido_data)
     end

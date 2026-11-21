@@ -249,4 +249,14 @@ describe CatalogoDeContenidos do
     expect { catalogo.editar_pelicula('tt0133093', { imdb_id: 'tt9999999' }) }
       .to raise_error(ImdbIdYaRegistradoError)
   end
+
+  it 'rechaza editar la película si uno de los géneros no está habilitado' do
+    original = Pelicula.new(contenido_data: data_de_matrix, fecha_alta: Date.new(2026, 11, 5))
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with('tt0133093').and_return(original)
+    expect(repositorio_contenidos).not_to receive(:actualizar_pelicula)
+
+    expect { catalogo.editar_pelicula('tt0133093', { generos: %w[Acción Comedia] }) }
+      .to raise_error(GeneroNoConfiguradoError)
+  end
 end

@@ -38,7 +38,6 @@ Característica: Edición de película
       Cuando cambio los géneros de "Matrx" a "Acción" y "Ciencia ficción"
       Entonces la película "Matrx" debería tener los géneros "Acción" y "Ciencia ficción"
 
-    @wip
     Escenario: EP6 - Usar un género no habilitado
       Cuando cambio los géneros de "Matrx" a "Comedia"
       Entonces debería recibir un mensaje de error de género no configurado
