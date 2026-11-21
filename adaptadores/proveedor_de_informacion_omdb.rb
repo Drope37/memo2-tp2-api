@@ -18,6 +18,6 @@ class ProveedorDeInformacionOmdb
     InformacionDeContenido.new(titulo: datos['Title'], anio: datos['Year'],
                                director: datos['Director'], actores: datos['Actors'],
                                sinopsis: datos['Plot'], puntaje_imdb: datos['imdbRating'],
-                               poster: datos['Poster'])
+                               poster: (datos['Poster'] unless datos['Poster'] == 'N/A'))
   end
 end

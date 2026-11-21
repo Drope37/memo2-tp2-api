@@ -38,4 +38,12 @@ describe ProveedorDeInformacionOmdb do
 
     expect(proveedor.informacion_de('tt0133093').poster).to eq 'https://posters.test/matrix.jpg'
   end
+
+  it 'no informa un póster cuando OMDb responde N/A' do
+    respuesta = { Title: 'The Matrix', Poster: 'N/A', Response: 'True' }
+    stub_request(:get, 'https://omdb.test/').with(query: { i: 'tt0133093', apikey: 'clave' })
+                                            .to_return(status: 200, body: respuesta.to_json)
+
+    expect(proveedor.informacion_de('tt0133093').poster).to be_nil
+  end
 end
