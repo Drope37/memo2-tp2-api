@@ -14,7 +14,12 @@ class ProveedorDeInformacionOmdb
     uri.query = URI.encode_www_form(i: imdb_id, apikey: @api_key)
     respuesta = Net::HTTP.get_response(uri)
     @logger.info("OMDb #{imdb_id}: HTTP #{respuesta.code}")
-    datos = JSON.parse(respuesta.body)
+    informacion_desde(JSON.parse(respuesta.body))
+  end
+
+  private
+
+  def informacion_desde(datos)
     InformacionDeContenido.new(titulo: datos['Title'], anio: datos['Year'],
                                director: datos['Director'], actores: datos['Actors'],
                                sinopsis: datos['Plot'], puntaje_imdb: datos['imdbRating'],
