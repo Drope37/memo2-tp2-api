@@ -19,12 +19,19 @@ INFORMACION_EN_OMDB = {
   }
 }.freeze
 
+POSTERS_EN_OMDB = { 'tt0133093' => 'https://posters.test/matrix.jpg' }.freeze
+
 def proveedor_de_informacion
   Sinatra::Application.settings.proveedor_de_informacion
 end
 
 Dado('que OMDb tiene información de {string}') do |imdb_id|
   proveedor_de_informacion.agregar(imdb_id, INFORMACION_EN_OMDB.fetch(imdb_id))
+end
+
+Dado('que OMDb tiene información de {string} con póster') do |imdb_id|
+  informacion = INFORMACION_EN_OMDB.fetch(imdb_id).merge(poster: POSTERS_EN_OMDB.fetch(imdb_id))
+  proveedor_de_informacion.agregar(imdb_id, informacion)
 end
 
 Cuando('pido información de {string} desde la cuenta de Telegram {string}') do |titulo, telegram_id|
@@ -35,4 +42,9 @@ Entonces('debería recibir el título, el año, el director, los actores, la sin
   informacion = INFORMACION_EN_OMDB.fetch(imdb_id).transform_keys(&:to_s)
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body).slice(*informacion.keys)).to eq informacion
+end
+
+Entonces('debería recibir el póster que OMDb tiene de {string}') do |imdb_id|
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)['poster']).to eq POSTERS_EN_OMDB.fetch(imdb_id)
 end
