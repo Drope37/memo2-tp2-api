@@ -25,11 +25,10 @@ Característica: Edición de miniserie
         Entonces la miniserie debería tener los datos corregidos
         Y debería conservar el capítulo 1
 
-    @wip
     Escenario: EM3 - Usar un género no habilitado
       Cuando cambio los géneros de la miniserie "Chernobil" a "Comedia"
       Entonces debería recibir un mensaje de error de género no configurado
-      Y la miniserie y su capitulo deberían permanecer sin cambios
+      Y la miniserie y su capítulo deberían permanecer sin cambios
 
   Regla: De un capítulo se pueden corregir el título, el año, los directores y el imdb id
 

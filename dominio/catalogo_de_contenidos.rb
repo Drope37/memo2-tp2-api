@@ -57,6 +57,8 @@ class CatalogoDeContenidos
       id: miniserie_original.id,
       capitulos: miniserie_original.capitulos
     )
+
+    validar_generos(editada.contenido_data) if cambios.key?(:generos)
     @repositorio_contenidos.actualizar_miniserie(editada)
     editada
   end

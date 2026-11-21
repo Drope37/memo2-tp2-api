@@ -286,4 +286,16 @@ describe CatalogoDeContenidos do
     expect(miniserie_editada.titulo).to eq 'Chernobyl corregida'
     expect(miniserie_editada.capitulos).to eq [capitulo]
   end
+
+  it 'rechaza cambiar un género si no esta habilitado' do
+    original = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 11, 5),
+                             id: 7)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with(original.imdb_id).and_return(original)
+    expect(repositorio_contenidos).not_to receive(:actualizar_miniserie)
+
+    expect do
+      catalogo.editar_miniserie(original.imdb_id, { generos: %w[Drama Comedia] })
+    end.to raise_error(GeneroNoConfiguradoError)
+  end
 end
