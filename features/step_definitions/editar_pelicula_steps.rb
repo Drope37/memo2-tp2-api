@@ -143,3 +143,12 @@ Entonces('la película {string} debería tener los géneros {string} y {string}'
     fecha_alta: Date.parse(@pelicula_original.fetch('fecha_alta'))
   )
 end
+
+Cuando('cambio los géneros de {string} a {string}') do |titulo, genero|
+  expect(@pelicula_original.fetch('titulo')).to eq titulo
+  @contenidos_antes = DB[:contenidos].order(:id).all
+
+  patch "/peliculas/#{@pelicula_original.fetch('imdb_id')}",
+        { generos: [genero] }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
