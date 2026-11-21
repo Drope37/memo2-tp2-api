@@ -11,6 +11,11 @@ class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Contenido'
 
+  def initialize(repositorio_capitulos: RepositorioCapitulos.new)
+    super()
+    @repositorio_capitulos = repositorio_capitulos
+  end
+
   def existe_pelicula?(data) = dataset_de_contenido('pelicula', data).count.positive?
   def existe_miniserie?(data) = dataset_de_contenido('miniserie', data).count.positive?
   def existe_serie?(data) = dataset_de_contenido('serie', data).count.positive?
@@ -32,13 +37,13 @@ class RepositorioContenidos < AbstractRepository
 
   def buscar_por_imdb_id(imdb_id)
     fila = dataset.first(imdb_id:)
-    fila ? load_object(fila) : RepositorioCapitulos.new.buscar_por_imdb_id(imdb_id)
+    fila ? load_object(fila) : @repositorio_capitulos.buscar_por_imdb_id(imdb_id)
   end
 
   def buscar_por_imdb_ids(imdb_ids) = load_collection(dataset.where(imdb_id: imdb_ids).all)
 
   def guardar_capitulo(contenido_con_capitulos, capitulo)
-    RepositorioCapitulos.new.guardar(contenido_con_capitulos, capitulo)
+    @repositorio_capitulos.guardar(contenido_con_capitulos, capitulo)
   end
 
   def contenidos_cargados_desde(fecha)
@@ -70,7 +75,7 @@ class RepositorioContenidos < AbstractRepository
       imdb_id_anterior = fila.for_update.get(:imdb_id)
       raise ContenidoInexistenteError if imdb_id_anterior.nil?
 
-      actualizado = RepositorioCapitulos.new.actualizar(padre, capitulo)
+      actualizado = @repositorio_capitulos.actualizar(padre, capitulo)
       if imdb_id_anterior != actualizado.imdb_id
         actualizar_referencias(imdb_id_anterior, actualizado.imdb_id)
       end
@@ -82,7 +87,7 @@ class RepositorioContenidos < AbstractRepository
 
   def load_collection(filas)
     filas = filas.to_a
-    capitulos = RepositorioCapitulos.new.de_contenidos(filas.map { |fila| fila[:id] })
+    capitulos = @repositorio_capitulos.de_contenidos(filas.map { |fila| fila[:id] })
     filas.map { |fila| load_object(fila, capitulos.fetch(fila[:id], [])) }
   end
 
@@ -102,7 +107,7 @@ class RepositorioContenidos < AbstractRepository
     end
   end
 
-  def capitulos_de(fila) = RepositorioCapitulos.new.de_contenido(fila[:id])
+  def capitulos_de(fila) = @repositorio_capitulos.de_contenido(fila[:id])
 
   def reconstruir_contenido_data(fila)
     ContenidoData.new(
