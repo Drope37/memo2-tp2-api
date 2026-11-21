@@ -17,6 +17,7 @@ class ProveedorDeInformacionOmdb
     datos = JSON.parse(respuesta.body)
     InformacionDeContenido.new(titulo: datos['Title'], anio: datos['Year'],
                                director: datos['Director'], actores: datos['Actors'],
-                               sinopsis: datos['Plot'], puntaje_imdb: datos['imdbRating'])
+                               sinopsis: datos['Plot'], puntaje_imdb: datos['imdbRating'],
+                               poster: datos['Poster'])
   end
 end

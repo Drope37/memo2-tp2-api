@@ -30,4 +30,12 @@ describe ProveedorDeInformacionOmdb do
     proveedor_con_log = described_class.new(url: 'https://omdb.test/', api_key: 'clave', logger:)
     proveedor_con_log.informacion_de('tt0133093')
   end
+
+  it 'lee la URL del póster que tiene OMDb' do
+    respuesta = { Title: 'The Matrix', Poster: 'https://posters.test/matrix.jpg', Response: 'True' }
+    stub_request(:get, 'https://omdb.test/').with(query: { i: 'tt0133093', apikey: 'clave' })
+                                            .to_return(status: 200, body: respuesta.to_json)
+
+    expect(proveedor.informacion_de('tt0133093').poster).to eq 'https://posters.test/matrix.jpg'
+  end
 end
