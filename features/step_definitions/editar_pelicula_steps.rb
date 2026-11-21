@@ -114,3 +114,32 @@ end
 Entonces('el catálogo debería quedar igual que antes de editar') do
   expect(DB[:contenidos].order(:id).all).to eq @contenidos_antes
 end
+
+Cuando('cambio los géneros de {string} a {string} y {string}') do |titulo, genero1, genero2|
+  expect(@pelicula_original.fetch('titulo')).to eq titulo
+
+  patch "/peliculas/#{@pelicula_original.fetch('imdb_id')}",
+        { generos: [genero1, genero2] }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('la película {string} debería tener los géneros {string} y {string}') do |titulo, genero1, genero2|
+  expect(last_response.status).to eq 200
+
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta.fetch('generos')).to eq [genero1, genero2]
+  %w[id imdb_id titulo anio directores fecha_alta].each do |campo|
+    expect(respuesta.fetch(campo)).to eq @pelicula_original.fetch(campo)
+  end
+
+  guardada = RepositorioContenidos.new.buscar_por_imdb_id(respuesta.fetch('imdb_id'))
+  expect(guardada).to have_attributes(
+    id: @pelicula_original.fetch('id'),
+    imdb_id: @pelicula_original.fetch('imdb_id'),
+    titulo:,
+    anio: @pelicula_original.fetch('anio'),
+    generos: [genero1, genero2],
+    directores: @pelicula_original.fetch('directores'),
+    fecha_alta: Date.parse(@pelicula_original.fetch('fecha_alta'))
+  )
+end

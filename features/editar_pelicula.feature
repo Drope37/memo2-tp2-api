@@ -34,7 +34,6 @@ Característica: Edición de película
 
   Regla: Los géneros tienen que estar habilitados
 
-    @wip
     Escenario: EP5 - Cambiar los géneros
       Cuando cambio los géneros de "Matrx" a "Acción" y "Ciencia ficción"
       Entonces la película "Matrx" debería tener los géneros "Acción" y "Ciencia ficción"
