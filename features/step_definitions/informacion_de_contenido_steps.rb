@@ -16,6 +16,12 @@ INFORMACION_EN_OMDB = {
     actores: 'Jessie Buckley, Jared Harris, Stellan Skarsgård',
     sinopsis: 'The story of the 1986 nuclear accident in the Soviet Union.',
     puntaje_imdb: '9.3'
+  },
+  'tt0054215' => {
+    titulo: 'Psycho', anio: '1960', director: 'Alfred Hitchcock',
+    actores: 'Anthony Perkins, Janet Leigh, Vera Miles',
+    sinopsis: 'A secretary on the run checks into a remote motel run by a young man.',
+    puntaje_imdb: '8.5'
   }
 }.freeze
 
@@ -90,4 +96,8 @@ Entonces('debería recibir para elegir la película {string} de {string} y la pe
   expect(last_response.status).to eq 300
   expect(JSON.parse(last_response.body)).to contain_exactly(opcion_de_pelicula(titulo1, anio1),
                                                             opcion_de_pelicula(titulo2, anio2))
+end
+
+Cuando('pido información del contenido con imdb id {string} desde la cuenta de Telegram {string}') do |imdb_id, telegram_id|
+  get "/contenidos/#{imdb_id}/informacion", { telegram_id: }
 end

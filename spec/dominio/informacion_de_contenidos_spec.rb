@@ -80,4 +80,9 @@ describe InformacionDeContenidos do
       .to eq OpcionesDeContenido.new(contenidos: [psicosis, remake])
     expect(proveedor_de_informacion).not_to have_received(:informacion_de)
   end
+
+  it 'pide al proveedor la información del contenido elegido' do
+    expect(informacion.de_imdb_id('tt0054215', telegram_id: 1001)).to eq :informacion_de_matrix
+    expect(proveedor_de_informacion).to have_received(:informacion_de).with('tt0054215')
+  end
 end

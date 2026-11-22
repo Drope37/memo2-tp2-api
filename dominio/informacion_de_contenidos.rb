@@ -18,4 +18,10 @@ class InformacionDeContenidos
 
     @proveedor_de_informacion.informacion_de(contenidos.first.imdb_id)
   end
+
+  def de_imdb_id(imdb_id, telegram_id:)
+    @padron.registrado_de_telegram(telegram_id)
+
+    @proveedor_de_informacion.informacion_de(imdb_id)
+  end
 end
