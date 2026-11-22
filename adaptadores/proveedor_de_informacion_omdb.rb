@@ -4,6 +4,8 @@ require 'semantic_logger'
 require_relative '../errors/errors'
 
 class ProveedorDeInformacionOmdb
+  SEGUNDOS_DE_ESPERA = 3
+
   def initialize(url:, api_key:, logger: SemanticLogger['ProveedorDeInformacionOmdb'])
     @url = url
     @api_key = api_key
@@ -13,7 +15,7 @@ class ProveedorDeInformacionOmdb
   def informacion_de(imdb_id)
     uri = URI(@url)
     uri.query = URI.encode_www_form(i: imdb_id, apikey: @api_key)
-    respuesta = Net::HTTP.get_response(uri)
+    respuesta = pedir(uri)
     @logger.info("OMDb #{imdb_id}: HTTP #{respuesta.code}")
     raise ServicioExternoNoDisponibleError unless respuesta.is_a?(Net::HTTPSuccess)
 
@@ -21,9 +23,20 @@ class ProveedorDeInformacionOmdb
     raise InformacionNoEncontradaError if datos['Response'] == 'False'
 
     informacion_desde(datos)
+  rescue Net::OpenTimeout, Net::ReadTimeout
+    raise ServicioExternoNoDisponibleError
   end
 
   private
+
+  def pedir(uri)
+    Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https',
+                                        open_timeout: SEGUNDOS_DE_ESPERA,
+                                        read_timeout: SEGUNDOS_DE_ESPERA,
+                                        max_retries: 0) do |http|
+      http.request(Net::HTTP::Get.new(uri))
+    end
+  end
 
   def informacion_desde(datos)
     InformacionDeContenido.new(titulo: datos['Title'], anio: datos['Year'],
