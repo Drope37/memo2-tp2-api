@@ -46,7 +46,6 @@ Característica: Pedido de información sobre un contenido
       Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de información no encontrada
 
-    @wip
     Escenario: IC7 - OMDb no responde
       Dado que OMDb no responde
       Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"
