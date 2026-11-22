@@ -34,6 +34,10 @@ Dado('que OMDb tiene información de {string} con póster') do |imdb_id|
   proveedor_de_informacion.agregar(imdb_id, informacion)
 end
 
+Dado('que OMDb tiene información de {string} sin póster') do |imdb_id|
+  proveedor_de_informacion.agregar(imdb_id, INFORMACION_EN_OMDB.fetch(imdb_id).merge(poster: nil))
+end
+
 Cuando('pido información de {string} desde la cuenta de Telegram {string}') do |titulo, telegram_id|
   get '/contenidos/informacion', { titulo:, telegram_id: }
 end
@@ -47,4 +51,8 @@ end
 Entonces('debería recibir el póster que OMDb tiene de {string}') do |imdb_id|
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)['poster']).to eq POSTERS_EN_OMDB.fetch(imdb_id)
+end
+
+Entonces('no debería recibir un póster') do
+  expect(JSON.parse(last_response.body)).to include('poster' => nil)
 end

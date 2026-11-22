@@ -85,7 +85,6 @@ Característica: Pedido de información sobre un contenido
       Entonces debería recibir el póster que OMDb tiene de "tt0133093"
       Y debería recibir el título, el año, el director, los actores, la sinopsis y el puntaje de IMDb que OMDb tiene de "tt0133093"
 
-    @wip
     Escenario: IC12 - Pedir información de un contenido sin póster
       Dado que OMDb tiene información de "tt0133093" sin póster
       Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"
