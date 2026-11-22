@@ -85,4 +85,12 @@ describe InformacionDeContenidos do
     expect(informacion.de_imdb_id('tt0054215', telegram_id: 1001)).to eq :informacion_de_matrix
     expect(proveedor_de_informacion).to have_received(:informacion_de).with('tt0054215')
   end
+
+  it 'rechaza el pedido del contenido elegido de una cuenta de Telegram no registrada' do
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(3003).and_return(nil)
+
+    expect { informacion.de_imdb_id('tt0054215', telegram_id: 3003) }
+      .to raise_error(CuentaNoRegistradaError)
+    expect(proveedor_de_informacion).not_to have_received(:informacion_de)
+  end
 end
