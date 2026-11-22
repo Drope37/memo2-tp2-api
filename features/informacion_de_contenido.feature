@@ -41,7 +41,6 @@ Característica: Pedido de información sobre un contenido
 
   Regla: Errores de OMDb
 
-    @wip
     Escenario: IC6 - OMDb no tiene información del contenido
       Dado que OMDb no tiene información de "tt0133093"
       Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"

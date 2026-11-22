@@ -8,7 +8,7 @@ class ProveedorDeInformacionFalso
   end
 
   def informacion_de(imdb_id)
-    InformacionDeContenido.new(**@informacion.fetch(imdb_id))
+    InformacionDeContenido.new(**@informacion.fetch(imdb_id) { raise InformacionNoEncontradaError })
   end
 end
 

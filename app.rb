@@ -22,6 +22,7 @@ CODIGOS_DE_ERROR_DE_CALIFICACIONES = { CuentaNoRegistradaError => 403,
                                        ContenidoYaCalificadoError => 409,
                                        ContenidoNoVistoError => 403 }.freeze
 CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404,
+                                    InformacionNoEncontradaError => 404,
                                     CuentaNoRegistradaError => 403 }.freeze
 CODIGOS_DE_ERROR_DE_OPINIONES = { ContenidoInexistenteError => 404 }.freeze
 configure do
