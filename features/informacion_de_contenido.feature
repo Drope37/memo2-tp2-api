@@ -79,7 +79,6 @@ Característica: Pedido de información sobre un contenido
 
   Regla: La información incluye el póster que tiene OMDb
 
-    @wip
     Escenario: IC11 - Pedir información de un contenido con póster
       Dado que OMDb tiene información de "tt0133093" con póster
       Cuando pido información de "Matrix" desde la cuenta de Telegram "1001"

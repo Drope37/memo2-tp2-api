@@ -86,7 +86,7 @@ end
 def informacion_de_contenido_a_json(informacion)
   { titulo: informacion.titulo, anio: informacion.anio, director: informacion.director,
     actores: informacion.actores, sinopsis: informacion.sinopsis,
-    puntaje_imdb: informacion.puntaje_imdb }
+    puntaje_imdb: informacion.puntaje_imdb, poster: informacion.poster }
 end
 
 def opinion_de_usuario_a_json(opinion)
