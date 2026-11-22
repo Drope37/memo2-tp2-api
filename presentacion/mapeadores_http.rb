@@ -1,3 +1,6 @@
+TIPOS_DE_CONTENIDO_EN_JSON = { Pelicula => 'pelicula', Serie => 'serie',
+                               Miniserie => 'miniserie' }.freeze
+
 def contenido_a_json(contenido)
   {
     id: contenido.id,
@@ -91,4 +94,11 @@ end
 
 def opinion_de_usuario_a_json(opinion)
   { email: opinion.email, opinion: opinion.opinion.nombre }
+end
+
+def opciones_de_contenido_a_json(opciones)
+  opciones.contenidos.map do |contenido|
+    { imdb_id: contenido.imdb_id, tipo: TIPOS_DE_CONTENIDO_EN_JSON.fetch(contenido.class),
+      titulo: contenido.titulo, anio: contenido.anio }
+  end
 end

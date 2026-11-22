@@ -433,7 +433,12 @@ get '/contenidos/informacion' do
   logger.debug("GET /contenidos/informacion: #{params}")
   informacion = fiu_flix.informacion_de_contenido(titulo: params[:titulo],
                                                   telegram_id: params[:telegram_id].to_i)
-  json(informacion_de_contenido_a_json(informacion))
+  if informacion.is_a?(OpcionesDeContenido)
+    status 300
+    json(opciones_de_contenido_a_json(informacion))
+  else
+    json(informacion_de_contenido_a_json(informacion))
+  end
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_INFORMACION.fetch(e.class, 400)
   json({ error: e.message })

@@ -53,7 +53,6 @@ Característica: Pedido de información sobre un contenido
 
   Regla: Títulos repetidos
 
-    @wip
     Escenario: IC8 - Pedir información de un título con dos contenidos
       Dado que está cargada la película "Psicosis" del año "1960" con imdb id "tt0054215"
       Y que está cargada la película "Psicosis" del año "1998" con imdb id "tt0155975"
