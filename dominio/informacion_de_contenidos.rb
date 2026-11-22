@@ -1,5 +1,6 @@
 require_relative '../errors/errors'
 require_relative 'padron_de_usuarios'
+require_relative 'opciones_de_contenido'
 
 class InformacionDeContenidos
   def initialize(repositorios, proveedor_de_informacion)
@@ -11,9 +12,10 @@ class InformacionDeContenidos
   def de_titulo(titulo, telegram_id:)
     @padron.registrado_de_telegram(telegram_id)
 
-    contenido = @repositorio_contenidos.buscar_por_titulo(titulo).first
-    raise ContenidoInexistenteError if contenido.nil?
+    contenidos = @repositorio_contenidos.buscar_por_titulo(titulo)
+    raise ContenidoInexistenteError if contenidos.empty?
+    return OpcionesDeContenido.new(contenidos:) if contenidos.size > 1
 
-    @proveedor_de_informacion.informacion_de(contenido.imdb_id)
+    @proveedor_de_informacion.informacion_de(contenidos.first.imdb_id)
   end
 end

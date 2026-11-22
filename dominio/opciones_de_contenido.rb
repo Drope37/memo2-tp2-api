@@ -1,0 +1,1 @@
+OpcionesDeContenido = Data.define(:contenidos)

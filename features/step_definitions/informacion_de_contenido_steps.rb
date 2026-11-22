@@ -25,6 +25,11 @@ def proveedor_de_informacion
   Sinatra::Application.settings.proveedor_de_informacion
 end
 
+def opcion_de_pelicula(titulo, anio)
+  { 'imdb_id' => imdb_ids.fetch("#{titulo} (#{anio})"), 'tipo' => 'pelicula',
+    'titulo' => titulo, 'anio' => anio.to_i }
+end
+
 Dado('que OMDb tiene información de {string}') do |imdb_id|
   proveedor_de_informacion.agregar(imdb_id, INFORMACION_EN_OMDB.fetch(imdb_id))
 end
@@ -73,4 +78,16 @@ end
 Entonces('debería recibir un mensaje de error de servicio externo no disponible') do
   expect(last_response.status).to eq 503
   expect(JSON.parse(last_response.body)).to eq('error' => 'El servicio externo no está disponible')
+end
+
+Dado('que está cargada la película {string} del año {string} con imdb id {string}') do |titulo, anio, imdb_id|
+  cargar_pelicula(imdb_id:, titulo:, anio:)
+  expect(last_response.status).to eq 201
+  imdb_ids["#{titulo} (#{anio})"] = imdb_id
+end
+
+Entonces('debería recibir para elegir la película {string} de {string} y la película {string} de {string}') do |titulo1, anio1, titulo2, anio2|
+  expect(last_response.status).to eq 300
+  expect(JSON.parse(last_response.body)).to contain_exactly(opcion_de_pelicula(titulo1, anio1),
+                                                            opcion_de_pelicula(titulo2, anio2))
 end
