@@ -219,3 +219,9 @@ class InformacionNoEncontradaError < ErrorDeDominio
     super('No hay información del contenido')
   end
 end
+
+class ServicioExternoNoDisponibleError < ErrorDeDominio
+  def initialize
+    super('El servicio externo no está disponible')
+  end
+end

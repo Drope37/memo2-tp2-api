@@ -54,4 +54,13 @@ describe ProveedorDeInformacionOmdb do
 
     expect { proveedor.informacion_de('tt0000000') }.to raise_error(InformacionNoEncontradaError)
   end
+
+  it 'avisa que el servicio externo no está disponible si OMDb rechaza la API key' do
+    respuesta = { Response: 'False', Error: 'Invalid API key!' }
+    stub_request(:get, 'https://omdb.test/').with(query: { i: 'tt0133093', apikey: 'clave' })
+                                            .to_return(status: 401, body: respuesta.to_json)
+
+    expect { proveedor.informacion_de('tt0133093') }
+      .to raise_error(ServicioExternoNoDisponibleError)
+  end
 end

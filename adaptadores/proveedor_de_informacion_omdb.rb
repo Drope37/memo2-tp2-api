@@ -15,6 +15,8 @@ class ProveedorDeInformacionOmdb
     uri.query = URI.encode_www_form(i: imdb_id, apikey: @api_key)
     respuesta = Net::HTTP.get_response(uri)
     @logger.info("OMDb #{imdb_id}: HTTP #{respuesta.code}")
+    raise ServicioExternoNoDisponibleError if respuesta.code == '401'
+
     datos = JSON.parse(respuesta.body)
     raise InformacionNoEncontradaError if datos['Response'] == 'False'
 

@@ -65,3 +65,12 @@ Entonces('debería recibir un mensaje de error de información no encontrada') d
   expect(last_response.status).to eq 404
   expect(JSON.parse(last_response.body)).to eq('error' => 'No hay información del contenido')
 end
+
+Dado('que OMDb no responde') do
+  proveedor_de_informacion.dejar_de_responder
+end
+
+Entonces('debería recibir un mensaje de error de servicio externo no disponible') do
+  expect(last_response.status).to eq 503
+  expect(JSON.parse(last_response.body)).to eq('error' => 'El servicio externo no está disponible')
+end
