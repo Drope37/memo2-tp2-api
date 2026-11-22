@@ -46,4 +46,12 @@ describe ProveedorDeInformacionOmdb do
 
     expect(proveedor.informacion_de('tt0133093').poster).to be_nil
   end
+
+  it 'avisa que no hay información cuando OMDb no tiene el contenido' do
+    respuesta = { Response: 'False', Error: 'Error getting data.' }
+    stub_request(:get, 'https://omdb.test/').with(query: { i: 'tt0000000', apikey: 'clave' })
+                                            .to_return(status: 200, body: respuesta.to_json)
+
+    expect { proveedor.informacion_de('tt0000000') }.to raise_error(InformacionNoEncontradaError)
+  end
 end
