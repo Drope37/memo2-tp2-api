@@ -63,4 +63,13 @@ describe ProveedorDeInformacionOmdb do
     expect { proveedor.informacion_de('tt0133093') }
       .to raise_error(ServicioExternoNoDisponibleError)
   end
+
+  it 'avisa que el servicio externo no está disponible si OMDb falla' do
+    pagina_de_error = '<html>Service Unavailable</html>'
+    stub_request(:get, 'https://omdb.test/').with(query: { i: 'tt0133093', apikey: 'clave' })
+                                            .to_return(status: 503, body: pagina_de_error)
+
+    expect { proveedor.informacion_de('tt0133093') }
+      .to raise_error(ServicioExternoNoDisponibleError)
+  end
 end
