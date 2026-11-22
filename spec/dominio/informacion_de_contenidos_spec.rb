@@ -53,4 +53,12 @@ describe InformacionDeContenidos do
     expect(repositorio_contenidos).not_to have_received(:buscar_por_titulo)
     expect(proveedor_de_informacion).not_to have_received(:informacion_de)
   end
+
+  it 'avisa que no hay información si el proveedor no la tiene' do
+    allow(proveedor_de_informacion).to receive(:informacion_de)
+      .and_raise(InformacionNoEncontradaError)
+
+    expect { informacion.de_titulo('Matrix', telegram_id: 1001) }
+      .to raise_error(InformacionNoEncontradaError, 'No hay información del contenido')
+  end
 end

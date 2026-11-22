@@ -213,3 +213,9 @@ class TemporadaDeCapituloNoEditableError < ErrorDeDominio
     super('La temporada del capítulo no se puede editar')
   end
 end
+
+class InformacionNoEncontradaError < ErrorDeDominio
+  def initialize
+    super('No hay información del contenido')
+  end
+end

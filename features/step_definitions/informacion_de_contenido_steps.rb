@@ -56,3 +56,12 @@ end
 Entonces('no debería recibir un póster') do
   expect(JSON.parse(last_response.body)).to include('poster' => nil)
 end
+
+Dado('que OMDb no tiene información de {string}') do |_imdb_id|
+  # El proveedor falso no tiene información de los contenidos que no se le agregaron.
+end
+
+Entonces('debería recibir un mensaje de error de información no encontrada') do
+  expect(last_response.status).to eq 404
+  expect(JSON.parse(last_response.body)).to eq('error' => 'No hay información del contenido')
+end
