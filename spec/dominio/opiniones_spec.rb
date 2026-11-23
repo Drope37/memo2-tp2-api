@@ -8,6 +8,7 @@ require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/calificacion'
 require_relative '../../persistencia/repositorio_calificaciones'
 require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_contenidos_en_lista'
 require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe Opiniones do
@@ -28,10 +29,14 @@ describe Opiniones do
   let(:repositorio_visualizaciones) do
     instance_double(RepositorioVisualizaciones, imdb_ids_vistos: [])
   end
+  let(:repositorio_contenidos_en_lista) do
+    instance_double(RepositorioContenidosEnLista, contenidos_de: [])
+  end
   let(:repositorios) do
     instance_double(Repositorios, calificaciones: repositorio_calificaciones,
                                   contenidos: repositorio_contenidos,
-                                  visualizaciones: repositorio_visualizaciones)
+                                  visualizaciones: repositorio_visualizaciones,
+                                  contenidos_en_lista: repositorio_contenidos_en_lista)
   end
   let(:opiniones) { described_class.new(repositorios) }
 
@@ -157,5 +162,12 @@ describe Opiniones do
       .with(usuario).and_return([])
 
     expect(opiniones.recomendacion_cruzada(usuario)).to be_empty
+  end
+
+  it 'no recomienda lo que el usuario ya tiene en su lista para ver' do
+    allow(repositorio_contenidos_en_lista).to receive(:contenidos_de).with(usuario_id: 1)
+                                                                     .and_return([matrix])
+
+    expect(opiniones.recomendacion_por_genero(usuario, 'Acción')).to be_empty
   end
 end

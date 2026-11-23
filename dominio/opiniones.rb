@@ -10,6 +10,7 @@ class Opiniones
     @repositorio_calificaciones = repositorios.calificaciones
     @repositorio_contenidos = repositorios.contenidos
     @repositorio_visualizaciones = repositorios.visualizaciones
+    @repositorio_contenidos_en_lista = repositorios.contenidos_en_lista
   end
 
   def sobre_contenido(usuario, imdb_id)
@@ -32,7 +33,8 @@ class Opiniones
     calificaciones = @repositorio_calificaciones.de_quienes_calificaron(imdb_ids)
     RecomendacionPorGenero.new(
       contenidos:, opiniones: OpinionesDeLaComunidad.new(calificaciones).opiniones,
-      imdb_ids_vistos: @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
+      imdb_ids_vistos: @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id),
+      imdb_ids_en_lista: imdb_ids_en_la_lista_de(usuario)
     ).contenidos_recomendados
   end
 
@@ -46,6 +48,10 @@ class Opiniones
   end
 
   private
+
+  def imdb_ids_en_la_lista_de(usuario)
+    @repositorio_contenidos_en_lista.contenidos_de(usuario_id: usuario.id).map(&:imdb_id)
+  end
 
   def opiniones_de_quienes_calificaron(imdb_ids)
     notas_por_usuario = @repositorio_calificaciones.puntajes_de_quienes_calificaron(imdb_ids)
