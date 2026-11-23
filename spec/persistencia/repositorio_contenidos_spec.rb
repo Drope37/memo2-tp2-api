@@ -379,6 +379,13 @@ describe 'RepositorioContenidos', :integration do
         expect(repositorio.existe_imdb_id?('tt0133093')).to be true
         expect(repositorio.existe_imdb_id?('tt9999999')).to be false
       end
+
+      it 'detecta un IMDb ID registrado unicamente como capitulo' do
+        repositorio.save(chernobyl)
+        repositorio.guardar_capitulo(chernobyl, primer_capitulo)
+
+        expect(repositorio.existe_imdb_id?(primer_capitulo.imdb_id)).to be true
+      end
     end
 
     describe '#buscar_miniseries_por_imdb_id' do
@@ -460,6 +467,10 @@ describe 'RepositorioContenidos', :integration do
         expect(encontrada).to be_a(Serie)
         expect(encontrada.id).to eq dark.id
         expect(encontrada.capitulos.map(&:imdb_id)).to eq ['tt8162428']
+      end
+
+      it 'devuelve nil si el capitulo no esta registrado' do
+        expect(repositorio.buscar_serie_de_un_capitulo('tt9999999')).to be_nil
       end
     end
 

@@ -29,6 +29,10 @@ class RepositorioCapitulos
                   .transform_values { |filas| filas.map { |fila| capitulo_desde(fila) } }
   end
 
+  def existe_imdb_id?(imdb_id) = !DB[:capitulos].where(imdb_id:).empty?
+
+  def contenido_id_de(imdb_id) = DB[:capitulos].first(imdb_id:)&.fetch(:contenido_id)
+
   def buscar_por_imdb_id(imdb_id)
     fila = DB[:capitulos].first(imdb_id:)
     fila ? capitulo_desde(fila) : nil
