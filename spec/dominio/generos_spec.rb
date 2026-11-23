@@ -66,8 +66,15 @@ describe Generos do
   end
 
   it 'vuelve a habilitar un género' do
+    allow(repositorio_generos).to receive(:existe_nombre?).with('Comedia').and_return(true)
+
     generos.volver_a_habilitar('Comedia')
 
     expect(repositorio_generos).to have_received(:volver_a_habilitar).with('Comedia')
+  end
+
+  it 'rechaza volver a habilitar un género que no existe' do
+    expect { generos.volver_a_habilitar('Terror') }.to raise_error(GeneroInexistenteError)
+    expect(repositorio_generos).not_to have_received(:volver_a_habilitar)
   end
 end

@@ -31,6 +31,8 @@ class Generos
   end
 
   def volver_a_habilitar(nombre)
+    raise GeneroInexistenteError unless @repositorio_generos.existe_nombre?(nombre)
+
     @repositorio_generos.volver_a_habilitar(nombre)
   end
 end
