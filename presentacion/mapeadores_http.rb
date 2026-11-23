@@ -108,3 +108,8 @@ end
 def lista_para_ver_a_json(contenidos)
   contenidos.map { |contenido| contenido_resumido_a_json(contenido) }
 end
+
+def contenidos_agregados_a_json(resultado)
+  { agregados: lista_para_ver_a_json(resultado.agregados),
+    ya_en_la_lista: lista_para_ver_a_json(resultado.ya_en_la_lista) }
+end

@@ -539,7 +539,7 @@ post '/lista-para-ver' do
     json(opciones_de_contenido_a_json(resultado))
   else
     status 201
-    json({})
+    json(contenidos_agregados_a_json(resultado))
   end
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)

@@ -1,6 +1,7 @@
 require_relative 'padron_de_usuarios'
 require_relative 'contenido_en_lista'
 require_relative 'opciones_de_contenido'
+require_relative 'contenidos_agregados'
 
 class ListaParaVer
   def initialize(repositorios)
@@ -11,12 +12,16 @@ class ListaParaVer
 
   def agregar(telegram_id:, imdb_ids:)
     usuario = @padron.registrado_de_telegram(telegram_id)
-    imdb_ids.each do |imdb_id|
-      raise ContenidoYaEnListaError if ya_en_la_lista?(usuario, imdb_id)
+    contenidos = imdb_ids.map { |imdb_id| @repositorio_contenidos.buscar_por_imdb_id(imdb_id) }
+    ya_en_la_lista, agregados = contenidos.partition do |contenido|
+      ya_en_la_lista?(usuario, contenido.imdb_id)
+    end
+    raise ContenidoYaEnListaError if agregados.empty?
 
-      contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
+    agregados.each do |contenido|
       @repositorio_contenidos_en_lista.save(ContenidoEnLista.new(usuario:, contenido:))
     end
+    ContenidosAgregados.new(agregados:, ya_en_la_lista:)
   end
 
   def agregar_por_titulo(telegram_id:, titulo:)

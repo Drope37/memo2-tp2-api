@@ -95,4 +95,15 @@ describe ListaParaVer do
       .to raise_error(ContenidoInexistenteError)
     expect(repositorio_contenidos_en_lista).not_to have_received(:save)
   end
+
+  it 'agrega los contenidos que faltan y devuelve los que ya estaban en la lista' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt5753856').and_return(dark)
+    allow(repositorio_contenidos_en_lista).to receive(:en_lista?)
+      .with(usuario_id: 7, imdb_id: 'tt0133093').and_return(true)
+
+    resultado = lista.agregar(telegram_id: 1001, imdb_ids: %w[tt0133093 tt5753856])
+
+    expect(resultado).to eq ContenidosAgregados.new(agregados: [dark], ya_en_la_lista: [matrix])
+    expect(repositorio_contenidos_en_lista).to have_received(:save).once
+  end
 end

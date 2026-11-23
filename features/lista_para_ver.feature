@@ -80,7 +80,6 @@ Característica: Lista para ver
 
   Regla: Al agregar varios, se agregan los que faltan y se avisa cuáles ya estaban
 
-    @wip
     Escenario: LV12 - Agregar varios cuando alguno ya está en la lista
       Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Matrix"
       Cuando elijo agregar "Matrix" y "Dark" a la lista para ver de la cuenta de Telegram "1001"

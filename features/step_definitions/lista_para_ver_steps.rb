@@ -63,3 +63,10 @@ Entonces('la lista para ver de la cuenta de Telegram {string} debería tener la 
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq [opcion_de_pelicula(titulo, anio)]
 end
+
+Entonces('debería recibir que se agregó {string} y que {string} ya estaba en la lista') do |agregado, repetido|
+  expect(last_response.status).to eq 201
+  respuesta = JSON.parse(last_response.body)
+  expect(respuesta['agregados'].map { |contenido| contenido['titulo'] }).to eq [agregado]
+  expect(respuesta['ya_en_la_lista'].map { |contenido| contenido['titulo'] }).to eq [repetido]
+end
