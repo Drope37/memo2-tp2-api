@@ -16,7 +16,6 @@ Característica: Lista para ver
       Cuando elijo agregar "Matrix" a la lista para ver de la cuenta de Telegram "1001"
       Entonces la lista para ver de la cuenta de Telegram "1001" debería tener "Matrix"
 
-    @wip
     Escenario: LV2 - Agregar varios contenidos a la vez
       Cuando elijo agregar "Matrix" y "Dark" a la lista para ver de la cuenta de Telegram "1001"
       Entonces la lista para ver de la cuenta de Telegram "1001" debería tener "Matrix" y "Dark"
