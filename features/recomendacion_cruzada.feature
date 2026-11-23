@@ -117,7 +117,6 @@ Característica: Recomendación cruzada
 
   Regla: Solo usuarios registrados
 
-    @wip
     Escenario: RC10 - Usuario no registrado pide una recomendación
       Dado que la cuenta de Telegram "3003" no está registrada
       Cuando pido una recomendación desde la cuenta de Telegram "3003"

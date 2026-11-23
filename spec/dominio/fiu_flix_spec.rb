@@ -252,6 +252,13 @@ describe FiuFlix do
       .to raise_error(CuentaNoRegistradaError)
   end
 
+  it 'rechaza la recomendación cruzada de una cuenta no registrada' do
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(3003).and_return(nil)
+
+    expect { fiu_flix.recomendacion(telegram_id: 3003) }
+      .to raise_error(CuentaNoRegistradaError)
+  end
+
   it 'reconoce el género pedido sin importar mayúsculas' do
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:del_genero).and_return([])
