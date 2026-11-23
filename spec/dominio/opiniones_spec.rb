@@ -128,4 +128,27 @@ describe Opiniones do
 
     expect(opiniones.recomendacion_cruzada(usuario)).to eq [chernobyl]
   end
+
+  it 'desempata por fecha de alta más reciente' do
+    titanic = instance_double(Pelicula, imdb_id: 'tt0120338', imdb_ids: ['tt0120338'],
+                                        fecha_alta: Date.new(2026, 11, 2))
+    gladiador = instance_double(Pelicula, imdb_id: 'tt0172495', imdb_ids: ['tt0172495'],
+                                          fecha_alta: Date.new(2026, 11, 5))
+    notas_por_usuario = {
+      1 => { matrix.imdb_id => 5 },
+      2 => { matrix.imdb_id => 5, titanic.imdb_id => 3, gladiador.imdb_id => 3 }
+    }
+    calificacion = Calificacion.new(usuario:, contenido: matrix, puntaje: 5)
+    
+    allow(repositorio_calificaciones).to receive(:de_usuario)
+      .with(usuario).and_return([calificacion])
+    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
+      .with([matrix.imdb_id]).and_return(notas_por_usuario)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_ids)
+      .and_return([matrix, titanic, gladiador])
+    allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos)
+      .with(usuario_id: usuario.id).and_return([matrix.imdb_id])
+
+    expect(opiniones.recomendacion_cruzada(usuario)).to eq [gladiador, titanic]
+  end
 end

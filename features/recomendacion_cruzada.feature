@@ -90,7 +90,6 @@ Característica: Recomendación cruzada
 
   Regla: Los empates de puntaje se resuelven por fecha de alta más reciente
 
-    @wip
     Escenario: RC7 - Empate en puntaje
       Dado que las opiniones son:
         |               | Matrix     | Titanic | Gladiador |

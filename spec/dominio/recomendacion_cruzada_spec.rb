@@ -49,7 +49,7 @@ describe RecomendacionCruzada do
   it 'descarta un contenido si un usuario afín le dio dislike' do
     opiniones_por_usuario = {
       1 => { 'tt0133093' => 2 },
-      2 => { 'tt0133093' => 2, 'tt0120338' => -1, 'tt7366338' => 1 },
+      2 => { 'tt0133093' => 2, 'tt0120338' => -1, 'tt7366338' => 1 }
     }
 
     recomendacion = described_class.new(usuario_id: 1, opiniones_por_usuario:)
