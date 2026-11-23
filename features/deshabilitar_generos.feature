@@ -61,7 +61,7 @@ Característica: Deshabilitar géneros
       Cuando deshabilito el género "Terror"
       Entonces debería recibir un mensaje de error de género inexistente
 
-  Regla: Deshabilitar un género ya deshabilitado no cambia nada (a validar con el PO)
+  Regla: Deshabilitar un género ya deshabilitado no cambia nada
 
     @wip
     Escenario: DG8 - Deshabilitar un género que ya está deshabilitado
