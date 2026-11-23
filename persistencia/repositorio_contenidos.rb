@@ -51,9 +51,11 @@ class RepositorioContenidos < AbstractRepository
     load_collection dataset.where(Sequel.lit('? = ANY(generos)', genero))
   end
 
-  def buscar_miniserie_de_un_capitulo(imdb_id) = de_un_capitulo('miniserie', imdb_id)
-
-  def buscar_serie_de_un_capitulo(imdb_id) = de_un_capitulo('serie', imdb_id)
+  def buscar_contenido_de_un_capitulo(imdb_id_capitulo)
+    contenido_id = @repositorio_capitulos.contenido_id_de(imdb_id_capitulo)
+    fila = contenido_id && dataset.first(id: contenido_id, tipo: %w[miniserie serie])
+    fila && load_object(fila)
+  end
 
   def actualizar_contenido(contenido, campos:)
     DB.transaction do
@@ -68,8 +70,7 @@ class RepositorioContenidos < AbstractRepository
 
   def actualizar_capitulo(padre, capitulo)
     DB.transaction do
-      fila = DB[:capitulos].where(id: capitulo.id, contenido_id: padre.id)
-      imdb_id_anterior = fila.for_update.get(:imdb_id)
+      imdb_id_anterior = @repositorio_capitulos.imdb_id_bloqueado(padre, capitulo)
       raise ContenidoInexistenteError if imdb_id_anterior.nil?
 
       actualizado = @repositorio_capitulos.actualizar(padre, capitulo)

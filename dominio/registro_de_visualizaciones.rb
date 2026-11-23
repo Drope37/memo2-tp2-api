@@ -1,6 +1,8 @@
 require_relative 'visualizacion'
 require_relative 'capitulo'
 require_relative '../errors/errors'
+require_relative 'miniserie'
+require_relative 'serie'
 
 class RegistroDeVisualizaciones
   def initialize(repositorios, pedidos_de_calificacion)
@@ -30,10 +32,11 @@ class RegistroDeVisualizaciones
   private
 
   def pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id_capitulo)
-    miniserie = @repositorio_contenidos.buscar_miniserie_de_un_capitulo(imdb_id_capitulo)
-    return @pedidos_de_calificacion.al_completar_miniserie(usuario, miniserie) if miniserie
+    contenido = @repositorio_contenidos.buscar_contenido_de_un_capitulo(imdb_id_capitulo)
 
-    serie = @repositorio_contenidos.buscar_serie_de_un_capitulo(imdb_id_capitulo)
-    @pedidos_de_calificacion.al_completar_serie(usuario, serie) if serie
+    case contenido
+    when Miniserie then @pedidos_de_calificacion.al_completar_miniserie(usuario, contenido)
+    when Serie then @pedidos_de_calificacion.al_completar_serie(usuario, contenido)
+    end
   end
 end

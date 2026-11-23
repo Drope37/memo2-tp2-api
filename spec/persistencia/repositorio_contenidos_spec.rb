@@ -444,25 +444,23 @@ describe 'RepositorioContenidos', :integration do
       end
     end
 
-    describe '#buscar_miniserie_de_un_capitulo' do
+    describe '#buscar_contenido_de_un_capitulo' do
       it 'busca la miniserie a la que pertenece un capítulo' do
         repositorio.save(chernobyl)
         repositorio.guardar_capitulo(chernobyl, primer_capitulo)
 
-        encontrada = repositorio.buscar_miniserie_de_un_capitulo('tt8162428')
+        encontrada = repositorio.buscar_contenido_de_un_capitulo('tt8162428')
 
         expect(encontrada).to be_a(Miniserie)
         expect(encontrada.id).to eq chernobyl.id
         expect(encontrada.capitulos.map(&:imdb_id)).to eq ['tt8162428']
       end
-    end
 
-    describe '#buscar_serie_de_un_capitulo' do
       it 'recupera la serie y sus capítulos a partir del IMDb ID de un capítulo' do
         repositorio.save(dark)
         repositorio.guardar_capitulo(dark, primer_capitulo)
 
-        encontrada = repositorio.buscar_serie_de_un_capitulo('tt8162428')
+        encontrada = repositorio.buscar_contenido_de_un_capitulo('tt8162428')
 
         expect(encontrada).to be_a(Serie)
         expect(encontrada.id).to eq dark.id
@@ -470,7 +468,7 @@ describe 'RepositorioContenidos', :integration do
       end
 
       it 'devuelve nil si el capitulo no esta registrado' do
-        expect(repositorio.buscar_serie_de_un_capitulo('tt9999999')).to be_nil
+        expect(repositorio.buscar_contenido_de_un_capitulo('tt9999999')).to be_nil
       end
     end
 

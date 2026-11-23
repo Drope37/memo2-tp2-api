@@ -38,6 +38,10 @@ class RepositorioCapitulos
     fila ? capitulo_desde(fila) : nil
   end
 
+  def imdb_id_bloqueado(padre, capitulo)
+    DB[:capitulos].where(id: capitulo.id, contenido_id: padre.id).for_update.get(:imdb_id)
+  end
+
   def actualizar(contenido_con_capitulos, capitulo)
     DB[:capitulos].where(id: capitulo.id, contenido_id: contenido_con_capitulos.id)
                   .update(

@@ -81,10 +81,10 @@ describe RegistroDeVisualizaciones do
   end
 
   it 'avisa cuando se ve un capítulo de una miniserie' do
-    miniserie = instance_double(Miniserie)
+    miniserie = Miniserie.new(contenido_data: datos_pelicula, fecha_alta:)
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with(capitulo.imdb_id)
                                                                  .and_return(capitulo)
-    allow(repositorio_contenidos).to receive(:buscar_miniserie_de_un_capitulo)
+    allow(repositorio_contenidos).to receive(:buscar_contenido_de_un_capitulo)
       .with(capitulo.imdb_id).and_return(miniserie)
 
     registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
@@ -95,17 +95,18 @@ describe RegistroDeVisualizaciones do
   end
 
   it 'avisa cuando se ve un capítulo de una serie' do
-    serie = instance_double(Serie)
+    serie = Serie.new(contenido_data: datos_pelicula, fecha_alta:)
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with(capitulo.imdb_id)
                                                                  .and_return(capitulo)
-    allow(repositorio_contenidos).to receive(:buscar_miniserie_de_un_capitulo)
-      .with(capitulo.imdb_id).and_return(nil)
-    allow(repositorio_contenidos).to receive(:buscar_serie_de_un_capitulo)
+    allow(repositorio_contenidos).to receive(:buscar_contenido_de_un_capitulo)
       .with(capitulo.imdb_id).and_return(serie)
 
     registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
 
     expect(pedidos).to have_received(:al_ver).with(usuario, capitulo)
     expect(pedidos).to have_received(:al_completar_serie).with(usuario, serie)
+    expect(pedidos).not_to have_received(:al_completar_miniserie)
+    expect(repositorio_contenidos).to have_received(:buscar_contenido_de_un_capitulo)
+      .with(capitulo.imdb_id).once
   end
 end
