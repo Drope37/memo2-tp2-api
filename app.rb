@@ -506,8 +506,13 @@ end
 
 patch '/generos/:nombre' do
   logger.debug("PATCH /generos/#{params[:nombre]}: #{@json_body}")
-  fiu_flix.deshabilitar_genero(params[:nombre])
-  json({ nombre: params[:nombre], habilitado: false })
+  habilitado = @json_body[:habilitado]
+  if habilitado
+    fiu_flix.volver_a_habilitar_genero(params[:nombre])
+  else
+    fiu_flix.deshabilitar_genero(params[:nombre])
+  end
+  json({ nombre: params[:nombre], habilitado: })
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_GENEROS.fetch(e.class, 400)
   json({ error: e.message })

@@ -29,4 +29,8 @@ class Generos
 
     @repositorio_generos.deshabilitar(nombre)
   end
+
+  def volver_a_habilitar(nombre)
+    @repositorio_generos.volver_a_habilitar(nombre)
+  end
 end

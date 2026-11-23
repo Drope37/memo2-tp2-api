@@ -6,7 +6,8 @@ require_relative '../../persistencia/repositorio_contenidos'
 describe Generos do
   let(:repositorio_generos) do
     instance_double(RepositorioGeneros, habilitados: %w[Acción Drama], save: nil,
-                                        existe_nombre?: false, deshabilitar: nil)
+                                        existe_nombre?: false, deshabilitar: nil,
+                                        volver_a_habilitar: nil)
   end
   let(:repositorio_contenidos) { instance_double(RepositorioContenidos, del_genero: []) }
   let(:generos) { described_class.new(repositorio_generos, repositorio_contenidos) }
@@ -62,5 +63,11 @@ describe Generos do
 
     expect { generos.deshabilitar('Drama') }.to raise_error(GeneroConContenidosError)
     expect(repositorio_generos).not_to have_received(:deshabilitar)
+  end
+
+  it 'vuelve a habilitar un género' do
+    generos.volver_a_habilitar('Comedia')
+
+    expect(repositorio_generos).to have_received(:volver_a_habilitar).with('Comedia')
   end
 end

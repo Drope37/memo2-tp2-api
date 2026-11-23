@@ -37,7 +37,6 @@ Característica: Deshabilitar géneros
 
   Regla: Un género deshabilitado se vuelve a habilitar con la misma operación
 
-    @wip
     Escenario: DG5 - Volver a habilitar un género
       Dado que deshabilité el género "Comedia"
       Cuando vuelvo a habilitar el género "Comedia"
@@ -52,7 +51,6 @@ Característica: Deshabilitar géneros
 
   Regla: Solo se puede deshabilitar un género que existe
 
-    @wip
     Escenario: DG7 - Deshabilitar un género que no existe
       Cuando deshabilito el género "Terror"
       Entonces debería recibir un mensaje de error de género inexistente
