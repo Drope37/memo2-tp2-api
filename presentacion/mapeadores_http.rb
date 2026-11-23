@@ -68,6 +68,10 @@ def novedad_a_json(contenido)
   { titulo: contenido.titulo, generos: contenido.generos }
 end
 
+def recomendacion_a_json(contenido)
+  { imdb_id: contenido.imdb_id, titulo: contenido.titulo, generos: contenido.generos }
+end
+
 def visualizacion_a_json(email, visualizacion)
   { email:, imdb_id: visualizacion.imdb_id }
 end

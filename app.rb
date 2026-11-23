@@ -429,7 +429,7 @@ get '/recomendaciones' do
   logger.debug("GET /recomendaciones: #{params}")
   telegram_id = params[:telegram_id].to_i
   recomendados = fiu_flix.recomendacion(telegram_id:, genero: params[:genero])
-  json(recomendados.map { |contenido| novedad_a_json(contenido) })
+  json(recomendados.map { |contenido| recomendacion_a_json(contenido) })
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
   json({ error: e.message })

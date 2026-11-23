@@ -32,3 +32,14 @@ describe 'opciones_de_contenido_a_json' do
       .to eq %w[pelicula serie miniserie]
   end
 end
+
+describe 'recomendacion_a_json' do
+  it 'incluye el imdb id del contenido, para poder agregarlo a la lista para ver' do
+    datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                              anio: 1999, directores: ['Wachowski'])
+    matrix = Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
+
+    expect(recomendacion_a_json(matrix))
+      .to eq(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'])
+  end
+end
