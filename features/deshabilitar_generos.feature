@@ -60,7 +60,6 @@ Característica: Deshabilitar géneros
 
   Regla: Deshabilitar un género ya deshabilitado no cambia nada
 
-    @wip
     Escenario: DG8 - Deshabilitar un género que ya está deshabilitado
       Dado que deshabilité el género "Comedia"
       Cuando deshabilito el género "Comedia"

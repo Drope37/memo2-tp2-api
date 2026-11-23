@@ -118,3 +118,7 @@ Dado('que deshabilité el género {string}') do |nombre|
         { 'CONTENT_TYPE' => 'application/json' }
   expect(last_response.status).to eq 200
 end
+
+Entonces('no debería recibir un error') do
+  expect(last_response.status).to eq 200
+end
