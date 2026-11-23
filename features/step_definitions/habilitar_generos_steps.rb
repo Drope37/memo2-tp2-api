@@ -151,3 +151,9 @@ Entonces('{string} debería volver a aparecer en los géneros habilitados') do |
   get '/generos'
   expect(JSON.parse(last_response.body)).to include(nombre)
 end
+
+Dado('que volví a habilitar el género {string}') do |nombre|
+  patch "/generos/#{ERB::Util.url_encode(nombre)}", { habilitado: true }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+  expect(last_response.status).to eq 200
+end
