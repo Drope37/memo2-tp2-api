@@ -42,7 +42,6 @@ Característica: Lista para ver
 
   Regla: Solo se agregan contenidos del catálogo
 
-    @wip
     Escenario: LV6 - Agregar un título que no está en el catálogo
       Cuando pido agregar "Gladiator" a la lista para ver de la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de contenido inexistente

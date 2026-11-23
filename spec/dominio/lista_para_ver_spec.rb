@@ -87,4 +87,12 @@ describe ListaParaVer do
       .to eq OpcionesDeContenido.new(contenidos: [psicosis, remake])
     expect(repositorio_contenidos_en_lista).not_to have_received(:save)
   end
+
+  it 'rechaza agregar un título que no está en el catálogo' do
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Gladiator').and_return([])
+
+    expect { lista.agregar_por_titulo(telegram_id: 1001, titulo: 'Gladiator') }
+      .to raise_error(ContenidoInexistenteError)
+    expect(repositorio_contenidos_en_lista).not_to have_received(:save)
+  end
 end

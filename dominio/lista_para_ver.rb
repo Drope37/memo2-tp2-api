@@ -21,6 +21,7 @@ class ListaParaVer
 
   def agregar_por_titulo(telegram_id:, titulo:)
     contenidos = @repositorio_contenidos.buscar_por_titulo(titulo)
+    raise ContenidoInexistenteError if contenidos.empty?
     return OpcionesDeContenido.new(contenidos:) if contenidos.size > 1
 
     agregar(telegram_id:, imdb_ids: [contenidos.first.imdb_id])
