@@ -323,6 +323,59 @@
         "tags": ["Opiniones"]
       }
     },
+    "/contenidos/informacion": {
+      "get": {
+        "summary": "Pedir información de un contenido por su título",
+        "description": "Busca el contenido por título completo, sin distinguir mayúsculas, y devuelve la información que tiene OMDb. Si hay varios contenidos con ese título, responde 300 con las opciones para elegir. Solo la puede pedir una cuenta de Telegram registrada.",
+        "operationId": "Pedir información de un contenido",
+        "parameters": [
+          { "name": "titulo", "in": "query", "required": true,
+            "description": "Título completo del contenido",
+            "schema": { "type": "string", "example": "Matrix" } },
+          { "name": "telegram_id", "in": "query", "required": true,
+            "description": "Id de la cuenta de Telegram que pide la información",
+            "schema": { "type": "integer", "example": 141733544 } }
+        ],
+        "responses": {
+          "200": { "description": "La información del contenido, con los datos de OMDb.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/InformacionDeContenido" } } } },
+          "300": { "description": "Hay varios contenidos con ese título: las opciones para elegir.",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/OpcionDeContenido" } } } } },
+          "403": { "description": "La cuenta de Telegram no está registrada",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "La cuenta de Telegram no está registrada" } } } },
+          "404": { "description": "El contenido no existe, o OMDb no tiene información de él",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "examples": {
+                "contenido_inexistente": { "value": { "error": "El contenido no existe" } },
+                "informacion_no_encontrada": { "value": { "error": "No hay información del contenido" } } } } } },
+          "503": { "description": "OMDb no responde",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "El servicio externo no está disponible" } } } }
+        },
+        "tags": ["Información"]
+      }
+    },
+    "/contenidos/{imdb_id}/informacion": {
+      "get": {
+        "summary": "Pedir información del contenido elegido",
+        "description": "Devuelve la información que tiene OMDb del contenido con ese imdb id. Es el pedido que hace el bot cuando el usuario elige una de las opciones que devolvió el pedido por título.",
+        "operationId": "Pedir información del contenido elegido",
+        "parameters": [
+          { "name": "imdb_id", "in": "path", "required": true,
+            "description": "Imdb id del contenido elegido",
+            "schema": { "type": "string", "example": "tt0054215" } },
+          { "name": "telegram_id", "in": "query", "required": true,
+            "description": "Id de la cuenta de Telegram que pide la información",
+            "schema": { "type": "integer", "example": 141733544 } }
+        ],
+        "responses": {
+          "200": { "description": "La información del contenido, con los datos de OMDb.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/InformacionDeContenido" } } } }
+        },
+        "tags": ["Información"]
+      }
+    },
     "/miniseries": {
       "post": {
         "tags": [
@@ -1123,6 +1176,27 @@
         "properties": {
           "email": { "type": "string", "example": "juan@mail.com" },
           "opinion": { "type": "string", "enum": ["Super Like", "Like", "Dislike"], "example": "Super Like" }
+        }
+      },
+      "InformacionDeContenido": {
+        "type": "object",
+        "properties": {
+          "titulo": { "type": "string", "example": "The Matrix" },
+          "anio": { "type": "string", "example": "1999" },
+          "director": { "type": "string", "example": "Lana Wachowski, Lilly Wachowski" },
+          "actores": { "type": "string", "example": "Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss" },
+          "sinopsis": { "type": "string", "example": "A computer hacker discovers that his life is an elaborate simulation." },
+          "puntaje_imdb": { "type": "string", "example": "8.7" },
+          "poster": { "type": "string", "nullable": true, "description": "URL del póster, o null si OMDb no tiene" }
+        }
+      },
+      "OpcionDeContenido": {
+        "type": "object",
+        "properties": {
+          "imdb_id": { "type": "string", "example": "tt0054215" },
+          "tipo": { "type": "string", "enum": ["pelicula", "serie", "miniserie"], "example": "pelicula" },
+          "titulo": { "type": "string", "example": "Psicosis" },
+          "anio": { "type": "integer", "example": 1960 }
         }
       },
       "Error": {
