@@ -76,6 +76,12 @@ class FiuFlix
 
   def opiniones_de_los_usuarios_sobre(imdb_id) = opiniones.de_los_usuarios_sobre(imdb_id)
 
+  def recomendacion(telegram_id:, genero: nil)
+    return recomendacion_por_genero(telegram_id:, genero:) if genero
+
+    opiniones.recomendacion_cruzada(padron.registrado_de_telegram(telegram_id))
+  end
+
   def recomendacion_por_genero(telegram_id:, genero:)
     usuario = padron.registrado_de_telegram(telegram_id)
     opiniones.recomendacion_por_genero(usuario, generos.configurado(genero))

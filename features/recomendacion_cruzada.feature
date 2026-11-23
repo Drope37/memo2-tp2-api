@@ -20,7 +20,6 @@ Característica: Recomendación cruzada
 
   Regla: Se recomienda lo que les gustó a los usuarios con opiniones parecidas
 
-    @wip
     Escenario: RC1 - Recomendación a partir de un usuario parecido
       Dado que las opiniones son:
         |               | Matrix     | Titanic    | Breaking Bad |
