@@ -25,7 +25,8 @@ CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404,
                                     InformacionNoEncontradaError => 404,
                                     CuentaNoRegistradaError => 403,
                                     ServicioExternoNoDisponibleError => 503 }.freeze
-CODIGOS_DE_ERROR_DE_GENEROS = { GeneroInexistenteError => 404 }.freeze
+CODIGOS_DE_ERROR_DE_GENEROS = { GeneroInexistenteError => 404,
+                                GeneroConContenidosError => 409 }.freeze
 CODIGOS_DE_ERROR_DE_OPINIONES = { ContenidoInexistenteError => 404 }.freeze
 configure do
   customer_logger = Configuration.logger

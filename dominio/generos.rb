@@ -1,8 +1,9 @@
 require_relative '../errors/errors'
 
 class Generos
-  def initialize(repositorio_generos)
+  def initialize(repositorio_generos, repositorio_contenidos)
     @repositorio_generos = repositorio_generos
+    @repositorio_contenidos = repositorio_contenidos
   end
 
   def habilitados = @repositorio_generos.habilitados
@@ -24,6 +25,7 @@ class Generos
 
   def deshabilitar(nombre)
     raise GeneroInexistenteError unless @repositorio_generos.existe_nombre?(nombre)
+    raise GeneroConContenidosError if @repositorio_contenidos.del_genero(nombre).any?
 
     @repositorio_generos.deshabilitar(nombre)
   end

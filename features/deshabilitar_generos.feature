@@ -29,12 +29,11 @@ Característica: Deshabilitar géneros
 
   Regla: No se puede deshabilitar un género con contenidos
 
-    @wip
     Escenario: DG4 - Deshabilitar un género con contenidos
       Dado que está cargada la película "Matrix" del género "Drama"
       Cuando deshabilito el género "Drama"
       Entonces debería recibir un mensaje de error de género con contenidos
-      Y "Drama" debería aparecer en los géneros habilitados
+      Y "Drama" debería seguir apareciendo en los géneros habilitados
 
   Regla: Un género deshabilitado se vuelve a habilitar con la misma operación
 

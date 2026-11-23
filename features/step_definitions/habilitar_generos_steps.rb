@@ -127,3 +127,15 @@ Entonces('debería recibir un mensaje de error de género inexistente') do
   expect(last_response.status).to eq 404
   expect(JSON.parse(last_response.body)).to eq('error' => 'El género no existe')
 end
+
+Entonces('debería recibir un mensaje de error de género con contenidos') do
+  expect(last_response.status).to eq 409
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'No se puede deshabilitar un género con contenidos')
+end
+
+Entonces('{string} debería seguir apareciendo en los géneros habilitados') do |nombre|
+  get '/generos'
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to include(nombre)
+end

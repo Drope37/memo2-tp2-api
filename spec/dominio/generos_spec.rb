@@ -1,13 +1,15 @@
 require 'spec_helper'
 require_relative '../../dominio/generos'
 require_relative '../../persistencia/repositorio_generos'
+require_relative '../../persistencia/repositorio_contenidos'
 
 describe Generos do
   let(:repositorio_generos) do
     instance_double(RepositorioGeneros, habilitados: %w[Acción Drama], save: nil,
                                         existe_nombre?: false, deshabilitar: nil)
   end
-  let(:generos) { described_class.new(repositorio_generos) }
+  let(:repositorio_contenidos) { instance_double(RepositorioContenidos, del_genero: []) }
+  let(:generos) { described_class.new(repositorio_generos, repositorio_contenidos) }
 
   it 'devuelve los géneros habilitados' do
     expect(generos.habilitados).to eq %w[Acción Drama]
@@ -51,6 +53,14 @@ describe Generos do
 
   it 'rechaza deshabilitar un género que no existe' do
     expect { generos.deshabilitar('Terror') }.to raise_error(GeneroInexistenteError)
+    expect(repositorio_generos).not_to have_received(:deshabilitar)
+  end
+
+  it 'rechaza deshabilitar un género con contenidos' do
+    allow(repositorio_generos).to receive(:existe_nombre?).with('Drama').and_return(true)
+    allow(repositorio_contenidos).to receive(:del_genero).with('Drama').and_return([:matrix])
+
+    expect { generos.deshabilitar('Drama') }.to raise_error(GeneroConContenidosError)
     expect(repositorio_generos).not_to have_received(:deshabilitar)
   end
 end

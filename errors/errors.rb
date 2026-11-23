@@ -231,3 +231,9 @@ class GeneroInexistenteError < ErrorDeDominio
     super('El género no existe')
   end
 end
+
+class GeneroConContenidosError < ErrorDeDominio
+  def initialize
+    super('No se puede deshabilitar un género con contenidos')
+  end
+end

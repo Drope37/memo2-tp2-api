@@ -102,7 +102,7 @@ class FiuFlix
                              proveedor_de_fecha: @proveedor_de_fecha, generos: generos_habilitados)
   end
 
-  def generos = Generos.new(@repositorios.generos)
+  def generos = Generos.new(@repositorios.generos, @repositorios.contenidos)
 
   def pedidos_de_calificacion = PedidosDeCalificacion.new(@repositorios)
 
