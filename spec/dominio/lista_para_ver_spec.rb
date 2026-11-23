@@ -1,0 +1,37 @@
+require 'spec_helper'
+require 'date'
+require_relative '../../dominio/lista_para_ver'
+require_relative '../../dominio/repositorios'
+require_relative '../../dominio/pelicula'
+require_relative '../../dominio/contenido_data'
+require_relative '../../dominio/usuario'
+require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_usuarios'
+require_relative '../../persistencia/repositorio_contenidos_en_lista'
+
+describe ListaParaVer do
+  let(:juan) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com') }
+  let(:matrix) do
+    datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                              anio: 1999, directores: ['Wachowski'])
+    Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
+  end
+  let(:repositorio_usuarios) { instance_double(RepositorioUsuarios, buscar_por_telegram_id: juan) }
+  let(:repositorio_contenidos) do
+    instance_double(RepositorioContenidos, buscar_por_imdb_id: matrix)
+  end
+  let(:repositorio_contenidos_en_lista) { instance_double(RepositorioContenidosEnLista, save: nil) }
+  let(:repositorios) do
+    instance_double(Repositorios, usuarios: repositorio_usuarios,
+                                  contenidos: repositorio_contenidos,
+                                  contenidos_en_lista: repositorio_contenidos_en_lista)
+  end
+  let(:lista) { described_class.new(repositorios) }
+
+  it 'agrega a la lista del usuario el contenido elegido' do
+    lista.agregar(telegram_id: 1001, imdb_ids: ['tt0133093'])
+
+    expect(repositorio_contenidos_en_lista)
+      .to have_received(:save).with(have_attributes(usuario: juan, contenido: matrix))
+  end
+end

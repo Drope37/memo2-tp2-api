@@ -47,7 +47,8 @@ describe FiuFlix do
                      visualizaciones: repositorio_visualizaciones,
                      calificaciones_pendientes: repositorio_calificaciones_pendientes,
                      calificaciones: repositorio_calificaciones,
-                     generos: repositorio_generos)
+                     generos: repositorio_generos,
+                     contenidos_en_lista: instance_double('RepositorioContenidosEnLista'))
   end
   let(:proveedor_de_informacion) { instance_double('ProveedorDeInformacionOmdb') }
   let(:fiu_flix) do
