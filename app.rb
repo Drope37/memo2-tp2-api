@@ -27,7 +27,8 @@ CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404,
                                     ServicioExternoNoDisponibleError => 503 }.freeze
 CODIGOS_DE_ERROR_DE_GENEROS = { GeneroInexistenteError => 404,
                                 GeneroConContenidosError => 409 }.freeze
-CODIGOS_DE_ERROR_DE_LISTA_PARA_VER = { CuentaNoRegistradaError => 403 }.freeze
+CODIGOS_DE_ERROR_DE_LISTA_PARA_VER = { CuentaNoRegistradaError => 403,
+                                       ContenidoYaEnListaError => 409 }.freeze
 CODIGOS_DE_ERROR_DE_OPINIONES = { ContenidoInexistenteError => 404 }.freeze
 configure do
   customer_logger = Configuration.logger
@@ -526,6 +527,9 @@ post '/lista-para-ver' do
                                     imdb_ids: @json_body[:imdb_ids])
   status 201
   json({})
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)
+  json({ error: e.message })
 end
 
 get '/lista-para-ver' do

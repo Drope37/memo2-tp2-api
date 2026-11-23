@@ -11,6 +11,8 @@ class ListaParaVer
   def agregar(telegram_id:, imdb_ids:)
     usuario = @padron.registrado_de_telegram(telegram_id)
     imdb_ids.each do |imdb_id|
+      raise ContenidoYaEnListaError if ya_en_la_lista?(usuario, imdb_id)
+
       contenido = @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
       @repositorio_contenidos_en_lista.save(ContenidoEnLista.new(usuario:, contenido:))
     end
@@ -19,5 +21,11 @@ class ListaParaVer
   def contenidos(telegram_id:)
     usuario = @padron.registrado_de_telegram(telegram_id)
     @repositorio_contenidos_en_lista.contenidos_de(usuario_id: usuario.id)
+  end
+
+  private
+
+  def ya_en_la_lista?(usuario, imdb_id)
+    @repositorio_contenidos_en_lista.en_lista?(usuario_id: usuario.id, imdb_id:)
   end
 end

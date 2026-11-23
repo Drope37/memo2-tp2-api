@@ -52,7 +52,6 @@ Característica: Lista para ver
 
   Regla: Un contenido está una sola vez en la lista
 
-    @wip
     Escenario: LV7 - Agregar un contenido que ya está en la lista
       Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Matrix"
       Cuando elijo agregar "Matrix" a la lista para ver de la cuenta de Telegram "1001"

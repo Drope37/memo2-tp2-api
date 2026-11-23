@@ -237,3 +237,9 @@ class GeneroConContenidosError < ErrorDeDominio
     super('No se puede deshabilitar un género con contenidos')
   end
 end
+
+class ContenidoYaEnListaError < ErrorDeDominio
+  def initialize
+    super('El contenido ya está en la lista para ver')
+  end
+end

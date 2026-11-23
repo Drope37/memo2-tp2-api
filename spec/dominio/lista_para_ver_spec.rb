@@ -20,7 +20,9 @@ describe ListaParaVer do
   let(:repositorio_contenidos) do
     instance_double(RepositorioContenidos, buscar_por_imdb_id: matrix)
   end
-  let(:repositorio_contenidos_en_lista) { instance_double(RepositorioContenidosEnLista, save: nil) }
+  let(:repositorio_contenidos_en_lista) do
+    instance_double(RepositorioContenidosEnLista, save: nil, en_lista?: false)
+  end
   let(:repositorios) do
     instance_double(Repositorios, usuarios: repositorio_usuarios,
                                   contenidos: repositorio_contenidos,
@@ -40,5 +42,14 @@ describe ListaParaVer do
                                                                      .and_return([matrix])
 
     expect(lista.contenidos(telegram_id: 1001)).to eq [matrix]
+  end
+
+  it 'rechaza agregar un contenido que ya está en la lista del usuario' do
+    allow(repositorio_contenidos_en_lista).to receive(:en_lista?)
+      .with(usuario_id: 7, imdb_id: 'tt0133093').and_return(true)
+
+    expect { lista.agregar(telegram_id: 1001, imdb_ids: ['tt0133093']) }
+      .to raise_error(ContenidoYaEnListaError)
+    expect(repositorio_contenidos_en_lista).not_to have_received(:save)
   end
 end
