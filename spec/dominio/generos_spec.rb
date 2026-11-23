@@ -7,7 +7,7 @@ describe Generos do
   let(:repositorio_generos) do
     instance_double(RepositorioGeneros, habilitados: %w[Acción Drama], save: nil,
                                         existe_nombre?: false, deshabilitar: nil,
-                                        volver_a_habilitar: nil)
+                                        volver_a_habilitar: nil, nombre_guardado: nil)
   end
   let(:repositorio_contenidos) { instance_double(RepositorioContenidos, del_genero: []) }
   let(:generos) { described_class.new(repositorio_generos, repositorio_contenidos) }
@@ -45,7 +45,7 @@ describe Generos do
   end
 
   it 'deshabilita un género' do
-    allow(repositorio_generos).to receive(:existe_nombre?).with('Comedia').and_return(true)
+    allow(repositorio_generos).to receive(:nombre_guardado).with('Comedia').and_return('Comedia')
 
     generos.deshabilitar('Comedia')
 
@@ -58,7 +58,7 @@ describe Generos do
   end
 
   it 'rechaza deshabilitar un género con contenidos' do
-    allow(repositorio_generos).to receive(:existe_nombre?).with('Drama').and_return(true)
+    allow(repositorio_generos).to receive(:nombre_guardado).with('Drama').and_return('Drama')
     allow(repositorio_contenidos).to receive(:del_genero).with('Drama').and_return([:matrix])
 
     expect { generos.deshabilitar('Drama') }.to raise_error(GeneroConContenidosError)
@@ -76,5 +76,13 @@ describe Generos do
   it 'rechaza volver a habilitar un género que no existe' do
     expect { generos.volver_a_habilitar('Terror') }.to raise_error(GeneroInexistenteError)
     expect(repositorio_generos).not_to have_received(:volver_a_habilitar)
+  end
+
+  it 'rechaza deshabilitar un género con contenidos aunque el nombre venga con otras mayúsculas' do
+    allow(repositorio_generos).to receive(:nombre_guardado).with('drama').and_return('Drama')
+    allow(repositorio_contenidos).to receive(:del_genero).with('Drama').and_return([:matrix])
+
+    expect { generos.deshabilitar('drama') }.to raise_error(GeneroConContenidosError)
+    expect(repositorio_generos).not_to have_received(:deshabilitar)
   end
 end

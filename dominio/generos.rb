@@ -24,10 +24,11 @@ class Generos
   end
 
   def deshabilitar(nombre)
-    raise GeneroInexistenteError unless @repositorio_generos.existe_nombre?(nombre)
-    raise GeneroConContenidosError if @repositorio_contenidos.del_genero(nombre).any?
+    guardado = @repositorio_generos.nombre_guardado(nombre)
+    raise GeneroInexistenteError if guardado.nil?
+    raise GeneroConContenidosError if @repositorio_contenidos.del_genero(guardado).any?
 
-    @repositorio_generos.deshabilitar(nombre)
+    @repositorio_generos.deshabilitar(guardado)
   end
 
   def volver_a_habilitar(nombre)
