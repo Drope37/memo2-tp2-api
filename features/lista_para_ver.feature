@@ -77,3 +77,22 @@ Característica: Lista para ver
       Dado que la cuenta de Telegram "3003" no está registrada
       Cuando consulto la lista para ver de la cuenta de Telegram "3003"
       Entonces debería recibir un mensaje de error de usuario no registrado
+
+  Regla: Al agregar varios, se agregan los que faltan y se avisa cuáles ya estaban
+
+    @wip
+    Escenario: LV12 - Agregar varios cuando alguno ya está en la lista
+      Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Matrix"
+      Cuando elijo agregar "Matrix" y "Dark" a la lista para ver de la cuenta de Telegram "1001"
+      Entonces debería recibir que se agregó "Dark" y que "Matrix" ya estaba en la lista
+      Y la lista para ver de la cuenta de Telegram "1001" debería tener "Matrix" y "Dark"
+
+  Regla: La recomendación no incluye lo que ya está en la lista
+
+    @wip
+    Escenario: LV13 - La recomendación no incluye lo que ya está en la lista
+      Dado que está cargada la película "Titanic" del género "Romance"
+      Y que está cargada la película "Diario de una pasión" del género "Romance"
+      Y que la lista para ver de la cuenta de Telegram "1001" tiene "Titanic"
+      Cuando pido una recomendación del género "Romance" desde la cuenta de Telegram "1001"
+      Entonces debería recibir "Diario de una pasión"
