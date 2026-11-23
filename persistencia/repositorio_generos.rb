@@ -19,6 +19,12 @@ class RepositorioGeneros
       .update(habilitado: false)
   end
 
+  def volver_a_habilitar(nombre)
+    DB[:generos]
+      .where(Sequel.function(:lower, :nombre) => nombre.downcase)
+      .update(habilitado: true)
+  end
+
   def existe_nombre?(nombre)
     !DB[:generos]
       .where(Sequel.function(:lower, :nombre) => nombre.downcase)

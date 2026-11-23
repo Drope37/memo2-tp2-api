@@ -41,7 +41,7 @@ Característica: Deshabilitar géneros
     Escenario: DG5 - Volver a habilitar un género
       Dado que deshabilité el género "Comedia"
       Cuando vuelvo a habilitar el género "Comedia"
-      Entonces "Comedia" debería aparecer en los géneros habilitados
+      Entonces "Comedia" debería volver a aparecer en los géneros habilitados
 
     @wip
     Escenario: DG6 - Cargar contenido de un género habilitado otra vez
