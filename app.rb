@@ -454,6 +454,9 @@ get '/contenidos/:imdb_id/informacion' do
   informacion = fiu_flix.informacion_de_contenido_elegido(imdb_id: params[:imdb_id],
                                                           telegram_id: params[:telegram_id].to_i)
   json(informacion_de_contenido_a_json(informacion))
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_INFORMACION.fetch(e.class, 400)
+  json({ error: e.message })
 end
 
 get '/calificaciones/pendientes' do
