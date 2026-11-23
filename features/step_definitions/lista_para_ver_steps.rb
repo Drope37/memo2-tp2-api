@@ -1,18 +1,29 @@
-Cuando('elijo agregar {string} a la lista para ver de la cuenta de Telegram {string}') do |titulo, telegram_id|
-  post '/lista-para-ver', { telegram_id: telegram_id.to_i, imdb_ids: [imdb_ids.fetch(titulo)] }.to_json,
+def agregar_a_la_lista_para_ver(telegram_id, titulos)
+  post '/lista-para-ver', { telegram_id: telegram_id.to_i, imdb_ids: titulos.map { |titulo| imdb_ids.fetch(titulo) } }.to_json,
        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Dado('que la lista para ver de la cuenta de Telegram {string} tiene {string} y {string}') do |telegram_id, un_titulo, otro_titulo|
+  agregar_a_la_lista_para_ver(telegram_id, [un_titulo, otro_titulo])
+  expect(last_response.status).to eq 201
+end
+
+Cuando('elijo agregar {string} a la lista para ver de la cuenta de Telegram {string}') do |titulo, telegram_id|
+  agregar_a_la_lista_para_ver(telegram_id, [titulo])
+end
+
+Cuando('elijo agregar {string} y {string} a la lista para ver de la cuenta de Telegram {string}') do |un_titulo, otro_titulo, telegram_id|
+  agregar_a_la_lista_para_ver(telegram_id, [un_titulo, otro_titulo])
+end
+
+Cuando('consulto la lista para ver de la cuenta de Telegram {string}') do |telegram_id|
+  get '/lista-para-ver', { telegram_id: }
 end
 
 Entonces('la lista para ver de la cuenta de Telegram {string} debería tener {string}') do |telegram_id, titulo|
   get '/lista-para-ver', { telegram_id: }
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body).map { |contenido| contenido['titulo'] }).to include(titulo)
-end
-
-Cuando('elijo agregar {string} y {string} a la lista para ver de la cuenta de Telegram {string}') do |un_titulo, otro_titulo, telegram_id|
-  imdb_ids_elegidos = [imdb_ids.fetch(un_titulo), imdb_ids.fetch(otro_titulo)]
-  post '/lista-para-ver', { telegram_id: telegram_id.to_i, imdb_ids: imdb_ids_elegidos }.to_json,
-       { 'CONTENT_TYPE' => 'application/json' }
 end
 
 Entonces('la lista para ver de la cuenta de Telegram {string} debería tener {string} y {string}') do |telegram_id, un_titulo, otro_titulo|
