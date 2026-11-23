@@ -67,7 +67,6 @@ Característica: Recomendación cruzada
 
   Regla: No se recomienda lo que el usuario ya vio
 
-    @wip
     Escenario: RC5 - Un contenido visto sin opinar no se recomienda
       Dado que las opiniones son:
         |               | Matrix     | Titanic    | Chernobyl |
