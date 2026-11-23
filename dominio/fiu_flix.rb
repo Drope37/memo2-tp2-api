@@ -109,6 +109,10 @@ class FiuFlix
 
   def lista_para_ver_de(telegram_id:) = lista_para_ver.contenidos(telegram_id:)
 
+  def agregar_a_lista_para_ver_por_titulo(telegram_id:, titulo:)
+    lista_para_ver.agregar_por_titulo(telegram_id:, titulo:)
+  end
+
   private
 
   def catalogo

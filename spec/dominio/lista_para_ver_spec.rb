@@ -3,6 +3,7 @@ require 'date'
 require_relative '../../dominio/lista_para_ver'
 require_relative '../../dominio/repositorios'
 require_relative '../../dominio/pelicula'
+require_relative '../../dominio/serie'
 require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/usuario'
 require_relative '../../persistencia/repositorio_contenidos'
@@ -22,6 +23,11 @@ describe ListaParaVer do
   end
   let(:repositorio_contenidos_en_lista) do
     instance_double(RepositorioContenidosEnLista, save: nil, en_lista?: false)
+  end
+  let(:dark) do
+    datos = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
+                              anio: 2017, directores: ['Baran bo Odar'])
+    Serie.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
   end
   let(:repositorios) do
     instance_double(Repositorios, usuarios: repositorio_usuarios,
@@ -51,5 +57,15 @@ describe ListaParaVer do
     expect { lista.agregar(telegram_id: 1001, imdb_ids: ['tt0133093']) }
       .to raise_error(ContenidoYaEnListaError)
     expect(repositorio_contenidos_en_lista).not_to have_received(:save)
+  end
+
+  it 'agrega a la lista del usuario el contenido con el título pedido' do
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Dark').and_return([dark])
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt5753856').and_return(dark)
+
+    lista.agregar_por_titulo(telegram_id: 1001, titulo: 'Dark')
+
+    expect(repositorio_contenidos_en_lista)
+      .to have_received(:save).with(have_attributes(usuario: juan, contenido: dark))
   end
 end

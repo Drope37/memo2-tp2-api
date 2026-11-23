@@ -18,6 +18,11 @@ class ListaParaVer
     end
   end
 
+  def agregar_por_titulo(telegram_id:, titulo:)
+    contenido = @repositorio_contenidos.buscar_por_titulo(titulo).first
+    agregar(telegram_id:, imdb_ids: [contenido.imdb_id])
+  end
+
   def contenidos(telegram_id:)
     usuario = @padron.registrado_de_telegram(telegram_id)
     @repositorio_contenidos_en_lista.contenidos_de(usuario_id: usuario.id)

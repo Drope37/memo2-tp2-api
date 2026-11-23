@@ -22,7 +22,6 @@ Característica: Lista para ver
 
   Regla: También se agrega nombrando el título
 
-    @wip
     Escenario: LV3 - Agregar por título
       Cuando pido agregar "Dark" a la lista para ver de la cuenta de Telegram "1001"
       Entonces la lista para ver de la cuenta de Telegram "1001" debería tener "Dark"

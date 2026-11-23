@@ -48,3 +48,8 @@ Entonces('debería recibir un mensaje de error de contenido ya agregado a la lis
   expect(JSON.parse(last_response.body))
     .to eq('error' => 'El contenido ya está en la lista para ver')
 end
+
+Cuando('pido agregar {string} a la lista para ver de la cuenta de Telegram {string}') do |titulo, telegram_id|
+  post '/lista-para-ver', { telegram_id: telegram_id.to_i, titulo: }.to_json,
+       { 'CONTENT_TYPE' => 'application/json' }
+end

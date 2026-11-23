@@ -526,8 +526,13 @@ end
 
 post '/lista-para-ver' do
   logger.debug("POST /lista-para-ver: #{@json_body}")
-  fiu_flix.agregar_a_lista_para_ver(telegram_id: @json_body[:telegram_id],
-                                    imdb_ids: @json_body[:imdb_ids])
+  if @json_body[:titulo]
+    fiu_flix.agregar_a_lista_para_ver_por_titulo(telegram_id: @json_body[:telegram_id],
+                                                 titulo: @json_body[:titulo])
+  else
+    fiu_flix.agregar_a_lista_para_ver(telegram_id: @json_body[:telegram_id],
+                                      imdb_ids: @json_body[:imdb_ids])
+  end
   status 201
   json({})
 rescue ErrorDeDominio => e
