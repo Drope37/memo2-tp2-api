@@ -1,5 +1,6 @@
 require_relative 'padron_de_usuarios'
 require_relative 'contenido_en_lista'
+require_relative 'opciones_de_contenido'
 
 class ListaParaVer
   def initialize(repositorios)
@@ -19,8 +20,10 @@ class ListaParaVer
   end
 
   def agregar_por_titulo(telegram_id:, titulo:)
-    contenido = @repositorio_contenidos.buscar_por_titulo(titulo).first
-    agregar(telegram_id:, imdb_ids: [contenido.imdb_id])
+    contenidos = @repositorio_contenidos.buscar_por_titulo(titulo)
+    return OpcionesDeContenido.new(contenidos:) if contenidos.size > 1
+
+    agregar(telegram_id:, imdb_ids: [contenidos.first.imdb_id])
   end
 
   def contenidos(telegram_id:)

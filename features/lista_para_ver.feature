@@ -28,7 +28,6 @@ Característica: Lista para ver
 
   Regla: Si hay varios contenidos con el título, se elige uno
 
-    @wip
     Escenario: LV4 - Agregar por título con dos contenidos
       Dado que está cargada la película "Psicosis" del año "1960" con imdb id "tt0054215"
       Y que está cargada la película "Psicosis" del año "1998" con imdb id "tt0155975"

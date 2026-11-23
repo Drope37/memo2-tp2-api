@@ -526,15 +526,20 @@ end
 
 post '/lista-para-ver' do
   logger.debug("POST /lista-para-ver: #{@json_body}")
-  if @json_body[:titulo]
-    fiu_flix.agregar_a_lista_para_ver_por_titulo(telegram_id: @json_body[:telegram_id],
-                                                 titulo: @json_body[:titulo])
+  resultado = if @json_body[:titulo]
+                fiu_flix.agregar_a_lista_para_ver_por_titulo(telegram_id: @json_body[:telegram_id],
+                                                             titulo: @json_body[:titulo])
+              else
+                fiu_flix.agregar_a_lista_para_ver(telegram_id: @json_body[:telegram_id],
+                                                  imdb_ids: @json_body[:imdb_ids])
+              end
+  if resultado.is_a?(OpcionesDeContenido)
+    status 300
+    json(opciones_de_contenido_a_json(resultado))
   else
-    fiu_flix.agregar_a_lista_para_ver(telegram_id: @json_body[:telegram_id],
-                                      imdb_ids: @json_body[:imdb_ids])
+    status 201
+    json({})
   end
-  status 201
-  json({})
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)
   json({ error: e.message })

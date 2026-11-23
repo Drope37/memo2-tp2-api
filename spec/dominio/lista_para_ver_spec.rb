@@ -29,6 +29,16 @@ describe ListaParaVer do
                               anio: 2017, directores: ['Baran bo Odar'])
     Serie.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
   end
+  let(:psicosis) do
+    datos = ContenidoData.new(imdb_id: 'tt0054215', titulo: 'Psicosis', generos: ['Drama'],
+                              anio: 1960, directores: ['Alfred Hitchcock'])
+    Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
+  end
+  let(:remake) do
+    datos = ContenidoData.new(imdb_id: 'tt0155975', titulo: 'Psicosis', generos: ['Drama'],
+                              anio: 1998, directores: ['Gus Van Sant'])
+    Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
+  end
   let(:repositorios) do
     instance_double(Repositorios, usuarios: repositorio_usuarios,
                                   contenidos: repositorio_contenidos,
@@ -67,5 +77,14 @@ describe ListaParaVer do
 
     expect(repositorio_contenidos_en_lista)
       .to have_received(:save).with(have_attributes(usuario: juan, contenido: dark))
+  end
+
+  it 'ofrece elegir entre los contenidos que tienen el título pedido' do
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Psicosis')
+                                                                .and_return([psicosis, remake])
+
+    expect(lista.agregar_por_titulo(telegram_id: 1001, titulo: 'Psicosis'))
+      .to eq OpcionesDeContenido.new(contenidos: [psicosis, remake])
+    expect(repositorio_contenidos_en_lista).not_to have_received(:save)
   end
 end
