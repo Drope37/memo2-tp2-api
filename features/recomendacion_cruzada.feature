@@ -100,7 +100,6 @@ Característica: Recomendación cruzada
 
   Regla: Si no hay usuarios parecidos, no hay recomendación
 
-    @wip
     Escenario: RC8 - El usuario todavía no opinó sobre nada
       Dado que las opiniones son:
         |               | Matrix     |
@@ -108,7 +107,6 @@ Característica: Recomendación cruzada
       Cuando pido una recomendación desde la cuenta de Telegram "1001"
       Entonces debería recibir una lista de recomendaciones vacía
 
-    @wip
     Escenario: RC9 - Solo hay usuarios con opiniones opuestas
       Dado que las opiniones son:
         |               | Matrix     | Breaking Bad |

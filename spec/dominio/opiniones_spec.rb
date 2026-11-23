@@ -139,7 +139,7 @@ describe Opiniones do
       2 => { matrix.imdb_id => 5, titanic.imdb_id => 3, gladiador.imdb_id => 3 }
     }
     calificacion = Calificacion.new(usuario:, contenido: matrix, puntaje: 5)
-    
+
     allow(repositorio_calificaciones).to receive(:de_usuario)
       .with(usuario).and_return([calificacion])
     allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
@@ -150,5 +150,12 @@ describe Opiniones do
       .with(usuario_id: usuario.id).and_return([matrix.imdb_id])
 
     expect(opiniones.recomendacion_cruzada(usuario)).to eq [gladiador, titanic]
+  end
+
+  it 'devuelve una lista vacia si el usuario no calificó nada' do
+    allow(repositorio_calificaciones).to receive(:de_usuario)
+      .with(usuario).and_return([])
+
+    expect(opiniones.recomendacion_cruzada(usuario)).to be_empty
   end
 end

@@ -58,4 +58,16 @@ describe RecomendacionCruzada do
     expect(puntajes).not_to have_key('tt0120338')
     expect(puntajes.fetch('tt7366338')).to be > 0
   end
+
+  it 'no recomienda si el único vecino tiene gustos opuestos' do
+    opiniones_por_usuario = {
+      1 => { 'tt0133093' => 2 },
+      2 => { 'tt0133093' => -1, 'tt0120338' => 2 }
+    }
+
+    recomendacion = described_class.new(usuario_id: 1, opiniones_por_usuario:)
+    puntajes = recomendacion.puntajes_por_contenido
+
+    expect(puntajes).to be_empty
+  end
 end
