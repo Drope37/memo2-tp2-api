@@ -16,7 +16,6 @@ Característica: Deshabilitar géneros
 
   Regla: No se puede usar un género deshabilitado
 
-    @wip
     Escenario: DG2 - Cargar contenido de un género deshabilitado
       Dado que deshabilité el género "Comedia"
       Cuando cargo una película con género: "Comedia"
