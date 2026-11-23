@@ -79,7 +79,6 @@ Característica: Recomendación cruzada
 
   Regla: No se recomienda lo que no les gustó a los usuarios parecidos
 
-    @wip
     Escenario: RC6 - Un Dislike de un usuario parecido no se recomienda
       Dado que las opiniones son:
         |               | Matrix     | Titanic | Chernobyl |

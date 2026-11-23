@@ -45,4 +45,17 @@ describe RecomendacionCruzada do
     candidatos = recomendacion.puntajes_por_contenido.keys - ['tt0133093']
     expect(candidatos).to contain_exactly('tt0120338')
   end
+
+  it 'descarta un contenido si un usuario afín le dio dislike' do
+    opiniones_por_usuario = {
+      1 => { 'tt0133093' => 2 },
+      2 => { 'tt0133093' => 2, 'tt0120338' => -1, 'tt7366338' => 1 },
+    }
+
+    recomendacion = described_class.new(usuario_id: 1, opiniones_por_usuario:)
+    puntajes = recomendacion.puntajes_por_contenido
+
+    expect(puntajes).not_to have_key('tt0120338')
+    expect(puntajes.fetch('tt7366338')).to be > 0
+  end
 end
