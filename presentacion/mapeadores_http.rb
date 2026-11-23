@@ -96,16 +96,15 @@ def opinion_de_usuario_a_json(opinion)
   { email: opinion.email, opinion: opinion.opinion.nombre }
 end
 
+def contenido_resumido_a_json(contenido)
+  { imdb_id: contenido.imdb_id, tipo: TIPOS_DE_CONTENIDO_EN_JSON.fetch(contenido.class),
+    titulo: contenido.titulo, anio: contenido.anio }
+end
+
 def opciones_de_contenido_a_json(opciones)
-  opciones.contenidos.map do |contenido|
-    { imdb_id: contenido.imdb_id, tipo: TIPOS_DE_CONTENIDO_EN_JSON.fetch(contenido.class),
-      titulo: contenido.titulo, anio: contenido.anio }
-  end
+  opciones.contenidos.map { |contenido| contenido_resumido_a_json(contenido) }
 end
 
 def lista_para_ver_a_json(contenidos)
-  contenidos.map do |contenido|
-    { imdb_id: contenido.imdb_id, tipo: TIPOS_DE_CONTENIDO_EN_JSON.fetch(contenido.class),
-      titulo: contenido.titulo, anio: contenido.anio }
-  end
+  contenidos.map { |contenido| contenido_resumido_a_json(contenido) }
 end
