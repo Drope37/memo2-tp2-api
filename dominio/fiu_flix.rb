@@ -85,6 +85,10 @@ class FiuFlix
     informacion_de_contenidos.de_titulo(titulo, telegram_id:)
   end
 
+  def informacion_de_contenido_elegido(imdb_id:, telegram_id:)
+    informacion_de_contenidos.de_imdb_id(imdb_id, telegram_id:)
+  end
+
   def generos_habilitados = generos.habilitados
 
   def habilitar_genero(nombre) = generos.habilitar(nombre)

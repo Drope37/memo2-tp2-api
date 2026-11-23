@@ -59,7 +59,6 @@ Característica: Pedido de información sobre un contenido
       Cuando pido información de "Psicosis" desde la cuenta de Telegram "1001"
       Entonces debería recibir para elegir la película "Psicosis" de "1960" y la película "Psicosis" de "1998"
 
-    @wip
     Escenario: IC9 - Pedir información del contenido elegido
       Dado que está cargada la película "Psicosis" del año "1960" con imdb id "tt0054215"
       Y que está cargada la película "Psicosis" del año "1998" con imdb id "tt0155975"

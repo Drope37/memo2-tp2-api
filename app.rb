@@ -444,6 +444,13 @@ rescue ErrorDeDominio => e
   json({ error: e.message })
 end
 
+get '/contenidos/:imdb_id/informacion' do
+  logger.debug("GET /contenidos/#{params[:imdb_id]}/informacion: #{params}")
+  informacion = fiu_flix.informacion_de_contenido_elegido(imdb_id: params[:imdb_id],
+                                                          telegram_id: params[:telegram_id].to_i)
+  json(informacion_de_contenido_a_json(informacion))
+end
+
 get '/calificaciones/pendientes' do
   logger.debug('GET /calificaciones/pendientes')
   pendientes = fiu_flix.pendientes_sin_preguntar
