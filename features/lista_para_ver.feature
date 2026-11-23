@@ -78,7 +78,6 @@ Característica: Lista para ver
 
   Regla: Solo usuarios registrados
 
-    @wip
     Escenario: LV11 - Usuario no registrado consulta su lista
       Dado que la cuenta de Telegram "3003" no está registrada
       Cuando consulto la lista para ver de la cuenta de Telegram "3003"

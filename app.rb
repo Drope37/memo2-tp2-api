@@ -27,6 +27,7 @@ CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404,
                                     ServicioExternoNoDisponibleError => 503 }.freeze
 CODIGOS_DE_ERROR_DE_GENEROS = { GeneroInexistenteError => 404,
                                 GeneroConContenidosError => 409 }.freeze
+CODIGOS_DE_ERROR_DE_LISTA_PARA_VER = { CuentaNoRegistradaError => 403 }.freeze
 CODIGOS_DE_ERROR_DE_OPINIONES = { ContenidoInexistenteError => 404 }.freeze
 configure do
   customer_logger = Configuration.logger
@@ -531,4 +532,7 @@ get '/lista-para-ver' do
   logger.debug("GET /lista-para-ver: #{params}")
   contenidos = fiu_flix.lista_para_ver_de(telegram_id: params[:telegram_id].to_i)
   json(lista_para_ver_a_json(contenidos))
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)
+  json({ error: e.message })
 end
