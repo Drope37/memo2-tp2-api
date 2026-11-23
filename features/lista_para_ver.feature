@@ -34,7 +34,6 @@ Característica: Lista para ver
       Cuando pido agregar "Psicosis" a la lista para ver de la cuenta de Telegram "1001"
       Entonces debería recibir para elegir la película "Psicosis" de "1960" y la película "Psicosis" de "1998"
 
-    @wip
     Escenario: LV5 - Agregar el contenido elegido entre los de mismo título
       Dado que está cargada la película "Psicosis" del año "1960" con imdb id "tt0054215"
       Y que está cargada la película "Psicosis" del año "1998" con imdb id "tt0155975"
