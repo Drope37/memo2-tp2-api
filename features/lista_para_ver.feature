@@ -12,7 +12,6 @@ Característica: Lista para ver
 
   Regla: Se agrega el contenido elegido, de a uno o varios a la vez
 
-    @wip
     Escenario: LV1 - Agregar un contenido elegido
       Cuando elijo agregar "Matrix" a la lista para ver de la cuenta de Telegram "1001"
       Entonces la lista para ver de la cuenta de Telegram "1001" debería tener "Matrix"

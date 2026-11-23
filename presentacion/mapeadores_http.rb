@@ -102,3 +102,10 @@ def opciones_de_contenido_a_json(opciones)
       titulo: contenido.titulo, anio: contenido.anio }
   end
 end
+
+def lista_para_ver_a_json(contenidos)
+  contenidos.map do |contenido|
+    { imdb_id: contenido.imdb_id, tipo: TIPOS_DE_CONTENIDO_EN_JSON.fetch(contenido.class),
+      titulo: contenido.titulo, anio: contenido.anio }
+  end
+end

@@ -518,3 +518,17 @@ rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_GENEROS.fetch(e.class, 400)
   json({ error: e.message })
 end
+
+post '/lista-para-ver' do
+  logger.debug("POST /lista-para-ver: #{@json_body}")
+  fiu_flix.agregar_a_lista_para_ver(telegram_id: @json_body[:telegram_id],
+                                    imdb_ids: @json_body[:imdb_ids])
+  status 201
+  json({})
+end
+
+get '/lista-para-ver' do
+  logger.debug("GET /lista-para-ver: #{params}")
+  contenidos = fiu_flix.lista_para_ver_de(telegram_id: params[:telegram_id].to_i)
+  json(lista_para_ver_a_json(contenidos))
+end

@@ -10,7 +10,7 @@ require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_contenidos_en_lista'
 
 describe ListaParaVer do
-  let(:juan) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com') }
+  let(:juan) { Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 7) }
   let(:matrix) do
     datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
                               anio: 1999, directores: ['Wachowski'])
@@ -33,5 +33,12 @@ describe ListaParaVer do
 
     expect(repositorio_contenidos_en_lista)
       .to have_received(:save).with(have_attributes(usuario: juan, contenido: matrix))
+  end
+
+  it 'devuelve los contenidos de la lista del usuario' do
+    allow(repositorio_contenidos_en_lista).to receive(:contenidos_de).with(usuario_id: 7)
+                                                                     .and_return([matrix])
+
+    expect(lista.contenidos(telegram_id: 1001)).to eq [matrix]
   end
 end

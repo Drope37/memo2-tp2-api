@@ -97,6 +97,12 @@ class FiuFlix
 
   def volver_a_habilitar_genero(nombre) = generos.volver_a_habilitar(nombre)
 
+  def agregar_a_lista_para_ver(telegram_id:, imdb_ids:)
+    lista_para_ver.agregar(telegram_id:, imdb_ids:)
+  end
+
+  def lista_para_ver_de(telegram_id:) = lista_para_ver.contenidos(telegram_id:)
+
   private
 
   def catalogo
@@ -105,6 +111,8 @@ class FiuFlix
   end
 
   def generos = Generos.new(@repositorios.generos, @repositorios.contenidos)
+
+  def lista_para_ver = ListaParaVer.new(@repositorios)
 
   def pedidos_de_calificacion = PedidosDeCalificacion.new(@repositorios)
 
