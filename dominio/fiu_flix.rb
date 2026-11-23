@@ -93,6 +93,8 @@ class FiuFlix
 
   def habilitar_genero(nombre) = generos.habilitar(nombre)
 
+  def deshabilitar_genero(nombre) = generos.deshabilitar(nombre)
+
   private
 
   def catalogo

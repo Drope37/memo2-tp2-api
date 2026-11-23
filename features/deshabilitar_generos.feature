@@ -10,7 +10,6 @@ Característica: Deshabilitar géneros
 
   Regla: Un género deshabilitado no aparece entre los habilitados
 
-    @wip
     Escenario: DG1 - Deshabilitar un género sin contenidos
       Cuando deshabilito el género "Comedia"
       Entonces "Comedia" no debería aparecer en los géneros habilitados

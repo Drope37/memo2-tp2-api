@@ -21,4 +21,8 @@ class Generos
     @repositorio_generos.save(nombre)
     nombre
   end
+
+  def deshabilitar(nombre)
+    @repositorio_generos.deshabilitar(nombre)
+  end
 end

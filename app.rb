@@ -501,3 +501,9 @@ rescue ErrorDeDominio => e
   status 400
   json({ error: e.message })
 end
+
+patch '/generos/:nombre' do
+  logger.debug("PATCH /generos/#{params[:nombre]}: #{@json_body}")
+  fiu_flix.deshabilitar_genero(params[:nombre])
+  json({ nombre: params[:nombre], habilitado: false })
+end
