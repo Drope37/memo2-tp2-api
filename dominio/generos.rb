@@ -23,6 +23,8 @@ class Generos
   end
 
   def deshabilitar(nombre)
+    raise GeneroInexistenteError unless @repositorio_generos.existe_nombre?(nombre)
+
     @repositorio_generos.deshabilitar(nombre)
   end
 end

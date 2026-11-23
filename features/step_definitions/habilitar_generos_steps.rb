@@ -122,3 +122,8 @@ end
 Entonces('no debería recibir un error') do
   expect(last_response.status).to eq 200
 end
+
+Entonces('debería recibir un mensaje de error de género inexistente') do
+  expect(last_response.status).to eq 404
+  expect(JSON.parse(last_response.body)).to eq('error' => 'El género no existe')
+end

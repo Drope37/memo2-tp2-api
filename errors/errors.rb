@@ -225,3 +225,9 @@ class ServicioExternoNoDisponibleError < ErrorDeDominio
     super('El servicio externo no está disponible')
   end
 end
+
+class GeneroInexistenteError < ErrorDeDominio
+  def initialize
+    super('El género no existe')
+  end
+end

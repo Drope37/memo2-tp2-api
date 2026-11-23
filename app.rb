@@ -25,6 +25,7 @@ CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404,
                                     InformacionNoEncontradaError => 404,
                                     CuentaNoRegistradaError => 403,
                                     ServicioExternoNoDisponibleError => 503 }.freeze
+CODIGOS_DE_ERROR_DE_GENEROS = { GeneroInexistenteError => 404 }.freeze
 CODIGOS_DE_ERROR_DE_OPINIONES = { ContenidoInexistenteError => 404 }.freeze
 configure do
   customer_logger = Configuration.logger
@@ -506,4 +507,7 @@ patch '/generos/:nombre' do
   logger.debug("PATCH /generos/#{params[:nombre]}: #{@json_body}")
   fiu_flix.deshabilitar_genero(params[:nombre])
   json({ nombre: params[:nombre], habilitado: false })
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_GENEROS.fetch(e.class, 400)
+  json({ error: e.message })
 end

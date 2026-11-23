@@ -42,8 +42,15 @@ describe Generos do
   end
 
   it 'deshabilita un género' do
+    allow(repositorio_generos).to receive(:existe_nombre?).with('Comedia').and_return(true)
+
     generos.deshabilitar('Comedia')
 
     expect(repositorio_generos).to have_received(:deshabilitar).with('Comedia')
+  end
+
+  it 'rechaza deshabilitar un género que no existe' do
+    expect { generos.deshabilitar('Terror') }.to raise_error(GeneroInexistenteError)
+    expect(repositorio_generos).not_to have_received(:deshabilitar)
   end
 end
