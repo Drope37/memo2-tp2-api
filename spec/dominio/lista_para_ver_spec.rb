@@ -106,4 +106,13 @@ describe ListaParaVer do
     expect(resultado).to eq ContenidosAgregados.new(agregados: [dark], ya_en_la_lista: [matrix])
     expect(repositorio_contenidos_en_lista).to have_received(:save).once
   end
+
+  it 'rechaza agregar por título a una cuenta de Telegram no registrada' do
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(3003).and_return(nil)
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Psicosis')
+                                                                .and_return([psicosis, remake])
+
+    expect { lista.agregar_por_titulo(telegram_id: 3003, titulo: 'Psicosis') }
+      .to raise_error(CuentaNoRegistradaError)
+  end
 end
