@@ -60,18 +60,15 @@ Característica: Lista para ver
 
   Regla: Cada usuario ve su propia lista
 
-    @wip
     Escenario: LV8 - Ver la lista
       Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Matrix" y "Dark"
       Cuando consulto la lista para ver de la cuenta de Telegram "1001"
       Entonces debería recibir "Matrix" y "Dark"
 
-    @wip
     Escenario: LV9 - Ver la lista vacía
       Cuando consulto la lista para ver de la cuenta de Telegram "1001"
       Entonces debería recibir una lista para ver vacía
 
-    @wip
     Escenario: LV10 - Cada usuario ve solo su lista
       Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Matrix"
       Y que la lista para ver de la cuenta de Telegram "1002" tiene "Dark"

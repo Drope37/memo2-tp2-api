@@ -3,6 +3,11 @@ def agregar_a_la_lista_para_ver(telegram_id, titulos)
        { 'CONTENT_TYPE' => 'application/json' }
 end
 
+Dado('que la lista para ver de la cuenta de Telegram {string} tiene {string}') do |telegram_id, titulo|
+  agregar_a_la_lista_para_ver(telegram_id, [titulo])
+  expect(last_response.status).to eq 201
+end
+
 Dado('que la lista para ver de la cuenta de Telegram {string} tiene {string} y {string}') do |telegram_id, un_titulo, otro_titulo|
   agregar_a_la_lista_para_ver(telegram_id, [un_titulo, otro_titulo])
   expect(last_response.status).to eq 201
