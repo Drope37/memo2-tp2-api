@@ -317,19 +317,19 @@
     },
     "/recomendaciones": {
       "get": {
-        "summary": "Pedir una recomendación por género",
-        "description": "Devuelve hasta dos contenidos del género que la cuenta todavía no vio. Se ordenan por el puntaje de las opiniones de los usuarios: Super Like 2, Like 1, Dislike -1. Si empatan, va primero el de fecha de alta más reciente. Un contenido con capítulos cuenta como visto si se vio alguno de sus capítulos.",
+        "summary": "Pedir una recomendación",
+        "description": "Devuelve hasta dos contenidos que la cuenta todavía no vio. Si se indica un género, recomienda dentro de ese género según las opiniones de la comunidad. Si se omite el género, recomienda contenidos según las opiniones de usuarios con gustos similares. En caso de empate de puntaje, prioriza la fecha de alta más reciente. Una serie o miniserie cuenta como vista si la cuenta vio alguno de sus capítulos.",
         "operationId": "Pedir recomendación por género",
         "parameters": [
           { "name": "telegram_id", "in": "query", "required": true,
             "description": "Id de la cuenta de Telegram que pide la recomendación",
             "schema": { "type": "integer", "example": 141733544 } },
-          { "name": "genero", "in": "query", "required": true,
-            "description": "Género configurado en el sistema",
+          { "name": "genero", "in": "query", "required": false,
+            "description": "Género habilitado. Si se omite, se usa la recomendación cruzada",
             "schema": { "type": "string", "example": "Acción" } }
         ],
         "responses": {
-          "200": { "description": "Hasta dos contenidos recomendados. Si ya vio todo el género, la lista viene vacía.",
+          "200": { "description": "Hasta dos contenidos recomendados. Si no hay recomendaciones, devuelve una lista vacía.",
             "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Novedad" } } } } },
           "400": { "description": "El género no está configurado",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
