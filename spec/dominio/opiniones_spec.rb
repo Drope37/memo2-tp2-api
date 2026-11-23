@@ -82,8 +82,10 @@ describe Opiniones do
   end
 
   it 'ordena la recomendación cruzada por puntaje aunque el repositorio devuelva otro orden' do
-    titanic = instance_double(Pelicula, imdb_id: 'tt0120338', imdb_ids: ['tt0120338'])
-    gladiador = instance_double(Pelicula, imdb_id: 'tt0172495', imdb_ids: ['tt0172495'])
+    titanic = instance_double(Pelicula, imdb_id: 'tt0120338', imdb_ids: ['tt0120338'],
+                                        fecha_alta: Date.new(2026, 11, 2))
+    gladiador = instance_double(Pelicula, imdb_id: 'tt0172495', imdb_ids: ['tt0172495'],
+                                          fecha_alta: Date.new(2026, 11, 5))
     notas_por_usuario = {
       1 => { matrix.imdb_id => 5 },
       2 => { matrix.imdb_id => 5, titanic.imdb_id => 5 },

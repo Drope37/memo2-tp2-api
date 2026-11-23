@@ -3,6 +3,7 @@ require_relative 'opinion_sobre_contenido'
 require_relative 'opiniones_de_la_comunidad'
 require_relative 'recomendacion_por_genero'
 require_relative 'recomendacion_cruzada'
+require_relative 'selector_de_recomendaciones'
 
 class Opiniones
   def initialize(repositorios)
@@ -41,7 +42,7 @@ class Opiniones
 
     opiniones_por_usuario = opiniones_de_quienes_calificaron(imdb_ids)
     recomendacion = RecomendacionCruzada.new(usuario_id: usuario.id, opiniones_por_usuario:)
-    contenidos_no_vistos_ordenados(usuario, recomendacion.puntajes_por_contenido)
+    seleccionar_contenidos_cruzados(usuario, recomendacion.puntajes_por_contenido)
   end
 
   private
@@ -54,10 +55,10 @@ class Opiniones
     end
   end
 
-  def contenidos_no_vistos_ordenados(usuario, puntajes)
+  def seleccionar_contenidos_cruzados(usuario, puntajes)
     contenidos = @repositorio_contenidos.buscar_por_imdb_ids(puntajes.keys)
-    vistos = @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
-    no_vistos = contenidos.reject { |contenido| contenido.imdb_ids.intersect?(vistos) }
-    no_vistos.sort_by { |contenido| -puntajes.fetch(contenido.imdb_id) }
+    imdb_ids_vistos = @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
+    selector = SelectorDeRecomendaciones.new(contenidos:, imdb_ids_vistos:)
+    selector.seleccionar { |contenido| puntajes.fetch(contenido.imdb_id) }
   end
 end

@@ -53,7 +53,6 @@ Característica: Recomendación cruzada
 
   Regla: Solo cuentan los 3 usuarios más parecidos y se recomiendan como máximo dos contenidos
 
-    @wip
     Escenario: RC4 - Un cuarto usuario menos parecido no cuenta
       Dado que las opiniones son:
         |               | Matrix     | Titanic | Breaking Bad | Chernobyl | Gladiador  | Interestelar |
