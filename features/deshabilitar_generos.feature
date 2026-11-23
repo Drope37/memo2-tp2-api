@@ -21,7 +21,6 @@ Característica: Deshabilitar géneros
       Cuando cargo una película con género: "Comedia"
       Entonces debería recibir un mensaje de error de genero no configurado en el sistema
 
-    @wip
     Escenario: DG3 - Pedir una recomendación de un género deshabilitado
       Dado que la cuenta de Telegram "1001" está registrada con el mail "juan@mail.com"
       Y que deshabilité el género "Comedia"
