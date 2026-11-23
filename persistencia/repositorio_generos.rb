@@ -19,6 +19,8 @@ class RepositorioGeneros
 
   def existe_nombre?(nombre) = !con_nombre(nombre).first.nil?
 
+  def nombre_guardado(nombre) = con_nombre(nombre).get(:nombre)
+
   private
 
   def con_nombre(nombre)

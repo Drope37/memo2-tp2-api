@@ -68,4 +68,11 @@ describe RepositorioGeneros, :integration do
 
     expect(repositorio.habilitados).to eq ['Comedia']
   end
+
+  it 'devuelve el nombre guardado de un género sin distinguir mayúsculas' do
+    repositorio.save('Comedia')
+
+    expect(repositorio.nombre_guardado('comedia')).to eq 'Comedia'
+    expect(repositorio.nombre_guardado('Terror')).to be_nil
+  end
 end
