@@ -87,4 +87,11 @@ describe RecomendacionPorGenero do
 
     expect(titulos(recomendacion)).to eq ['Matrix']
   end
+
+  it 'no recomienda un contenido que ya está en la lista para ver (LV13)' do
+    recomendacion = described_class.new(contenidos: [gladiador, duro_de_matar, matrix], opiniones:,
+                                        imdb_ids_en_lista: ['tt0133093'])
+
+    expect(titulos(recomendacion)).to eq(['Duro de Matar', 'Gladiador'])
+  end
 end
