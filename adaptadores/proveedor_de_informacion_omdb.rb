@@ -23,7 +23,7 @@ class ProveedorDeInformacionOmdb
     raise InformacionNoEncontradaError if datos['Response'] == 'False'
 
     informacion_desde(datos)
-  rescue Net::OpenTimeout, Net::ReadTimeout, Errno::ECONNREFUSED, SocketError
+  rescue Net::OpenTimeout, Net::ReadTimeout, SystemCallError, SocketError
     raise ServicioExternoNoDisponibleError
   end
 
