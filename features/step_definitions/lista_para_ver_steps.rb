@@ -42,3 +42,9 @@ Entonces('debería recibir una lista para ver vacía') do
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq []
 end
+
+Entonces('debería recibir un mensaje de error de contenido ya agregado a la lista') do
+  expect(last_response.status).to eq 409
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'El contenido ya está en la lista para ver')
+end

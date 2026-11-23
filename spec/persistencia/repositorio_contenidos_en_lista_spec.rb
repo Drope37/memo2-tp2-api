@@ -25,4 +25,14 @@ describe 'RepositorioContenidosEnLista', :integration do
 
     expect(repositorio.contenidos_de(usuario_id: juan.id).map(&:imdb_id)).to eq ['tt0133093']
   end
+
+  it 'sabe si un contenido ya está en la lista de un usuario' do
+    RepositorioUsuarios.new.save(juan)
+    RepositorioContenidos.new.save(matrix)
+    repositorio = RepositorioContenidosEnLista.new
+    repositorio.save(ContenidoEnLista.new(usuario: juan, contenido: matrix))
+
+    expect(repositorio.en_lista?(usuario_id: juan.id, imdb_id: 'tt0133093')).to be true
+    expect(repositorio.en_lista?(usuario_id: juan.id, imdb_id: 'tt5753856')).to be false
+  end
 end

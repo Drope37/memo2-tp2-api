@@ -11,6 +11,8 @@ class RepositorioContenidosEnLista < AbstractRepository
     load_collection(dataset.where(usuario_id:).order(:id)).map(&:contenido)
   end
 
+  def en_lista?(usuario_id:, imdb_id:) = !dataset.where(usuario_id:, imdb_id:).empty?
+
   protected
 
   def load_object(fila)
