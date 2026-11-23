@@ -318,7 +318,7 @@
     "/recomendaciones": {
       "get": {
         "summary": "Pedir una recomendación",
-        "description": "Devuelve hasta dos contenidos que la cuenta todavía no vio. Si se indica un género, recomienda dentro de ese género según las opiniones de la comunidad. Si se omite el género, recomienda contenidos según las opiniones de usuarios con gustos similares. En caso de empate de puntaje, prioriza la fecha de alta más reciente. Una serie o miniserie cuenta como vista si la cuenta vio alguno de sus capítulos.",
+        "description": "Devuelve hasta dos contenidos que la cuenta todavía no vio. Si se indica un género, recomienda dentro de ese género según las opiniones de la comunidad. Si se omite el género, recomienda contenidos según las opiniones de usuarios con gustos similares. En caso de empate de puntaje, prioriza la fecha de alta más reciente. Una serie o miniserie cuenta como vista si la cuenta vio alguno de sus capítulos. No se recomiendan los contenidos que la cuenta ya tiene en su lista para ver.",
         "operationId": "Pedir recomendación por género",
         "parameters": [
           { "name": "telegram_id", "in": "query", "required": true,
@@ -330,7 +330,7 @@
         ],
         "responses": {
           "200": { "description": "Hasta dos contenidos recomendados. Si no hay recomendaciones, devuelve una lista vacía.",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Novedad" } } } } },
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Recomendacion" } } } } },
           "400": { "description": "El género no está configurado",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
               "example": { "error": "Uno o más géneros no están configurados en el sistema" } } } },
@@ -412,6 +412,59 @@
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/InformacionDeContenido" } } } }
         },
         "tags": ["Información"]
+      }
+    },
+    "/lista-para-ver": {
+      "get": {
+        "summary": "Consultar la lista para ver",
+        "description": "Devuelve los contenidos de la lista para ver de la cuenta, en el orden en que se agregaron. Si no agregó nada, la lista viene vacía.",
+        "operationId": "Consultar la lista para ver",
+        "parameters": [
+          { "name": "telegram_id", "in": "query", "required": true,
+            "description": "Id de la cuenta de Telegram",
+            "schema": { "type": "integer", "example": 141733544 } }
+        ],
+        "responses": {
+          "200": { "description": "Los contenidos de la lista.",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/OpcionDeContenido" } } } } },
+          "403": { "description": "La cuenta de Telegram no está registrada",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "La cuenta de Telegram no está registrada" } } } }
+        },
+        "tags": ["Lista para ver"]
+      },
+      "post": {
+        "summary": "Agregar contenidos a la lista para ver",
+        "description": "Agrega a la lista de la cuenta los contenidos elegidos por su imdb id (uno o varios), o el contenido con el título pedido. Si se piden varios y alguno ya estaba en la lista, se agregan los que faltan y se informan los que ya estaban. Si el título tiene varios contenidos, responde 300 con las opciones para elegir.",
+        "operationId": "Agregar a la lista para ver",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RequestAgregarALista" },
+              "examples": {
+                "elegidos": { "summary": "Uno o varios contenidos elegidos", "value": { "telegram_id": 141733544, "imdb_ids": ["tt0133093", "tt5753856"] } },
+                "por_titulo": { "summary": "Un contenido por su título", "value": { "telegram_id": 141733544, "titulo": "Dark" } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Los contenidos agregados y los que ya estaban en la lista.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ContenidosAgregados" } } } },
+          "300": { "description": "Hay varios contenidos con ese título: las opciones para elegir.",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/OpcionDeContenido" } } } } },
+          "403": { "description": "La cuenta de Telegram no está registrada",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "La cuenta de Telegram no está registrada" } } } },
+          "404": { "description": "El título no está en el catálogo",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "El contenido no existe" } } } },
+          "409": { "description": "Todos los contenidos pedidos ya estaban en la lista",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "El contenido ya está en la lista para ver" } } } }
+        },
+        "tags": ["Lista para ver"]
       }
     },
     "/miniseries": {
@@ -1235,6 +1288,31 @@
           "tipo": { "type": "string", "enum": ["pelicula", "serie", "miniserie"], "example": "pelicula" },
           "titulo": { "type": "string", "example": "Psicosis" },
           "anio": { "type": "integer", "example": 1960 }
+        }
+      },
+      "Recomendacion": {
+        "type": "object",
+        "properties": {
+          "imdb_id": { "type": "string", "example": "tt0133093" },
+          "titulo": { "type": "string", "example": "Matrix" },
+          "generos": { "type": "array", "items": { "type": "string" }, "example": ["Acción"] }
+        }
+      },
+      "RequestAgregarALista": {
+        "type": "object",
+        "required": ["telegram_id"],
+        "description": "Se envía imdb_ids o titulo, no los dos.",
+        "properties": {
+          "telegram_id": { "type": "integer", "example": 141733544 },
+          "imdb_ids": { "type": "array", "items": { "type": "string" }, "example": ["tt0133093"] },
+          "titulo": { "type": "string", "example": "Dark" }
+        }
+      },
+      "ContenidosAgregados": {
+        "type": "object",
+        "properties": {
+          "agregados": { "type": "array", "items": { "$ref": "#/components/schemas/OpcionDeContenido" } },
+          "ya_en_la_lista": { "type": "array", "items": { "$ref": "#/components/schemas/OpcionDeContenido" } }
         }
       },
       "Error": {
