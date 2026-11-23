@@ -13,6 +13,10 @@ class RepositorioGeneros
     DB[:generos].where(habilitado: true).order(:id).select_map(:nombre)
   end
 
+  def deshabilitar(nombre)
+    DB[:generos].where(nombre:).update(habilitado: false)
+  end
+
   def existe_nombre?(nombre)
     !DB[:generos]
       .where(Sequel.function(:lower, :nombre) => nombre.downcase)

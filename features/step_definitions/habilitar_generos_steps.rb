@@ -101,3 +101,14 @@ Entonces('solo {string} debería agregarse a los géneros habilitados') do |nomb
     'Acción', 'Ciencia ficción', 'Drama', 'Romance', nombre
   )
 end
+
+Cuando('deshabilito el género {string}') do |nombre|
+  patch "/generos/#{ERB::Util.url_encode(nombre)}", { habilitado: false }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('{string} no debería aparecer en los géneros habilitados') do |nombre|
+  get '/generos'
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).not_to include(nombre)
+end

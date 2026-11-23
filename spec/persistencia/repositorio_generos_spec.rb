@@ -43,4 +43,12 @@ describe RepositorioGeneros, :integration do
     expect(repositorio.existe_nombre?('drama')).to be true
     expect(repositorio.existe_nombre?('Comedia')).to be false
   end
+
+  it 'deshabilita un género' do
+    repositorio.save('Comedia')
+
+    repositorio.deshabilitar('Comedia')
+
+    expect(repositorio.habilitados).to be_empty
+  end
 end
