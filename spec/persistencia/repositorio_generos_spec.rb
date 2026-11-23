@@ -51,4 +51,12 @@ describe RepositorioGeneros, :integration do
 
     expect(repositorio.habilitados).to be_empty
   end
+
+  it 'deshabilita un género sin distinguir mayúsculas' do
+    repositorio.save('Comedia')
+
+    repositorio.deshabilitar('comedia')
+
+    expect(repositorio.habilitados).to be_empty
+  end
 end

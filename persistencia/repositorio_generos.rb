@@ -14,7 +14,9 @@ class RepositorioGeneros
   end
 
   def deshabilitar(nombre)
-    DB[:generos].where(nombre:).update(habilitado: false)
+    DB[:generos]
+      .where(Sequel.function(:lower, :nombre) => nombre.downcase)
+      .update(habilitado: false)
   end
 
   def existe_nombre?(nombre)
