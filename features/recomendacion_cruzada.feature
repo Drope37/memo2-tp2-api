@@ -32,7 +32,6 @@ Característica: Recomendación cruzada
 
   Regla: Cada opinión pesa según qué tan parecido es el usuario (opinión x similitud)
 
-    @wip
     Escenario: RC2 - La opinión de un usuario más parecido pesa más
       Dado que las opiniones son:
         |               | Matrix     | Gladiador | Titanic | Breaking Bad |
@@ -42,7 +41,6 @@ Característica: Recomendación cruzada
       Cuando pido una recomendación desde la cuenta de Telegram "1001"
       Entonces debería recibir "Titanic" y "Breaking Bad" en ese orden
 
-    @wip
     Escenario: RC3 - Las opiniones de varios usuarios sobre un mismo contenido se suman
       Dado que las opiniones son:
         |               | Matrix     | Chernobyl | Titanic    |

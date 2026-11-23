@@ -80,4 +80,25 @@ describe Opiniones do
     expect { opiniones.de_los_usuarios_sobre('tt9999999') }
       .to raise_error(ContenidoInexistenteError)
   end
+
+  it 'ordena la recomendación cruzada por puntaje aunque el repositorio devuelva otro orden' do
+    titanic = instance_double(Pelicula, imdb_id: 'tt0120338', imdb_ids: ['tt0120338'])
+    gladiador = instance_double(Pelicula, imdb_id: 'tt0172495', imdb_ids: ['tt0172495'])
+    notas_por_usuario = {
+      1 => { matrix.imdb_id => 5 },
+      2 => { matrix.imdb_id => 5, titanic.imdb_id => 5 },
+      3 => { matrix.imdb_id => 5, titanic.imdb_id => 5, gladiador.imdb_id => 5 }
+    }
+    calificacion = Calificacion.new(usuario:, contenido: matrix, puntaje: 5)
+    allow(repositorio_calificaciones).to receive(:de_usuario)
+      .with(usuario).and_return([calificacion])
+    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
+      .with([matrix.imdb_id]).and_return(notas_por_usuario)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_ids)
+      .and_return([gladiador, matrix, titanic])
+    allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([matrix.imdb_id])
+
+    recomendados = opiniones.recomendacion_cruzada(usuario)
+    expect(recomendados.map(&:imdb_id)).to eq [titanic.imdb_id, gladiador.imdb_id]
+  end
 end

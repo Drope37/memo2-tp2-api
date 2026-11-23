@@ -41,10 +41,7 @@ class Opiniones
 
     opiniones_por_usuario = opiniones_de_quienes_calificaron(imdb_ids)
     recomendacion = RecomendacionCruzada.new(usuario_id: usuario.id, opiniones_por_usuario:)
-    puntajes = recomendacion.puntajes_por_contenido
-    contenidos = @repositorio_contenidos.buscar_por_imdb_ids(puntajes.keys)
-    vistos = @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
-    contenidos.reject { |contenido| contenido.imdb_ids.intersect?(vistos) }
+    contenidos_no_vistos_ordenados(usuario, recomendacion.puntajes_por_contenido)
   end
 
   private
@@ -55,5 +52,12 @@ class Opiniones
       escala = EscalaDeOpiniones.new(calificaciones.values)
       calificaciones.transform_values { |puntaje| escala.opinion_de(puntaje).puntos }
     end
+  end
+
+  def contenidos_no_vistos_ordenados(usuario, puntajes)
+    contenidos = @repositorio_contenidos.buscar_por_imdb_ids(puntajes.keys)
+    vistos = @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
+    no_vistos = contenidos.reject { |contenido| contenido.imdb_ids.intersect?(vistos) }
+    no_vistos.sort_by { |contenido| -puntajes.fetch(contenido.imdb_id) }
   end
 end
