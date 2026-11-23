@@ -168,6 +168,44 @@
         }
       }
     },
+    "/generos/{nombre}": {
+      "patch": {
+        "tags": ["Géneros"],
+        "summary": "Deshabilitar o volver a habilitar un género",
+        "description": "Cambia el estado de un género existente, sin distinguir mayúsculas en el nombre. Un género deshabilitado no se borra: no aparece entre los habilitados y no se puede usar para cargar contenido ni para pedir recomendaciones. No se puede deshabilitar un género que tiene contenidos cargados. Deshabilitar un género ya deshabilitado, o habilitar uno ya habilitado, no da error.",
+        "parameters": [
+          { "name": "nombre", "in": "path", "required": true,
+            "description": "Nombre del género",
+            "schema": { "type": "string", "example": "Comedia" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["habilitado"],
+                "properties": { "habilitado": { "type": "boolean" } }
+              },
+              "examples": {
+                "deshabilitar": { "value": { "habilitado": false } },
+                "volver_a_habilitar": { "value": { "habilitado": true } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "El género quedó con el estado pedido",
+            "content": { "application/json": { "example": { "nombre": "Comedia", "habilitado": false } } } },
+          "404": { "description": "El género no existe",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "El género no existe" } } } },
+          "409": { "description": "No se puede deshabilitar un género con contenidos",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "No se puede deshabilitar un género con contenidos" } } } }
+        }
+      }
+    },
     "/usuarios": {
       "get": {
         "summary": "Buscar usuarios",
