@@ -102,12 +102,16 @@ Dado('que la temporada {int} de {string} se cargó el {string}') do |numero_temp
   end
 end
 
-Entonces('debería recibir la temporada {int} de {string}') do |temporada, titulo|
+def esperar_solo_los_capitulos_nuevos_de(temporada, titulo)
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq [
     { 'titulo' => titulo, 'generos' => ['Ciencia ficción'],
       'capitulos_nuevos' => true, 'temporada' => temporada }
   ]
+end
+
+Entonces('debería recibir la temporada {int} de {string}') do |temporada, titulo|
+  esperar_solo_los_capitulos_nuevos_de(temporada, titulo)
 end
 
 Dado('que la miniserie {string} se cargó el {string} con los capítulos {int} y {int}') do |titulo, fecha, primero, segundo|
@@ -145,4 +149,15 @@ Entonces('debería recibir la temporada {int} de {string} pero no la serie {stri
     include('titulo' => titulo, 'capitulos_nuevos' => true, 'temporada' => temporada)
   )
   expect(novedades).not_to include(include('titulo' => serie, 'capitulos_nuevos' => false))
+end
+
+Dado('que el capítulo {int} de la temporada {int} de {string} se cargó el {string}') do |numero, temporada, titulo, fecha|
+  expect(@serie_titulo).to eq titulo
+
+  con_la_fecha(fecha) { enviar_capitulos_de_serie(datos_de_capitulo_de_serie(numero, temporada)) }
+  expect(last_response.status).to eq 201
+end
+
+Entonces('debería recibir los capítulos nuevos de la temporada {int} de {string}') do |temporada, titulo|
+  esperar_solo_los_capitulos_nuevos_de(temporada, titulo)
 end
