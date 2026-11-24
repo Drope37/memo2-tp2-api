@@ -5,6 +5,7 @@ require_relative '../../dominio/serie'
 require_relative '../../dominio/miniserie'
 require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/opciones_de_contenido'
+require_relative '../../dominio/novedad_de_capitulos'
 require_relative '../../presentacion/mapeadores_http'
 
 describe 'opciones_de_contenido_a_json' do
@@ -41,5 +42,16 @@ describe 'recomendacion_a_json' do
 
     expect(recomendacion_a_json(matrix))
       .to eq(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'])
+  end
+end
+
+describe 'novedad_a_json' do
+  it 'informa la temporada de una novedad de capítulos nuevos' do
+    datos = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
+                              anio: 2017, directores: ['Baran bo Odar'])
+    dark = Serie.new(contenido_data: datos, fecha_alta: Date.new(2026, 10, 5))
+
+    expect(novedad_a_json(NovedadDeCapitulos.new(contenido: dark, temporada: 2)))
+      .to eq(titulo: 'Dark', generos: ['Ciencia ficción'], capitulos_nuevos: true, temporada: 2)
   end
 end

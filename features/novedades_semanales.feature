@@ -74,7 +74,6 @@ Característica: Novedades Semanales
 
   Regla: Los capítulos y las temporadas nuevas de contenidos ya cargados también son novedad (US10)
     
-    @wip
     Escenario: NS11 - Temporada nueva de una serie
       Dado que la serie "Dark" se cargó el "2026-10-05" con la temporada 1
       Y que la temporada 2 de "Dark" se cargó el "2026-11-03"
