@@ -132,6 +132,8 @@ describe FiuFlix do
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:contenidos_cargados_desde)
       .with(Date.new(2026, 10, 29)).and_return([matrix])
+    allow(repositorio_contenidos).to receive(:con_capitulos_cargados_desde)
+      .with(Date.new(2026, 10, 29)).and_return([])
 
     expect(fiu_flix.novedades_semanales(1001)).to eq [matrix]
   end

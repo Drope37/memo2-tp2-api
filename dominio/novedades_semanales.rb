@@ -1,3 +1,5 @@
+require_relative 'novedad_de_capitulos'
+
 class NovedadesSemanales
   DIAS = 7
 
@@ -8,6 +10,16 @@ class NovedadesSemanales
 
   def contenidos
     desde = @proveedor_de_fecha.fecha_actual - DIAS
-    @repositorio_contenidos.contenidos_cargados_desde(desde)
+    @repositorio_contenidos.contenidos_cargados_desde(desde) + capitulos_nuevos_desde(desde)
+  end
+
+  private
+
+  def capitulos_nuevos_desde(desde)
+    @repositorio_contenidos.con_capitulos_cargados_desde(desde).flat_map do |contenido|
+      contenido.temporadas_con_capitulos_desde(desde).map do |temporada|
+        NovedadDeCapitulos.new(contenido:, temporada:)
+      end
+    end
   end
 end

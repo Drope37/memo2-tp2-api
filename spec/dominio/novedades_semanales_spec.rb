@@ -1,18 +1,46 @@
 require 'spec_helper'
 require 'date'
 require_relative '../../dominio/novedades_semanales'
+require_relative '../../dominio/serie'
+require_relative '../../dominio/capitulo'
+require_relative '../../dominio/contenido_data'
+require_relative '../../dominio/capitulo_data'
 require_relative '../../adaptadores/proveedor_de_fecha_fija'
 require_relative '../../persistencia/repositorio_contenidos'
 
 describe NovedadesSemanales do
+  let(:proveedor_de_fecha) { ProveedorDeFechaFija.new(Date.new(2026, 11, 10)) }
+
+  def capitulo_de_dark(imdb_id, temporada, fecha_alta)
+    data = CapituloData.new(imdb_id:, titulo: 'Capítulo 1', anio: 2017,
+                            directores: ['Baran bo Odar'])
+    Capitulo.new(capitulo_data: data, numero: 1, temporada:, fecha_alta:)
+  end
+
   it 'son los contenidos cargados en los ultimos 7 dias' do
     repositorio_contenidos = instance_double(RepositorioContenidos,
-                                             contenidos_cargados_desde: [:matrix])
-    proveedor_de_fecha = ProveedorDeFechaFija.new(Date.new(2026, 11, 10))
+                                             contenidos_cargados_desde: [:matrix],
+                                             con_capitulos_cargados_desde: [])
     novedades = described_class.new(repositorio_contenidos, proveedor_de_fecha)
 
     expect(novedades.contenidos).to eq [:matrix]
     expect(repositorio_contenidos).to have_received(:contenidos_cargados_desde)
+      .with(Date.new(2026, 11, 3))
+  end
+
+  it 'incluyen los capítulos nuevos de una temporada de un contenido cargado antes' do
+    data = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
+                             anio: 2017, directores: ['Baran bo Odar'])
+    capitulos = [capitulo_de_dark('tt0000101', 1, Date.new(2026, 10, 5)),
+                 capitulo_de_dark('tt0000201', 2, Date.new(2026, 11, 8))]
+    dark = Serie.new(contenido_data: data, fecha_alta: Date.new(2026, 10, 5), capitulos:)
+    repositorio_contenidos = instance_double(RepositorioContenidos,
+                                             contenidos_cargados_desde: [],
+                                             con_capitulos_cargados_desde: [dark])
+    novedades = described_class.new(repositorio_contenidos, proveedor_de_fecha)
+
+    expect(novedades.contenidos).to eq [NovedadDeCapitulos.new(contenido: dark, temporada: 2)]
+    expect(repositorio_contenidos).to have_received(:con_capitulos_cargados_desde)
       .with(Date.new(2026, 11, 3))
   end
 end

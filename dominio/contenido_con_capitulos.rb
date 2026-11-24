@@ -26,6 +26,10 @@ class ContenidoConCapitulos < Contenido
     @capitulos.find { |capitulo| capitulo.imdb_id == imdb_id }
   end
 
+  def temporadas_con_capitulos_desde(fecha)
+    @capitulos.select { |capitulo| capitulo.fecha_alta >= fecha }.map(&:temporada)
+  end
+
   private
 
   def atributos_para_edicion
