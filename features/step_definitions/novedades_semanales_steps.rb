@@ -137,3 +137,12 @@ Entonces('debería recibir {string} y la temporada {int} de {string}') do |titul
     include('titulo' => serie, 'capitulos_nuevos' => true, 'temporada' => temporada)
   )
 end
+
+Entonces('debería recibir la temporada {int} de {string} pero no la serie {string}') do |temporada, titulo, serie|
+  expect(last_response.status).to eq 200
+  novedades = JSON.parse(last_response.body)
+  expect(novedades).to include(
+    include('titulo' => titulo, 'capitulos_nuevos' => true, 'temporada' => temporada)
+  )
+  expect(novedades).not_to include(include('titulo' => serie, 'capitulos_nuevos' => false))
+end
