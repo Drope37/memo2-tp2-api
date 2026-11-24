@@ -103,6 +103,7 @@ end
 Entonces('debería recibir la temporada {int} de {string}') do |temporada, titulo|
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq [
-    { 'titulo' => "#{titulo} - Temporada #{temporada}", 'generos' => ['Ciencia ficción'] }
+    { 'titulo' => titulo, 'generos' => ['Ciencia ficción'],
+      'capitulos_nuevos' => true, 'temporada' => temporada }
   ]
 end

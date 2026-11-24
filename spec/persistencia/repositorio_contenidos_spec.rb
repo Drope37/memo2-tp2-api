@@ -521,5 +521,25 @@ describe 'RepositorioContenidos', :integration do
         expect(repositorio.buscar_por_titulo('Matri')).to be_empty
       end
     end
+
+    describe '#con_capitulos_cargados_desde' do
+      def capitulo(imdb_id, temporada, fecha_alta)
+        data = CapituloData.new(imdb_id:, titulo: 'Capítulo 1', anio: 2017,
+                                directores: ['Baran bo Odar'])
+        Capitulo.new(capitulo_data: data, numero: 1, temporada:, fecha_alta:)
+      end
+
+      it 'devuelve los contenidos con capítulos cargados desde la fecha, con todos sus capítulos' do
+        [matrix, chernobyl, dark].each { |contenido| repositorio.save(contenido) }
+        repositorio.guardar_capitulo(chernobyl, capitulo('tt0000101', 1, Date.new(2026, 11, 1)))
+        repositorio.guardar_capitulo(dark, capitulo('tt0000201', 1, Date.new(2026, 11, 1)))
+        repositorio.guardar_capitulo(dark, capitulo('tt0000202', 2, Date.new(2026, 11, 10)))
+
+        contenidos = repositorio.con_capitulos_cargados_desde(Date.new(2026, 11, 5))
+
+        expect(contenidos.map(&:titulo)).to eq ['Dark']
+        expect(contenidos.first.capitulos.map(&:temporada)).to eq [1, 2]
+      end
+    end
   end
 end

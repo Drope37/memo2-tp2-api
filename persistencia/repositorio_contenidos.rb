@@ -47,6 +47,10 @@ class RepositorioContenidos < AbstractRepository
     load_collection dataset.where(Sequel[:fecha_alta] >= fecha).order(Sequel.desc(:fecha_alta))
   end
 
+  def con_capitulos_cargados_desde(fecha)
+    load_collection dataset.where(id: @repositorio_capitulos.contenido_ids_cargados_desde(fecha))
+  end
+
   def del_genero(genero)
     load_collection dataset.where(Sequel.lit('? = ANY(generos)', genero))
   end

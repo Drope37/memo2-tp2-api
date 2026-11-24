@@ -54,6 +54,10 @@ class RepositorioCapitulos
     capitulo
   end
 
+  def contenido_ids_cargados_desde(fecha)
+    DB[:capitulos].where(Sequel[:fecha_alta] >= fecha).select_map(:contenido_id)
+  end
+
   private
 
   def capitulo_desde(fila)
