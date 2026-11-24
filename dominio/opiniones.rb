@@ -64,7 +64,8 @@ class Opiniones
   def seleccionar_contenidos_cruzados(usuario, puntajes)
     contenidos = @repositorio_contenidos.buscar_por_imdb_ids(puntajes.keys)
     imdb_ids_vistos = @repositorio_visualizaciones.imdb_ids_vistos(usuario_id: usuario.id)
-    selector = SelectorDeRecomendaciones.new(contenidos:, imdb_ids_vistos:)
+    selector = SelectorDeRecomendaciones.new(contenidos:, imdb_ids_vistos:,
+                                             imdb_ids_en_lista: imdb_ids_en_la_lista_de(usuario))
     selector.seleccionar { |contenido| puntajes.fetch(contenido.imdb_id) }
   end
 end

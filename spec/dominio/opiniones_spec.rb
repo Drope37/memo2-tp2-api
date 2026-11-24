@@ -170,4 +170,24 @@ describe Opiniones do
 
     expect(opiniones.recomendacion_por_genero(usuario, 'Acción')).to be_empty
   end
+
+  it 'la recomendación cruzada no ofrece lo que el usuario ya tiene en su lista para ver' do
+    titanic = instance_double(Pelicula, imdb_id: 'tt0120338', imdb_ids: ['tt0120338'],
+                                        fecha_alta: Date.new(2026, 11, 2))
+    calificacion = Calificacion.new(usuario:, contenido: matrix, puntaje: 5)
+    notas_de_ana = { matrix.imdb_id => 5, titanic.imdb_id => 5 }
+    notas_por_usuario = { usuario.id => { matrix.imdb_id => 5 }, 2 => notas_de_ana }
+
+    allow(repositorio_calificaciones).to receive(:de_usuario)
+      .with(usuario).and_return([calificacion])
+    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
+      .with([matrix.imdb_id]).and_return(notas_por_usuario)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_ids).and_return([matrix, titanic])
+    allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos)
+      .with(usuario_id: usuario.id).and_return([matrix.imdb_id])
+    allow(repositorio_contenidos_en_lista).to receive(:contenidos_de)
+      .with(usuario_id: usuario.id).and_return([titanic])
+
+    expect(opiniones.recomendacion_cruzada(usuario)).to be_empty
+  end
 end

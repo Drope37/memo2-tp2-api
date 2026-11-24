@@ -95,7 +95,6 @@ Característica: Lista para ver
       Cuando pido una recomendación del género "Romance" desde la cuenta de Telegram "1001"
       Entonces debería recibir "Diario de una pasión"
 
-    @wip
     Escenario: LV14 - La recomendación sin género no incluye lo que ya está en la lista
       Dado que las opiniones son:
         |               | Matrix     | Dark       |
