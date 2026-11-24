@@ -77,4 +77,17 @@ describe NovedadesSemanales do
 
     expect(novedades_semanales.novedades).to eq [dark]
   end
+
+  it 'agrupan los capítulos nuevos de una temporada en una novedad con la fecha del último' do
+    dark = dark_con([capitulo_de_dark('tt0000201', 2, Date.new(2026, 11, 4)),
+                     capitulo_de_dark('tt0000202', 2, Date.new(2026, 11, 9)),
+                     capitulo_de_dark('tt0000203', 2, Date.new(2026, 11, 5))])
+    repositorio_contenidos = instance_double(RepositorioContenidos,
+                                             contenidos_cargados_desde: [],
+                                             con_capitulos_cargados_desde: [dark])
+    novedades = described_class.new(repositorio_contenidos, proveedor_de_fecha).novedades
+
+    expect(novedades).to eq [NovedadDeCapitulos.new(contenido: dark, temporada: 2)]
+    expect(novedades.first.fecha_alta).to eq Date.new(2026, 11, 9)
+  end
 end

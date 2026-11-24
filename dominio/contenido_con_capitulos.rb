@@ -27,7 +27,7 @@ class ContenidoConCapitulos < Contenido
   end
 
   def temporadas_con_capitulos_desde(fecha)
-    @capitulos.select { |capitulo| capitulo.fecha_alta >= fecha }.map(&:temporada)
+    @capitulos.select { |capitulo| capitulo.fecha_alta >= fecha }.map(&:temporada).uniq
   end
 
   def fecha_del_ultimo_capitulo_de(temporada)

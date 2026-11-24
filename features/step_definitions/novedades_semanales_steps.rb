@@ -170,3 +170,7 @@ Entonces('debería recibir la serie {string} pero no la temporada {int} de {stri
     include('titulo' => titulo, 'capitulos_nuevos' => true, 'temporada' => temporada)
   )
 end
+
+Entonces('debería recibir una sola novedad de capítulos nuevos para la temporada {int} de {string}') do |temporada, titulo|
+  esperar_solo_los_capitulos_nuevos_de(temporada, titulo)
+end
