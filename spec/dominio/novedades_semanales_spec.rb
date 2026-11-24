@@ -21,9 +21,9 @@ describe NovedadesSemanales do
     repositorio_contenidos = instance_double(RepositorioContenidos,
                                              contenidos_cargados_desde: [:matrix],
                                              con_capitulos_cargados_desde: [])
-    novedades = described_class.new(repositorio_contenidos, proveedor_de_fecha)
+    novedades_semanales = described_class.new(repositorio_contenidos, proveedor_de_fecha)
 
-    expect(novedades.contenidos).to eq [:matrix]
+    expect(novedades_semanales.novedades).to eq [:matrix]
     expect(repositorio_contenidos).to have_received(:contenidos_cargados_desde)
       .with(Date.new(2026, 11, 3))
   end
@@ -37,9 +37,10 @@ describe NovedadesSemanales do
     repositorio_contenidos = instance_double(RepositorioContenidos,
                                              contenidos_cargados_desde: [],
                                              con_capitulos_cargados_desde: [dark])
-    novedades = described_class.new(repositorio_contenidos, proveedor_de_fecha)
+    novedades_semanales = described_class.new(repositorio_contenidos, proveedor_de_fecha)
 
-    expect(novedades.contenidos).to eq [NovedadDeCapitulos.new(contenido: dark, temporada: 2)]
+    expect(novedades_semanales.novedades)
+      .to eq [NovedadDeCapitulos.new(contenido: dark, temporada: 2)]
     expect(repositorio_contenidos).to have_received(:con_capitulos_cargados_desde)
       .with(Date.new(2026, 11, 3))
   end

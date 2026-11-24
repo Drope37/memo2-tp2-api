@@ -419,7 +419,7 @@ end
 get '/novedades/semanales' do
   logger.debug("GET /novedades/semanales: #{params}")
   novedades = fiu_flix.novedades_semanales(params[:telegram_id].to_i)
-  json(novedades.map { |contenido| novedad_a_json(contenido) })
+  json(novedades.map { |novedad| novedad_a_json(novedad) })
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_USUARIOS.fetch(e.class, 400)
   json({ error: e.message })

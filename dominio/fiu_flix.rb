@@ -25,7 +25,7 @@ class FiuFlix
 
   def novedades_semanales(telegram_id)
     padron.registrado_de_telegram(telegram_id)
-    NovedadesSemanales.new(@repositorios.contenidos, @proveedor_de_fecha).contenidos
+    NovedadesSemanales.new(@repositorios.contenidos, @proveedor_de_fecha).novedades
   end
 
   def cargar_pelicula(contenido_data) = catalogo.cargar_pelicula(contenido_data)

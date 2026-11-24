@@ -8,7 +8,7 @@ class NovedadesSemanales
     @proveedor_de_fecha = proveedor_de_fecha
   end
 
-  def contenidos
+  def novedades
     desde = @proveedor_de_fecha.fecha_actual - DIAS
     @repositorio_contenidos.contenidos_cargados_desde(desde) + capitulos_nuevos_desde(desde)
   end
