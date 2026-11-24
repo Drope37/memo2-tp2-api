@@ -88,7 +88,6 @@ Característica: Lista para ver
 
   Regla: La recomendación no incluye lo que ya está en la lista
 
-    @wip
     Escenario: LV13 - La recomendación no incluye lo que ya está en la lista
       Dado que está cargada la película "Titanic" del género "Romance"
       Y que está cargada la película "Diario de una pasión" del género "Romance"
