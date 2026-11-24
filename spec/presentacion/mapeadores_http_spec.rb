@@ -54,4 +54,13 @@ describe 'novedad_a_json' do
     expect(novedad_a_json(NovedadDeCapitulos.new(contenido: dark, temporada: 2)))
       .to eq(titulo: 'Dark', generos: ['Ciencia ficción'], capitulos_nuevos: true, temporada: 2)
   end
+
+  it 'informa que la novedad de un contenido no es de capítulos nuevos ni tiene temporada' do
+    datos = ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
+                              anio: 1999, directores: ['Wachowski'])
+    matrix = Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
+
+    expect(novedad_a_json(matrix))
+      .to eq(titulo: 'Matrix', generos: ['Acción'], capitulos_nuevos: false, temporada: nil)
+  end
 end

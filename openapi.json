@@ -1053,7 +1053,9 @@
         "type": "object",
         "properties": {
           "titulo": { "type": "string", "example": "Matrix" },
-          "generos": { "type": "array", "items": { "type": "string" }, "example": ["Acción"] }
+          "generos": { "type": "array", "items": { "type": "string" }, "example": ["Acción"] },
+          "capitulos_nuevos": { "type": "boolean", "description": "true si la novedad son capítulos nuevos de un contenido cargado antes", "example": false },
+          "temporada": { "type": "integer", "nullable": true, "description": "Temporada con capítulos nuevos. null si la novedad es un contenido", "example": null }
         }
       },
       "MiniserieNueva": {

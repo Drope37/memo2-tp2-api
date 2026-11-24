@@ -45,7 +45,9 @@ end
 
 Entonces('debería recibir {string} con género {string}') do |titulo, genero|
   expect(last_response.status).to eq 200
-  expect(JSON.parse(last_response.body)).to eq [{ 'titulo' => titulo, 'generos' => [genero] }]
+  expect(JSON.parse(last_response.body)).to eq [
+    { 'titulo' => titulo, 'generos' => [genero], 'capitulos_nuevos' => false, 'temporada' => nil }
+  ]
 end
 
 Entonces('debería recibir {string} y {string}') do |un_titulo, otro_titulo|

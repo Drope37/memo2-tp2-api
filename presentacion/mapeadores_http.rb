@@ -65,10 +65,9 @@ def capitulo_de_serie_a_json(capitulo)
 end
 
 def novedad_a_json(novedad)
-  json = { titulo: novedad.titulo, generos: novedad.generos }
-  return json unless novedad.is_a?(NovedadDeCapitulos)
-
-  json.merge(capitulos_nuevos: true, temporada: novedad.temporada)
+  capitulos_nuevos = novedad.is_a?(NovedadDeCapitulos)
+  { titulo: novedad.titulo, generos: novedad.generos,
+    capitulos_nuevos:, temporada: capitulos_nuevos ? novedad.temporada : nil }
 end
 
 def recomendacion_a_json(contenido)
