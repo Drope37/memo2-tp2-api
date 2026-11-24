@@ -107,7 +107,7 @@ Característica: Novedades Semanales
     @wip
     Escenario: NS16 - Capítulo nuevo de una temporada que ya existía
       Dado que la serie "Dark" se cargó el "2026-10-05" con la temporada 1
-      Y que el capítulo 4 de la temporada 1 de "Dark" se cargó el "2026-11-04"
+      Y que el capítulo 2 de la temporada 1 de "Dark" se cargó el "2026-11-04"
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir los capítulos nuevos de la temporada 1 de "Dark"
 
