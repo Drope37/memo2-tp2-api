@@ -20,6 +20,10 @@ class Contenido
     [imdb_id]
   end
 
+  def cargado_desde?(fecha)
+    fecha_alta >= fecha
+  end
+
   def con_cambios(cambios)
     self.class.new(contenido_data: contenido_data.con_cambios(cambios), **atributos_para_edicion)
   end

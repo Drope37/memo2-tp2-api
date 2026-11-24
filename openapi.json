@@ -291,7 +291,7 @@
     "/novedades/semanales": {
       "get": {
         "summary": "Consultar las novedades semanales",
-        "description": "Devuelve los contenidos (películas y miniseries) cargados en los últimos 7 días, contando el día de hoy, ordenados del más reciente al más antiguo. Solo puede pedirlas una cuenta de Telegram registrada.",
+        "description": "Devuelve las novedades de los últimos 7 días, contando el día de hoy: los contenidos cargados en el período y, de los contenidos cargados antes, una novedad por cada temporada con capítulos nuevos. Van ordenadas de la más reciente a la más antigua; una novedad de capítulos toma la fecha de su capítulo más reciente. Solo puede pedirlas una cuenta de Telegram registrada.",
         "parameters": [
           {
             "name": "telegram_id",

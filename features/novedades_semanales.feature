@@ -110,7 +110,6 @@ Característica: Novedades Semanales
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir los capítulos nuevos de la temporada 1 de "Dark"
 
-    @wip
     Escenario: NS17 - Serie nueva con su primera temporada
       Dado que la serie "Dark" se cargó el "2026-11-03" con la temporada 1
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"

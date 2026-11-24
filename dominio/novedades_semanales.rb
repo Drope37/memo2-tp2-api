@@ -17,10 +17,14 @@ class NovedadesSemanales
   private
 
   def capitulos_nuevos_desde(desde)
-    @repositorio_contenidos.con_capitulos_cargados_desde(desde).flat_map do |contenido|
-      contenido.temporadas_con_capitulos_desde(desde).map do |temporada|
-        NovedadDeCapitulos.new(contenido:, temporada:)
-      end
+    @repositorio_contenidos.con_capitulos_cargados_desde(desde)
+                           .reject { |contenido| contenido.cargado_desde?(desde) }
+                           .flat_map { |contenido| novedades_de_capitulos_de(contenido, desde) }
+  end
+
+  def novedades_de_capitulos_de(contenido, desde)
+    contenido.temporadas_con_capitulos_desde(desde).map do |temporada|
+      NovedadDeCapitulos.new(contenido:, temporada:)
     end
   end
 end

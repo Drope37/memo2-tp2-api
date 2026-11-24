@@ -23,10 +23,10 @@ describe NovedadesSemanales do
     Capitulo.new(capitulo_data: data, numero: 1, temporada:, fecha_alta:)
   end
 
-  def dark_con(capitulos)
+  def dark_con(capitulos, fecha_alta: Date.new(2026, 10, 5))
     data = ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
                              anio: 2017, directores: ['Baran bo Odar'])
-    Serie.new(contenido_data: data, fecha_alta: Date.new(2026, 10, 5), capitulos:)
+    Serie.new(contenido_data: data, fecha_alta:, capitulos:)
   end
 
   it 'son los contenidos cargados en los ultimos 7 dias' do
@@ -65,5 +65,16 @@ describe NovedadesSemanales do
     expect(novedades_semanales.novedades)
       .to eq [NovedadDeCapitulos.new(contenido: dark, temporada: 1), matrix,
               NovedadDeCapitulos.new(contenido: dark, temporada: 2)]
+  end
+
+  it 'no incluyen como capítulos nuevos las temporadas de un contenido cargado en el período' do
+    dark = dark_con([capitulo_de_dark('tt0000101', 1, Date.new(2026, 11, 3))],
+                    fecha_alta: Date.new(2026, 11, 3))
+    repositorio_contenidos = instance_double(RepositorioContenidos,
+                                             contenidos_cargados_desde: [dark],
+                                             con_capitulos_cargados_desde: [dark])
+    novedades_semanales = described_class.new(repositorio_contenidos, proveedor_de_fecha)
+
+    expect(novedades_semanales.novedades).to eq [dark]
   end
 end

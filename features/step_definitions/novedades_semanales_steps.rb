@@ -161,3 +161,12 @@ end
 Entonces('debería recibir los capítulos nuevos de la temporada {int} de {string}') do |temporada, titulo|
   esperar_solo_los_capitulos_nuevos_de(temporada, titulo)
 end
+
+Entonces('debería recibir la serie {string} pero no la temporada {int} de {string}') do |serie, temporada, titulo|
+  expect(last_response.status).to eq 200
+  novedades = JSON.parse(last_response.body)
+  expect(novedades).to include(include('titulo' => serie, 'capitulos_nuevos' => false))
+  expect(novedades).not_to include(
+    include('titulo' => titulo, 'capitulos_nuevos' => true, 'temporada' => temporada)
+  )
+end
