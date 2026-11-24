@@ -82,3 +82,27 @@ Entonces('debería recibir un mensaje de error de usuario no registrado') do
   error = JSON.parse(last_response.body)['error']
   expect(error).to eq MENSAJES_DE_USUARIO_NO_REGISTRADO.fetch(last_request.path)
 end
+
+Dado('que la serie {string} se cargó el {string} con la temporada {int}') do |titulo, fecha, numero_temporada|
+  con_la_fecha(fecha) do
+    preparar_serie_para_capitulos(titulo)
+    enviar_capitulos_de_serie(datos_de_capitulo_de_serie(1, numero_temporada))
+    expect(last_response.status).to eq 201
+  end
+end
+
+Dado('que la temporada {int} de {string} se cargó el {string}') do |numero_temporada, titulo, fecha|
+  expect(@serie_titulo).to eq titulo
+
+  con_la_fecha(fecha) do
+    enviar_capitulos_de_serie(datos_de_capitulo_de_serie(1, numero_temporada))
+    expect(last_response.status).to eq 201
+  end
+end
+
+Entonces('debería recibir la temporada {int} de {string}') do |temporada, titulo|
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to eq [
+    { 'titulo' => "#{titulo} - Temporada #{temporada}", 'generos' => ['Ciencia ficción'] }
+  ]
+end
