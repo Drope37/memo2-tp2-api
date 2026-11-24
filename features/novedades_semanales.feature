@@ -86,7 +86,7 @@ Característica: Novedades Semanales
       Dado que la miniserie "Chernobyl" se cargó el "2026-10-05" con los capítulos 1 y 2
       Y que el capítulo 3 de "Chernobyl" se cargó el "2026-11-04"
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
-      Entonces debería recibir el capítulo 3 de la miniserie "Chernobyl"
+      Entonces debería recibir los capítulos nuevos de la miniserie "Chernobyl"
     
     @wip
     Escenario: NS13 - Una película y una temporada nueva en la misma semana
@@ -114,7 +114,7 @@ Característica: Novedades Semanales
       Dado que la serie "Dark" se cargó el "2026-10-05" con la temporada 1
       Y que el capítulo 4 de la temporada 1 de "Dark" se cargó el "2026-11-04"
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
-      Entonces debería recibir el capítulo 4 de la temporada 1 de "Dark"
+      Entonces debería recibir los capítulos nuevos de la temporada 1 de "Dark"
 
     @wip
     Escenario: NS17 - Serie nueva con su primera temporada
