@@ -99,7 +99,6 @@ Característica: Novedades Semanales
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
       Entonces debería recibir la temporada 2 de "Dark" pero no la serie "Dark"
 
-    @wip
     Escenario: NS15 - Temporada cargada hace más de una semana
       Dado que la serie "Dark" se cargó el "2026-10-26" con la temporada 1
       Cuando pido las novedades semanales desde la cuenta de Telegram "1001"
