@@ -94,3 +94,13 @@ Característica: Lista para ver
       Y que la lista para ver de la cuenta de Telegram "1001" tiene "Titanic"
       Cuando pido una recomendación del género "Romance" desde la cuenta de Telegram "1001"
       Entonces debería recibir "Diario de una pasión"
+
+    @wip
+    Escenario: LV14 - La recomendación sin género no incluye lo que ya está en la lista
+      Dado que las opiniones son:
+        |               | Matrix     | Dark       |
+        | juan@mail.com | Super Like |            |
+        | ana@mail.com  | Super Like | Super Like |
+      Y que la lista para ver de la cuenta de Telegram "1001" tiene "Dark"
+      Cuando pido una recomendación desde la cuenta de Telegram "1001"
+      Entonces debería recibir una lista de recomendaciones vacía
