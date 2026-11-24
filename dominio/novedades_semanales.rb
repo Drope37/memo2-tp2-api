@@ -10,7 +10,8 @@ class NovedadesSemanales
 
   def novedades
     desde = @proveedor_de_fecha.fecha_actual - DIAS
-    @repositorio_contenidos.contenidos_cargados_desde(desde) + capitulos_nuevos_desde(desde)
+    (@repositorio_contenidos.contenidos_cargados_desde(desde) + capitulos_nuevos_desde(desde))
+      .sort_by(&:fecha_alta).reverse
   end
 
   private
