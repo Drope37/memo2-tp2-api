@@ -109,3 +109,23 @@ Entonces('debería recibir la temporada {int} de {string}') do |temporada, titul
       'capitulos_nuevos' => true, 'temporada' => temporada }
   ]
 end
+
+Dado('que la miniserie {string} se cargó el {string} con los capítulos {int} y {int}') do |titulo, fecha, primero, segundo|
+  con_la_fecha(fecha) do
+    preparar_miniserie_para_capitulos(titulo)
+    [primero, segundo].each { |numero| cargar_capitulo_para(numero, titulo) }
+  end
+  expect(@estados_capitulos).to all(eq 201)
+end
+
+Dado('que el capítulo {int} de {string} se cargó el {string}') do |numero, titulo, fecha|
+  con_la_fecha(fecha) { cargar_capitulo_para(numero, titulo) }
+  expect(last_response.status).to eq 201
+end
+
+Entonces('debería recibir los capítulos nuevos de la miniserie {string}') do |titulo|
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to eq [
+    { 'titulo' => titulo, 'generos' => ['Drama'], 'capitulos_nuevos' => true, 'temporada' => nil }
+  ]
+end

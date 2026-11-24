@@ -63,4 +63,13 @@ describe 'novedad_a_json' do
     expect(novedad_a_json(matrix))
       .to eq(titulo: 'Matrix', generos: ['Acción'], capitulos_nuevos: false, temporada: nil)
   end
+
+  it 'no informa temporada en los capítulos nuevos de una miniserie' do
+    datos = ContenidoData.new(imdb_id: 'tt7366338', titulo: 'Chernobyl', generos: ['Drama'],
+                              anio: 2019, directores: ['Johan Renck'])
+    chernobyl = Miniserie.new(contenido_data: datos, fecha_alta: Date.new(2026, 10, 5))
+
+    expect(novedad_a_json(NovedadDeCapitulos.new(contenido: chernobyl, temporada: 1)))
+      .to eq(titulo: 'Chernobyl', generos: ['Drama'], capitulos_nuevos: true, temporada: nil)
+  end
 end

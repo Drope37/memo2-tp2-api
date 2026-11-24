@@ -65,9 +65,12 @@ def capitulo_de_serie_a_json(capitulo)
 end
 
 def novedad_a_json(novedad)
-  capitulos_nuevos = novedad.is_a?(NovedadDeCapitulos)
   { titulo: novedad.titulo, generos: novedad.generos,
-    capitulos_nuevos:, temporada: capitulos_nuevos ? novedad.temporada : nil }
+    capitulos_nuevos: novedad.is_a?(NovedadDeCapitulos), temporada: temporada_de_novedad(novedad) }
+end
+
+def temporada_de_novedad(novedad)
+  novedad.temporada if novedad.is_a?(NovedadDeCapitulos) && novedad.contenido.is_a?(Serie)
 end
 
 def recomendacion_a_json(contenido)
