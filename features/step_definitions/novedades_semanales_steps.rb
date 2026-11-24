@@ -129,3 +129,11 @@ Entonces('debería recibir los capítulos nuevos de la miniserie {string}') do |
     { 'titulo' => titulo, 'generos' => ['Drama'], 'capitulos_nuevos' => true, 'temporada' => nil }
   ]
 end
+
+Entonces('debería recibir {string} y la temporada {int} de {string}') do |titulo, temporada, serie|
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to contain_exactly(
+    include('titulo' => titulo, 'capitulos_nuevos' => false),
+    include('titulo' => serie, 'capitulos_nuevos' => true, 'temporada' => temporada)
+  )
+end
