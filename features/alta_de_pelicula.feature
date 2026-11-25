@@ -103,7 +103,6 @@ Característica: Alta de Película
 
   Regla: Tipos de los campos
 
-    @wip
     Escenario: AP19 - Cargar una película con el año en texto
       Cuando cargo una película con el año en texto "mil novecientos noventa y nueve"
       Entonces debería recibir un mensaje de error de año que no es un número

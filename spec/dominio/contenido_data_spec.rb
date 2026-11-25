@@ -82,4 +82,11 @@ describe ContenidoData do
                         directores: [])
     end.to raise_error(DatosFaltantesError)
   end
+
+  it 'lanza una excepción si el año no es un número' do
+    expect do
+      ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'], anio: 'mil',
+                        directores: ['Wachowski'])
+    end.to raise_error(AnioInvalidoError)
+  end
 end

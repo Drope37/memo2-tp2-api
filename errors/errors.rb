@@ -9,6 +9,14 @@ class DatosFaltantesError < ErrorDeDominio
   end
 end
 
+class AnioInvalidoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'El año tiene que ser un número'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
+
 class PeliculaYaRegistradaError < ErrorDeDominio
   DEFAULT_MESSAGE = 'La película ya se encuentra registrada'.freeze
 

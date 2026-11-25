@@ -237,3 +237,18 @@ Entonces('debería informarse un error para la segunda película del lote') do
   )
   expect(respuesta[2]['titulo']).to eq 'Titanic'
 end
+
+def cargar_pelicula_con(campos)
+  pelicula = { imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'], anio: 1999,
+               directores: ['Wachowski'] }.merge(campos)
+  post '/peliculas', pelicula.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Cuando('cargo una película con el año en texto {string}') do |anio|
+  cargar_pelicula_con(anio:)
+end
+
+Entonces('debería recibir un mensaje de error de año que no es un número') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq('error' => 'El año tiene que ser un número')
+end
