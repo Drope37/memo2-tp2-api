@@ -4,7 +4,6 @@ class ContenidoEnLista
   include Identificable
 
   attr_reader :usuario, :contenido, :created_on, :updated_on
-  attr_accessor :id
 
   def initialize(usuario:, contenido:, id: nil)
     @usuario = usuario

@@ -10,7 +10,6 @@ class Capitulo
 
   attr_reader :capitulo_data, :numero, :temporada, :fecha_alta,
               :created_on, :updated_on
-  attr_accessor :id
 
   def_delegators :@capitulo_data, :imdb_id, :titulo, :anio, :directores
 

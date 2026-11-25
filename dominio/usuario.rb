@@ -5,7 +5,6 @@ class Usuario
   include Identificable
 
   attr_reader :telegram_id, :email, :updated_on, :created_on
-  attr_accessor :id
 
   FORMATO_DE_MAIL = /\A[^@\s]+@[^@\s]+\z/
 

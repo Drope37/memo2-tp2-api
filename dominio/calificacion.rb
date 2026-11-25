@@ -5,7 +5,6 @@ class Calificacion
   include Identificable
 
   attr_reader :usuario, :contenido, :puntaje, :created_on, :updated_on
-  attr_accessor :id
 
   PUNTAJES_VALIDOS = (1..5)
 

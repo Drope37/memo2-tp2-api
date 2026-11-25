@@ -7,7 +7,6 @@ class Contenido
   extend Forwardable
 
   attr_reader :contenido_data, :fecha_alta, :created_on, :updated_on
-  attr_accessor :id
 
   def_delegators :@contenido_data, :imdb_id, :titulo, :generos, :anio, :directores
 
