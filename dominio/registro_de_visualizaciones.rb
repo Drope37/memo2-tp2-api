@@ -40,5 +40,12 @@ class RegistroDeVisualizaciones
     when Miniserie then @pedidos_de_calificacion.al_completar_miniserie(usuario, contenido)
     when Serie then @pedidos_de_calificacion.al_completar_serie(usuario, contenido)
     end
+    @lista_para_ver.al_ver(usuario, contenido) if visto_por_completo?(usuario, contenido)
+  end
+
+  def visto_por_completo?(usuario, contenido)
+    contenido.visto_por_completo? do |capitulo|
+      @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: capitulo.imdb_id)
+    end
   end
 end

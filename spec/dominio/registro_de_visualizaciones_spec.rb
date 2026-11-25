@@ -117,4 +117,42 @@ describe RegistroDeVisualizaciones do
     expect(repositorio_contenidos).to have_received(:buscar_contenido_de_un_capitulo)
       .with(capitulo.imdb_id).once
   end
+
+  context 'cuando se ve un capítulo de una miniserie que está en la lista para ver' do
+    let(:miniserie) { Miniserie.new(contenido_data: datos_pelicula, fecha_alta:) }
+    let(:capitulo_siguiente) do
+      datos = CapituloData.new(imdb_id: 'tt8162429', titulo: 'Please Remain Calm', anio: 2019,
+                               directores: ['Johan Renck'])
+      Capitulo.new(capitulo_data: datos, numero: 2, fecha_alta:)
+    end
+
+    before do
+      miniserie.agregar_capitulo(capitulo)
+      miniserie.agregar_capitulo(capitulo_siguiente)
+      allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with(capitulo.imdb_id)
+                                                                   .and_return(capitulo)
+      allow(repositorio_contenidos).to receive(:buscar_contenido_de_un_capitulo)
+        .with(capitulo.imdb_id).and_return(miniserie)
+      allow(repositorio_visualizaciones).to receive(:vio?)
+        .with(usuario_id: 7, imdb_id: capitulo.imdb_id).and_return(true)
+    end
+
+    it 'la saca de la lista si el usuario ya vio todos sus capítulos' do
+      allow(repositorio_visualizaciones).to receive(:vio?)
+        .with(usuario_id: 7, imdb_id: capitulo_siguiente.imdb_id).and_return(true)
+
+      registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
+
+      expect(lista_para_ver).to have_received(:al_ver).with(usuario, miniserie)
+    end
+
+    it 'no la saca de la lista si falta ver algún capítulo' do
+      allow(repositorio_visualizaciones).to receive(:vio?)
+        .with(usuario_id: 7, imdb_id: capitulo_siguiente.imdb_id).and_return(false)
+
+      registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
+
+      expect(lista_para_ver).not_to have_received(:al_ver).with(usuario, miniserie)
+    end
+  end
 end
