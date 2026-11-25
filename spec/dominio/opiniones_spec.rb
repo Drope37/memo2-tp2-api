@@ -40,6 +40,20 @@ describe Opiniones do
   end
   let(:opiniones) { described_class.new(repositorios) }
 
+  def calificaciones_de(notas_por_usuario)
+    notas_por_usuario.flat_map do |usuario_id, notas|
+      votante = if usuario_id == usuario.id
+                  usuario
+                else
+                  Usuario.new(telegram_id: 2000 + usuario_id,
+                              email: "votante#{usuario_id}@mail.com", id: usuario_id)
+                end
+      notas.map do |imdb_id, puntaje|
+        Calificacion.new(usuario: votante, contenido: instance_double(Pelicula, imdb_id:), puntaje:)
+      end
+    end
+  end
+
   it 'calcula la opinión de un usuario a partir de todas sus calificaciones' do
     otras = [5, 5, 4, 4, 4, 3, 3, 2, 2].each_with_index.map do |puntaje, indice|
       Calificacion.new(usuario:, contenido: instance_double(Pelicula, imdb_id: "tt#{indice}"),
@@ -99,8 +113,8 @@ describe Opiniones do
     calificacion = Calificacion.new(usuario:, contenido: matrix, puntaje: 5)
     allow(repositorio_calificaciones).to receive(:de_usuario)
       .with(usuario).and_return([calificacion])
-    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
-      .with([matrix.imdb_id]).and_return(notas_por_usuario)
+    allow(repositorio_calificaciones).to receive(:de_quienes_calificaron)
+      .with([matrix.imdb_id]).and_return(calificaciones_de(notas_por_usuario))
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_ids)
       .and_return([gladiador, matrix, titanic])
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([matrix.imdb_id])
@@ -124,8 +138,8 @@ describe Opiniones do
 
     allow(repositorio_calificaciones).to receive(:de_usuario)
       .with(usuario).and_return([calificacion])
-    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
-      .with([matrix.imdb_id]).and_return(notas_por_usuario)
+    allow(repositorio_calificaciones).to receive(:de_quienes_calificaron)
+      .with([matrix.imdb_id]).and_return(calificaciones_de(notas_por_usuario))
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_ids)
       .and_return([matrix, titanic, chernobyl, auxiliar])
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos)
@@ -147,8 +161,8 @@ describe Opiniones do
 
     allow(repositorio_calificaciones).to receive(:de_usuario)
       .with(usuario).and_return([calificacion])
-    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
-      .with([matrix.imdb_id]).and_return(notas_por_usuario)
+    allow(repositorio_calificaciones).to receive(:de_quienes_calificaron)
+      .with([matrix.imdb_id]).and_return(calificaciones_de(notas_por_usuario))
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_ids)
       .and_return([matrix, titanic, gladiador])
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos)
@@ -180,8 +194,8 @@ describe Opiniones do
 
     allow(repositorio_calificaciones).to receive(:de_usuario)
       .with(usuario).and_return([calificacion])
-    allow(repositorio_calificaciones).to receive(:puntajes_de_quienes_calificaron)
-      .with([matrix.imdb_id]).and_return(notas_por_usuario)
+    allow(repositorio_calificaciones).to receive(:de_quienes_calificaron)
+      .with([matrix.imdb_id]).and_return(calificaciones_de(notas_por_usuario))
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_ids).and_return([matrix, titanic])
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos)
       .with(usuario_id: usuario.id).and_return([matrix.imdb_id])

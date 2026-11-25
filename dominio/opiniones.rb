@@ -42,7 +42,8 @@ class Opiniones
     imdb_ids = @repositorio_calificaciones.de_usuario(usuario).map(&:imdb_id)
     return [] if imdb_ids.empty?
 
-    opiniones_por_usuario = opiniones_de_quienes_calificaron(imdb_ids)
+    calificaciones = @repositorio_calificaciones.de_quienes_calificaron(imdb_ids)
+    opiniones_por_usuario = OpinionesDeLaComunidad.new(calificaciones).puntos_por_usuario
     recomendacion = RecomendacionCruzada.new(usuario_id: usuario.id, opiniones_por_usuario:)
     seleccionar_contenidos_cruzados(usuario, recomendacion.puntajes_por_contenido)
   end
@@ -51,14 +52,6 @@ class Opiniones
 
   def imdb_ids_en_la_lista_de(usuario)
     @repositorio_contenidos_en_lista.contenidos_de(usuario_id: usuario.id).map(&:imdb_id)
-  end
-
-  def opiniones_de_quienes_calificaron(imdb_ids)
-    notas_por_usuario = @repositorio_calificaciones.puntajes_de_quienes_calificaron(imdb_ids)
-    notas_por_usuario.transform_values do |calificaciones|
-      escala = EscalaDeOpiniones.new(calificaciones.values)
-      calificaciones.transform_values { |puntaje| escala.opinion_de(puntaje).puntos }
-    end
   end
 
   def seleccionar_contenidos_cruzados(usuario, puntajes)
