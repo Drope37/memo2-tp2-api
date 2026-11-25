@@ -155,4 +155,42 @@ describe RegistroDeVisualizaciones do
       expect(lista_para_ver).not_to have_received(:al_ver).with(usuario, miniserie)
     end
   end
+
+  context 'cuando se ve un capítulo de una serie que está en la lista para ver' do
+    let(:serie) { Serie.new(contenido_data: datos_pelicula, fecha_alta:) }
+    let(:capitulo_de_otra_temporada) do
+      datos = CapituloData.new(imdb_id: 'tt8162430', titulo: 'Capítulo de la temporada 2',
+                               anio: 2020, directores: ['Johan Renck'])
+      Capitulo.new(capitulo_data: datos, numero: 1, temporada: 2, fecha_alta:)
+    end
+
+    before do
+      serie.agregar_capitulo(capitulo)
+      serie.agregar_capitulo(capitulo_de_otra_temporada)
+      allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with(capitulo.imdb_id)
+                                                                   .and_return(capitulo)
+      allow(repositorio_contenidos).to receive(:buscar_contenido_de_un_capitulo)
+        .with(capitulo.imdb_id).and_return(serie)
+      allow(repositorio_visualizaciones).to receive(:vio?)
+        .with(usuario_id: 7, imdb_id: capitulo.imdb_id).and_return(true)
+    end
+
+    it 'la saca de la lista si el usuario ya vio todos sus capítulos' do
+      allow(repositorio_visualizaciones).to receive(:vio?)
+        .with(usuario_id: 7, imdb_id: capitulo_de_otra_temporada.imdb_id).and_return(true)
+
+      registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
+
+      expect(lista_para_ver).to have_received(:al_ver).with(usuario, serie)
+    end
+
+    it 'no la saca de la lista si completó una temporada pero le falta otra' do
+      allow(repositorio_visualizaciones).to receive(:vio?)
+        .with(usuario_id: 7, imdb_id: capitulo_de_otra_temporada.imdb_id).and_return(false)
+
+      registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
+
+      expect(lista_para_ver).not_to have_received(:al_ver).with(usuario, serie)
+    end
+  end
 end
