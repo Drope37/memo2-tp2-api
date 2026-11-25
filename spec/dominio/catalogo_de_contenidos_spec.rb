@@ -3,18 +3,23 @@ require 'date'
 require_relative '../../dominio/catalogo_de_contenidos'
 require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/capitulo_data'
+require_relative '../../dominio/generos'
 require_relative '../../adaptadores/proveedor_de_fecha_real'
 require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_generos'
 
 describe CatalogoDeContenidos do
   let(:repositorio_contenidos) { instance_double(RepositorioContenidos) }
   let(:fecha_alta) { Date.new(2026, 11, 5) }
   let(:proveedor_de_fecha) { instance_double(ProveedorDeFechaReal, fecha_actual: fecha_alta) }
 
-  let(:catalogo) do
-    described_class.new(repositorio_contenidos:, proveedor_de_fecha:,
-                        generos: ['Acción', 'Ciencia ficción', 'Drama'])
+  let(:generos) do
+    repositorio_generos = instance_double(RepositorioGeneros,
+                                          habilitados: ['Acción', 'Ciencia ficción', 'Drama'])
+    Generos.new(repositorio_generos, repositorio_contenidos)
   end
+
+  let(:catalogo) { described_class.new(repositorio_contenidos:, proveedor_de_fecha:, generos:) }
 
   let(:datos_de_matrix) do
     ContenidoData.new(

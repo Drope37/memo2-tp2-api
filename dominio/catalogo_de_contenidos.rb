@@ -12,7 +12,7 @@ class CatalogoDeContenidos
   end
 
   def cargar_pelicula(contenido_data)
-    validar_generos(contenido_data.generos)
+    @generos.validar_habilitados(contenido_data.generos)
     raise PeliculaYaRegistradaError if @repositorio_contenidos.existe_pelicula?(contenido_data)
 
     validar_imdb_id_libre(contenido_data.imdb_id)
@@ -24,7 +24,7 @@ class CatalogoDeContenidos
   end
 
   def cargar_miniserie(contenido_data)
-    validar_generos(contenido_data.generos)
+    @generos.validar_habilitados(contenido_data.generos)
     raise MiniserieYaRegistradaError if @repositorio_contenidos.existe_miniserie?(contenido_data)
 
     validar_imdb_id_libre(contenido_data.imdb_id)
@@ -44,7 +44,7 @@ class CatalogoDeContenidos
   end
 
   def cargar_serie(contenido_data)
-    validar_generos(contenido_data.generos)
+    @generos.validar_habilitados(contenido_data.generos)
     raise SerieYaRegistradaError if @repositorio_contenidos.existe_serie?(contenido_data)
 
     validar_imdb_id_libre(contenido_data.imdb_id)
@@ -77,7 +77,7 @@ class CatalogoDeContenidos
   def editar_contenido(imdb_id, cambios, tipo:)
     original = buscar_contenido(imdb_id, tipo)
     editado = original.con_cambios(cambios)
-    validar_generos(editado.generos) if cambios.key?(:generos)
+    @generos.validar_habilitados(editado.generos) if cambios.key?(:generos)
     validar_imdb_id_libre(editado.imdb_id) if editado.imdb_id != original.imdb_id
 
     @repositorio_contenidos.actualizar_contenido(editado, campos: cambios.keys)
@@ -98,10 +98,6 @@ class CatalogoDeContenidos
     raise ContenidoInexistenteError unless contenido.is_a?(tipo)
 
     contenido
-  end
-
-  def validar_generos(generos)
-    raise GeneroNoConfiguradoError if (generos - @generos).any?
   end
 
   def validar_imdb_id_libre(imdb_id)

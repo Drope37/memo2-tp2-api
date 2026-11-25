@@ -47,7 +47,7 @@ class CatalogoDeNetflix
 
   def catalogo
     CatalogoDeContenidos.new(repositorio_contenidos: @repositorios.contenidos,
-                             proveedor_de_fecha: @proveedor_de_fecha, generos: generos_habilitados)
+                             proveedor_de_fecha: @proveedor_de_fecha, generos:)
   end
 
   def generos = Generos.new(@repositorios.generos, @repositorios.contenidos)
