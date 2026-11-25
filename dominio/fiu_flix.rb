@@ -82,11 +82,6 @@ class FiuFlix
     opiniones.recomendacion_cruzada(padron.registrado_de_telegram(telegram_id))
   end
 
-  def recomendacion_por_genero(telegram_id:, genero:)
-    usuario = padron.registrado_de_telegram(telegram_id)
-    opiniones.recomendacion_por_genero(usuario, generos.configurado(genero))
-  end
-
   def informacion_de_contenido(titulo:, telegram_id:)
     informacion_de_contenidos.de_titulo(titulo, telegram_id:)
   end
@@ -114,6 +109,11 @@ class FiuFlix
   end
 
   private
+
+  def recomendacion_por_genero(telegram_id:, genero:)
+    usuario = padron.registrado_de_telegram(telegram_id)
+    opiniones.recomendacion_por_genero(usuario, generos.configurado(genero))
+  end
 
   def catalogo
     CatalogoDeContenidos.new(repositorio_contenidos: @repositorios.contenidos,

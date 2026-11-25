@@ -245,13 +245,13 @@ describe FiuFlix do
       .and_return([Calificacion.new(usuario: ana, contenido: matrix, puntaje: 5)])
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([])
 
-    expect(fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'Acción')).to eq [matrix]
+    expect(fiu_flix.recomendacion(telegram_id: 1001, genero: 'Acción')).to eq [matrix]
   end
 
   it 'no recomienda a una cuenta de Telegram no registrada' do
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(3003).and_return(nil)
 
-    expect { fiu_flix.recomendacion_por_genero(telegram_id: 3003, genero: 'Acción') }
+    expect { fiu_flix.recomendacion(telegram_id: 3003, genero: 'Acción') }
       .to raise_error(CuentaNoRegistradaError)
   end
 
@@ -268,7 +268,7 @@ describe FiuFlix do
     allow(repositorio_calificaciones).to receive(:de_quienes_calificaron).and_return([])
     allow(repositorio_visualizaciones).to receive(:imdb_ids_vistos).and_return([])
 
-    fiu_flix.recomendacion_por_genero(telegram_id: 1001, genero: 'ACCIÓN')
+    fiu_flix.recomendacion(telegram_id: 1001, genero: 'ACCIÓN')
 
     expect(repositorio_contenidos).to have_received(:del_genero).with('Acción')
   end
