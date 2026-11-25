@@ -55,3 +55,10 @@ Característica: Validaciones de Registro
       Dado que la cuenta de Telegram "2002" está registrada con el mail "juan@mail.com"
       Cuando me registro desde la cuenta de Telegram "1001" con el mail "JUAN@mail.com"
       Entonces debería recibir un mensaje de error de mail ya registrado
+
+  Regla: La cuenta de Telegram es un número
+
+    @wip
+    Escenario: VR11 - Registrarse con una cuenta de Telegram que no es un número
+      Cuando me registro con la cuenta de Telegram en texto "juan" y el mail "juan@mail.com"
+      Entonces debería recibir un mensaje de error de cuenta de Telegram que no es un número

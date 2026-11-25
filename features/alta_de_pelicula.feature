@@ -100,3 +100,20 @@ Característica: Alta de Película
       Cuando cargo en un mismo lote la película "Matrix", una película sin título y la película "Titanic"
       Entonces solo las películas "Matrix" y "Titanic" deberían quedar registradas
       Y debería informarse un error para la segunda película del lote
+
+  Regla: Tipos de los campos
+
+    @wip
+    Escenario: AP19 - Cargar una película con el año en texto
+      Cuando cargo una película con el año en texto "mil novecientos noventa y nueve"
+      Entonces debería recibir un mensaje de error de año que no es un número
+
+    @wip
+    Escenario: AP20 - Cargar una película con los géneros como texto
+      Cuando cargo una película con los géneros como texto "Acción"
+      Entonces debería recibir un mensaje de error de géneros que no son una lista
+
+    @wip
+    Escenario: AP21 - Cargar una película con los directores como texto
+      Cuando cargo una película con los directores como texto "Wachowski"
+      Entonces debería recibir un mensaje de error de directores que no son una lista

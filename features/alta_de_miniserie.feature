@@ -117,3 +117,10 @@ Característica: Alta de Miniserie
       Dado que cargué la miniserie "Chernobyl"
       Cuando cargo el capítulo 2 de "Chernobyl"
       Entonces debería recibir un mensaje de error de capítulo fuera de orden
+
+  Regla: Tipos de los campos
+
+    @wip
+    Escenario: AM21 - Cargar una miniserie con el año en texto
+      Cuando cargo una miniserie con el año en texto "dos mil diecinueve"
+      Entonces debería recibir un mensaje de error de año que no es un número

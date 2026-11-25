@@ -80,3 +80,20 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Dado que Juan calificó cinco contenidos con 4
       Cuando Netflix consulta qué opinión corresponde a cada puntaje de Juan
       Entonces 4 debería ser Super Like
+
+  Regla: La opinión se consulta con el mail de un usuario registrado y el imdb id
+
+    @wip
+    Escenario: OP11 - Consultar la opinión de un mail no registrado
+      Cuando Netflix consulta la opinión de "ana@mail.com" sobre "tt0133093"
+      Entonces debería recibir un mensaje de error de usuario no registrado
+
+    @wip
+    Escenario: OP12 - Consultar la opinión sin el mail
+      Cuando Netflix consulta la opinión sobre "tt0133093" sin el mail
+      Entonces debería recibir un mensaje de error de mail requerido
+
+    @wip
+    Escenario: OP13 - Consultar la opinión sin el imdb id
+      Cuando Netflix consulta la opinión de "juan@mail.com" sin el imdb id
+      Entonces debería recibir un mensaje de error de imdb id requerido
