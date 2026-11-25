@@ -120,7 +120,6 @@ Característica: Alta de Miniserie
 
   Regla: Tipos de los campos
 
-    @wip
     Escenario: AM21 - Cargar una miniserie con el año en texto
       Cuando cargo una miniserie con el año en texto "dos mil diecinueve"
       Entonces debería recibir un mensaje de error de año que no es un número

@@ -378,3 +378,9 @@ Entonces('debería informarse un error de capítulo fuera de orden para el capí
   expect(resultados[0]['id']).to be_a(Integer)
   expect(resultados[1]).to eq('error' => 'El capítulo está fuera de orden')
 end
+
+Cuando('cargo una miniserie con el año en texto {string}') do |anio|
+  miniserie = { imdb_id: 'tt7366338', titulo: 'Chernobyl', generos: ['Drama'], anio:,
+                directores: ['Johan Renck'] }
+  post '/miniseries', miniserie.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
