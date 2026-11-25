@@ -94,4 +94,15 @@ describe 'RepositorioCalificacionesPendientes', :integration do
 
     expect(sin_preguntar).to eq [[1001, 'tt0133093', 'Matrix']]
   end
+
+  it 'busca una calificación pendiente por id, o no devuelve nada si no existe' do
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
+    RepositorioUsuarios.new.save(juan)
+    repositorio = RepositorioCalificacionesPendientes.new
+    pendiente = CalificacionPendiente.new(usuario: juan, contenido: matrix)
+    repositorio.save(pendiente)
+
+    expect(repositorio.buscar(pendiente.id).id).to eq pendiente.id
+    expect(repositorio.buscar(pendiente.id + 1)).to be_nil
+  end
 end

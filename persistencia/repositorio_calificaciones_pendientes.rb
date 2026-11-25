@@ -19,6 +19,11 @@ class RepositorioCalificacionesPendientes < AbstractRepository
     !dataset.where(usuario_id:, imdb_id:).empty?
   end
 
+  def buscar(id)
+    fila = dataset.first(id:)
+    fila && load_object(fila)
+  end
+
   def sin_preguntar
     load_collection(dataset.where(preguntada: false))
   end

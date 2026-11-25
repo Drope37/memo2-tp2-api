@@ -85,3 +85,13 @@ Entonces('no debería recibir {string} para la cuenta de Telegram {string}') do 
   recibidas = JSON.parse(last_response.body).map { |p| [p['telegram_id'], p['imdb_id']] }
   expect(recibidas).not_to include([telegram_id.to_i, imdb_ids.fetch(titulo)])
 end
+
+Cuando('el bot marca como preguntada una calificación pendiente que no existe') do
+  patch '/calificaciones/pendientes/999999', { preguntada: true }.to_json,
+        { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de calificación pendiente inexistente') do
+  expect(last_response.status).to eq 404
+  expect(JSON.parse(last_response.body)).to eq('error' => 'La calificación pendiente no existe')
+end
