@@ -25,11 +25,6 @@ describe 'RepositorioCalificaciones', :integration do
     Pelicula.new(contenido_data: data, fecha_alta: Date.new(2026, 11, 5))
   end
 
-  it 'devuelve el puntaje que un usuario le dio a un contenido' do
-    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
-
-    expect(repositorio.puntaje_de(usuario_id: juan.id, imdb_id: 'tt0133093')).to eq 4
-  end
   it 'sabe que un usuario ya calificó un contenido' do
     repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
 
@@ -46,14 +41,6 @@ describe 'RepositorioCalificaciones', :integration do
     repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 4))
 
     expect(repositorio.calificada?(usuario_id: pedro.id, imdb_id: 'tt0133093')).to be false
-  end
-
-  it 'devuelve solamente los puntajes del usuario indicado' do
-    repositorio.save(Calificacion.new(usuario: juan, contenido: matrix, puntaje: 5))
-    repositorio.save(Calificacion.new(usuario: juan, contenido: titanic, puntaje: 4))
-    repositorio.save(Calificacion.new(usuario: pedro, contenido: matrix, puntaje: 1))
-
-    expect(repositorio.puntajes_de(usuario_id: juan.id)).to contain_exactly(5, 4)
   end
 
   it 'trae las calificaciones completas de quienes calificaron alguno de los contenidos pedidos' do

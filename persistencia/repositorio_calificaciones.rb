@@ -7,15 +7,6 @@ class RepositorioCalificaciones < AbstractRepository
   self.table_name = :calificaciones
   self.model_class = 'Calificacion'
 
-  def puntaje_de(usuario_id:, imdb_id:)
-    fila = dataset.first(usuario_id:, imdb_id:)
-    fila && fila[:puntaje]
-  end
-
-  def puntajes_de(usuario_id:)
-    dataset.where(usuario_id:).map(:puntaje)
-  end
-
   def de_quienes_calificaron(imdb_ids)
     usuarios = dataset.where(imdb_id: imdb_ids).select(:usuario_id)
     armar_calificaciones(dataset.where(usuario_id: usuarios).all)

@@ -36,8 +36,9 @@ end
 
 Entonces('la calificación de {string} para la cuenta de Telegram {string} debería ser {int}') do |titulo, telegram_id, puntaje|
   usuario = RepositorioUsuarios.new.buscar_por_telegram_id(telegram_id.to_i)
-  expect(RepositorioCalificaciones.new.puntaje_de(usuario_id: usuario.id,
-                                                  imdb_id: imdb_ids.fetch(titulo))).to eq puntaje
+  calificacion = RepositorioCalificaciones.new.de_usuario(usuario)
+                                          .find { |una| una.imdb_id == imdb_ids.fetch(titulo) }
+  expect(calificacion.puntaje).to eq puntaje
 end
 
 Entonces('la cuenta de Telegram {string} no debería tener pendiente calificar {string}') do |telegram_id, titulo|
