@@ -87,7 +87,6 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Cuando Netflix consulta la opinión de "ana@mail.com" sobre "tt0133093"
       Entonces debería recibir un mensaje de error de usuario no registrado
 
-    @wip
     Escenario: OP12 - Consultar la opinión sin el mail
       Cuando Netflix consulta la opinión sobre "tt0133093" sin el mail
       Entonces debería recibir un mensaje de error de mail requerido

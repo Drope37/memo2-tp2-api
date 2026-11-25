@@ -23,6 +23,8 @@ class PadronDeUsuarios
   end
 
   def registrado_de_mail(email)
+    raise MailRequeridoError if email.nil?
+
     usuario = @repositorio_usuarios.buscar_por_email(email)
     raise MailNoRegistradoError if usuario.nil?
 

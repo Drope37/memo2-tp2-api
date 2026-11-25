@@ -203,3 +203,7 @@ end
 Cuando('Netflix consulta la opinión de {string} sobre {string}') do |email, imdb_id|
   get '/opiniones', { email:, imdb_id: }
 end
+
+Cuando('Netflix consulta la opinión sobre {string} sin el mail') do |imdb_id|
+  get '/opiniones', { imdb_id: }
+end

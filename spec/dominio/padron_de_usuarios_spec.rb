@@ -53,4 +53,8 @@ describe PadronDeUsuarios do
   it 'rechaza un mail que no está registrado' do
     expect { padron.registrado_de_mail('ana@mail.com') }.to raise_error(MailNoRegistradoError)
   end
+
+  it 'pide el mail para buscar un usuario registrado' do
+    expect { padron.registrado_de_mail(nil) }.to raise_error(MailRequeridoError)
+  end
 end
