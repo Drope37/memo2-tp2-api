@@ -103,7 +103,7 @@ def cargar_capitulo_de_serie_desde(serie_imdb_id, capitulo_params)
   capitulo_data = capitulo_data_desde(capitulo_params)
   numero = capitulo_params[:numero]
   temporada = capitulo_params[:temporada]
-  fiu_flix.cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
+  catalogo_de_netflix.cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
 end
 
 def resultado_de_capitulo_en_lote(miniserie_imdb_id, capitulo_params)
@@ -310,12 +310,12 @@ post '/series' do
   if @json_body.is_a?(Array)
     responder_alta_en_lote(@json_body) do |params|
       contenido_data = contenido_data_desde(params)
-      serie = fiu_flix.cargar_serie(contenido_data)
+      serie = catalogo_de_netflix.cargar_serie(contenido_data)
       serie_a_json(serie)
     end
   else
     contenido_data = contenido_data_desde(@json_body)
-    serie = fiu_flix.cargar_serie(contenido_data)
+    serie = catalogo_de_netflix.cargar_serie(contenido_data)
     status 201
     json(serie_a_json(serie))
   end
@@ -327,7 +327,7 @@ end
 patch '/series/:imdb_id' do
   logger.debug("PATCH /series/#{params[:imdb_id]}: #{@json_body}")
 
-  serie = fiu_flix.editar_serie(params[:imdb_id], @json_body)
+  serie = catalogo_de_netflix.editar_serie(params[:imdb_id], @json_body)
   status 200
   json(serie_a_json(serie))
 rescue ContenidoInexistenteError => e
@@ -339,7 +339,7 @@ rescue ErrorDeDominio => e
 end
 
 patch '/series/:imdb_id/capitulos/:imdb_id_capitulo' do
-  capitulo = fiu_flix.editar_capitulo_de_serie(
+  capitulo = catalogo_de_netflix.editar_capitulo_de_serie(
     params[:imdb_id], params[:imdb_id_capitulo], @json_body
   )
   status 200
