@@ -59,3 +59,13 @@ Entonces('debería recibir un mensaje de error de mail ya registrado') do
   expect(last_response.status).to eq 409
   expect(JSON.parse(last_response.body)['error']).to eq 'El mail ya está registrado'
 end
+
+Cuando('me registro con la cuenta de Telegram en texto {string} y el mail {string}') do |telegram_id, email|
+  post '/usuarios', { telegram_id:, email: }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
+
+Entonces('debería recibir un mensaje de error de cuenta de Telegram que no es un número') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'La cuenta de Telegram tiene que ser un número')
+end

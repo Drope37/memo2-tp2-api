@@ -81,6 +81,14 @@ class CuentaRequeridaError < ErrorDeDominio
   end
 end
 
+class CuentaInvalidaError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La cuenta de Telegram tiene que ser un número'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
+
 class MailInvalidoError < ErrorDeDominio
   DEFAULT_MESSAGE = 'El mail no tiene un formato válido'.freeze
 
