@@ -33,6 +33,13 @@ class ListaParaVer
     agregar(telegram_id:, imdb_ids: [contenidos.first.imdb_id])
   end
 
+  def quitar_por_titulo(telegram_id:, titulo:)
+    usuario = @padron.registrado_de_telegram(telegram_id)
+    contenido = @repositorio_contenidos.buscar_por_titulo(titulo).first
+    @repositorio_contenidos_en_lista.borrar(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
+    contenido
+  end
+
   def contenidos(telegram_id:)
     usuario = @padron.registrado_de_telegram(telegram_id)
     @repositorio_contenidos_en_lista.contenidos_de(usuario_id: usuario.id)

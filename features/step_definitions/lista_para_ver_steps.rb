@@ -70,3 +70,14 @@ Entonces('debería recibir que se agregó {string} y que {string} ya estaba en l
   expect(respuesta['agregados'].map { |contenido| contenido['titulo'] }).to eq [agregado]
   expect(respuesta['ya_en_la_lista'].map { |contenido| contenido['titulo'] }).to eq [repetido]
 end
+
+Cuando('quito {string} de la lista para ver de la cuenta de Telegram {string}') do |titulo, telegram_id|
+  delete "/lista-para-ver?#{URI.encode_www_form(telegram_id:, titulo:)}"
+end
+
+Entonces('la lista para ver de la cuenta de Telegram {string} debería tener solo {string}') do |telegram_id, titulo|
+  get '/lista-para-ver', { telegram_id: }
+  expect(last_response.status).to eq 200
+  titulos = JSON.parse(last_response.body).map { |contenido| contenido['titulo'] }
+  expect(titulos).to contain_exactly(titulo)
+end

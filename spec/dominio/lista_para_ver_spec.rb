@@ -115,4 +115,15 @@ describe ListaParaVer do
     expect { lista.agregar_por_titulo(telegram_id: 3003, titulo: 'Psicosis') }
       .to raise_error(CuentaNoRegistradaError)
   end
+
+  it 'quita de la lista del usuario el contenido con el título pedido y lo devuelve' do
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Matrix').and_return([matrix])
+    allow(repositorio_contenidos_en_lista).to receive(:borrar)
+
+    quitado = lista.quitar_por_titulo(telegram_id: 1001, titulo: 'Matrix')
+
+    expect(repositorio_contenidos_en_lista)
+      .to have_received(:borrar).with(usuario_id: 7, imdb_id: 'tt0133093')
+    expect(quitado).to eq matrix
+  end
 end
