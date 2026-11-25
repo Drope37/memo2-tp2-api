@@ -73,6 +73,11 @@ before do
   end
 end
 
+error JSON::ParserError do
+  status 400
+  json({ error: 'El cuerpo del pedido no es un JSON válido' })
+end
+
 def repositorios
   Repositorios.new(
     contenidos: RepositorioContenidos.new,

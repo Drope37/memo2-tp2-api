@@ -6,7 +6,6 @@ Característica: Pedidos mal formados
 
   Regla: El cuerpo de un alta tiene que ser un JSON válido
 
-    @wip
     Escenario: PM1 - Cargar una película con un JSON mal formado
       Cuando cargo una película con un cuerpo que no es un JSON válido
       Entonces debería recibir un mensaje de error de JSON inválido
