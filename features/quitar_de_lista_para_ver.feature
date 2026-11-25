@@ -43,7 +43,6 @@ Característica: Quitar de la lista para ver
       Y que está cargada la película "Psicosis" del año "1998" con imdb id "tt0155975"
       Y que la lista para ver de la cuenta de Telegram "1001" tiene "Psicosis (1960)" y "Psicosis (1998)"
 
-    @wip
     Escenario: QL5 - Quitar por título con dos contenidos en la lista
       Cuando quito "Psicosis" de la lista para ver de la cuenta de Telegram "1001"
       Entonces debería recibir para elegir la película "Psicosis" de "1960" y la película "Psicosis" de "1998"

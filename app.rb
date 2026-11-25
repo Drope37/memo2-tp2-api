@@ -566,9 +566,14 @@ end
 
 delete '/lista-para-ver' do
   logger.debug("DELETE /lista-para-ver: #{params}")
-  quitado = fiu_flix.quitar_de_lista_para_ver_por_titulo(telegram_id: params[:telegram_id].to_i,
-                                                         titulo: params[:titulo])
-  json(contenido_resumido_a_json(quitado))
+  resultado = fiu_flix.quitar_de_lista_para_ver_por_titulo(telegram_id: params[:telegram_id].to_i,
+                                                           titulo: params[:titulo])
+  if resultado.is_a?(OpcionesDeContenido)
+    status 300
+    json(opciones_de_contenido_a_json(resultado))
+  else
+    json(contenido_resumido_a_json(resultado))
+  end
 rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)
   json({ error: e.message })

@@ -468,7 +468,7 @@
       },
       "delete": {
         "summary": "Quitar un contenido de la lista para ver",
-        "description": "Quita de la lista de la cuenta el contenido con el título pedido.",
+     "description": "Quita de la lista de la cuenta el contenido con el título pedido. Si en la lista hay varios contenidos con ese título, responde 300 con las opciones para elegir.",
         "operationId": "Quitar de la lista para ver",
         "parameters": [
           { "name": "telegram_id", "in": "query", "required": true,
@@ -481,6 +481,8 @@
         "responses": {
           "200": { "description": "El contenido que se quitó de la lista.",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OpcionDeContenido" } } } },
+          "300": { "description": "Hay varios contenidos con ese título en la lista: las opciones para elegir.",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/OpcionDeContenido" } } } } },
           "403": { "description": "La cuenta de Telegram no está registrada",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
               "example": { "error": "La cuenta de Telegram no está registrada" } } } },
