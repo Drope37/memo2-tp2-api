@@ -30,6 +30,10 @@ class ContenidoConCapitulos < Contenido
     @capitulos.select { |capitulo| capitulo.fecha_alta >= fecha }.map(&:temporada).uniq
   end
 
+  def visto_por_completo?(&capitulo_visto)
+    @capitulos.any? && @capitulos.all?(&capitulo_visto)
+  end
+
   def fecha_del_ultimo_capitulo_de(temporada)
     @capitulos.select { |capitulo| capitulo.temporada == temporada }.map(&:fecha_alta).max
   end

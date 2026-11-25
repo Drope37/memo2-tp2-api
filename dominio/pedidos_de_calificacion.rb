@@ -73,9 +73,7 @@ class PedidosDeCalificacion
   end
 
   def vio_miniserie_completa?(usuario, miniserie)
-    return false if miniserie.capitulos.empty?
-
-    miniserie.capitulos.all? do |capitulo|
+    miniserie.visto_por_completo? do |capitulo|
       @repositorio_visualizaciones.vio?(usuario_id: usuario.id, imdb_id: capitulo.imdb_id)
     end
   end
