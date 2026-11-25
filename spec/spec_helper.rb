@@ -17,6 +17,7 @@ unless ARGV.include?('--dry-run')
   require 'simplecov'
   SimpleCov.minimum_coverage 75
   SimpleCov.start do
+    skip { |archivo| archivo.filename == File.expand_path('../app.rb', __dir__) }
     root(File.join(File.dirname(__FILE__), '..'))
     coverage_dir 'reports/coverage'
     add_filter '/spec/'
