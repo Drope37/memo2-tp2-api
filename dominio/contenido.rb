@@ -1,6 +1,9 @@
 require 'forwardable'
+require_relative 'identificable'
 
 class Contenido
+  include Identificable
+
   extend Forwardable
 
   attr_reader :contenido_data, :fecha_alta, :created_on, :updated_on

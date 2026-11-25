@@ -1,4 +1,8 @@
+require_relative 'identificable'
+
 class ContenidoEnLista
+  include Identificable
+
   attr_reader :usuario, :contenido, :created_on, :updated_on
   attr_accessor :id
 

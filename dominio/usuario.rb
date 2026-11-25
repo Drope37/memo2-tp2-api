@@ -1,6 +1,9 @@
+require_relative 'identificable'
 require_relative '../errors/errors'
 
 class Usuario
+  include Identificable
+
   attr_reader :telegram_id, :email, :updated_on, :created_on
   attr_accessor :id
 

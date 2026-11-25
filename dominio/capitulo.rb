@@ -1,8 +1,11 @@
 require 'forwardable'
 require_relative 'capitulo_data'
+require_relative 'identificable'
 require_relative '../errors/errors'
 
 class Capitulo
+  include Identificable
+
   extend Forwardable
 
   attr_reader :capitulo_data, :numero, :temporada, :fecha_alta,

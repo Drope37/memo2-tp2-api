@@ -1,6 +1,9 @@
+require_relative 'identificable'
 require_relative '../errors/errors'
 
 class Visualizacion
+  include Identificable
+
   attr_reader :usuario, :contenido, :created_on, :updated_on
   attr_accessor :id
 
