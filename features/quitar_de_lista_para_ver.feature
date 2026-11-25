@@ -52,7 +52,6 @@ Característica: Quitar de la lista para ver
 
   Regla: Terminar de ver una serie o miniserie la saca de la lista
 
-    @wip
     Escenario: QL7 - Terminar de ver una miniserie que está en la lista
       Dado que está cargada la miniserie "Chernobyl" con los capítulos 1, 2, 3, 4 y 5
       Y que la lista para ver de la cuenta de Telegram "1001" tiene "Chernobyl"
@@ -60,7 +59,6 @@ Característica: Quitar de la lista para ver
       Cuando Netflix informa que "juan@mail.com" vio el capítulo 5 de "Chernobyl"
       Entonces la lista para ver de la cuenta de Telegram "1001" debería quedar vacía
 
-    @wip
     Escenario: QL8 - Terminar de ver una serie que está en la lista
       Dado que está cargada la serie "Breaking Bad" del género "Drama" con el capítulo 1 de la temporada 1
       Y que la lista para ver de la cuenta de Telegram "1001" tiene "Breaking Bad"
