@@ -15,6 +15,10 @@ class Generos
     genero
   end
 
+  def validar_habilitados(nombres)
+    raise GeneroNoConfiguradoError if (nombres - habilitados).any?
+  end
+
   def habilitar(nombre)
     raise NombreDeGeneroObligatorioError if nombre.to_s.strip.empty?
     raise GeneroYaRegistradoError if @repositorio_generos.existe_nombre?(nombre)

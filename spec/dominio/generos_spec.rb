@@ -24,6 +24,15 @@ describe Generos do
     expect { generos.configurado('Comedia') }.to raise_error(GeneroNoConfiguradoError)
   end
 
+  it 'acepta una lista de géneros habilitados' do
+    expect { generos.validar_habilitados(%w[Acción Drama]) }.not_to raise_error
+  end
+
+  it 'rechaza una lista con algún género que no está habilitado' do
+    expect { generos.validar_habilitados(%w[Acción Comedia]) }
+      .to raise_error(GeneroNoConfiguradoError)
+  end
+
   it 'habilita un género nuevo' do
     expect(generos.habilitar('Comedia')).to eq 'Comedia'
     expect(repositorio_generos).to have_received(:save).with('Comedia')
