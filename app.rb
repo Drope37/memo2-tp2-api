@@ -29,7 +29,8 @@ CODIGOS_DE_ERROR_DE_GENEROS = { GeneroInexistenteError => 404,
                                 GeneroConContenidosError => 409 }.freeze
 CODIGOS_DE_ERROR_DE_LISTA_PARA_VER = { CuentaNoRegistradaError => 403,
                                        ContenidoYaEnListaError => 409,
-                                       ContenidoInexistenteError => 404 }.freeze
+                                       ContenidoInexistenteError => 404,
+                                       ContenidoNoEstaEnListaError => 404 }.freeze
 CODIGOS_DE_ERROR_DE_OPINIONES = { ContenidoInexistenteError => 404 }.freeze
 configure do
   customer_logger = Configuration.logger
@@ -568,4 +569,7 @@ delete '/lista-para-ver' do
   quitado = fiu_flix.quitar_de_lista_para_ver_por_titulo(telegram_id: params[:telegram_id].to_i,
                                                          titulo: params[:titulo])
   json(contenido_resumido_a_json(quitado))
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)
+  json({ error: e.message })
 end

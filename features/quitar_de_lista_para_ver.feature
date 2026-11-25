@@ -23,7 +23,6 @@ Característica: Quitar de la lista para ver
 
   Regla: Solo se puede quitar lo que está en la lista
 
-    @wip
     Escenario: QL3 - Quitar un contenido que no está en la lista
       Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Dark"
       Cuando quito "Matrix" de la lista para ver de la cuenta de Telegram "1001"
