@@ -19,10 +19,6 @@ class CatalogoDeContenidos
     guardar(Pelicula.new(contenido_data:, fecha_alta: hoy))
   end
 
-  def editar_pelicula(imdb_id, cambios)
-    editar_contenido(imdb_id, cambios, tipo: Pelicula)
-  end
-
   def cargar_miniserie(contenido_data)
     @generos.validar_habilitados(contenido_data.generos)
     raise MiniserieYaRegistradaError if @repositorio_contenidos.existe_miniserie?(contenido_data)
@@ -31,28 +27,12 @@ class CatalogoDeContenidos
     guardar(Miniserie.new(contenido_data:, fecha_alta: hoy))
   end
 
-  def editar_miniserie(imdb_id, cambios)
-    editar_contenido(imdb_id, cambios, tipo: Miniserie)
-  end
-
-  def editar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_imdb_id, cambios)
-    editar_capitulo(miniserie_imdb_id, capitulo_imdb_id, cambios, tipo_padre: Miniserie)
-  end
-
-  def editar_capitulo_de_serie(serie_imdb_id, capitulo_imdb_id, cambios)
-    editar_capitulo(serie_imdb_id, capitulo_imdb_id, cambios, tipo_padre: Serie)
-  end
-
   def cargar_serie(contenido_data)
     @generos.validar_habilitados(contenido_data.generos)
     raise SerieYaRegistradaError if @repositorio_contenidos.existe_serie?(contenido_data)
 
     validar_imdb_id_libre(contenido_data.imdb_id)
     guardar(Serie.new(contenido_data:, fecha_alta: hoy))
-  end
-
-  def editar_serie(imdb_id, cambios)
-    editar_contenido(imdb_id, cambios, tipo: Serie)
   end
 
   def cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
@@ -73,32 +53,6 @@ class CatalogoDeContenidos
   end
 
   private
-
-  def editar_contenido(imdb_id, cambios, tipo:)
-    original = buscar_contenido(imdb_id, tipo)
-    editado = original.con_cambios(cambios)
-    @generos.validar_habilitados(editado.generos) if cambios.key?(:generos)
-    validar_imdb_id_libre(editado.imdb_id) if editado.imdb_id != original.imdb_id
-
-    @repositorio_contenidos.actualizar_contenido(editado, campos: cambios.keys)
-  end
-
-  def editar_capitulo(imdb_id_padre, imdb_id_capitulo, cambios, tipo_padre:)
-    padre = buscar_contenido(imdb_id_padre, tipo_padre)
-    original = padre.buscar_capitulo_por_imdb_id(imdb_id_capitulo)
-    raise CapituloInexistenteError if original.nil?
-
-    editado = original.con_cambios(cambios)
-    validar_imdb_id_libre(editado.imdb_id) if editado.imdb_id != original.imdb_id
-    @repositorio_contenidos.actualizar_capitulo(padre, editado)
-  end
-
-  def buscar_contenido(imdb_id, tipo)
-    contenido = buscar(imdb_id)
-    raise ContenidoInexistenteError unless contenido.is_a?(tipo)
-
-    contenido
-  end
 
   def validar_imdb_id_libre(imdb_id)
     raise ImdbIdYaRegistradoError if @repositorio_contenidos.existe_imdb_id?(imdb_id)
