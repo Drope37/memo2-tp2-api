@@ -251,3 +251,9 @@ class IdYaAsignadoError < StandardError
     super
   end
 end
+
+class ContenidoNoEstaEnListaError < ErrorDeDominio
+  def initialize
+    super('El contenido no está en la lista para ver')
+  end
+end

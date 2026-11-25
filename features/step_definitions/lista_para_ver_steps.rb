@@ -87,3 +87,9 @@ Entonces('la lista para ver de la cuenta de Telegram {string} debería quedar va
   expect(last_response.status).to eq 200
   expect(JSON.parse(last_response.body)).to eq []
 end
+
+Entonces('debería recibir un mensaje de error de contenido que no está en la lista') do
+  expect(last_response.status).to eq 404
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'El contenido no está en la lista para ver')
+end

@@ -118,6 +118,8 @@ describe ListaParaVer do
 
   it 'quita de la lista del usuario el contenido con el título pedido y lo devuelve' do
     allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Matrix').and_return([matrix])
+    allow(repositorio_contenidos_en_lista).to receive(:en_lista?)
+      .with(usuario_id: 7, imdb_id: 'tt0133093').and_return(true)
     allow(repositorio_contenidos_en_lista).to receive(:borrar)
 
     quitado = lista.quitar_por_titulo(telegram_id: 1001, titulo: 'Matrix')
@@ -125,5 +127,14 @@ describe ListaParaVer do
     expect(repositorio_contenidos_en_lista)
       .to have_received(:borrar).with(usuario_id: 7, imdb_id: 'tt0133093')
     expect(quitado).to eq matrix
+  end
+
+  it 'rechaza quitar un contenido que no está en la lista del usuario' do
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Matrix').and_return([matrix])
+    allow(repositorio_contenidos_en_lista).to receive(:borrar)
+
+    expect { lista.quitar_por_titulo(telegram_id: 1001, titulo: 'Matrix') }
+      .to raise_error(ContenidoNoEstaEnListaError)
+    expect(repositorio_contenidos_en_lista).not_to have_received(:borrar)
   end
 end
