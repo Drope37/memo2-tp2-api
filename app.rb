@@ -89,6 +89,10 @@ def fiu_flix
               proveedor_de_informacion: settings.proveedor_de_informacion)
 end
 
+def catalogo_de_netflix
+  CatalogoDeNetflix.new(repositorios:, proveedor_de_fecha: settings.proveedor_de_fecha)
+end
+
 def cargar_capitulo_desde(miniserie_imdb_id, capitulo_params)
   capitulo_data = capitulo_data_desde(capitulo_params)
   fiu_flix.cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data,
@@ -220,12 +224,12 @@ post '/peliculas' do
   if @json_body.is_a?(Array)
     responder_alta_en_lote(@json_body) do |params|
       contenido_data = contenido_data_desde(params)
-      pelicula = fiu_flix.cargar_pelicula(contenido_data)
+      pelicula = catalogo_de_netflix.cargar_pelicula(contenido_data)
       contenido_a_json(pelicula)
     end
   else
     contenido_data = contenido_data_desde(@json_body)
-    pelicula = fiu_flix.cargar_pelicula(contenido_data)
+    pelicula = catalogo_de_netflix.cargar_pelicula(contenido_data)
     status 201
     json(contenido_a_json(pelicula))
   end
@@ -237,7 +241,7 @@ end
 patch '/peliculas/:imdb_id' do
   logger.debug("PATCH /peliculas/#{params[:imdb_id]}: #{@json_body}")
 
-  pelicula_editada = fiu_flix.editar_pelicula(params[:imdb_id], @json_body)
+  pelicula_editada = catalogo_de_netflix.editar_pelicula(params[:imdb_id], @json_body)
   status 200
   json(contenido_a_json(pelicula_editada))
 rescue ContenidoInexistenteError => e
