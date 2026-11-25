@@ -123,7 +123,6 @@ Característica: Alta de Serie
 
   Regla: Tipos de los campos
 
-    @wip
     Escenario: AS17 - Cargar una serie con el año en texto
       Cuando cargo una serie con el año en texto "dos mil diecisiete"
       Entonces debería recibir un mensaje de error de año que no es un número

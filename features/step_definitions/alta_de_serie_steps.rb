@@ -354,3 +354,9 @@ Entonces('debería informarse un error de capítulo fuera de orden para el capí
   expect(@capitulos_enviados[1]).to include(numero:, temporada:)
   expect(resultados[1]).to eq('error' => 'El capítulo está fuera de orden')
 end
+
+Cuando('cargo una serie con el año en texto {string}') do |anio|
+  serie = { imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'], anio:,
+            directores: ['Baran bo Odar'] }
+  post '/series', serie.to_json, { 'CONTENT_TYPE' => 'application/json' }
+end
