@@ -33,4 +33,12 @@ describe 'DELETE /lista-para-ver' do
     expect(JSON.parse(last_response.body))
       .to eq('imdb_id' => 'tt0133093', 'tipo' => 'pelicula', 'titulo' => 'Matrix', 'anio' => 1999)
   end
+
+  it 'responde 404 si el contenido elegido no está en la lista' do
+    delete '/lista-para-ver/tt0054215?telegram_id=1001'
+
+    expect(last_response.status).to eq 404
+    expect(JSON.parse(last_response.body))
+      .to eq('error' => 'El contenido no está en la lista para ver')
+  end
 end

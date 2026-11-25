@@ -601,4 +601,7 @@ delete '/lista-para-ver/:imdb_id' do
   quitado = fiu_flix.quitar_de_lista_para_ver(telegram_id: params[:telegram_id].to_i,
                                               imdb_id: params[:imdb_id])
   json(contenido_resumido_a_json(quitado))
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)
+  json({ error: e.message })
 end
