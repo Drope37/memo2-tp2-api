@@ -30,3 +30,28 @@ Característica: Quitar de la lista para ver
       Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Dark"
       Cuando quito "Matrix" de la lista para ver de la cuenta de Telegram "1001"
       Entonces debería recibir un mensaje de error de contenido que no está en la lista
+
+  Regla: Ver un contenido lo saca de la lista
+
+    @wip
+    Escenario: QL4 - Ver una película que está en la lista
+      Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Matrix" y "Dark"
+      Cuando informo que "juan@mail.com" vio "Matrix"
+      Entonces la lista para ver de la cuenta de Telegram "1001" debería tener solo "Dark"
+
+  Regla: Si hay varios contenidos con el título en la lista, se elige cuál quitar
+
+    Antecedentes:
+      Dado que está cargada la película "Psicosis" del año "1960" con imdb id "tt0054215"
+      Y que está cargada la película "Psicosis" del año "1998" con imdb id "tt0155975"
+      Y que la lista para ver de la cuenta de Telegram "1001" tiene "Psicosis (1960)" y "Psicosis (1998)"
+
+    @wip
+    Escenario: QL5 - Quitar por título con dos contenidos en la lista
+      Cuando quito "Psicosis" de la lista para ver de la cuenta de Telegram "1001"
+      Entonces debería recibir para elegir la película "Psicosis" de "1960" y la película "Psicosis" de "1998"
+
+    @wip
+    Escenario: QL6 - Quitar el contenido elegido entre los de mismo título
+      Cuando elijo quitar la película "Psicosis" de "1960" de la lista para ver de la cuenta de Telegram "1001"
+      Entonces la lista para ver de la cuenta de Telegram "1001" debería tener la película "Psicosis" de "1998"
