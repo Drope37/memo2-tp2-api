@@ -5,11 +5,12 @@ require_relative 'miniserie'
 require_relative 'serie'
 
 class RegistroDeVisualizaciones
-  def initialize(repositorios, pedidos_de_calificacion)
+  def initialize(repositorios, pedidos_de_calificacion, lista_para_ver)
     @repositorio_contenidos = repositorios.contenidos
     @repositorio_usuarios = repositorios.usuarios
     @repositorio_visualizaciones = repositorios.visualizaciones
     @pedidos_de_calificacion = pedidos_de_calificacion
+    @lista_para_ver = lista_para_ver
   end
 
   def registrar(email:, imdb_id:)
@@ -24,6 +25,7 @@ class RegistroDeVisualizaciones
     @repositorio_visualizaciones.save(visualizacion)
 
     @pedidos_de_calificacion.al_ver(usuario, contenido)
+    @lista_para_ver.al_ver(usuario, contenido)
     pedir_calificacion_de_contenido_con_capitulos(usuario, imdb_id) if contenido.is_a?(Capitulo)
 
     visualizacion

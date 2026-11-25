@@ -9,6 +9,7 @@ require_relative '../../dominio/contenido_data'
 require_relative '../../dominio/capitulo_data'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/pedidos_de_calificacion'
+require_relative '../../dominio/lista_para_ver'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
@@ -37,7 +38,8 @@ describe RegistroDeVisualizaciones do
     instance_double(PedidosDeCalificacion, al_ver: nil, al_completar_miniserie: nil,
                                            al_completar_serie: nil)
   end
-  let(:registro) { described_class.new(repositorios, pedidos) }
+  let(:lista_para_ver) { instance_double(ListaParaVer, al_ver: nil) }
+  let(:registro) { described_class.new(repositorios, pedidos, lista_para_ver) }
   let(:capitulo) do
     datos = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
                              directores: ['Johan Renck'])
@@ -50,6 +52,12 @@ describe RegistroDeVisualizaciones do
     expect(visualizacion).to have_attributes(usuario:, contenido: pelicula)
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
     expect(pedidos).to have_received(:al_ver).with(usuario, pelicula)
+  end
+
+  it 'saca de la lista para ver del usuario lo que vio' do
+    registro.registrar(email: usuario.email, imdb_id: pelicula.imdb_id)
+
+    expect(lista_para_ver).to have_received(:al_ver).with(usuario, pelicula)
   end
 
   it 'rechaza la visualización de un contenido inexistente sin guardarla' do

@@ -29,7 +29,7 @@ class FiuFlix
   end
 
   def registrar_visualizacion(email:, imdb_id:)
-    registro = RegistroDeVisualizaciones.new(@repositorios, pedidos_de_calificacion)
+    registro = RegistroDeVisualizaciones.new(@repositorios, pedidos_de_calificacion, lista_para_ver)
     registro.registrar(email:, imdb_id:)
   end
 

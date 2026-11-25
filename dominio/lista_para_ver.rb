@@ -54,6 +54,8 @@ class ListaParaVer
     @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
   end
 
+  def al_ver(usuario, contenido); end
+
   def contenidos(telegram_id:)
     usuario = @padron.registrado_de_telegram(telegram_id)
     @repositorio_contenidos_en_lista.contenidos_de(usuario_id: usuario.id)
