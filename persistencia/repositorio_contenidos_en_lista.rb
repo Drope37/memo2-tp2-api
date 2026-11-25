@@ -13,7 +13,7 @@ class RepositorioContenidosEnLista < AbstractRepository
 
   def en_lista?(usuario_id:, imdb_id:) = !dataset.where(usuario_id:, imdb_id:).empty?
 
-  def borrar(usuario_id:, imdb_id:); end
+  def borrar(usuario_id:, imdb_id:) = dataset.where(usuario_id:, imdb_id:).delete
 
   protected
 
