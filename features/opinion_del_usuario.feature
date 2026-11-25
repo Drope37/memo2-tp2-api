@@ -83,7 +83,6 @@ Característica: Opinión del usuario a partir de sus calificaciones
 
   Regla: La opinión se consulta con el mail de un usuario registrado y el imdb id
 
-    @wip
     Escenario: OP11 - Consultar la opinión de un mail no registrado
       Cuando Netflix consulta la opinión de "ana@mail.com" sobre "tt0133093"
       Entonces debería recibir un mensaje de error de usuario no registrado

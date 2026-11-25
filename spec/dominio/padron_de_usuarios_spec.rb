@@ -49,4 +49,8 @@ describe PadronDeUsuarios do
   it 'rechaza una cuenta de Telegram que no está registrada' do
     expect { padron.registrado_de_telegram(3003) }.to raise_error(CuentaNoRegistradaError)
   end
+
+  it 'rechaza un mail que no está registrado' do
+    expect { padron.registrado_de_mail('ana@mail.com') }.to raise_error(MailNoRegistradoError)
+  end
 end

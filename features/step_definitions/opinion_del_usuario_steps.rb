@@ -199,3 +199,7 @@ Dado(/^que Juan calificó la miniserie "([^"]*)"(?: con (\d+))?$/) do |titulo, p
   calificar(titulo, (puntaje || 5).to_i, '1001')
   expect(last_response.status).to eq(201)
 end
+
+Cuando('Netflix consulta la opinión de {string} sobre {string}') do |email, imdb_id|
+  get '/opiniones', { email:, imdb_id: }
+end

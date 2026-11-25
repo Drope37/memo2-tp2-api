@@ -43,7 +43,7 @@ class FiuFlix
   def marcar_pendiente_como_preguntada(id) = pedidos_de_calificacion.marcar_como_preguntada(id)
 
   def opinion_sobre_contenido(email:, imdb_id:)
-    opiniones.sobre_contenido(@repositorios.usuarios.buscar_por_email(email), imdb_id)
+    opiniones.sobre_contenido(padron.registrado_de_mail(email), imdb_id)
   end
 
   def opiniones_de_los_usuarios_sobre(imdb_id) = opiniones.de_los_usuarios_sobre(imdb_id)
