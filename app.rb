@@ -501,16 +501,16 @@ end
 get '/generos' do
   logger.debug('GET /generos')
   status 200
-  json(fiu_flix.generos_habilitados)
+  json(catalogo_de_netflix.generos_habilitados)
 end
 
 post '/generos' do
   if @json_body.is_a?(Array)
     responder_alta_en_lote(@json_body) do |param|
-      { nombre: fiu_flix.habilitar_genero(param[:nombre]) }
+      { nombre: catalogo_de_netflix.habilitar_genero(param[:nombre]) }
     end
   else
-    nombre = fiu_flix.habilitar_genero(@json_body[:nombre])
+    nombre = catalogo_de_netflix.habilitar_genero(@json_body[:nombre])
     status 201
     json({ nombre: nombre })
   end
@@ -523,9 +523,9 @@ patch '/generos/:nombre' do
   logger.debug("PATCH /generos/#{params[:nombre]}: #{@json_body}")
   habilitado = @json_body[:habilitado]
   if habilitado
-    fiu_flix.volver_a_habilitar_genero(params[:nombre])
+    catalogo_de_netflix.volver_a_habilitar_genero(params[:nombre])
   else
-    fiu_flix.deshabilitar_genero(params[:nombre])
+    catalogo_de_netflix.deshabilitar_genero(params[:nombre])
   end
   json({ nombre: params[:nombre], habilitado: })
 rescue ErrorDeDominio => e
