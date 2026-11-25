@@ -152,7 +152,7 @@ describe RegistroDeVisualizaciones do
       expect(lista_para_ver).not_to have_received(:al_ver).with(usuario, miniserie)
     end
   end
-  
+
   context 'cuando se ve un capítulo de una serie que está en la lista para ver' do
     let(:serie) { Serie.new(contenido_data: datos_pelicula, fecha_alta:) }
     let(:capitulo_de_otra_temporada) do
