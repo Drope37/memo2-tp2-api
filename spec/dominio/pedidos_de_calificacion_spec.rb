@@ -109,7 +109,7 @@ describe PedidosDeCalificacion do
   end
 
   it 'deja pendiente la calificación cuando el usuario vio todos sus capitulos' do
-    pedidos.al_completar_miniserie(juan, miniserie)
+    pedidos.al_ver_capitulo_de(juan, miniserie)
 
     expect(repositorio_calificaciones_pendientes).to have_received(:save)
       .with(have_attributes(imdb_id: 'tt7366338'))
@@ -119,7 +119,7 @@ describe PedidosDeCalificacion do
     allow(repositorio_visualizaciones).to receive(:vio?)
       .with(usuario_id: juan.id, imdb_id: capitulo2.imdb_id).and_return(false)
 
-    pedidos.al_completar_miniserie(juan, miniserie)
+    pedidos.al_ver_capitulo_de(juan, miniserie)
 
     expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
   end
@@ -148,7 +148,7 @@ describe PedidosDeCalificacion do
     allow(repositorio_calificaciones).to receive(:calificada?)
       .with(usuario_id: juan.id, imdb_id: miniserie.imdb_id).and_return(true)
 
-    pedidos.al_completar_miniserie(juan, miniserie)
+    pedidos.al_ver_capitulo_de(juan, miniserie)
 
     expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
   end
@@ -192,7 +192,7 @@ describe PedidosDeCalificacion do
     it 'deja pendiente la serie al completar la temporada 1' do
       marcar_vistos([1, 1], [1, 2], [1, 3])
 
-      pedidos.al_completar_serie(juan, serie_dark)
+      pedidos.al_ver_capitulo_de(juan, serie_dark)
 
       expect(repositorio_calificaciones_pendientes).to have_received(:save)
         .with(have_attributes(imdb_id: serie_dark.imdb_id))
@@ -201,7 +201,7 @@ describe PedidosDeCalificacion do
     it 'no deja pendiente la serie si falta ver un capítulo de la temporada 1' do
       marcar_vistos([1, 1], [1, 2])
 
-      pedidos.al_completar_serie(juan, serie_dark)
+      pedidos.al_ver_capitulo_de(juan, serie_dark)
 
       expect(repositorio_calificaciones_pendientes).not_to have_received(:save)
     end
@@ -209,7 +209,7 @@ describe PedidosDeCalificacion do
     it 'deja pendiente la serie al completar la temporada 2 sin ver la 1' do
       marcar_vistos([2, 1], [2, 2])
 
-      pedidos.al_completar_serie(juan, serie_dark)
+      pedidos.al_ver_capitulo_de(juan, serie_dark)
 
       expect(repositorio_calificaciones_pendientes).to have_received(:save)
         .with(have_attributes(imdb_id: serie_dark.imdb_id))
@@ -235,14 +235,14 @@ describe PedidosDeCalificacion do
 
     it 'no vuelve a dejar pendiente una serie al completar otra temporada si ya fue calificada' do
       marcar_vistos([1, 1], [1, 2], [1, 3])
-      pedidos.al_completar_serie(juan, serie_dark)
+      pedidos.al_ver_capitulo_de(juan, serie_dark)
       calificacion = pedidos.calificar(juan, serie_dark, 4)
 
       allow(repositorio_calificaciones).to receive(:calificada?)
         .with(usuario_id: juan.id, imdb_id: serie_dark.imdb_id).and_return(true)
 
       marcar_vistos([2, 1], [2, 2])
-      pedidos.al_completar_serie(juan, serie_dark)
+      pedidos.al_ver_capitulo_de(juan, serie_dark)
 
       expect(calificacion.puntaje).to eq 4
       expect(repositorio_calificaciones_pendientes).to have_received(:save)

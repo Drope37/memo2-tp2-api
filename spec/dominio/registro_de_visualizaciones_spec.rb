@@ -35,8 +35,7 @@ describe RegistroDeVisualizaciones do
                                   visualizaciones: repositorio_visualizaciones)
   end
   let(:pedidos) do
-    instance_double(PedidosDeCalificacion, al_ver: nil, al_completar_miniserie: nil,
-                                           al_completar_serie: nil)
+    instance_double(PedidosDeCalificacion, al_ver: nil, al_ver_capitulo_de: nil)
   end
   let(:lista_para_ver) { instance_double(ListaParaVer, al_ver: nil) }
   let(:registro) { described_class.new(repositorios, pedidos, lista_para_ver) }
@@ -98,8 +97,7 @@ describe RegistroDeVisualizaciones do
     registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
 
     expect(pedidos).to have_received(:al_ver).with(usuario, capitulo)
-    expect(pedidos).to have_received(:al_completar_miniserie).with(usuario, miniserie)
-    expect(pedidos).not_to have_received(:al_completar_serie)
+    expect(pedidos).to have_received(:al_ver_capitulo_de).with(usuario, miniserie)
   end
 
   it 'avisa cuando se ve un capítulo de una serie' do
@@ -112,8 +110,7 @@ describe RegistroDeVisualizaciones do
     registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
 
     expect(pedidos).to have_received(:al_ver).with(usuario, capitulo)
-    expect(pedidos).to have_received(:al_completar_serie).with(usuario, serie)
-    expect(pedidos).not_to have_received(:al_completar_miniserie)
+    expect(pedidos).to have_received(:al_ver_capitulo_de).with(usuario, serie)
     expect(repositorio_contenidos).to have_received(:buscar_contenido_de_un_capitulo)
       .with(capitulo.imdb_id).once
   end
@@ -155,7 +152,7 @@ describe RegistroDeVisualizaciones do
       expect(lista_para_ver).not_to have_received(:al_ver).with(usuario, miniserie)
     end
   end
-
+  
   context 'cuando se ve un capítulo de una serie que está en la lista para ver' do
     let(:serie) { Serie.new(contenido_data: datos_pelicula, fecha_alta:) }
     let(:capitulo_de_otra_temporada) do
@@ -192,5 +189,16 @@ describe RegistroDeVisualizaciones do
 
       expect(lista_para_ver).not_to have_received(:al_ver).with(usuario, serie)
     end
+  end
+  it 'registra la visualización de un capítulo aunque no encuentre su contenido padre' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with(capitulo.imdb_id)
+                                                                 .and_return(capitulo)
+    allow(repositorio_contenidos).to receive(:buscar_contenido_de_un_capitulo)
+      .with(capitulo.imdb_id).and_return(nil)
+
+    visualizacion = registro.registrar(email: usuario.email, imdb_id: capitulo.imdb_id)
+
+    expect(visualizacion).to have_attributes(contenido: capitulo)
+    expect(pedidos).not_to have_received(:al_ver_capitulo_de)
   end
 end

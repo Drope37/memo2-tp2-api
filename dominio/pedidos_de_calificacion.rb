@@ -30,12 +30,8 @@ class PedidosDeCalificacion
     calificacion
   end
 
-  def al_completar_miniserie(usuario, miniserie)
-    dejar_pendiente(usuario, miniserie) if vio_miniserie_completa?(usuario, miniserie)
-  end
-
-  def al_completar_serie(usuario, serie)
-    dejar_pendiente(usuario, serie) if vio_temporada_completa?(usuario, serie)
+  def al_ver_capitulo_de(usuario, contenido_padre)
+    dejar_pendiente(usuario, contenido_padre) if contenido_visto?(usuario, contenido_padre)
   end
 
   def sin_preguntar
