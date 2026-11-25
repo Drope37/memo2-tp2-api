@@ -493,6 +493,25 @@
         "tags": ["Lista para ver"]
       }
     },
+    "/lista-para-ver/{imdb_id}": {
+      "delete": {
+        "summary": "Quitar de la lista para ver el contenido elegido",
+        "description": "Quita de la lista de la cuenta el contenido elegido por su imdb id, por ejemplo entre las opciones de un título con varios contenidos.",
+        "operationId": "Quitar de la lista para ver el contenido elegido",
+        "parameters": [
+          { "name": "imdb_id", "in": "path", "required": true,
+            "description": "Imdb id del contenido a quitar",
+            "schema": { "type": "string", "example": "tt0054215" } },
+          { "name": "telegram_id", "in": "query", "required": true,
+            "description": "Id de la cuenta de Telegram",
+            "schema": { "type": "integer", "example": 141733544 } }
+        ],
+        "responses": {
+          "200": { "description": "Se quitó el contenido de la lista." }
+        },
+        "tags": ["Lista para ver"]
+      }
+    },
     "/miniseries": {
       "post": {
         "tags": [

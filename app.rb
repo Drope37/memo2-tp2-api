@@ -594,3 +594,9 @@ rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)
   json({ error: e.message })
 end
+
+delete '/lista-para-ver/:imdb_id' do
+  logger.debug("DELETE /lista-para-ver/#{params[:imdb_id]}: #{params}")
+  fiu_flix.quitar_de_lista_para_ver(telegram_id: params[:telegram_id].to_i,
+                                    imdb_id: params[:imdb_id])
+end

@@ -47,7 +47,6 @@ Característica: Quitar de la lista para ver
       Cuando quito "Psicosis" de la lista para ver de la cuenta de Telegram "1001"
       Entonces debería recibir para elegir la película "Psicosis" de "1960" y la película "Psicosis" de "1998"
 
-    @wip
     Escenario: QL6 - Quitar el contenido elegido entre los de mismo título
       Cuando elijo quitar la película "Psicosis" de "1960" de la lista para ver de la cuenta de Telegram "1001"
       Entonces la lista para ver de la cuenta de Telegram "1001" debería tener la película "Psicosis" de "1998"

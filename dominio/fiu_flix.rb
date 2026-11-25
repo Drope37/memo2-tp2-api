@@ -76,6 +76,10 @@ class FiuFlix
     lista_para_ver.quitar_por_titulo(telegram_id:, titulo:)
   end
 
+  def quitar_de_lista_para_ver(telegram_id:, imdb_id:)
+    lista_para_ver.quitar(telegram_id:, imdb_id:)
+  end
+
   private
 
   def recomendacion_por_genero(telegram_id:, genero:)
