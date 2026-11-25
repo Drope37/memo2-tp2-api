@@ -243,3 +243,11 @@ class ContenidoYaEnListaError < ErrorDeDominio
     super('El contenido ya está en la lista para ver')
   end
 end
+
+class IdYaAsignadoError < StandardError
+  DEFAULT_MESSAGE = 'El id de una entidad no se puede cambiar'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
