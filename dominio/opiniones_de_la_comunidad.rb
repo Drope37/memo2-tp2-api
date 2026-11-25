@@ -16,7 +16,7 @@ class OpinionesDeLaComunidad
       calificacion = de_un_usuario.find { |una| una.imdb_id == imdb_id }
       next if calificacion.nil?
 
-      opinion = escala_de(de_un_usuario).opinion_de(calificacion.puntaje)
+      opinion = escala_de(de_un_usuario).opinion_de(calificacion)
       OpinionDeUsuario.new(email: usuario.email, opinion:)
     end
   end
@@ -25,7 +25,7 @@ class OpinionesDeLaComunidad
     por_usuario.to_h do |usuario, de_un_usuario|
       escala = escala_de(de_un_usuario)
       puntos = de_un_usuario.to_h do |calificacion|
-        [calificacion.imdb_id, escala.opinion_de(calificacion.puntaje).puntos]
+        [calificacion.imdb_id, escala.opinion_de(calificacion).puntos]
       end
       [usuario.id, puntos]
     end
@@ -35,13 +35,13 @@ class OpinionesDeLaComunidad
 
   def por_usuario = @calificaciones.group_by(&:usuario)
 
-  def escala_de(calificaciones) = EscalaDeOpiniones.new(calificaciones.map(&:puntaje))
+  def escala_de(calificaciones) = EscalaDeOpiniones.new(calificaciones)
 
   def opiniones_de_un_usuario(calificaciones)
     escala = escala_de(calificaciones)
     calificaciones.map do |calificacion|
       OpinionSobreContenido.new(imdb_id: calificacion.imdb_id,
-                                opinion: escala.opinion_de(calificacion.puntaje))
+                                opinion: escala.opinion_de(calificacion))
     end
   end
 end

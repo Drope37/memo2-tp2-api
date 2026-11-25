@@ -4,12 +4,14 @@ class EscalaDeOpiniones
   PORCENTAJE_SUPER_LIKE = 20
   PORCENTAJE_LIKE = 60
 
-  def initialize(puntajes)
-    @puntajes = puntajes.sort.reverse
+  def initialize(calificaciones)
+    @puntajes = calificaciones.map(&:puntaje).sort.reverse
   end
 
-  def opinion_de(puntaje)
-    return Opinion::SIN_DEFINIR if puntaje.nil?
+  def opinion_de(calificacion)
+    return Opinion::SIN_DEFINIR if calificacion.nil?
+
+    puntaje = calificacion.puntaje
     return Opinion::SUPER_LIKE if puntaje >= minimo_del_tramo(PORCENTAJE_SUPER_LIKE)
     return Opinion::LIKE if puntaje >= minimo_del_tramo(PORCENTAJE_LIKE)
 

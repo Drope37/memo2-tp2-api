@@ -16,10 +16,12 @@ def completar_notas_cruzadas(notas, email)
   notas.merge(titulo => nota_auxiliar)
 end
 
-def verificar_opiniones_cruzadas(opiniones_por_titulo, notas)
-  escala = EscalaDeOpiniones.new(notas.values)
+def verificar_opiniones_cruzadas(usuario, opiniones_por_titulo)
+  calificaciones = RepositorioCalificaciones.new.de_usuario(usuario)
+  escala = EscalaDeOpiniones.new(calificaciones)
   opiniones_obtenidas = opiniones_por_titulo.keys.to_h do |titulo|
-    [titulo, escala.opinion_de(notas.fetch(titulo)).nombre]
+    calificacion = calificaciones.find { |una| una.titulo == titulo }
+    [titulo, escala.opinion_de(calificacion).nombre]
   end
   expect(opiniones_obtenidas).to eq opiniones_por_titulo
 end
@@ -30,9 +32,9 @@ def cargar_opiniones_cruzadas(email, opiniones_por_titulo)
     NOTAS_PARA_RECOMENDACION_CRUZADA.fetch(opinion)
   end
   notas = completar_notas_cruzadas(notas, email)
-  verificar_opiniones_cruzadas(opiniones_por_titulo, notas)
 
   notas.each { |titulo, nota| calificar_como_votante(usuario, titulo, nota) }
+  verificar_opiniones_cruzadas(usuario, opiniones_por_titulo)
 end
 
 def preparar_visualizaciones_cruzadas(telegram_id)
