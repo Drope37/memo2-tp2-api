@@ -1,3 +1,5 @@
+require_relative 'selector_de_recomendaciones'
+
 class RecomendacionPorGenero
   def initialize(contenidos:, opiniones:, imdb_ids_vistos: [], imdb_ids_en_lista: [])
     @opiniones = opiniones
