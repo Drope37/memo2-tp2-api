@@ -230,21 +230,4 @@ describe CatalogoDeContenidos do
       end
     end
   end
-
-  describe '#buscar' do
-    it 'devuelve el contenido que corresponde al IMDb ID' do
-      pelicula = Pelicula.new(contenido_data: datos_de_matrix, fecha_alta:)
-      allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
-        .with(pelicula.imdb_id).and_return(pelicula)
-
-      expect(catalogo.buscar(pelicula.imdb_id)).to eq pelicula
-    end
-
-    it 'informa que el contenido no existe si el IMDb ID no está cargado' do
-      allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
-        .with('tt9999999').and_return(nil)
-
-      expect { catalogo.buscar('tt9999999') }.to raise_error(ContenidoInexistenteError)
-    end
-  end
 end

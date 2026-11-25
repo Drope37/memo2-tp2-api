@@ -108,10 +108,22 @@ describe FiuFlix do
 
   it 'registra la calificación de una película' do
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id)
+      .with(matrix.imdb_id).and_return(matrix)
 
-    fiu_flix.calificar(telegram_id: 1001, imdb_id: 'tt0133093', puntaje: 4)
+    calificacion = fiu_flix.calificar(telegram_id: 1001, imdb_id: matrix.imdb_id, puntaje: 4)
 
-    expect(repositorio_calificaciones).to have_received(:save)
+    expect(calificacion).to have_attributes(usuario: juan, contenido: matrix, puntaje: 4)
+    expect(repositorio_calificaciones).to have_received(:save).with(calificacion)
+  end
+
+  it 'rechaza calificar un contenido inexistente' do
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt9999999').and_return(nil)
+
+    expect { fiu_flix.calificar(telegram_id: 1001, imdb_id: 'tt9999999', puntaje: 4) }
+      .to raise_error(ContenidoInexistenteError)
+    expect(repositorio_calificaciones).not_to have_received(:save)
   end
 
   it 'rechaza calificar si la cuenta de Telegram no está registrada' do

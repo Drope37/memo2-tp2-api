@@ -1,7 +1,7 @@
 require_relative 'usuario'
 require_relative 'padron_de_usuarios'
 require_relative 'pedidos_de_calificacion'
-require_relative 'catalogo_de_contenidos'
+require_relative '../errors/errors'
 require_relative 'opiniones'
 require_relative 'informacion_de_contenidos'
 require_relative 'registro_de_visualizaciones'
@@ -35,7 +35,10 @@ class FiuFlix
 
   def calificar(telegram_id:, imdb_id:, puntaje:)
     usuario = padron.registrado_de_telegram(telegram_id)
-    pedidos_de_calificacion.calificar(usuario, catalogo.buscar(imdb_id), puntaje)
+    contenido = @repositorios.contenidos.buscar_por_imdb_id(imdb_id)
+    raise ContenidoInexistenteError if contenido.nil?
+
+    pedidos_de_calificacion.calificar(usuario, contenido, puntaje)
   end
 
   def pendientes_sin_preguntar = pedidos_de_calificacion.sin_preguntar
@@ -85,11 +88,6 @@ class FiuFlix
   def recomendacion_por_genero(telegram_id:, genero:)
     usuario = padron.registrado_de_telegram(telegram_id)
     opiniones.recomendacion_por_genero(usuario, generos.configurado(genero))
-  end
-
-  def catalogo
-    CatalogoDeContenidos.new(repositorio_contenidos: @repositorios.contenidos,
-                             proveedor_de_fecha: @proveedor_de_fecha, generos:)
   end
 
   def generos = Generos.new(@repositorios.generos, @repositorios.contenidos)
