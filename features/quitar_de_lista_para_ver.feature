@@ -49,3 +49,20 @@ Característica: Quitar de la lista para ver
     Escenario: QL6 - Quitar el contenido elegido entre los de mismo título
       Cuando elijo quitar la película "Psicosis" de "1960" de la lista para ver de la cuenta de Telegram "1001"
       Entonces la lista para ver de la cuenta de Telegram "1001" debería tener la película "Psicosis" de "1998"
+
+  Regla: Terminar de ver una serie o miniserie la saca de la lista
+
+    @wip
+    Escenario: QL7 - Terminar de ver una miniserie que está en la lista
+      Dado que está cargada la miniserie "Chernobyl" con los capítulos 1, 2, 3, 4 y 5
+      Y que la lista para ver de la cuenta de Telegram "1001" tiene "Chernobyl"
+      Y que Netflix informó que "juan@mail.com" vio los capítulos 1, 2, 3 y 4 de "Chernobyl"
+      Cuando Netflix informa que "juan@mail.com" vio el capítulo 5 de "Chernobyl"
+      Entonces la lista para ver de la cuenta de Telegram "1001" debería quedar vacía
+
+    @wip
+    Escenario: QL8 - Terminar de ver una serie que está en la lista
+      Dado que está cargada la serie "Breaking Bad" del género "Drama" con el capítulo 1 de la temporada 1
+      Y que la lista para ver de la cuenta de Telegram "1001" tiene "Breaking Bad"
+      Cuando Netflix informa que "juan@mail.com" vio el capítulo 1 de la temporada 1 de "Breaking Bad"
+      Entonces la lista para ver de la cuenta de Telegram "1001" debería quedar vacía
