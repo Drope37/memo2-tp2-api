@@ -28,34 +28,6 @@ class FiuFlix
     NovedadesSemanales.new(@repositorios.contenidos, @proveedor_de_fecha).novedades
   end
 
-  def cargar_pelicula(contenido_data) = catalogo.cargar_pelicula(contenido_data)
-
-  def editar_pelicula(imdb_id, cambios) = catalogo.editar_pelicula(imdb_id, cambios)
-
-  def cargar_miniserie(contenido_data) = catalogo.cargar_miniserie(contenido_data)
-
-  def editar_miniserie(imdb_id, cambios) = catalogo.editar_miniserie(imdb_id, cambios)
-
-  def editar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_imdb_id, cambios)
-    catalogo.editar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_imdb_id, cambios)
-  end
-
-  def cargar_serie(contenido_data) = catalogo.cargar_serie(contenido_data)
-
-  def editar_serie(imdb_id, cambios) = catalogo.editar_serie(imdb_id, cambios)
-
-  def editar_capitulo_de_serie(serie_imdb_id, capitulo_imdb_id, cambios)
-    catalogo.editar_capitulo_de_serie(serie_imdb_id, capitulo_imdb_id, cambios)
-  end
-
-  def cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
-    catalogo.cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data, numero:)
-  end
-
-  def cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
-    catalogo.cargar_capitulo_de_serie(serie_imdb_id, capitulo_data, numero:, temporada:)
-  end
-
   def registrar_visualizacion(email:, imdb_id:)
     registro = RegistroDeVisualizaciones.new(@repositorios, pedidos_de_calificacion)
     registro.registrar(email:, imdb_id:)
@@ -90,14 +62,6 @@ class FiuFlix
     informacion_de_contenidos.de_imdb_id(imdb_id, telegram_id:)
   end
 
-  def generos_habilitados = generos.habilitados
-
-  def habilitar_genero(nombre) = generos.habilitar(nombre)
-
-  def deshabilitar_genero(nombre) = generos.deshabilitar(nombre)
-
-  def volver_a_habilitar_genero(nombre) = generos.volver_a_habilitar(nombre)
-
   def agregar_a_lista_para_ver(telegram_id:, imdb_ids:)
     lista_para_ver.agregar(telegram_id:, imdb_ids:)
   end
@@ -117,7 +81,7 @@ class FiuFlix
 
   def catalogo
     CatalogoDeContenidos.new(repositorio_contenidos: @repositorios.contenidos,
-                             proveedor_de_fecha: @proveedor_de_fecha, generos: generos_habilitados)
+                             proveedor_de_fecha: @proveedor_de_fecha, generos: generos.habilitados)
   end
 
   def generos = Generos.new(@repositorios.generos, @repositorios.contenidos)

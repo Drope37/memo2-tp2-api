@@ -6,7 +6,6 @@ require_relative '../../dominio/repositorios'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/calificacion'
 require_relative '../../dominio/calificacion_pendiente'
-require_relative '../../dominio/capitulo_data'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../persistencia/repositorio_visualizaciones'
@@ -59,34 +58,6 @@ describe FiuFlix do
     ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: ['Acción'],
                       anio: 1999, directores: ['Wachowski'])
   end
-  let(:data_de_chernobyl) do
-    ContenidoData.new(imdb_id: 'tt1234567', titulo: 'Chernobyl', generos: ['Drama'], anio: 2019,
-                      directores: ['Johan Renck'])
-  end
-  let(:data_de_dark) do
-    ContenidoData.new(imdb_id: 'tt5753856', titulo: 'Dark', generos: ['Ciencia ficción'],
-                      anio: 2017, directores: ['Baran bo Odar'])
-  end
-
-  before do
-    allow(repositorio_contenidos).to receive(:existe_pelicula?).and_return(false)
-    allow(repositorio_contenidos).to receive(:existe_miniserie?).and_return(false)
-    allow(repositorio_contenidos).to receive(:existe_serie?).and_return(false)
-  end
-
-  it 'guarda la película cargada en el repositorio de contenidos' do
-    pelicula = fiu_flix.cargar_pelicula(data_de_matrix)
-
-    expect(repositorio_contenidos).to have_received(:save).with(pelicula)
-  end
-
-  it 'rechaza una película si su género dejó de estar habilitado' do
-    allow(repositorio_generos).to receive(:habilitados).and_return(['Acción'])
-
-    expect { fiu_flix.cargar_pelicula(data_de_chernobyl) }
-      .to raise_error(GeneroNoConfiguradoError)
-    expect(repositorio_contenidos).not_to have_received(:save)
-  end
 
   it 'guarda el usuario registrado en el repositorio de usuarios' do
     usuario = fiu_flix.registrar_usuario(telegram_id: 1001, email: 'juan@mail.com')
@@ -104,30 +75,6 @@ describe FiuFlix do
     expect(fiu_flix.usuario_de_telegram(3003)).to be_nil
   end
 
-  it 'guarda la miniserie cargada en el repositorio de contenidos' do
-    miniserie = fiu_flix.cargar_miniserie(data_de_chernobyl)
-
-    expect(repositorio_contenidos).to have_received(:save).with(miniserie)
-  end
-
-  it 'carga el primer capitulo de una miniserie existente' do
-    miniserie = Miniserie.new(contenido_data: data_de_chernobyl, fecha_alta: Date.new(2026, 11, 5))
-    capitulo_data = CapituloData.new(imdb_id: 'tt8162428', titulo: '1:23:45', anio: 2019,
-                                     directores: ['Johan Renck'])
-    allow(repositorio_contenidos).to receive(:buscar_miniseries_por_imdb_id)
-      .with(data_de_chernobyl.imdb_id).and_return([miniserie])
-    allow(repositorio_contenidos).to receive(:guardar_capitulo)
-
-    capitulo = fiu_flix.cargar_capitulo_de_miniserie(data_de_chernobyl.imdb_id, capitulo_data,
-                                                     numero: 1)
-
-    expect(capitulo).to be_a(Capitulo)
-    expect(capitulo.numero).to eq 1
-    expect(capitulo.fecha_alta).to eq Date.new(2026, 11, 5)
-    expect(miniserie.capitulos).to include(capitulo)
-    expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(miniserie, capitulo)
-  end
-
   it 'pide como novedades semanales los contenidos cargados desde hace 7 días' do
     allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(1001).and_return(juan)
     allow(repositorio_contenidos).to receive(:contenidos_cargados_desde)
@@ -140,39 +87,6 @@ describe FiuFlix do
 
   it 'no da novedades semanales a una cuenta de Telegram no registrada' do
     expect { fiu_flix.novedades_semanales(3003) }.to raise_error(CuentaNoRegistradaError)
-  end
-
-  it 'carga una serie con todos sus datos' do
-    serie = fiu_flix.cargar_serie(data_de_dark)
-
-    expect(repositorio_contenidos).to have_received(:save).with(serie)
-    expect(serie).to be_a(Serie)
-    expect(serie.contenido_data).to eq data_de_dark
-    expect(serie.fecha_alta).to eq Date.new(2026, 11, 5)
-  end
-
-  it 'carga el primer capitulo de una serie en la temporada 1' do
-    serie = Serie.new(contenido_data: data_de_dark, fecha_alta: Date.new(2026, 11, 5))
-    capitulo_data = CapituloData.new(imdb_id: 'tt5753856-01x01', titulo: 'Secretos', anio: 2017,
-                                     directores: ['Baran bo Odar'])
-    allow(repositorio_contenidos).to receive(:buscar_series_por_imdb_id)
-      .with(data_de_dark.imdb_id).and_return([serie])
-    allow(repositorio_contenidos).to receive(:guardar_capitulo)
-
-    capitulo = fiu_flix.cargar_capitulo_de_serie(data_de_dark.imdb_id, capitulo_data,
-                                                 numero: 1, temporada: 1)
-
-    expect(capitulo).to have_attributes(
-      imdb_id: 'tt5753856-01x01',
-      titulo: 'Secretos',
-      anio: 2017,
-      directores: ['Baran bo Odar'],
-      numero: 1,
-      temporada: 1,
-      fecha_alta: Date.new(2026, 11, 5)
-    )
-    expect(serie.capitulos).to include(capitulo)
-    expect(repositorio_contenidos).to have_received(:guardar_capitulo).with(serie, capitulo)
   end
 
   it 'registra la visualización del usuario con el mail informado' do
@@ -289,10 +203,5 @@ describe FiuFlix do
 
     expect(fiu_flix.opiniones_de_los_usuarios_sobre('tt0133093')).to eq :opiniones
     expect(consulta).to have_received(:de_los_usuarios_sobre).with('tt0133093')
-  end
-
-  it 'habilita un género nuevo' do
-    expect(fiu_flix.habilitar_genero('Comedia')).to eq 'Comedia'
-    expect(repositorio_generos).to have_received(:save).with('Comedia')
   end
 end
