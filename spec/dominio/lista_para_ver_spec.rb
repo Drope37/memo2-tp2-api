@@ -144,4 +144,14 @@ describe ListaParaVer do
     expect { lista.quitar_por_titulo(telegram_id: 3003, titulo: 'Matrix') }
       .to raise_error(CuentaNoRegistradaError)
   end
+
+  it 'ofrece elegir entre los contenidos de la lista que tienen el título pedido' do
+    allow(repositorio_contenidos).to receive(:buscar_por_titulo).with('Psicosis')
+                                                                .and_return([psicosis, remake])
+    allow(repositorio_contenidos_en_lista).to receive_messages(en_lista?: true, borrar: nil)
+
+    expect(lista.quitar_por_titulo(telegram_id: 1001, titulo: 'Psicosis'))
+      .to eq OpcionesDeContenido.new(contenidos: [psicosis, remake])
+    expect(repositorio_contenidos_en_lista).not_to have_received(:borrar)
+  end
 end

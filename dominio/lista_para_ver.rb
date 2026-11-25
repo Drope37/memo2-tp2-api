@@ -35,11 +35,13 @@ class ListaParaVer
 
   def quitar_por_titulo(telegram_id:, titulo:)
     usuario = @padron.registrado_de_telegram(telegram_id)
-    contenido = @repositorio_contenidos.buscar_por_titulo(titulo).find do |candidato|
+    en_la_lista = @repositorio_contenidos.buscar_por_titulo(titulo).select do |candidato|
       ya_en_la_lista?(usuario, candidato.imdb_id)
     end
-    raise ContenidoNoEstaEnListaError if contenido.nil?
+    raise ContenidoNoEstaEnListaError if en_la_lista.empty?
+    return OpcionesDeContenido.new(contenidos: en_la_lista) if en_la_lista.size > 1
 
+    contenido = en_la_lista.first
     @repositorio_contenidos_en_lista.borrar(usuario_id: usuario.id, imdb_id: contenido.imdb_id)
     contenido
   end
