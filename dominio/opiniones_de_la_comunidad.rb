@@ -21,6 +21,16 @@ class OpinionesDeLaComunidad
     end
   end
 
+  def puntos_por_usuario
+    por_usuario.to_h do |usuario, de_un_usuario|
+      escala = escala_de(de_un_usuario)
+      puntos = de_un_usuario.to_h do |calificacion|
+        [calificacion.imdb_id, escala.opinion_de(calificacion.puntaje).puntos]
+      end
+      [usuario.id, puntos]
+    end
+  end
+
   private
 
   def por_usuario = @calificaciones.group_by(&:usuario)

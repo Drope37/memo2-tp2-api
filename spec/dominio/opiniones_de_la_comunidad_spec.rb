@@ -6,8 +6,8 @@ require_relative '../../dominio/pelicula'
 
 describe OpinionesDeLaComunidad do
   let(:calificaciones) do
-    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com')
-    ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com')
+    juan = Usuario.new(telegram_id: 1001, email: 'juan@mail.com', id: 1)
+    ana = Usuario.new(telegram_id: 1002, email: 'ana@mail.com', id: 2)
     matrix = instance_double(Pelicula, imdb_id: 'tt1')
     titanic = instance_double(Pelicula, imdb_id: 'tt9')
     [Calificacion.new(usuario: juan, contenido: matrix, puntaje: 5),
@@ -27,5 +27,9 @@ describe OpinionesDeLaComunidad do
       OpinionDeUsuario.new(email: 'juan@mail.com', opinion: Opinion::SUPER_LIKE),
       OpinionDeUsuario.new(email: 'ana@mail.com', opinion: Opinion::LIKE)
     )
+  end
+
+  it 'da los puntos de la opinión de cada usuario sobre cada contenido que calificó' do
+    expect(comunidad.puntos_por_usuario).to eq(1 => { 'tt1' => 2 }, 2 => { 'tt9' => 2, 'tt1' => 1 })
   end
 end
