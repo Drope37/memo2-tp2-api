@@ -242,7 +242,7 @@
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Usuario" } } }
           },
           "400": {
-            "description": "Falta la cuenta de Telegram o el mail, o el mail no tiene un formato válido",
+            "description": "Falta la cuenta de Telegram o el mail, la cuenta de Telegram no es un número, el mail no tiene un formato válido o el cuerpo no es un JSON válido",
             "content": {
               "application/json": {
                 "schema": {
@@ -257,6 +257,12 @@
                   },
                   "mail_invalido": {
                     "value": { "error": "El mail no tiene un formato válido" }
+                  },
+                  "cuenta_invalida": {
+                    "value": { "error": "La cuenta de Telegram tiene que ser un número" }
+                  },
+                  "json_invalido": {
+                    "value": { "error": "El cuerpo del pedido no es un JSON válido" }
                   }
                 }
               }
@@ -516,6 +522,61 @@
         "tags": ["Lista para ver"]
       }
     },
+    "/opiniones": {
+      "get": {
+        "summary": "Consultar la opinión de un usuario sobre un contenido",
+        "description": "Devuelve la opinión (Super Like, Like, Dislike o Sin definir) que sale de las calificaciones del usuario con ese mail, para el contenido con ese imdb id.",
+        "operationId": "Consultar la opinión de un usuario",
+        "parameters": [
+          { "name": "email", "in": "query", "required": true,
+            "description": "Mail del usuario registrado",
+            "schema": { "type": "string", "example": "juan@mail.com" } },
+          { "name": "imdb_id", "in": "query", "required": true,
+            "description": "Imdb id del contenido",
+            "schema": { "type": "string", "example": "tt0133093" } }
+        ],
+        "responses": {
+          "200": { "description": "La opinión del usuario sobre el contenido.",
+            "content": { "application/json": { "example": { "email": "juan@mail.com", "imdb_id": "tt0133093", "opinion": "Like" } } } },
+          "400": { "description": "Falta el mail o el imdb id",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "examples": {
+                "mail_requerido": { "value": { "error": "El mail es obligatorio" } },
+                "imdb_id_requerido": { "value": { "error": "El imdb id es obligatorio" } } } } } },
+          "403": { "description": "El mail no está registrado",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "El mail no está registrado" } } } }
+        },
+        "tags": ["Opiniones"]
+      }
+    },
+    "/calificaciones/pendientes/{id}": {
+      "patch": {
+        "summary": "Marcar una calificación pendiente como preguntada",
+        "description": "El bot la marca después de preguntarle al usuario qué le pareció el contenido, para no volver a preguntar.",
+        "operationId": "Marcar una calificación pendiente como preguntada",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true,
+            "description": "Id de la calificación pendiente",
+            "schema": { "type": "integer", "example": 7 } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "example": { "preguntada": true } } }
+        },
+        "responses": {
+          "200": { "description": "La calificación pendiente, ya marcada como preguntada.",
+            "content": { "application/json": { "example": { "id": 7, "telegram_id": 141733544, "imdb_id": "tt0133093", "titulo": "Matrix" } } } },
+          "400": { "description": "El cuerpo no es un JSON válido",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "El cuerpo del pedido no es un JSON válido" } } } },
+          "404": { "description": "No hay una calificación pendiente con ese id",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "La calificación pendiente no existe" } } } }
+        },
+        "tags": ["Calificaciones"]
+      }
+    },
     "/miniseries": {
       "post": {
         "tags": [
@@ -592,11 +653,17 @@
             }
           },
           "400": {
-            "description": "Falta un campo, un género no está configurado o la miniserie ya está registrada",
+            "description": "Falta un campo, un campo tiene un tipo inválido, un género no está configurado, la miniserie ya está registrada o el cuerpo no es un JSON válido",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "anio_invalido": { "value": { "error": "El año tiene que ser un número" } },
+                  "generos_invalidos": { "value": { "error": "Los géneros tienen que ser una lista" } },
+                  "directores_invalidos": { "value": { "error": "Los directores tienen que ser una lista" } },
+                  "json_invalido": { "value": { "error": "El cuerpo del pedido no es un JSON válido" } }
                 }
               }
             }
@@ -970,14 +1037,18 @@
             }
           },
           "400": {
-            "description": "Película individual inválida: falta un campo, un género no está configurado o la película ya está registrada",
+            "description": "Película individual inválida: falta un campo, un campo tiene un tipo inválido, un género no está configurado, la película ya está registrada o el cuerpo no es un JSON válido",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 },
-                "example": {
-                  "error": "La película ya se encuentra registrada"
+                "examples": {
+                  "pelicula_duplicada": { "value": { "error": "La película ya se encuentra registrada" } },
+                  "anio_invalido": { "value": { "error": "El año tiene que ser un número" } },
+                  "generos_invalidos": { "value": { "error": "Los géneros tienen que ser una lista" } },
+                  "directores_invalidos": { "value": { "error": "Los directores tienen que ser una lista" } },
+                  "json_invalido": { "value": { "error": "El cuerpo del pedido no es un JSON válido" } }
                 }
               }
             }
