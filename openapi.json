@@ -465,6 +465,23 @@
               "example": { "error": "El contenido ya está en la lista para ver" } } } }
         },
         "tags": ["Lista para ver"]
+      },
+      "delete": {
+        "summary": "Quitar un contenido de la lista para ver",
+        "description": "Quita de la lista de la cuenta el contenido con el título pedido.",
+        "operationId": "Quitar de la lista para ver",
+        "parameters": [
+          { "name": "telegram_id", "in": "query", "required": true,
+            "description": "Id de la cuenta de Telegram",
+            "schema": { "type": "integer", "example": 141733544 } },
+          { "name": "titulo", "in": "query", "required": true,
+            "description": "Título del contenido a quitar",
+            "schema": { "type": "string", "example": "Matrix" } }
+        ],
+        "responses": {
+          "200": { "description": "Se quitó el contenido de la lista." }
+        },
+        "tags": ["Lista para ver"]
       }
     },
     "/miniseries": {

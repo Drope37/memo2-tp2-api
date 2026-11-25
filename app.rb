@@ -562,3 +562,9 @@ rescue ErrorDeDominio => e
   status CODIGOS_DE_ERROR_DE_LISTA_PARA_VER.fetch(e.class, 400)
   json({ error: e.message })
 end
+
+delete '/lista-para-ver' do
+  logger.debug("DELETE /lista-para-ver: #{params}")
+  fiu_flix.quitar_de_lista_para_ver_por_titulo(telegram_id: params[:telegram_id].to_i,
+                                               titulo: params[:titulo])
+end
