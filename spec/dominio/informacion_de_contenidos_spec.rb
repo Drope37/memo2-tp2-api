@@ -30,7 +30,8 @@ describe InformacionDeContenidos do
     instance_double(RepositorioUsuarios, buscar_por_telegram_id: usuario)
   end
   let(:repositorio_contenidos) do
-    instance_double(RepositorioContenidos, buscar_por_titulo: [pelicula])
+    instance_double(RepositorioContenidos, buscar_por_titulo: [pelicula],
+                                           buscar_por_imdb_id: psicosis)
   end
   let(:repositorios) do
     instance_double(Repositorios, usuarios: repositorio_usuarios,
@@ -91,6 +92,14 @@ describe InformacionDeContenidos do
 
     expect { informacion.de_imdb_id('tt0054215', telegram_id: 3003) }
       .to raise_error(CuentaNoRegistradaError)
+    expect(proveedor_de_informacion).not_to have_received(:informacion_de)
+  end
+
+  it 'rechaza el pedido de un contenido elegido que no está en el catálogo' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt0000000').and_return(nil)
+
+    expect { informacion.de_imdb_id('tt0000000', telegram_id: 1001) }
+      .to raise_error(ContenidoInexistenteError)
     expect(proveedor_de_informacion).not_to have_received(:informacion_de)
   end
 end

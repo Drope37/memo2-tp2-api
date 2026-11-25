@@ -21,6 +21,7 @@ class InformacionDeContenidos
 
   def de_imdb_id(imdb_id, telegram_id:)
     @padron.registrado_de_telegram(telegram_id)
+    raise ContenidoInexistenteError if @repositorio_contenidos.buscar_por_imdb_id(imdb_id).nil?
 
     @proveedor_de_informacion.informacion_de(imdb_id)
   end

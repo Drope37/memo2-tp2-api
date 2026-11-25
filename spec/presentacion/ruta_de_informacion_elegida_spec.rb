@@ -12,6 +12,10 @@ describe 'GET /contenidos/:imdb_id/informacion' do
   before do
     @proveedor_original = app.settings.proveedor_de_informacion
     app.set :proveedor_de_informacion, proveedor_de_informacion
+    datos = ContenidoData.new(imdb_id: 'tt0054215', titulo: 'Psicosis', generos: ['Drama'],
+                              anio: 1960, directores: ['Alfred Hitchcock'])
+    psicosis = Pelicula.new(contenido_data: datos, fecha_alta: Date.new(2026, 11, 5))
+    RepositorioContenidos.new.save(psicosis)
     post '/usuarios', { telegram_id: 1001, email: 'juan@mail.com' }.to_json, { 'CONTENT_TYPE' => 'application/json' }
   end
 
