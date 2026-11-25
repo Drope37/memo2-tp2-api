@@ -89,4 +89,11 @@ describe ContenidoData do
                         directores: ['Wachowski'])
     end.to raise_error(AnioInvalidoError)
   end
+
+  it 'lanza una excepción si los géneros no son una lista' do
+    expect do
+      ContenidoData.new(imdb_id: 'tt0133093', titulo: 'Matrix', generos: 'Acción', anio: 1999,
+                        directores: ['Wachowski'])
+    end.to raise_error(GenerosInvalidosError)
+  end
 end

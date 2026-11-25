@@ -252,3 +252,12 @@ Entonces('debería recibir un mensaje de error de año que no es un número') do
   expect(last_response.status).to eq 400
   expect(JSON.parse(last_response.body)).to eq('error' => 'El año tiene que ser un número')
 end
+
+Cuando('cargo una película con los géneros como texto {string}') do |generos|
+  cargar_pelicula_con(generos:)
+end
+
+Entonces('debería recibir un mensaje de error de géneros que no son una lista') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq('error' => 'Los géneros tienen que ser una lista')
+end

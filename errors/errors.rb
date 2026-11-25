@@ -17,6 +17,14 @@ class AnioInvalidoError < ErrorDeDominio
   end
 end
 
+class GenerosInvalidosError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'Los géneros tienen que ser una lista'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
+
 class PeliculaYaRegistradaError < ErrorDeDominio
   DEFAULT_MESSAGE = 'La película ya se encuentra registrada'.freeze
 

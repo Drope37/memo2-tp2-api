@@ -107,7 +107,6 @@ Característica: Alta de Película
       Cuando cargo una película con el año en texto "mil novecientos noventa y nueve"
       Entonces debería recibir un mensaje de error de año que no es un número
 
-    @wip
     Escenario: AP20 - Cargar una película con los géneros como texto
       Cuando cargo una película con los géneros como texto "Acción"
       Entonces debería recibir un mensaje de error de géneros que no son una lista
