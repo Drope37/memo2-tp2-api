@@ -73,6 +73,14 @@ class MailRequeridoError < ErrorDeDominio
   end
 end
 
+class ImdbIdRequeridoError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'El imdb id es obligatorio'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
+
 class CuentaRequeridaError < ErrorDeDominio
   DEFAULT_MESSAGE = 'La cuenta de Telegram es obligatoria'.freeze
 

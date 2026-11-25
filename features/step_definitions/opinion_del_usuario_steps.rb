@@ -207,3 +207,12 @@ end
 Cuando('Netflix consulta la opinión sobre {string} sin el mail') do |imdb_id|
   get '/opiniones', { imdb_id: }
 end
+
+Cuando('Netflix consulta la opinión de {string} sin el imdb id') do |email|
+  get '/opiniones', { email: }
+end
+
+Entonces('debería recibir un mensaje de error de imdb id requerido') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq('error' => 'El imdb id es obligatorio')
+end

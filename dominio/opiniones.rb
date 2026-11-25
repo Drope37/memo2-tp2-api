@@ -14,6 +14,8 @@ class Opiniones
   end
 
   def sobre_contenido(usuario, imdb_id)
+    raise ImdbIdRequeridoError if imdb_id.nil?
+
     calificaciones = @repositorio_calificaciones.de_usuario(usuario)
     calificacion = calificaciones.find { |una| una.imdb_id == imdb_id }
     escala = EscalaDeOpiniones.new(calificaciones)

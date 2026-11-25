@@ -204,4 +204,8 @@ describe Opiniones do
 
     expect(opiniones.recomendacion_cruzada(usuario)).to be_empty
   end
+
+  it 'pide el imdb id para dar la opinión sobre un contenido' do
+    expect { opiniones.sobre_contenido(usuario, nil) }.to raise_error(ImdbIdRequeridoError)
+  end
 end

@@ -91,7 +91,6 @@ Característica: Opinión del usuario a partir de sus calificaciones
       Cuando Netflix consulta la opinión sobre "tt0133093" sin el mail
       Entonces debería recibir un mensaje de error de mail requerido
 
-    @wip
     Escenario: OP13 - Consultar la opinión sin el imdb id
       Cuando Netflix consulta la opinión de "juan@mail.com" sin el imdb id
       Entonces debería recibir un mensaje de error de imdb id requerido
