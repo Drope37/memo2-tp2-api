@@ -261,3 +261,12 @@ Entonces('debería recibir un mensaje de error de géneros que no son una lista'
   expect(last_response.status).to eq 400
   expect(JSON.parse(last_response.body)).to eq('error' => 'Los géneros tienen que ser una lista')
 end
+
+Cuando('cargo una película con los directores como texto {string}') do |directores|
+  cargar_pelicula_con(directores:)
+end
+
+Entonces('debería recibir un mensaje de error de directores que no son una lista') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)).to eq('error' => 'Los directores tienen que ser una lista')
+end

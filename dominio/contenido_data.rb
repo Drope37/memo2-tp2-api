@@ -5,7 +5,7 @@ class ContenidoData
 
   def initialize(imdb_id:, titulo:, generos:, anio:, directores:)
     validar_campos(imdb_id, titulo, generos, anio, directores)
-    validar_tipos(anio, generos)
+    validar_tipos(anio, generos, directores)
 
     @imdb_id = imdb_id
     @titulo = titulo
@@ -33,9 +33,10 @@ class ContenidoData
     raise DatosFaltantesError
   end
 
-  def validar_tipos(anio, generos)
+  def validar_tipos(anio, generos, directores)
     raise AnioInvalidoError unless anio.is_a?(Integer)
     raise GenerosInvalidosError unless generos.is_a?(Array)
+    raise DirectoresInvalidosError unless directores.is_a?(Array)
   end
 
   def texto_vacio?(texto)

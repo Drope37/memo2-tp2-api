@@ -111,7 +111,6 @@ Característica: Alta de Película
       Cuando cargo una película con los géneros como texto "Acción"
       Entonces debería recibir un mensaje de error de géneros que no son una lista
 
-    @wip
     Escenario: AP21 - Cargar una película con los directores como texto
       Cuando cargo una película con los directores como texto "Wachowski"
       Entonces debería recibir un mensaje de error de directores que no son una lista
