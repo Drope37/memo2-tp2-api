@@ -158,6 +158,8 @@ describe ListaParaVer do
   it 'quita de la lista del usuario el contenido elegido y lo devuelve' do
     allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt0054215')
                                                                  .and_return(psicosis)
+    allow(repositorio_contenidos_en_lista).to receive(:en_lista?)
+      .with(usuario_id: 7, imdb_id: 'tt0054215').and_return(true)
     allow(repositorio_contenidos_en_lista).to receive(:borrar)
 
     quitado = lista.quitar(telegram_id: 1001, imdb_id: 'tt0054215')
@@ -165,5 +167,13 @@ describe ListaParaVer do
     expect(repositorio_contenidos_en_lista)
       .to have_received(:borrar).with(usuario_id: 7, imdb_id: 'tt0054215')
     expect(quitado).to eq psicosis
+  end
+
+  it 'rechaza quitar un contenido elegido que no está en la lista del usuario' do
+    allow(repositorio_contenidos_en_lista).to receive(:borrar)
+
+    expect { lista.quitar(telegram_id: 1001, imdb_id: 'tt0054215') }
+      .to raise_error(ContenidoNoEstaEnListaError)
+    expect(repositorio_contenidos_en_lista).not_to have_received(:borrar)
   end
 end

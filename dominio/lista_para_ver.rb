@@ -48,6 +48,8 @@ class ListaParaVer
 
   def quitar(telegram_id:, imdb_id:)
     usuario = @padron.registrado_de_telegram(telegram_id)
+    raise ContenidoNoEstaEnListaError unless ya_en_la_lista?(usuario, imdb_id)
+
     @repositorio_contenidos_en_lista.borrar(usuario_id: usuario.id, imdb_id:)
     @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
   end
