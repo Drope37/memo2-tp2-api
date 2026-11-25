@@ -7,10 +7,10 @@ require_relative 'serie'
 require_relative '../errors/errors'
 
 class PedidosDeCalificacion
-  def initialize(repositorios)
-    @repositorio_calificaciones_pendientes = repositorios.calificaciones_pendientes
-    @repositorio_calificaciones = repositorios.calificaciones
-    @repositorio_visualizaciones = repositorios.visualizaciones
+  def initialize(calificaciones_pendientes:, calificaciones:, visualizaciones:)
+    @repositorio_calificaciones_pendientes = calificaciones_pendientes
+    @repositorio_calificaciones = calificaciones
+    @repositorio_visualizaciones = visualizaciones
   end
 
   def al_ver(usuario, contenido)

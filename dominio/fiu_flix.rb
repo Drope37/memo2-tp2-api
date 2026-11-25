@@ -94,7 +94,13 @@ class FiuFlix
 
   def lista_para_ver = ListaParaVer.new(@repositorios)
 
-  def pedidos_de_calificacion = PedidosDeCalificacion.new(@repositorios)
+  def pedidos_de_calificacion
+    PedidosDeCalificacion.new(
+      calificaciones_pendientes: @repositorios.calificaciones_pendientes,
+      calificaciones: @repositorios.calificaciones,
+      visualizaciones: @repositorios.visualizaciones
+    )
+  end
 
   def opiniones = Opiniones.new(@repositorios)
 
