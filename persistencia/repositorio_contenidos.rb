@@ -116,12 +116,6 @@ class RepositorioContenidos < AbstractRepository
     actualizar_referencias(imdb_id_anterior, imdb_id_nuevo) if imdb_id_nuevo != imdb_id_anterior
   end
 
-  def de_un_capitulo(tipo, imdb_id_capitulo)
-    contenido_id = @repositorio_capitulos.contenido_id_de(imdb_id_capitulo)
-    fila = contenido_id && dataset.first(id: contenido_id, tipo:)
-    fila && load_object(fila)
-  end
-
   def actualizar_referencias(imdb_id_anterior, imdb_id_nuevo)
     %i[visualizaciones calificaciones calificaciones_pendientes].each do |tabla|
       DB[tabla].where(imdb_id: imdb_id_anterior).update(imdb_id: imdb_id_nuevo)
