@@ -46,6 +46,12 @@ class ListaParaVer
     contenido
   end
 
+  def quitar(telegram_id:, imdb_id:)
+    usuario = @padron.registrado_de_telegram(telegram_id)
+    @repositorio_contenidos_en_lista.borrar(usuario_id: usuario.id, imdb_id:)
+    @repositorio_contenidos.buscar_por_imdb_id(imdb_id)
+  end
+
   def contenidos(telegram_id:)
     usuario = @padron.registrado_de_telegram(telegram_id)
     @repositorio_contenidos_en_lista.contenidos_de(usuario_id: usuario.id)

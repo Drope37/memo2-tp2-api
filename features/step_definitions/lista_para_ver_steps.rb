@@ -93,3 +93,8 @@ Entonces('debería recibir un mensaje de error de contenido que no está en la l
   expect(JSON.parse(last_response.body))
     .to eq('error' => 'El contenido no está en la lista para ver')
 end
+
+Cuando('elijo quitar la película {string} de {string} de la lista para ver de la cuenta de Telegram {string}') do |titulo, anio, telegram_id|
+  imdb_id = imdb_ids.fetch("#{titulo} (#{anio})")
+  delete "/lista-para-ver/#{imdb_id}?#{URI.encode_www_form(telegram_id:)}"
+end

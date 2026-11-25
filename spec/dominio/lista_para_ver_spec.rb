@@ -154,4 +154,16 @@ describe ListaParaVer do
       .to eq OpcionesDeContenido.new(contenidos: [psicosis, remake])
     expect(repositorio_contenidos_en_lista).not_to have_received(:borrar)
   end
+
+  it 'quita de la lista del usuario el contenido elegido y lo devuelve' do
+    allow(repositorio_contenidos).to receive(:buscar_por_imdb_id).with('tt0054215')
+                                                                 .and_return(psicosis)
+    allow(repositorio_contenidos_en_lista).to receive(:borrar)
+
+    quitado = lista.quitar(telegram_id: 1001, imdb_id: 'tt0054215')
+
+    expect(repositorio_contenidos_en_lista)
+      .to have_received(:borrar).with(usuario_id: 7, imdb_id: 'tt0054215')
+    expect(quitado).to eq psicosis
+  end
 end
