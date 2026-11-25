@@ -254,6 +254,16 @@ describe 'RepositorioContenidos', :integration do
           expect(DB[:visualizaciones].where(id: otra_id).get(:imdb_id)).to eq chernobyl.imdb_id
         end
 
+        it 'traslada la película editada a la lista para ver de quien la tenía' do
+          repositorio.save(matrix)
+          en_lista_id = DB[:contenidos_en_lista].insert(usuario_id:, imdb_id: matrix.imdb_id)
+          editada = pelicula_con_imdb_id(matrix, imdb_id_nuevo)
+
+          repositorio.actualizar_contenido(editada, campos: [:imdb_id])
+
+          expect(DB[:contenidos_en_lista].first(id: en_lista_id)).to include(imdb_id: imdb_id_nuevo)
+        end
+
         it 'traslada el historial de la miniserie y conserva sus capítulos' do
           repositorio.save(chernobyl)
           repositorio.guardar_capitulo(chernobyl, primer_capitulo)

@@ -117,7 +117,7 @@ class RepositorioContenidos < AbstractRepository
   end
 
   def actualizar_referencias(imdb_id_anterior, imdb_id_nuevo)
-    %i[visualizaciones calificaciones calificaciones_pendientes].each do |tabla|
+    %i[visualizaciones calificaciones calificaciones_pendientes contenidos_en_lista].each do |tabla|
       DB[tabla].where(imdb_id: imdb_id_anterior).update(imdb_id: imdb_id_nuevo)
     end
   end
