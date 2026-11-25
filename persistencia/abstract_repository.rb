@@ -55,7 +55,7 @@ class AbstractRepository
 
   def insert(a_record)
     id = dataset.insert(insert_changeset(a_record))
-    a_record.id = id
+    a_record.asignar_id(id)
     a_record
   end
 

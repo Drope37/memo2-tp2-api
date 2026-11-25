@@ -4,7 +4,7 @@ require_relative '../dominio/capitulo_data'
 
 class RepositorioCapitulos
   def guardar(contenido_con_capitulos, capitulo)
-    capitulo.id = DB[:capitulos].insert(
+    id = DB[:capitulos].insert(
       contenido_id: contenido_con_capitulos.id,
       imdb_id: capitulo.imdb_id,
       temporada: capitulo.temporada,
@@ -15,6 +15,7 @@ class RepositorioCapitulos
       fecha_alta: capitulo.fecha_alta,
       created_on: Date.today
     )
+    capitulo.asignar_id(id)
     capitulo
   end
 
