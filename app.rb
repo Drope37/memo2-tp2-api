@@ -95,8 +95,8 @@ end
 
 def cargar_capitulo_desde(miniserie_imdb_id, capitulo_params)
   capitulo_data = capitulo_data_desde(capitulo_params)
-  fiu_flix.cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data,
-                                        numero: capitulo_params[:numero])
+  catalogo_de_netflix.cargar_capitulo_de_miniserie(miniserie_imdb_id, capitulo_data,
+                                                   numero: capitulo_params[:numero])
 end
 
 def cargar_capitulo_de_serie_desde(serie_imdb_id, capitulo_params)
@@ -258,12 +258,12 @@ post '/miniseries' do
   if @json_body.is_a?(Array)
     responder_alta_en_lote(@json_body) do |params|
       contenido_data = contenido_data_desde(params)
-      miniserie = fiu_flix.cargar_miniserie(contenido_data)
+      miniserie = catalogo_de_netflix.cargar_miniserie(contenido_data)
       miniserie_a_json(miniserie)
     end
   else
     contenido_data = contenido_data_desde(@json_body)
-    miniserie = fiu_flix.cargar_miniserie(contenido_data)
+    miniserie = catalogo_de_netflix.cargar_miniserie(contenido_data)
     status 201
     json(miniserie_a_json(miniserie))
   end
@@ -275,7 +275,7 @@ end
 patch '/miniseries/:imdb_id' do
   logger.debug("PATCH /miniseries/#{params[:imdb_id]}: #{@json_body}")
 
-  miniserie_editada = fiu_flix.editar_miniserie(params[:imdb_id], @json_body)
+  miniserie_editada = catalogo_de_netflix.editar_miniserie(params[:imdb_id], @json_body)
   status 200
   json(miniserie_a_json(miniserie_editada))
 rescue ContenidoInexistenteError => e
@@ -291,8 +291,9 @@ patch '/miniseries/:imdb_id/capitulos/:imdb_id_capitulo' do
     "PATCH /miniseries/#{params[:imdb_id]}/capitulos/" \
     "#{params[:imdb_id_capitulo]}: #{@json_body}"
   )
-  capitulo = fiu_flix.editar_capitulo_de_miniserie(params[:imdb_id], params[:imdb_id_capitulo],
-                                                   @json_body)
+  capitulo = catalogo_de_netflix.editar_capitulo_de_miniserie(params[:imdb_id],
+                                                              params[:imdb_id_capitulo],
+                                                              @json_body)
   status 200
   json(capitulo_a_json(capitulo))
 rescue ContenidoInexistenteError => e
