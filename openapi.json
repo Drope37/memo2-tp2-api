@@ -507,7 +507,8 @@
             "schema": { "type": "integer", "example": 141733544 } }
         ],
         "responses": {
-          "200": { "description": "Se quitó el contenido de la lista." }
+          "200": { "description": "El contenido que se quitó de la lista.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OpcionDeContenido" } } } }
         },
         "tags": ["Lista para ver"]
       }

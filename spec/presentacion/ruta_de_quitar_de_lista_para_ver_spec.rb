@@ -25,4 +25,12 @@ describe 'DELETE /lista-para-ver' do
     expect(JSON.parse(last_response.body))
       .to eq('imdb_id' => 'tt0133093', 'tipo' => 'pelicula', 'titulo' => 'Matrix', 'anio' => 1999)
   end
+
+  it 'responde 200 con el contenido elegido que se quitó de la lista' do
+    delete '/lista-para-ver/tt0133093?telegram_id=1001'
+
+    expect(last_response.status).to eq 200
+    expect(JSON.parse(last_response.body))
+      .to eq('imdb_id' => 'tt0133093', 'tipo' => 'pelicula', 'titulo' => 'Matrix', 'anio' => 1999)
+  end
 end
