@@ -176,4 +176,13 @@ describe ListaParaVer do
       .to raise_error(ContenidoNoEstaEnListaError)
     expect(repositorio_contenidos_en_lista).not_to have_received(:borrar)
   end
+
+  it 'saca de la lista del usuario el contenido que vio' do
+    allow(repositorio_contenidos_en_lista).to receive(:borrar)
+
+    lista.al_ver(juan, matrix)
+
+    expect(repositorio_contenidos_en_lista)
+      .to have_received(:borrar).with(usuario_id: 7, imdb_id: 'tt0133093')
+  end
 end

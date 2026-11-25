@@ -30,7 +30,6 @@ Característica: Quitar de la lista para ver
 
   Regla: Ver un contenido lo saca de la lista
 
-    @wip
     Escenario: QL4 - Ver una película que está en la lista
       Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Matrix" y "Dark"
       Cuando informo que "juan@mail.com" vio "Matrix"

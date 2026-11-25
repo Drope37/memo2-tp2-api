@@ -48,7 +48,7 @@ describe FiuFlix do
                      calificaciones: repositorio_calificaciones,
                      generos: repositorio_generos,
                      contenidos_en_lista: instance_double('RepositorioContenidosEnLista',
-                                                          contenidos_de: []))
+                                                          contenidos_de: [], borrar: nil))
   end
   let(:proveedor_de_informacion) { instance_double('ProveedorDeInformacionOmdb') }
   let(:fiu_flix) do
