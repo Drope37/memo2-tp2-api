@@ -481,6 +481,9 @@
         "responses": {
           "200": { "description": "El contenido que se quitó de la lista.",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OpcionDeContenido" } } } },
+          "403": { "description": "La cuenta de Telegram no está registrada",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
+              "example": { "error": "La cuenta de Telegram no está registrada" } } } },
           "404": { "description": "No hay en la lista un contenido con ese título",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" },
               "example": { "error": "El contenido no está en la lista para ver" } } } }

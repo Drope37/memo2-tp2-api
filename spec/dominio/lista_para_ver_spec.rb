@@ -137,4 +137,11 @@ describe ListaParaVer do
       .to raise_error(ContenidoNoEstaEnListaError)
     expect(repositorio_contenidos_en_lista).not_to have_received(:borrar)
   end
+
+  it 'rechaza quitar de la lista de una cuenta de Telegram no registrada' do
+    allow(repositorio_usuarios).to receive(:buscar_por_telegram_id).with(3003).and_return(nil)
+
+    expect { lista.quitar_por_titulo(telegram_id: 3003, titulo: 'Matrix') }
+      .to raise_error(CuentaNoRegistradaError)
+  end
 end
