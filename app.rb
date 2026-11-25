@@ -72,8 +72,8 @@ before do
   end
 end
 
-def fiu_flix
-  repositorios = Repositorios.new(
+def repositorios
+  Repositorios.new(
     contenidos: RepositorioContenidos.new,
     usuarios: RepositorioUsuarios.new,
     visualizaciones: RepositorioVisualizaciones.new,
@@ -82,6 +82,9 @@ def fiu_flix
     generos: RepositorioGeneros.new,
     contenidos_en_lista: RepositorioContenidosEnLista.new
   )
+end
+
+def fiu_flix
   FiuFlix.new(repositorios:, proveedor_de_fecha: settings.proveedor_de_fecha,
               proveedor_de_informacion: settings.proveedor_de_informacion)
 end
