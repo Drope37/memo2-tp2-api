@@ -16,7 +16,6 @@ Característica: Quitar de la lista para ver
       Cuando quito "Matrix" de la lista para ver de la cuenta de Telegram "1001"
       Entonces la lista para ver de la cuenta de Telegram "1001" debería tener solo "Dark"
 
-    @wip
     Escenario: QL2 - Quitar el único contenido de la lista
       Dado que la lista para ver de la cuenta de Telegram "1001" tiene "Matrix"
       Cuando quito "Matrix" de la lista para ver de la cuenta de Telegram "1001"

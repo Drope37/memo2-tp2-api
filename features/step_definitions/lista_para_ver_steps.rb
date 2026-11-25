@@ -81,3 +81,9 @@ Entonces('la lista para ver de la cuenta de Telegram {string} debería tener sol
   titulos = JSON.parse(last_response.body).map { |contenido| contenido['titulo'] }
   expect(titulos).to contain_exactly(titulo)
 end
+
+Entonces('la lista para ver de la cuenta de Telegram {string} debería quedar vacía') do |telegram_id|
+  get '/lista-para-ver', { telegram_id: }
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to eq []
+end
