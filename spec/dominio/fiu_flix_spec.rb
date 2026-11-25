@@ -130,7 +130,7 @@ describe FiuFlix do
 
   it 'marca una calificación pendiente como preguntada' do
     pendiente = CalificacionPendiente.new(usuario: juan, contenido: matrix, id: 7)
-    allow(repositorio_calificaciones_pendientes).to receive(:find).with(7).and_return(pendiente)
+    allow(repositorio_calificaciones_pendientes).to receive(:buscar).with(7).and_return(pendiente)
     preguntada_al_guardar = nil
     allow(repositorio_calificaciones_pendientes).to receive(:save) do |guardada|
       preguntada_al_guardar = guardada.preguntada?

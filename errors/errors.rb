@@ -297,3 +297,11 @@ class ContenidoNoEstaEnListaError < ErrorDeDominio
     super('El contenido no está en la lista para ver')
   end
 end
+
+class CalificacionPendienteInexistenteError < ErrorDeDominio
+  DEFAULT_MESSAGE = 'La calificación pendiente no existe'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

@@ -80,7 +80,6 @@ Característica: Calificar película vista
       Cuando Netflix informa que "juan@mail.com" vio "Matrix"
       Entonces el bot debería recibir "Matrix" para la cuenta de Telegram "1001" al consultar las calificaciones pendientes sin preguntar
 
-    @wip
     Escenario: CP11 - Marcar como preguntada una pendiente que no existe
       Cuando el bot marca como preguntada una calificación pendiente que no existe
       Entonces debería recibir un mensaje de error de calificación pendiente inexistente

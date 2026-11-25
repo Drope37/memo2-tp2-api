@@ -14,7 +14,8 @@ require_relative '../../dominio/repositorios'
 
 describe PedidosDeCalificacion do
   let(:repositorio_calificaciones_pendientes) do
-    instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil, existe?: false)
+    instance_double('RepositorioCalificacionesPendientes', save: nil, borrar: nil, existe?: false,
+                                                           buscar: nil)
   end
   let(:repositorio_calificaciones) do
     instance_double('RepositorioCalificaciones', save: nil, calificada?: false)
@@ -250,5 +251,10 @@ describe PedidosDeCalificacion do
       expect(repositorio_calificaciones_pendientes).to have_received(:borrar)
         .with(usuario_id: juan.id, imdb_id: serie_dark.imdb_id)
     end
+  end
+
+  it 'rechaza marcar como preguntada una calificación pendiente que no existe' do
+    expect { pedidos.marcar_como_preguntada(999_999) }
+      .to raise_error(CalificacionPendienteInexistenteError)
   end
 end

@@ -22,6 +22,7 @@ CODIGOS_DE_ERROR_DE_VISUALIZACIONES = { MailNoRegistradoError => 403,
 CODIGOS_DE_ERROR_DE_CALIFICACIONES = { CuentaNoRegistradaError => 403,
                                        ContenidoYaCalificadoError => 409,
                                        ContenidoNoVistoError => 403 }.freeze
+CODIGOS_DE_ERROR_DE_PENDIENTES = { CalificacionPendienteInexistenteError => 404 }.freeze
 CODIGOS_DE_ERROR_DE_INFORMACION = { ContenidoInexistenteError => 404,
                                     InformacionNoEncontradaError => 404,
                                     CuentaNoRegistradaError => 403,
@@ -496,6 +497,9 @@ patch '/calificaciones/pendientes/:id' do
   logger.debug("PATCH /calificaciones/pendientes/#{params[:id]}")
   pendiente = fiu_flix.marcar_pendiente_como_preguntada(params[:id].to_i)
   json(calificacion_pendiente_a_json(pendiente))
+rescue ErrorDeDominio => e
+  status CODIGOS_DE_ERROR_DE_PENDIENTES.fetch(e.class, 400)
+  json({ error: e.message })
 end
 
 get '/opiniones' do

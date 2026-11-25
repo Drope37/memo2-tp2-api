@@ -43,7 +43,9 @@ class PedidosDeCalificacion
   end
 
   def marcar_como_preguntada(id)
-    pendiente = @repositorio_calificaciones_pendientes.find(id)
+    pendiente = @repositorio_calificaciones_pendientes.buscar(id)
+    raise CalificacionPendienteInexistenteError if pendiente.nil?
+
     pendiente.marcar_como_preguntada
     @repositorio_calificaciones_pendientes.save(pendiente)
   end
