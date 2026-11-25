@@ -10,7 +10,6 @@ Característica: Pedidos mal formados
       Cuando cargo una película con un cuerpo que no es un JSON válido
       Entonces debería recibir un mensaje de error de JSON inválido
 
-    @wip
     Escenario: PM2 - Cargar una película sin cuerpo
       Cuando cargo una película sin cuerpo
       Entonces debería recibir un mensaje de error de JSON inválido

@@ -32,6 +32,10 @@ CODIGOS_DE_ERROR_DE_LISTA_PARA_VER = { CuentaNoRegistradaError => 403,
                                        ContenidoInexistenteError => 404,
                                        ContenidoNoEstaEnListaError => 404 }.freeze
 CODIGOS_DE_ERROR_DE_OPINIONES = { ContenidoInexistenteError => 404 }.freeze
+
+METODOS_CON_CUERPO = %w[POST PUT PATCH].freeze
+RUTAS_SIN_CUERPO = ['/reset'].freeze
+
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -64,12 +68,19 @@ def habilitar_cors(response)
   response.headers['Access-Control-Allow-Headers'] = 'Origin, Content-Type, Accept, Authorization'
 end
 
+def espera_cuerpo?(request)
+  METODOS_CON_CUERPO.include?(request.request_method) &&
+    !RUTAS_SIN_CUERPO.include?(request.path_info)
+end
+
 before do
   habilitar_cors(response)
 
   if !request.body.nil? && request.body.size.positive?
     request.body.rewind
     @json_body = JSON.parse(request.body.read, symbolize_names: true)
+  elsif espera_cuerpo?(request)
+    raise JSON::ParserError
   end
 end
 
